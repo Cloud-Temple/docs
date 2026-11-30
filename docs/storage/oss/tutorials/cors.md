@@ -13,7 +13,7 @@ Lorsque vous envoyez ou téléchargez un fichier depuis la Console Cloud Temple,
 Il en va de même pour toute application web qui appelle un bucket depuis le navigateur de ses utilisateurs : l'origine de cette application doit être acceptée par la configuration CORS du bucket.
 
 :::caution[Buckets Private et Custom]
-Sur un bucket **Private** ou **Custom**, la configuration CORS ne suffit pas : la requête part du navigateur, donc de l'**adresse IP publique du poste** de l'utilisateur. Cette adresse doit aussi figurer dans les adresses autorisées du bucket. Voir [Gérer les accès à mon bucket](./bucket-access.md).
+Sur un bucket **Private** ou **Custom**, la configuration CORS ne suffit pas : la requête part du navigateur de l'utilisateur, donc de l'**adresse IP publique de sortie** de son poste (NAT, proxy ou VPN compris). Cette adresse doit aussi figurer dans les adresses autorisées du bucket. Voir [Gérer les accès à mon bucket](./bucket-access.md).
 :::
 
 ## Configuration appliquée par Cloud Temple
@@ -42,8 +42,8 @@ Cloud Temple écrit cette configuration à la création du bucket, et ne la ré�
 
 Le comportement du stockage objet dépend de la présence d'une configuration CORS sur le bucket :
 
-- **Bucket sans configuration CORS** : l'en-tête `Origin` est ignoré. Les requêtes signées ou pré-signées fonctionnent quelle que soit leur origine, mais aucun en-tête CORS n'est renvoyé et toute requête de **preflight** (`OPTIONS`) est refusée. Un navigateur ne peut donc ni envoyer ni lire un fichier.
-- **Bucket avec une configuration CORS** : chaque requête qui porte un en-tête `Origin` doit correspondre à une règle, par son origine et sa méthode. Sinon, elle est refusée, **même si elle est correctement signée ou pré-signée**. Une requête sans en-tête `Origin` passe toujours.
+- **Bucket sans configuration CORS** : l'en-tête `Origin` est ignoré. Les requêtes signées ou pré-signées ne sont pas refusées pour une raison CORS, quelle que soit leur origine, mais aucun en-tête CORS n'est renvoyé et toute requête de **preflight** (`OPTIONS`) est refusée. Un navigateur ne peut donc ni envoyer ni lire un fichier.
+- **Bucket avec une configuration CORS** : chaque requête qui porte un en-tête `Origin` doit correspondre à une règle, par son origine et sa méthode. Sinon, elle est refusée, **même si elle est correctement signée ou pré-signée**. Une requête sans en-tête `Origin` n'est jamais refusée pour une raison CORS ; la signature, les adresses IP autorisées et les droits du compte s'appliquent toujours.
 
 Les symptômes les plus courants :
 
