@@ -13,7 +13,7 @@ Wenn Sie eine Datei über die Cloud Temple-Konsole hochladen oder herunterladen,
 Dasselbe gilt für jede Webanwendung, die einen Bucket aus dem Browser ihrer Benutzer aufruft: Der Origin dieser Anwendung muss von der CORS-Konfiguration des Buckets akzeptiert werden.
 
 :::caution[Private- und Custom-Buckets]
-Bei einem **Private**- oder **Custom**-Bucket reicht die CORS-Konfiguration nicht aus: Die Anfrage geht vom Browser aus, also von der **öffentlichen IP-Adresse des Arbeitsplatzes** des Benutzers. Diese Adresse muss ebenfalls zu den erlaubten Adressen des Buckets gehören. Siehe [Zugriff auf meinen Bucket verwalten](./bucket-access.md).
+Bei einem **Private**- oder **Custom**-Bucket reicht die CORS-Konfiguration nicht aus: Die Anfrage geht vom Browser des Benutzers aus, also von der **öffentlichen Ausgangs-IP-Adresse** seines Arbeitsplatzes (auch hinter NAT, Proxy oder VPN). Diese Adresse muss ebenfalls zu den erlaubten Adressen des Buckets gehören. Siehe [Zugriff auf meinen Bucket verwalten](./bucket-access.md).
 :::
 
 ## Von Cloud Temple angewendete Konfiguration
@@ -42,8 +42,8 @@ Cloud Temple schreibt diese Konfiguration beim Anlegen des Buckets und schreibt 
 
 Das Verhalten des Objektspeichers hängt davon ab, ob der Bucket eine CORS-Konfiguration trägt:
 
-- **Bucket ohne CORS-Konfiguration**: Der `Origin`-Header wird ignoriert. Signierte oder vorsignierte Anfragen funktionieren unabhängig von ihrem Origin, aber es wird kein CORS-Header zurückgegeben und jede **Preflight**-Anfrage (`OPTIONS`) wird abgelehnt. Ein Browser kann daher weder eine Datei hochladen noch lesen.
-- **Bucket mit CORS-Konfiguration**: Jede Anfrage mit `Origin`-Header muss anhand von Origin und Methode zu einer Regel passen. Andernfalls wird sie abgelehnt, **auch wenn sie korrekt signiert oder vorsigniert ist**. Eine Anfrage ohne `Origin`-Header kommt immer durch.
+- **Bucket ohne CORS-Konfiguration**: Der `Origin`-Header wird ignoriert. Signierte oder vorsignierte Anfragen werden unabhängig von ihrem Origin nicht aus CORS-Gründen abgelehnt, aber es wird kein CORS-Header zurückgegeben und jede **Preflight**-Anfrage (`OPTIONS`) wird abgelehnt. Ein Browser kann daher weder eine Datei hochladen noch lesen.
+- **Bucket mit CORS-Konfiguration**: Jede Anfrage mit `Origin`-Header muss anhand von Origin und Methode zu einer Regel passen. Andernfalls wird sie abgelehnt, **auch wenn sie korrekt signiert oder vorsigniert ist**. Eine Anfrage ohne `Origin`-Header wird nie aus CORS-Gründen abgelehnt; Signatur, erlaubte IP-Adressen und die Rechte des Kontos gelten weiterhin.
 
 Die häufigsten Symptome:
 
