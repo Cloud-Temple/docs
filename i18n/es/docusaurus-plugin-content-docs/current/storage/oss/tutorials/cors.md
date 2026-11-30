@@ -13,7 +13,7 @@ Cuando envía o descarga un archivo desde la Consola Cloud Temple, su navegador 
 Lo mismo ocurre con cualquier aplicación web que llame a un bucket desde el navegador de sus usuarios: el origen de esa aplicación debe ser aceptado por la configuración CORS del bucket.
 
 :::caution[Buckets Private y Custom]
-En un bucket **Private** o **Custom**, la configuración CORS no basta: la solicitud sale del navegador, es decir, de la **dirección IP pública del puesto** del usuario. Esa dirección también debe figurar entre las direcciones autorizadas del bucket. Consulte [Gestionar el acceso a mi bucket](./bucket-access.md).
+En un bucket **Private** o **Custom**, la configuración CORS no basta: la solicitud sale del navegador del usuario, es decir, de la **dirección IP pública de salida** de su puesto (incluidos NAT, proxy o VPN). Esa dirección también debe figurar entre las direcciones autorizadas del bucket. Consulte [Gestionar el acceso a mi bucket](./bucket-access.md).
 :::
 
 ## Configuración aplicada por Cloud Temple
@@ -42,8 +42,8 @@ Cloud Temple escribe esta configuración al crear el bucket y no la vuelve a esc
 
 El comportamiento del almacenamiento de objetos depende de la presencia de una configuración CORS en el bucket:
 
-- **Bucket sin configuración CORS**: la cabecera `Origin` se ignora. Las solicitudes firmadas o prefirmadas funcionan sea cual sea su origen, pero no se devuelve ninguna cabecera CORS y toda solicitud de **preflight** (`OPTIONS`) es rechazada. Un navegador no puede, por tanto, ni enviar ni leer un archivo.
-- **Bucket con configuración CORS**: cada solicitud que lleva una cabecera `Origin` debe corresponder a una regla, por su origen y su método. Si no, es rechazada, **aunque esté correctamente firmada o prefirmada**. Una solicitud sin cabecera `Origin` siempre pasa.
+- **Bucket sin configuración CORS**: la cabecera `Origin` se ignora. Las solicitudes firmadas o prefirmadas no se rechazan por un motivo CORS, sea cual sea su origen, pero no se devuelve ninguna cabecera CORS y toda solicitud de **preflight** (`OPTIONS`) es rechazada. Un navegador no puede, por tanto, ni enviar ni leer un archivo.
+- **Bucket con configuración CORS**: cada solicitud que lleva una cabecera `Origin` debe corresponder a una regla, por su origen y su método. Si no, es rechazada, **aunque esté correctamente firmada o prefirmada**. Una solicitud sin cabecera `Origin` nunca se rechaza por un motivo CORS; la firma, las direcciones IP autorizadas y los permisos de la cuenta siguen aplicándose.
 
 Los síntomas más frecuentes:
 
