@@ -69,7 +69,7 @@ Vedere [Gestione delle politiche di accesso](./quickstart.md#gestione-delle-poli
 
 ## Perché una richiesta da un browser viene rifiutata con `InvalidCorsRequest`?
 
-Una richiesta che porta un'intestazione `Origin` (browser, o proxy che la inoltra) deve corrispondere a una regola della **configurazione CORS** del bucket. Altrimenti viene rifiutata (HTTP 403 – *InvalidCorsRequest*), anche con un link pre-firmato valido. La stessa richiesta senza intestazione `Origin` passa.
+Una richiesta che porta un'intestazione `Origin` (browser, o proxy che la inoltra) deve corrispondere a una regola della **configurazione CORS** del bucket. Altrimenti viene rifiutata (HTTP 403 – *InvalidCorsRequest*), anche con un link pre-firmato valido. La stessa richiesta senza intestazione `Origin` non viene rifiutata per un motivo CORS.
 
 Alla creazione di ogni bucket, Cloud Temple applica una configurazione che accetta la Console e tutte le origini. Se l'avete modificata o eliminata, è la vostra configurazione a fare fede. Vedere [Configurare il CORS di un bucket S3](./tutorials/cors.md).
 
