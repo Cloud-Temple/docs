@@ -13,7 +13,7 @@ When you upload or download a file from the Cloud Temple Console, your browser c
 The same applies to any web application that calls a bucket from its users' browsers: the origin of that application must be accepted by the bucket's CORS configuration.
 
 :::caution[Private and Custom Buckets]
-On a **Private** or **Custom** bucket, the CORS configuration is not enough: the request leaves from the browser, hence from the **public IP address of the user's workstation**. This address must also be listed in the bucket's allowed addresses. See [Manage access to my bucket](./bucket-access.md).
+On a **Private** or **Custom** bucket, the CORS configuration is not enough: the request leaves from the user's browser, hence from the **public egress IP address** of their workstation (through NAT, proxy or VPN). This address must also be listed in the bucket's allowed addresses. See [Manage access to my bucket](./bucket-access.md).
 :::
 
 ## Configuration Applied by Cloud Temple
@@ -42,8 +42,8 @@ Cloud Temple writes this configuration when the bucket is created, and never rew
 
 The behaviour of the object storage depends on whether the bucket carries a CORS configuration:
 
-- **Bucket without a CORS configuration**: the `Origin` header is ignored. Signed or pre-signed requests work whatever their origin, but no CORS header is returned and every **preflight** request (`OPTIONS`) is denied. A browser can therefore neither upload nor read a file.
-- **Bucket with a CORS configuration**: every request carrying an `Origin` header must match a rule, by its origin and its method. Otherwise it is denied, **even when it is correctly signed or pre-signed**. A request without an `Origin` header always goes through.
+- **Bucket without a CORS configuration**: the `Origin` header is ignored. Signed or pre-signed requests are not denied for a CORS reason, whatever their origin, but no CORS header is returned and every **preflight** request (`OPTIONS`) is denied. A browser can therefore neither upload nor read a file.
+- **Bucket with a CORS configuration**: every request carrying an `Origin` header must match a rule, by its origin and its method. Otherwise it is denied, **even when it is correctly signed or pre-signed**. A request without an `Origin` header is never denied for a CORS reason; the signature, the allowed IP addresses and the account's rights still apply.
 
 The most common symptoms:
 
