@@ -69,7 +69,7 @@ See [Access Policy Management](./quickstart.md#access-policy-management).
 
 ## Why is a request from a browser denied with `InvalidCorsRequest`?
 
-A request carrying an `Origin` header (a browser, or a proxy that forwards it) must match a rule of the bucket's **CORS configuration**. Otherwise it is denied (HTTP 403 – *InvalidCorsRequest*), even with a valid pre-signed link. The same request without an `Origin` header goes through.
+A request carrying an `Origin` header (a browser, or a proxy that forwards it) must match a rule of the bucket's **CORS configuration**. Otherwise it is denied (HTTP 403 – *InvalidCorsRequest*), even with a valid pre-signed link. The same request without an `Origin` header is not denied for a CORS reason.
 
 When a bucket is created, Cloud Temple applies a configuration that accepts the Console and all origins. If you changed or deleted it, your configuration prevails. See [Configuring CORS on an S3 bucket](./tutorials/cors.md).
 
