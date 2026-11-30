@@ -13,7 +13,7 @@ Quando inviate o scaricate un file dalla Console Cloud Temple, il vostro browser
 Lo stesso vale per qualsiasi applicazione web che chiami un bucket dal browser dei suoi utenti: l'origine di tale applicazione deve essere accettata dalla configurazione CORS del bucket.
 
 :::caution[Bucket Private e Custom]
-Su un bucket **Private** o **Custom**, la configurazione CORS non basta: la richiesta parte dal browser, quindi dall'**indirizzo IP pubblico della postazione** dell'utente. Questo indirizzo deve figurare anche tra gli indirizzi autorizzati del bucket. Vedere [Gestire l'accesso al mio bucket](./bucket-access.md).
+Su un bucket **Private** o **Custom**, la configurazione CORS non basta: la richiesta parte dal browser dell'utente, quindi dall'**indirizzo IP pubblico di uscita** della sua postazione (NAT, proxy o VPN compresi). Questo indirizzo deve figurare anche tra gli indirizzi autorizzati del bucket. Vedere [Gestire l'accesso al mio bucket](./bucket-access.md).
 :::
 
 ## Configurazione applicata da Cloud Temple
@@ -42,8 +42,8 @@ Cloud Temple scrive questa configurazione alla creazione del bucket e non la ris
 
 Il comportamento dello storage a oggetti dipende dalla presenza di una configurazione CORS sul bucket:
 
-- **Bucket senza configurazione CORS**: l'intestazione `Origin` viene ignorata. Le richieste firmate o pre-firmate funzionano qualunque sia la loro origine, ma nessuna intestazione CORS viene restituita e ogni richiesta di **preflight** (`OPTIONS`) viene rifiutata. Un browser non può quindi né inviare né leggere un file.
-- **Bucket con una configurazione CORS**: ogni richiesta che porta un'intestazione `Origin` deve corrispondere a una regola, per origine e metodo. Altrimenti viene rifiutata, **anche se correttamente firmata o pre-firmata**. Una richiesta senza intestazione `Origin` passa sempre.
+- **Bucket senza configurazione CORS**: l'intestazione `Origin` viene ignorata. Le richieste firmate o pre-firmate non vengono rifiutate per un motivo CORS, qualunque sia la loro origine, ma nessuna intestazione CORS viene restituita e ogni richiesta di **preflight** (`OPTIONS`) viene rifiutata. Un browser non può quindi né inviare né leggere un file.
+- **Bucket con una configurazione CORS**: ogni richiesta che porta un'intestazione `Origin` deve corrispondere a una regola, per origine e metodo. Altrimenti viene rifiutata, **anche se correttamente firmata o pre-firmata**. Una richiesta senza intestazione `Origin` non viene mai rifiutata per un motivo CORS; la firma, gli indirizzi IP autorizzati e i diritti dell'account continuano ad applicarsi.
 
 I sintomi più comuni:
 
