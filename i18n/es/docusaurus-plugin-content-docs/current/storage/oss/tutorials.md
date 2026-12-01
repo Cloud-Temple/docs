@@ -20,6 +20,7 @@ Esta sección reúne una serie de tutoriales para ayudarle a familiarizarse con 
 ### Gestión de accesos
 
 * [Gestionar el acceso a mi bucket](./tutorials/bucket-access.md)
+* [Configurar CORS en un bucket S3](./tutorials/cors.md)
 
 ### Cas de uso avanzados
 
