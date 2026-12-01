@@ -131,7 +131,7 @@ Un PAT limité aux snapshots gère les snapshots des machines virtuelles, sans p
 - La permission `activity_read` permet de suivre le résultat des opérations demandées (voir [Les activités](#les-activités)).
 - Sur IaaS VMware et OpenIaaS, la restauration d'une machine virtuelle rattachée à un réseau VPC demande en plus `vpc_write`.
 
-Vous ne pouvez attribuer à un PAT que des permissions que vous détenez vous-même sur le tenant. __Une permission que vous ne détenez pas est ignorée, sans message d'erreur.__ Les permissions `*_snapshot` ne sont pas attribuées automatiquement aux utilisateurs ni aux PAT existants, y compris lorsqu'ils détiennent la permission `*_management` de l'offre. Un utilisateur dans ce cas doit d'abord recevoir la permission `*_snapshot` pour la déléguer à un PAT. Les propriétaires du tenant disposent déjà de l'ensemble des permissions des produits activés.
+Vous ne pouvez attribuer à un PAT que des permissions que vous détenez vous-même sur le tenant. __Une permission que vous ne détenez pas est ignorée, sans message d'erreur.__ En dehors des propriétaires du tenant, qui disposent déjà de l'ensemble des permissions des produits activés, les permissions `*_snapshot` ne sont attribuées automatiquement ni aux utilisateurs ni aux PAT existants, y compris lorsqu'ils détiennent la permission `*_management` de l'offre. Un utilisateur dans ce cas doit d'abord recevoir la permission `*_snapshot` pour la déléguer à un PAT.
 
 :::warning[Restauration d'un snapshot]
 Restaurer un snapshot ramène la machine virtuelle à l'état du snapshot : les données écrites depuis sont perdues. Une permission `*_snapshot` reste donc un droit sensible.

@@ -329,7 +329,7 @@ Par la suite, le droit __'iam_write'__ permet à un compte d'administrer les per
 
 ### Permissions disponibles pour les utilisateurs de votre organisation
 
-Lorsqu’un utilisateur est créé, il ne possède aucune permission par défaut. Chaque permission est attribuée individuellement et fonctionne de manière unitaire, sans chevauchement avec d’autres permissions, sauf exception signalée comme les permissions de type “snapshot“. Elles s’appliquent en conjonction, ce qui signifie qu’un utilisateur doit disposer de toutes les permissions requises pour effectuer une action spécifique. Pour les actions sur les snapshots, au contraire, la permission “management“ ou la permission “snapshot“ de l'offre suffit.
+Lorsqu’un utilisateur est créé, il ne possède aucune permission par défaut. Chaque permission est attribuée individuellement et fonctionne de manière unitaire, sans chevauchement avec d’autres permissions, sauf exception signalée, comme les permissions de type “snapshot”. Elles s’appliquent en conjonction, ce qui signifie qu’un utilisateur doit disposer de toutes les permissions requises pour effectuer une action spécifique.
 
 Les permissions suivantes sont configurables pour chaque utilisateur et pour chaque tenant de votre organisation :
 
@@ -338,12 +338,12 @@ Les permissions suivantes sont configurables pour chaque utilisateur et pour cha
 - Permissions de type “management“ : autorisent la gestion avancées des ressources.
 - Permissions de type “console_access“ : autorisent les connexions type PMAD sur les ressources.
 - Permissions de type “virtual_machine_power“ : autorisent la gestion de l'alimentation d'une machine virtuelle.
-- Permissions de type “snapshot“ : autorisent la création, la suppression et la restauration des snapshots d'une machine virtuelle, ainsi que leur modification (nom, description) sur les offres IaaS VMware et OpenIaaS. Elles ne donnent aucun droit sur la machine virtuelle elle-même. La permission “management“ de la même offre ouvre aussi ces actions. La consultation des snapshots relève de la permission “read“.
+- Permissions de type “snapshot” : autorisent la création, la suppression et la restauration des snapshots d'une machine virtuelle, ainsi que leur modification (nom, description) sur les offres IaaS VMware et OpenIaaS. Elles ne donnent aucun droit sur la machine virtuelle elle-même. La permission “management” de la même offre ouvre aussi ces actions. La consultation des snapshots relève de la permission “read”.
 
 - __Ce sont des permissions, pas des rôles.__ À ce titre, il est nécessaire d'avoir la permission READ et WRITE pour modifier une configuration.
 
 :::warning[Restauration d'un snapshot]
-Restaurer un snapshot ramène la machine virtuelle à l'état du snapshot : les données écrites depuis sont perdues. Une permission “snapshot“ reste donc un droit sensible.
+Restaurer un snapshot ramène la machine virtuelle à l'état du snapshot : les données écrites depuis sont perdues. Une permission “snapshot” reste donc un droit sensible.
 :::
 
 Dernière mise à jour le: 01/12/2026
