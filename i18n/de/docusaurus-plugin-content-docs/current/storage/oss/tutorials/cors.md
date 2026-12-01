@@ -69,6 +69,10 @@ curl -s -o /dev/null -w '%{http_code}\n' 'VORSIGNIERTE_URL'
 
 Die CORS-Konfiguration eines Buckets wird mit den Standard-S3-Befehlen gelesen, geschrieben und gelöscht, von einem Speicherkonto mit der Rolle **maintainer** auf dem Bucket.
 
+:::info[Demnächst in der Konsole]
+Eine kommende Version der Cloud Temple-Konsole wird es ermöglichen, die CORS-Konfiguration Ihrer Buckets direkt über die Oberfläche zu verwalten. Bis dahin verwenden Sie die unten beschriebenen S3-Befehle.
+:::
+
 :::danger[Achtung]
 Das Schreiben einer CORS-Konfiguration **ersetzt die gesamte** bestehende Konfiguration: Es fügt keine Regel hinzu. Lesen Sie immer die vorhandene Konfiguration, bevor Sie sie schreiben, und übernehmen Sie die Regeln, die Sie behalten möchten. Verschwindet die Regel *Cloud Temple-Konsole*, funktionieren Upload und Download von Dateien über die Konsole auf diesem Bucket nicht mehr.
 :::
