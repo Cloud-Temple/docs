@@ -499,10 +499,10 @@
       "it": "93227987becb3c1d3a11c3aea0bedb959221b959a83313f5f8bff4008be0c43b"
     },
     "managed_kubernetes/concepts.md": {
-      "en": "2b283a0992c4cc47f2f288e1a6d8ece3812229d294c7fe8276a8f416c806cde3",
-      "de": "2b283a0992c4cc47f2f288e1a6d8ece3812229d294c7fe8276a8f416c806cde3",
-      "es": "2b283a0992c4cc47f2f288e1a6d8ece3812229d294c7fe8276a8f416c806cde3",
-      "it": "2b283a0992c4cc47f2f288e1a6d8ece3812229d294c7fe8276a8f416c806cde3"
+      "en": "f4312d9c70cef008fb06245f0401bf4beedbbfadda4025196ddd2dbb2a76e957",
+      "de": "f4312d9c70cef008fb06245f0401bf4beedbbfadda4025196ddd2dbb2a76e957",
+      "es": "f4312d9c70cef008fb06245f0401bf4beedbbfadda4025196ddd2dbb2a76e957",
+      "it": "f4312d9c70cef008fb06245f0401bf4beedbbfadda4025196ddd2dbb2a76e957"
     },
     "managed_kubernetes/faq.md": {
       "en": "755f348608e1e3aa053dc2ef11019194248a2d9f31d9df231d0e17a6f0a53d9f",
@@ -1207,6 +1207,6 @@
       "it": "3937788bc775c711d2c8610b2d19e4f0fd810d7f68dcb946d223918cd5fefd15"
     }
   },
-  "last_update": "2026-12-01T11:25:57.400560",
+  "last_update": "2026-12-01T12:08:35.360747",
   "version": "2.0"
 }
