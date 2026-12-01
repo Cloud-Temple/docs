@@ -69,6 +69,10 @@ curl -s -o /dev/null -w '%{http_code}\n' 'PRESIGNED_URL'
 
 A bucket's CORS configuration is read, written and deleted with the standard S3 commands, from a storage account holding the **maintainer** role on the bucket.
 
+:::info[Coming soon to the Console]
+An upcoming version of the Cloud Temple Console will let you manage your buckets' CORS configuration directly from the interface. Until then, use the S3 commands described below.
+:::
+
 :::danger[Warning]
 Writing a CORS configuration **replaces the whole** existing configuration: it does not add a rule. Always read the current configuration before writing it, and include the rules you want to keep. If the *Cloud Temple Console* rule disappears, uploading and downloading files from the Console stops working on that bucket.
 :::
