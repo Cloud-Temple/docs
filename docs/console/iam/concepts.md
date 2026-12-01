@@ -329,7 +329,7 @@ Par la suite, le droit __'iam_write'__ permet à un compte d'administrer les per
 
 ### Permissions disponibles pour les utilisateurs de votre organisation
 
-Lorsqu’un utilisateur est créé, il ne possède aucune permission par défaut. Chaque permission est attribuée individuellement et fonctionne de manière unitaire, sans chevauchement avec d’autres permissions. Elles s’appliquent en conjonction, ce qui signifie qu’un utilisateur doit disposer de toutes les permissions requises pour effectuer une action spécifique.
+Lorsqu’un utilisateur est créé, il ne possède aucune permission par défaut. Chaque permission est attribuée individuellement et fonctionne de manière unitaire, sans chevauchement avec d’autres permissions, sauf exception signalée comme les permissions de type “snapshot“. Elles s’appliquent en conjonction, ce qui signifie qu’un utilisateur doit disposer de toutes les permissions requises pour effectuer une action spécifique. Pour les actions sur les snapshots, au contraire, la permission “management“ ou la permission “snapshot“ de l'offre suffit.
 
 Les permissions suivantes sont configurables pour chaque utilisateur et pour chaque tenant de votre organisation :
 
@@ -338,10 +338,15 @@ Les permissions suivantes sont configurables pour chaque utilisateur et pour cha
 - Permissions de type “management“ : autorisent la gestion avancées des ressources.
 - Permissions de type “console_access“ : autorisent les connexions type PMAD sur les ressources.
 - Permissions de type “virtual_machine_power“ : autorisent la gestion de l'alimentation d'une machine virtuelle.
+- Permissions de type “snapshot“ : autorisent la création, la suppression et la restauration des snapshots d'une machine virtuelle, ainsi que leur modification (nom, description) sur les offres IaaS VMware et OpenIaaS. Elles ne donnent aucun droit sur la machine virtuelle elle-même. La permission “management“ de la même offre ouvre aussi ces actions. La consultation des snapshots relève de la permission “read“.
 
 - __Ce sont des permissions, pas des rôles.__ À ce titre, il est nécessaire d'avoir la permission READ et WRITE pour modifier une configuration.
 
-Dernière mise à jour le: 20/04/2026
+:::warning[Restauration d'un snapshot]
+Restaurer un snapshot ramène la machine virtuelle à l'état du snapshot : les données écrites depuis sont perdues. Une permission “snapshot“ reste donc un droit sensible.
+:::
+
+Dernière mise à jour le: 01/12/2026
 
 | Nom de la permission                          | Description de la permission                                                                                                  |
 | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
@@ -358,14 +363,16 @@ Dernière mise à jour le: 20/04/2026
 | compute_iaas_opensource_infrastructure_read   | Offre OpenIaaS - Consultation de données avancées des ressources Xen Orchestra                                                |
 | compute_iaas_opensource_infrastructure_write  | Offre OpenIaaS - Gestion avancée des ressources Xen Orchestra                                                                 |
 | compute_iaas_opensource_read                  | Offre OpenIaaS - Consultation des ressources de type Machines Virtuelles                                                      |
-| compute_iaas_opensource_management            | Offre OpenIaaS - Gestion des ressources de type Machines Virtuelles                                                           |
+| compute_iaas_opensource_management            | Offre OpenIaaS - Gestion des ressources de type Machines Virtuelles, y compris les snapshots                                  |
+| compute_iaas_opensource_snapshot              | Offre OpenIaaS - Création, modification, suppression et restauration des snapshots d'une machine virtuelle                    |
 | compute_iaas_opensource_virtual_machine_power | Offre OpenIaaS - Gestion de l'alimentation d'une machine virtuelle                                                            |
 | compute_iaas_opensource_replication_recover   | Offre OpenIaaS - Gestion de la réplication                                                                                    |
 | compute_iaas_vmware_console_access            | Offre Vmware - Ouverture de la console d'une machine virtuelle                                                                |
 | compute_iaas_vmware_infrastructure_read       | Offre Vmware - Consultation de données avancées des ressources VMware (règles affinité/anti-affinité, configuration drs, etc) |
 | compute_iaas_vmware_infrastructure_write      | Offre Vmware - Gestion avancée des ressources VMware                                                                          |
 | compute_iaas_vmware_read                      | Offre Vmware - Consultation des ressources de type Machines Virtuelles                                                        |
-| compute_iaas_vmware_management                | Offre Vmware - Gestion des ressources de type Machines Virtuelles (permet le chiffrement d'une machine virtuelle)             |
+| compute_iaas_vmware_management                | Offre Vmware - Gestion des ressources de type Machines Virtuelles, y compris les snapshots (permet le chiffrement d'une machine virtuelle) |
+| compute_iaas_vmware_snapshot                  | Offre Vmware - Création, modification, suppression et restauration des snapshots d'une machine virtuelle                      |
 | compute_iaas_vmware_virtual_machine_power     | Offre Vmware - Gestion de l'alimentation d'une machine virtuelle                                                              |
 | baremetal_management                          | Offre Bare Metal - Gestion des ressources de type Bare Metal                                                                  |
 | baremetal_read                                | Offre Bare Metal - Consultation des ressources de type Bare Metal                                                             |
@@ -405,6 +412,7 @@ Dernière mise à jour le: 20/04/2026
 | billing_read                                  | Consultation des dashboards de consommations                                                                                  |
 | vpc_read                                      | Offre VPC - Consultation des ressources réseaux type VPC                                                                      |
 | vpc_write                                     | Offre VPC - Gestion des ressources réseaux type VPC                                                                           |
-| public_cloud_vm_instances_management          | Offre VM Instances - Gestion des machines virtuelles                                                                          |
+| public_cloud_vm_instances_management          | Offre VM Instances - Gestion des machines virtuelles, y compris les snapshots                                                 |
+| public_cloud_vm_instances_snapshot            | Offre VM Instances - Création, suppression et restauration des snapshots des machines virtuelles                              |
 | public_cloud_vm_instances_read                | Offre VM Instances - Consultation des machines virtuelles                                                                     |
 | public_cloud_vm_instances_console_access      | Offre VM Instances - Ouverture de la console des machines virtuelles                                                          |
