@@ -28,12 +28,6 @@ Al crear un bucket, Cloud Temple le aplica una configuración CORS compuesta por
 - La **primera regla** permite enviar y descargar archivos desde la Consola Cloud Temple.
 - La **segunda regla** hace que una solicitud con cabecera `Origin` obtenga el mismo resultado que una solicitud sin ella. Sin esta regla, el servicio rechazaría cualquier solicitud cuyo origen no fuera el de la Consola (consulte [Entender los rechazos](#entender-los-rechazos)).
 
-Los buckets creados antes de la introducción de esta configuración han sido actualizados por Cloud Temple, sin acción por su parte:
-
-- un bucket sin configuración CORS recibió las dos reglas anteriores;
-- un bucket que ya tenía una configuración CORS definida por usted conservó sus reglas tal cual; la regla *Consola Cloud Temple* se añadió después de ellas, sin la regla *Todos los orígenes*, puesto que usted había elegido sus orígenes;
-- un bucket cuya configuración ya contenía la regla *Consola Cloud Temple* no fue modificado.
-
 :::info[Una configuración escrita una sola vez]
 Cloud Temple escribe esta configuración al crear el bucket y no la vuelve a escribir después. Si la modifica o la elimina con sus propias herramientas, su configuración prevalece: el servicio no la restablece.
 :::
