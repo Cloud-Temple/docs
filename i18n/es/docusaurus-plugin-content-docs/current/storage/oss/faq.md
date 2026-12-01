@@ -67,6 +67,12 @@ Dos soluciones:
 
 Consulte [Gestión de políticas de acceso](./quickstart.md#gestión-de-políticas-de-acceso).
 
+## ¿Por qué una solicitud desde un navegador es rechazada con `InvalidCorsRequest`?
+
+Una solicitud que lleva una cabecera `Origin` (navegador, o proxy que la reenvía) debe corresponder a una regla de la **configuración CORS** del bucket. Si no, es rechazada (HTTP 403 – *InvalidCorsRequest*), incluso con un enlace prefirmado válido. La misma solicitud sin cabecera `Origin` no se rechaza por un motivo CORS.
+
+Al crear cada bucket, Cloud Temple aplica una configuración que acepta la Consola y todos los orígenes. Si la ha modificado o eliminado, es su configuración la que se aplica. Consulte [Configurar CORS en un bucket S3](./tutorials/cors.md).
+
 ## Escenarios de uso recomendados
 
 - **Archivado interno del cliente**: buckets privados accesibles únicamente desde las IP públicas dedicadas del cliente (gestión mediante lista blanca).
