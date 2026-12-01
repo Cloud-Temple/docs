@@ -28,12 +28,6 @@ Beim Anlegen eines Buckets wendet Cloud Temple eine CORS-Konfiguration aus zwei 
 - Die **erste Regel** erlaubt das Hoch- und Herunterladen von Dateien über die Cloud Temple-Konsole.
 - Die **zweite Regel** sorgt dafür, dass eine Anfrage mit `Origin`-Header dasselbe Ergebnis erhält wie eine Anfrage ohne diesen Header. Ohne sie würde der Dienst jede Anfrage ablehnen, deren Origin nicht der der Konsole ist (siehe [Ablehnungen verstehen](#ablehnungen-verstehen)).
 
-Buckets, die vor der Einführung dieser Konfiguration angelegt wurden, hat Cloud Temple ohne Ihr Zutun nachgezogen:
-
-- ein Bucket ohne CORS-Konfiguration hat die beiden obigen Regeln erhalten;
-- ein Bucket, der bereits eine von Ihnen definierte CORS-Konfiguration trug, hat Ihre Regeln unverändert behalten; die Regel *Cloud Temple-Konsole* wurde dahinter angefügt, ohne die Regel *Alle Origins*, da Sie Ihre Origins selbst gewählt hatten;
-- ein Bucket, dessen Konfiguration die Regel *Cloud Temple-Konsole* bereits enthielt, wurde nicht verändert.
-
 :::info[Eine nur einmal geschriebene Konfiguration]
 Cloud Temple schreibt diese Konfiguration beim Anlegen des Buckets und schreibt sie danach nicht erneut. Wenn Sie sie mit Ihren eigenen Werkzeugen ändern oder löschen, gilt Ihre Konfiguration: Der Dienst stellt sie nicht wieder her.
 :::
