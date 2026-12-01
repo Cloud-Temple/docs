@@ -8,7 +8,7 @@ Questa pagina descrive la configurazione CORS che Cloud Temple applica ai vostri
 
 ## Perché il CORS è necessario
 
-Quando inviate o scaricate un file dalla Console Cloud Temple, il vostro browser chiama **direttamente** il bucket, con un URL pre-firmato generato dalla Console. Lo storage a oggetti vede quindi una richiesta proveniente dall'origine `https://VOSTRO_TENANT.shiva.cloud-temple.com`, e il browser esige che il bucket la autorizzi esplicitamente: è il ruolo della configurazione CORS.
+Quando inviate un file o create una cartella dalla Console Cloud Temple, il vostro browser chiama **direttamente** il bucket, con un URL pre-firmato generato dalla Console. Lo storage a oggetti vede quindi una richiesta proveniente dall'origine `https://VOSTRO_TENANT.shiva.cloud-temple.com`, e il browser esige che il bucket la autorizzi esplicitamente: è il ruolo della configurazione CORS.
 
 Lo stesso vale per qualsiasi applicazione web che chiami un bucket dal browser dei suoi utenti: l'origine di tale applicazione deve essere accettata dalla configurazione CORS del bucket.
 
@@ -25,7 +25,7 @@ Alla creazione di un bucket, Cloud Temple vi applica una configurazione CORS com
 | Console Cloud Temple | `https://*.shiva.cloud-temple.com` | `GET`, `HEAD`, `PUT` | `*` | `ETag` | 3000 s |
 | Tutte le origini | `*` | `GET`, `HEAD`, `PUT`, `POST`, `DELETE` | `*` | `ETag` | 3000 s |
 
-- La **prima regola** autorizza l'invio e il download di file dalla Console Cloud Temple.
+- La **prima regola** autorizza l'invio di file e la creazione di cartelle dalla Console Cloud Temple.
 - La **seconda regola** fa sì che una richiesta con intestazione `Origin` ottenga lo stesso risultato di una richiesta senza. Senza di essa, il servizio rifiuterebbe qualsiasi richiesta la cui origine non sia quella della Console (vedere [Capire i rifiuti](#capire-i-rifiuti)).
 
 :::info[Una configurazione scritta una sola volta]
@@ -74,7 +74,7 @@ Una prossima versione della Console Cloud Temple permetterà di gestire la confi
 :::
 
 :::danger[Attenzione]
-La scrittura di una configurazione CORS **sostituisce l'intera** configurazione esistente: non aggiunge una regola. Leggete sempre la configurazione in vigore prima di scriverla, e riprendete le regole che volete conservare. Se la regola *Console Cloud Temple* scompare, l'invio e il download di file dalla Console smettono di funzionare su quel bucket.
+La scrittura di una configurazione CORS **sostituisce l'intera** configurazione esistente: non aggiunge una regola. Leggete sempre la configurazione in vigore prima di scriverla, e riprendete le regole che volete conservare. Se nessuna regola accetta più l'origine della Console, l'invio di file e la creazione di cartelle dalla Console smettono di funzionare su quel bucket.
 :::
 
 ### Leggere la configurazione
