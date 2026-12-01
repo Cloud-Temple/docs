@@ -28,12 +28,6 @@ Sur un bucket **Private** ou **Custom**, la configuration CORS ne suffit pas : l
 - La **première règle** autorise l'envoi et le téléchargement de fichiers depuis la Console Cloud Temple.
 - La **seconde règle** fait qu'une requête portant un en-tête `Origin` obtient le même résultat qu'une requête sans cet en-tête. Sans elle, le service refuserait toute requête dont l'origine n'est pas celle de la Console (voir [Comprendre les refus](#comprendre-les-refus)).
 
-Les buckets créés avant la mise en place de cette configuration ont été mis à niveau par Cloud Temple, sans action de votre part :
-
-- un bucket sans configuration CORS a reçu les deux règles ci-dessus ;
-- un bucket portant déjà une configuration CORS définie par vos soins a conservé vos règles telles quelles ; la règle *Console Cloud Temple* a été ajoutée après elles, sans la règle *Toutes origines*, puisque vous aviez choisi vos origines ;
-- un bucket dont la configuration contenait déjà la règle *Console Cloud Temple* n'a pas été modifié.
-
 :::info[Une configuration posée une seule fois]
 Cloud Temple écrit cette configuration à la création du bucket, et ne la réécrit pas ensuite. Si vous la modifiez ou la supprimez avec vos propres outils, votre configuration fait foi : le service ne la rétablit pas.
 :::
