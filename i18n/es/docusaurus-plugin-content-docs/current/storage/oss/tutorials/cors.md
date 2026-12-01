@@ -69,6 +69,10 @@ curl -s -o /dev/null -w '%{http_code}\n' 'URL_PREFIRMADA'
 
 La configuración CORS de un bucket se lee, se escribe y se elimina con los comandos S3 estándar, desde una cuenta de almacenamiento con el rol **maintainer** en el bucket.
 
+:::info[Próximamente en la Consola]
+Una próxima versión de la Consola Cloud Temple permitirá gestionar la configuración CORS de sus buckets directamente desde la interfaz. Mientras tanto, utilice los comandos S3 descritos a continuación.
+:::
+
 :::danger[Atención]
 Escribir una configuración CORS **sustituye la totalidad** de la configuración existente: no añade una regla. Lea siempre la configuración vigente antes de escribirla, e incluya las reglas que desea conservar. Si la regla *Consola Cloud Temple* desaparece, el envío y la descarga de archivos desde la Consola dejan de funcionar en ese bucket.
 :::
