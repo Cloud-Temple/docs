@@ -8,7 +8,7 @@ Diese Seite beschreibt die CORS-Konfiguration, die Cloud Temple auf Ihre Buckets
 
 ## Warum CORS erforderlich ist
 
-Wenn Sie eine Datei über die Cloud Temple-Konsole hochladen oder herunterladen, ruft Ihr Browser den Bucket **direkt** auf, mit einer von der Konsole erzeugten vorsignierten URL. Der Objektspeicher sieht also eine Anfrage vom Origin `https://IHR_TENANT.shiva.cloud-temple.com`, und der Browser verlangt, dass der Bucket diesen ausdrücklich erlaubt: Das ist die Aufgabe der CORS-Konfiguration.
+Wenn Sie über die Cloud Temple-Konsole eine Datei hochladen oder einen Ordner anlegen, ruft Ihr Browser den Bucket **direkt** auf, mit einer von der Konsole erzeugten vorsignierten URL. Der Objektspeicher sieht also eine Anfrage vom Origin `https://IHR_TENANT.shiva.cloud-temple.com`, und der Browser verlangt, dass der Bucket diesen ausdrücklich erlaubt: Das ist die Aufgabe der CORS-Konfiguration.
 
 Dasselbe gilt für jede Webanwendung, die einen Bucket aus dem Browser ihrer Benutzer aufruft: Der Origin dieser Anwendung muss von der CORS-Konfiguration des Buckets akzeptiert werden.
 
@@ -25,7 +25,7 @@ Beim Anlegen eines Buckets wendet Cloud Temple eine CORS-Konfiguration aus zwei 
 | Cloud Temple-Konsole | `https://*.shiva.cloud-temple.com` | `GET`, `HEAD`, `PUT` | `*` | `ETag` | 3000 s |
 | Alle Origins | `*` | `GET`, `HEAD`, `PUT`, `POST`, `DELETE` | `*` | `ETag` | 3000 s |
 
-- Die **erste Regel** erlaubt das Hoch- und Herunterladen von Dateien über die Cloud Temple-Konsole.
+- Die **erste Regel** erlaubt das Hochladen von Dateien und das Anlegen von Ordnern über die Cloud Temple-Konsole.
 - Die **zweite Regel** sorgt dafür, dass eine Anfrage mit `Origin`-Header dasselbe Ergebnis erhält wie eine Anfrage ohne diesen Header. Ohne sie würde der Dienst jede Anfrage ablehnen, deren Origin nicht der der Konsole ist (siehe [Ablehnungen verstehen](#ablehnungen-verstehen)).
 
 :::info[Eine nur einmal geschriebene Konfiguration]
@@ -74,7 +74,7 @@ Eine kommende Version der Cloud Temple-Konsole wird es ermöglichen, die CORS-Ko
 :::
 
 :::danger[Achtung]
-Das Schreiben einer CORS-Konfiguration **ersetzt die gesamte** bestehende Konfiguration: Es fügt keine Regel hinzu. Lesen Sie immer die vorhandene Konfiguration, bevor Sie sie schreiben, und übernehmen Sie die Regeln, die Sie behalten möchten. Verschwindet die Regel *Cloud Temple-Konsole*, funktionieren Upload und Download von Dateien über die Konsole auf diesem Bucket nicht mehr.
+Das Schreiben einer CORS-Konfiguration **ersetzt die gesamte** bestehende Konfiguration: Es fügt keine Regel hinzu. Lesen Sie immer die vorhandene Konfiguration, bevor Sie sie schreiben, und übernehmen Sie die Regeln, die Sie behalten möchten. Akzeptiert keine Regel mehr den Origin der Konsole, funktionieren das Hochladen von Dateien und das Anlegen von Ordnern über die Konsole auf diesem Bucket nicht mehr.
 :::
 
 ### Die Konfiguration lesen
