@@ -28,12 +28,6 @@ When a bucket is created, Cloud Temple applies a CORS configuration made of two 
 - The **first rule** allows uploading and downloading files from the Cloud Temple Console.
 - The **second rule** ensures that a request carrying an `Origin` header gets the same result as a request without it. Without this rule, the service would deny any request whose origin is not the Console's (see [Understanding denials](#understanding-denials)).
 
-Buckets created before this configuration was introduced have been upgraded by Cloud Temple, with no action on your side:
-
-- a bucket with no CORS configuration received the two rules above;
-- a bucket already carrying a CORS configuration you had defined kept your rules unchanged; the *Cloud Temple Console* rule was appended after them, without the *All origins* rule, since you had chosen your own origins;
-- a bucket whose configuration already contained the *Cloud Temple Console* rule was left untouched.
-
 :::info[A configuration written only once]
 Cloud Temple writes this configuration when the bucket is created, and never rewrites it afterwards. If you change or delete it with your own tools, your configuration prevails: the service does not restore it.
 :::
