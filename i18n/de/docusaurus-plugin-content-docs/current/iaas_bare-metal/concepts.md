@@ -2,134 +2,201 @@
 title: Konzepte
 ---
 
+<a id="une-infrastructure-matérielle-et-flexible"></a>
 
-Das **Bare Metal**-Angebot von Cloud Temple bietet dedizierte physische Server in Kombination mit einem verteilten Block-Speicher.
-Diese Lösung bietet vollständige Anpassungsmöglichkeiten für Kunden, die ihre eigenen Softwareumgebungen verwalten möchten, sei es zur Installation eines Linux- oder Windows-Betriebssystems oder eines Hypervisors.
+## Vorstellung
 
----
+Das Angebot **Bare Metal** stellt dedizierte physische Server ohne Ressourcen-Sharing bereit, ergänzt um einen verteilten Block-Speicher. Es bietet eine vollständige Anpassungsfähigkeit für Kunden, die ihre eigene Softwareumgebung verwalten möchten, sei es die Installation eines Linux-, Windows- oder Hypervisor-Systems.
 
-## Eine physische und flexible Infrastruktur
+### Zielgruppen und Anwendungsfälle
 
-Das Bare-Metal-Angebot basiert auf einer Architektur, die für die Anforderungen kritischer Workloads konzipiert ist.
+- **Öffentlicher Sektor und Behörden**: sensible Anwendungen, die der Doktrin „Cloud im Zentrum" entsprechen.
+- **Regalbereiche**: Umgebungen, die eine physische Isolation erfordern.
+- **Gesundheitswesen**: Verarbeitung von Gesundheitsdaten auf einer HDS-zertifizierten Infrastruktur.
+- **Künstliche Intelligenz**: dedizierte GPUs für das Training und die Inferenz von Modellen.
+- **Private Cloud**: vollständige Anpassung des Software-Stacks, beispielsweise für eine Hypervisor-Farm.
+- **Softwarelizenzen**: präzise Kontrolle der Ressourcen zur Optimierung hardwaregebundener Lizenzen.
+
+## Vorteile
+
+| Vorteil                     | Beschreibung                                                                                         |
+|------------------------------|-----------------------------------------------------------------------------------------------------|
+| Volle Kontrolle               | Sie installieren frei die Softwareumgebung (OS, Hypervisor) und greifen direkt auf die Server zu. |
+| Physische Isolation           | Jeder Server ist Ihnen dediziert, ohne Ressourcen-Sharing.                                    |
+| Flexible Architektur        | Compute und Storage sind getrennt: Jeder wird unabhängig dimensioniert.                       |
+| Multi-Zone-Bereitstellung      | Die Server können auf mehrere Verfügbarkeitszonen verteilt werden.                            |
+| Hochleistungs-Hardware   | Acht Blade-Klassen, davon zwei mit NVIDIA-GPUs.                                            |
+
+## Funktionen
+
+| Funktion          | Beschreibung                                                                                     |
+|-------------------------|-------------------------------------------------------------------------------------------------|
+| Dedizierte Server         | Acht Blade-Klassen, von ECO bis PERFORMANCE 5, ab einem Server und ohne Obergrenze.            |
+| NVIDIA-GPU              | NVIDIA L40S 48 Go (PERFORMANCE 4) und NVIDIA H100 80 Go (PERFORMANCE 5).                         |
+| Verteilter Block-Speicher | Sechs Speicher-Klassen, mit Distributed RAID 6.                                               |
+| Netzwerkkonfiguration    | Einfacher Modus (automatische Redundanz) oder erweiterter Modus (vier virtuelle Netzwerkkarten).               |
+| KVM-Konsole             | Direkter Zugriff auf die Server über die Cloud Temple-Konsole.                                       |
+| Multi-Zonen             | Bereitstellung in verschiedenen Verfügbarkeitszonen.                                             |
+| VLAN und Aggregation      | Layer-2-VLANs und Aggregation der Netzwerkschnittstellen.                                           |
+
+<a id="accès-console-bare-metal"></a>
+
+### Zugriff auf die Bare-Metal-Konsole
+
+Der Zugriff auf die Bare-Metal-Server erfolgt direkt über die **Cloud Temple-Konsole**. Diese Funktion bietet eine vollständige Kontrolle über den Lebenszyklus der Server, einschließlich:
+
+- **KVM-Zugriff**: eine direkte Schnittstelle zur Verwaltung der Server, als wären Sie physisch vor Ort.
+- **Verwaltung der Routineoperationen**: Verwaltung der Stromversorgung, Neustarts oder **ISO-Mapping** zur Installation eines Betriebssystems.
+- **Verwaltung der Volumes**: Mapping und Konfiguration der Speicher-Volumes über die Schnittstelle.
+
+Der Dienst ist auch über eine REST-API steuerbar, kompatibel mit OpenAPI.
+
+## Architektur
 
 ### Hauptkomponenten
 
-- **Cisco UCS-Server** : Leistungsstark und zuverlässig bilden diese Compute-Blades die Grundlage des Angebots.
-- **IBM Spectrum Virtualize Storage** : Ein verteilter Block-Speicher, der hohe Resilienz und Leistung bietet.
+- **Cisco UCS-Server**: Diese Compute-Blades bilden die Grundlage des Angebots.
+- **IBM Spectrum Virtualize Storage**: ein verteilter Block-Speicher, der Resilienz und hohe Leistung bietet.
 
 ### Architektur
 
-Das verteilte Speichermodell bietet eine Trennung zwischen Compute (Bare-Metal-Servern) und Storage (verteilter Blockspeicher), was Folgendes ermöglicht:
+Das verteilte Speichermodell trennt Compute (Bare-Metal-Server) von Storage (verteilter Block), was Folgendes ermöglicht:
 
-- Flexibilität zum Zuordnen von Storage-Volumes auf mehrere Bare-Metal-Server je nach Bedarf.
-- Optimale Anpassung der Compute- und Storage-Konfigurationen.
-- Erhöhte Resilienz durch den Einsatz von **Distributed RAID 6**.
-
----
+- das Mappen von Speicher-Volumes auf mehrere Bare-Metal-Server je nach Bedarf;
+- die Anpassung der Compute- und Storage-Konfigurationen;
+- die Steigerung der Resilienz durch **Distributed RAID 6**.
 
 ## Regionen und Verfügbarkeitszonen
 
-Das Produkt Bare Metal wird in einer Verfügbarkeitszone bereitgestellt.
-Eine [Verfügbarkeitszone](../additional_content/concepts_az.md) ist Teil einer [Region](../additional_content/concepts_regional.md).
+Das Bare-Metal-Produkt wird in der Region FR1 in einer Verfügbarkeitszone bereitgestellt.
+Eine [Verfügbarkeitszone](../additional_content/concepts_regional.md#verfügbarkeitszonen) ist Teil einer [Region](../additional_content/concepts_regional.md).
 
-Diese Bereitstellungsart ermöglicht die Auswahl des Standorts der Bare-Metal-Server und deren Verteilung auf verschiedene Verfügbarkeitszonen (AZ).
-Dies bietet eine bessere Lastverteilung, maximiert die Redundanz und erleichtert die Einrichtung eines Disaster-Recovery-Plans (DRP) im Störungsfall.
+Sie wählen die Standorte der Bare-Metal-Server und können sie auf verschiedene Verfügbarkeitszonen (AZ) verteilen. Dies bietet eine bessere Lastverteilung, maximiert die Redundanz und erleichtert die Einrichtung eines Business-Continuity-Plans im Störungsfall.
 
----
+## Technische Merkmale
 
-## Compute-Blade-Klassen
+### Compute-Blade-Klassen
 
-Die für das Bare-Metal-Angebot verfügbaren Rechenklingen bieten ein Leistungsspektrum, das auf verschiedene Anforderungen zugeschnitten ist:
+Die für das Bare-Metal-Angebot verfügbaren Compute-Blades bieten ein Leistungsspektrum zur Erfüllung verschiedener Anforderungen:
 
-| Referenz             | RAM  **(1)** | Taktfrequenz **(2)**                         | Anzahl der Kerne / Threads | Konnektivität **(3)** | GPU **(4)**          |
+| Referenz             | RAM  **(1)** | Frequenz **(2)**                         | Anzahl Kerne / Threads | Konnektivität **(3)** | GPU **(4)**          |
 |-----------------------|--------------|-------------------------------------------|---------------------------|----------------------|----------------------|
-| **ECO**              | 384 Go       | 2.20/3.0 GHz (Silver 4114 ou équivalent)  | 20 / 40 threads           | 2 X 10 Gbit/s        | -                    |
-| **STANDARD**         | 384 Go       | 2.40/3.4 GHz (Silver 4314 ou équivalent)  | 32 / 64 threads           | 2 X 25 Gbit/s        | -                    |
-| **ADVANCE**          | 768 Go       | 2.80/3.5 GHz (Gold 6342 ou équivalent)    | 48 / 96 threads           | 2 X 25 Gbit/s        | -                    |
-| **PERFORMANCE 1**    | 384 Go       | 3.20/3.6 GHz (Xeon E-53I5Y ou équivalent) | 16 / 32 threads           | 2 X 25 Gbit/s        | -                    |
-| **PERFORMANCE 2**    | 768 Go       | 3.00/3.6 GHz (Gold 6354 ou équivalent)    | 36 / 72 threads           | 2 X 25 Gbit/s        | -                    |
-| **PERFORMANCE 3**    | 1536 Go      | 2.60/3.5 GHz (Gold 6348 ou équivalent)    | 56 / 112 threads          | 2 X 25 Gbit/s        | -                    |
-| **PERFORMANCE 4**    | 512 Go       | 2.50/4.1 GHz (Intel 6426Y ou équivalent)  | 32 / 64 threads           | 2 X 25 Gbit/s        | 2 x NVIDIA L40S 48Go |
+| **ECO**              | 384 Go       | 2,20/3,0 GHz (Silver 4114 oder äquivalent)  | 20 / 40 Threads           | 2 X 10 Gbit/s        | -                    |
+| **STANDARD**         | 384 Go       | 2,40/3,4 GHz (Silver 4314 oder äquivalent)  | 32 / 64 Threads           | 2 X 25 Gbit/s        | -                    |
+| **ADVANCE**          | 768 Go       | 2,80/3,5 GHz (Gold 6342 oder äquivalent)    | 48 / 96 Threads           | 2 X 25 Gbit/s        | -                    |
+| **PERFORMANCE 1**    | 384 Go       | 3,20/3,6 GHz (Gold 5315Y oder äquivalent) | 16 / 32 Threads           | 2 X 25 Gbit/s        | -                    |
+| **PERFORMANCE 2**    | 768 Go       | 3,00/3,6 GHz (Gold 6354 oder äquivalent)    | 36 / 72 Threads           | 2 X 25 Gbit/s        | -                    |
+| **PERFORMANCE 3**    | 1536 Go      | 2,60/3,5 GHz (Gold 6348 oder äquivalent)    | 56 / 112 Threads          | 2 X 25 Gbit/s        | -                    |
+| **PERFORMANCE 4**    | 512 Go       | 2,50/4,1 GHz (Intel 6426Y oder äquivalent)  | 32 / 64 Threads           | 2 X 25 Gbit/s        | 2 x NVIDIA L40S 48Go |
+| **PERFORMANCE 5**    | 512 Go       | 2,50/4,1 GHz (Intel 6426Y oder äquivalent)  | 32 / 64 Threads           | 2 X 25 Gbit/s        | 2 x NVIDIA H100 80Go |
 
-### Hinweise
+#### Hinweise
 
-- **(1)** Die Speichermenge entspricht der physisch auf den Blades verfügbaren Kapazität und kann nicht geändert werden.
-- **(2)** Die angegebenen Frequenzen entsprechen der minimalen Basistaktung und der Turbo-Taktfrequenz.
-- **(3)** Die physische Konnektivität wird für den Netzwerk- und Blockspeicherzugriff gemeinsam genutzt, ermöglicht durch eine konvergierte Cisco UCS-Architektur.
-- **(4)** Die verfügbaren GPUs richten sich nach dem neuesten Technologiefortschritt. Stand 1. Mai 2024 umfasst das Produkt NVIDIA LOVELACE L40S-GPUs.
+- **(1)** Die Mengenangabe des Speichers ist die physisch auf den Blades verfügbare Menge und kann nicht geändert werden.
+- **(2)** Die angegebenen Frequenzen entsprechen der minimalen Basisfrequenz und der Turbo-Frequenz.
+- **(3)** Die physische Konnektivität wird für den Netzwerkzugriff und den Block-Speicherzugriff gemeinsam genutzt, dank einer konvergenten Cisco-UCS-Architektur.
+- **(4)** Die verfügbaren GPUs ändern sich je nach neuesten Technologien. Das Produkt bietet NVIDIA L40S- und NVIDIA H100-GPUs.
 
-Die Verfügbarkeit der Infrastruktur ist mit 99.9% garantiert, monatlich gemessen, inklusive Wartungsfenster. Alle SLA-bezogenen Anfragen müssen über ein Incident-Ticket gemeldet werden.
+### GPU
 
----
+Zwei Blade-Klassen enthalten jeweils zwei dedizierte NVIDIA-Karten für Ihre Verwendung: PERFORMANCE 4 (2 × NVIDIA L40S 48 Go) und PERFORMANCE 5 (2 × NVIDIA H100 80 Go). Sie dienen dem Training und der Inferenz von KI-Modellen, der Computer Vision, der Simulation und der wissenschaftlichen Berechnung. CUDA, cuDNN und die wichtigsten KI-Frameworks (TensorFlow, PyTorch usw.) sind ohne Anpassung einsetzbar.
 
-## Block-Speicherklassen
+| Parameter               | NVIDIA L40S  | NVIDIA H100  |
+|-------------------------|--------------|--------------|
+| GPU-Speicher             | 48 Go        | 80 Go        |
+| FP32                    | 91,6 TFlops  | 51 TFlops    |
+| TF32 (Tensor Core) *    | 366 TFlops   | 756 TFlops   |
+| FP16 (Tensor Core) *    | 733 TFlops   | 1 513 TFlops |
+| FP8 (Tensor Core) *     | 1 466 TFlops | 3 026 TFlops |
+| Maximale Leistungsaufnahme   | 350 W        | 350 W        |
 
-Der verteilte Block-Speicher, basierend auf **IBM Spectrum Virtualize**, bietet eine Palette von Leistungswerten, die auf verschiedene Anwendungsfälle zugeschnitten sind:
+\* Herstellerangaben von NVIDIA mit strukturiertem Sparsity. Ohne Sparsity sind diese Werte durch zwei zu teilen.
 
-| Referenz                          | IOPS/To        | Max. IOPS / Volume        | Max. Durchsatz / Volume     | Hauptanwendung                         |
-|-----------------------------------|----------------|---------------------------|-----------------------------|----------------------------------------|
-| **FLASH - Essential**             | 500            | 10 000 IOPS               | 512 Mo/s                    | Leichte Workloads                      |
-| **FLASH - Standard**              | 1500           | 30 000 IOPS               | 1024 Mo/s                   | Standard-Workloads                     |
-| **FLASH - Premium**               | 3000           | 30 000 IOPS               | 1024 Mo/s                   | Intensive Workloads                    |
-| **FLASH - Enterprise**            | 7500           | 30 000 IOPS               | 1024 Mo/s                   | Kritische Workloads                    |
-| **FLASH - Ultra**                 | 15000          | 30 000 IOPS               | 1024 Mo/s                   | Ultra-intensive Workloads              |
-| **MASS STORAGE - Archivierung**   | Nicht zutreffend | Nicht garantiert        | Nicht garantiert            | Kostengünstiger Speicher für die Archivierung |
+Die Multi-Instance-GPU-Technologie (MIG) partitioniert eine H100-Karte in maximal 7 Instanzen. Jede Instanz verfügt über eigenen Speicher und eigene Recheneinheiten, die von den anderen Instanzen isoliert sind. Mehrere Workloads teilen sich somit eine Karte, ohne sich gegenseitig zu beeinträchtigen. Die L40S-Karten unterstützen Multi-Instance GPU nicht.
 
-### Merkmale
+- Die Anzahl und das Modell der Karten sind durch die Blade-Klasse festgelegt: Die GPU-Konfiguration eines Blades kann nicht geändert werden.
+- Die mit GPUs ausgestatteten Bare-Metal-Blades können als Worker-Knoten für Managed Kubernetes dienen: siehe [GPU auf Managed Kubernetes verwenden](../managed_kubernetes/tutorials/usinggpu.md).
 
-- **Performance** : Die effektive Leistung steigt linear mit dem zugewiesenen Volumen (selon le ratio IOPS/To), **bis zur oben definierten absoluten Hardware-Obergrenze**. (Par exemple, un volume de 10 To en classe Ultra sera physiquement limité à 30 000 IOPS et 1024 Mo/s).
-- **Technologie** : NVMe-Flash mit **Distributed RAID 6** für eine erhöhte Resilienz.
-- **Verfügbarkeit** : 99,99 %, monatlich gemessen.
-- **Einschränkungen** : Keine Begrenzung für Lese- oder Schreibvorgänge. Keine automatische Komprimierung oder Deduplizierung, um die vollständige Auslastung der reservierten Volumes zu gewährleisten.
+### Speicher-Klassen im Block-Modus
 
-### Sicherheit und Verschlüsselung des Blockspeichers
+<a id="caractéristiques"></a>
 
-Um die Vertraulichkeit Ihrer Daten im Ruhezustand zu gewährleisten, integriert unsere gesamte Blockspeicher-Infrastruktur eine robuste Hardware-Verschlüsselung.
+Der verteilte Block-Speicher bietet fünf Flash-Klassen, von 500 bis 15 000 IOPS/To, sowie die Mass-Storage-Klasse für die Archivierung. Die Klassen, ihre Leistungsgrenzen und ihre Merkmale sind auf der Seite [Block-Speicher](../storage/block/block_storage.md) beschrieben.
 
-- **Verschlüsselungstyp** : Die Daten werden direkt auf den Festplatten (`Data At Rest`) unter Verwendung des **XTS-AES 256**-Algorithmus verschlüsselt.
-- **Konformität** : Diese Verschlüsselungsmethode entspricht dem **FIPS 140-2**-Standard und gewährleistet ein hohes, validiertes Sicherheitsniveau.
-- **Funktionsweise** : Die Verschlüsselung wird zum Zeitpunkt des Schreibens der Daten auf das physische Speichermedium angewendet.
+<a id="connectivité-réseau-des-serveurs-bare-metal"></a>
+
+### Netzwerkkonnektivität
+
+Jeder Bare-Metal-Server verfügt über **zwei physische Netzwerkschnittstellen**. Ihre Anzahl ist fest: Es ist nicht möglich, zusätzliche physische Netzwerkkarten hinzuzufügen.
+
+#### Konfigurationsmodi
+
+Sie wählen den Netzwerkkonfigurationsmodus bei der Bestellung der Ressource in der Cloud Temple-Konsole:
+
+- **Einfache Konfiguration**: Redundanz und Hochverfügbarkeit werden automatisch von der Infrastruktur verwaltet, ohne manuelle Konfiguration in Ihrem Betriebssystem.
+- **Erweiterte Konfiguration**: Für Anforderungen wie die Bereitstellung von Hypervisoren werden die beiden physischen Schnittstellen in **vier virtuelle Netzwerkkarten** aufgeteilt. Die Verwaltung von Teaming und Hochverfügbarkeit wird dann Ihrem Betriebssystem im Active/Passive-Modus übertragen.
+
+Der Netzwerkkonfigurationsmodus kann bei einem bestehenden Dienst nicht geändert werden. Um einen anderen Modus zu verwenden, müssen Sie einen neuen Server mit dem gewünschten Modus bestellen und dann Ihre Workloads dorthin migrieren. Diese Migration wird von Ihnen durchgeführt; eine Unterstützung durch die Professional Services kann geprüft werden.
+
+#### Layer-2-VLANs
+
+Es ist möglich, **Layer-2-VLANs** auf den Netzwerkschnittstellen der Bare-Metal-Server zu konfigurieren. Sie können:
+
+- **VLAN-Tagging aktivieren**, um ein oder mehrere VLANs derselben Schnittstelle zuzuordnen;
+- **VLANs propagieren** direkt auf den Netzwerkschnittstellen der Server.
+
+#### Aggregation der Netzwerkschnittstellen
+
+Die Netzwerkschnittstellen können unabhängig voneinander oder kombiniert (Bonding, Teaming) verwendet werden. Nur der Modus **Active/Passive** wird unterstützt: Er gewährleistet Redundanz, ohne die verfügbare Bandbreite zu erhöhen. **LACP (802.3ad) wird nicht unterstützt**.
+
+#### Netzwerkperformance
+
+Die Performance der Netzwerkschnittstellen hängt von der gewählten Blade-Klasse ab:
+
+- die Blades **ECO** bieten eine Konnektivität von 2 x 10 Gbit/s;
+- die Blades **STANDARD** und höher verfügen über eine Konnektivität von 2 x 25 Gbit/s.
+
+Die GPU-Blades **PERFORMANCE 4 (L40S)** und **PERFORMANCE 5 (H100)** verfügen somit über zwei physische Schnittstellen mit jeweils 25 Gbit/s. Diese physische Konnektivität wird zwischen Netzwerkzugriff und Block-Speicher geteilt.
+
+### Grenzen
+
+- Die Speichermenge eines Blades kann nicht geändert werden.
+- Ein Speicher-Volume ist auf 30 000 IOPS und 1024 Mo/s begrenzt (10 000 IOPS und 512 Mo/s in der Klasse Essentiel), unabhängig von seiner Größe.
+
+## Sicherheit und Konformität
+
+Bare Metal ist HDS- und ISO 27001-zertifiziert, mit Gaia-X-Level 3 ausgezeichnet, CISPE- und C5-konform und als SecNumCloud qualifiziert.
+
+### Sicherheit und Verschlüsselung des Block-Speichers
+
+Um die Vertraulichkeit Ihrer Daten im Ruhezustand zu gewährleisten, integriert die gesamte Block-Speicher-Infrastruktur eine Hardware-Verschlüsselung.
+
+- **Verschlüsselungstyp**: Die Daten werden direkt auf den Datenträgern (`Data At Rest`) mit dem Algorithmus **XTS-AES 256** verschlüsselt.
+- **Konformität**: Diese Verschlüsselungsmethode entspricht der Norm **FIPS 140-2**.
+- **Funktionsweise**: Die Verschlüsselung wird beim Schreiben der Daten auf den physischen Speicherträger angewendet.
 
 :::warning[Hinweis zur Replikation]
-Es ist wichtig zu beachten, dass diese Verschlüsselung die auf den Festplatten gespeicherten Daten schützt. Sie ist nicht "on-the-fly" aktiv, was bedeutet, dass die Daten während der Speicherreplikationsvorgänge zwischen Verfügbarkeitszonen nicht verschlüsselt werden. Die Sicherheit der Übertragungen wird durch dedizierte und gesicherte Kommunikationskanäle gewährleistet.
+Diese Verschlüsselung schützt die auf den Datenträgern gespeicherten Daten. Sie ist nicht „on-the-fly" aktiv: Die Daten werden während der Speicherreplikationsoperationen zwischen den Verfügbarkeitszonen nicht verschlüsselt. Die Sicherheit der Übertragungen wird durch dedizierte und gesicherte Kommunikationskanäle gewährleistet.
 :::
 
----
+## Dienstverfügbarkeit
 
-## Bare-Metal-Konsolenzugriff
+| Element         | Verfügbarkeitsziel, gemessen über einen Monat |
+|-----------------|-----------------------------------------------|
+| Infrastruktur  | 99,9 %, einschließlich Wartungsfenster        |
+| Block-Speicher   | 99,99 %                                       |
 
-Der Zugriff auf Bare-Metal-Server erfolgt direkt über die **Cloud Temple-Konsole**. Diese Funktion bietet vollständige Kontrolle über den Lebenszyklus der Server, einschließlich:
+Jede Anfrage im Zusammenhang mit der Verfügbarkeit muss über einen Incident-Ticket gemeldet werden.
 
-- **KVM-Zugriff** : Eine direkte Schnittstelle zur Verwaltung der Server, als wären Sie physisch vor Ort.
-- **Verwaltung gängiger Operationen** : Möglichkeit, Aktionen wie Stromversorgungsmanagement, Neustarts oder das **ISO-Mounting** zur Installation eines Betriebssystems durchzuführen.
+## Reversibilität
 
-Diese Zugriffsebene gewährleistet maximale Flexibilität unter Einhaltung der Sicherheitsrichtlinien.
+| Operation                 | Deliverable                     | Frist       | Kosten       |
+|---------------------------|------------------------------|-------------|------------|
+| Datenexport        | Daten, in Standardformaten | 30 Tage   | Kostenlos |
+| Migrationsunterstützung | Technischer Support            | Auf Anfrage | Auf Angebot  |
+| Sichere Löschung           | Zertifikat über die Vernichtung    | 7 Tage     | Inklusive     |
 
----
+## Preisgestaltung
 
-## Netzwerkkonnektivität der Bare-Metal-Server
-
-Bare-Metal-Server verfügen über erweiterte Netzwerkfunktionen.
-
-### VLAN der Ebene 2
-
-Es ist möglich, **VLANs der Ebene 2** auf den Netzwerkschnittstellen von Bare-Metal-Servern zu konfigurieren.
-Benutzer können:
-
-- **VLAN-Tagging aktivieren**, um einen oder mehrere VLANs einer einzelnen Schnittstelle zuzuordnen.
-- **VLANs direkt auf die Netzwerkschnittstellen der Server propagieren**.
-
-### Aggregation von Netzwerkschnittstellen
-
-Jeder Server ist mit **zwei Netzwerkschnittstellen** ausgestattet. Diese Schnittstellen können unabhängig voneinander oder kombiniert für eine höhere Leistung und Redundanz verwendet werden:
-
-### Netzwerkleistung
-
-Die Leistung der Netzwerkschnittstellen hängt direkt von der gewählten Blade-Klasse ab. Beispiel:
-
-- Die **ECO**-Blades bieten eine Konnektivität von 2 x 10 Gbit/s.
-- **STANDARD**-Blades und höhere Klassen verfügen über eine Konnektivität von 2 x 25 Gbit/s.
-
-Diese Netzwerkoptionen gewährleisten eine zuverlässige, flexible Konnektivität, die sich für eine Vielzahl professioneller Workloads eignet.
-
----
+Der Dienst wird monatlich pro physischem Server abgerechnet. Die Mindestvertragslaufzeit beträgt für die meisten Konfigurationen einen Monat; bestimmte Blades erfordern je nach Hardware-Konfiguration eine längere Bindungsdauer. Die Preise und Bindungsdauern werden auf der Produktseite der Cloud-Temple-Website veröffentlicht:
+[Bare Metal — Preise](https://www.cloud-temple.com/produits/bare-metal/).

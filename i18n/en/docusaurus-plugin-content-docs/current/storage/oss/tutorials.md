@@ -20,6 +20,7 @@ This section gathers a set of tutorials to help you get started with and use the
 ### Access Management
 
 * [Manage access to my bucket](./tutorials/bucket-access.md)
+* [Configuring CORS on an S3 bucket](./tutorials/cors.md)
 
 ### Advanced Use Cases
 

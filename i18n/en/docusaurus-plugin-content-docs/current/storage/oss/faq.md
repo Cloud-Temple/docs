@@ -56,6 +56,23 @@ The service checks:
 
 Any unsatisfied condition results in access being denied.
 
+## Why can't a storage account access an additional bucket?
+
+A storage account can access **10 buckets** at most. Beyond that, granting access to an 11th bucket fails. The limit applies to the **storage account**, not to the bucket.
+
+Two solutions:
+
+- revoke the account's access to a bucket it no longer needs, from that bucket's '__Policies__' tab;
+- use another storage account for the additional buckets.
+
+See [Access Policy Management](./quickstart.md#access-policy-management).
+
+## Why is a request from a browser denied with `InvalidCorsRequest`?
+
+A request carrying an `Origin` header (a browser, or a proxy that forwards it) must match a rule of the bucket's **CORS configuration**. Otherwise it is denied (HTTP 403 – *InvalidCorsRequest*), even with a valid pre-signed link. The same request without an `Origin` header is not denied for a CORS reason.
+
+When a bucket is created, Cloud Temple applies a configuration that accepts the Console and all origins. If you changed or deleted it, your configuration prevails. See [Configuring CORS on an S3 bucket](./tutorials/cors.md).
+
 ## Recommended Use Cases
 
 - **Internal client archiving**: Private buckets accessible only from the client's dedicated public IP addresses (managed via whitelist).

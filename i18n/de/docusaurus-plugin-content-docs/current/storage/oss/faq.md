@@ -56,6 +56,23 @@ The service checks:
 
 Any unsatisfied condition results in access being denied.
 
+## Warum kann ein Speicherkonto nicht auf einen weiteren Bucket zugreifen?
+
+Ein Speicherkonto kann auf höchstens **10 Buckets** zugreifen. Darüber hinaus schlägt die Zuweisung eines Zugriffs auf einen 11. Bucket fehl. Die Grenze gilt für das **Speicherkonto**, nicht für den Bucket.
+
+Zwei Lösungen:
+
+- den Zugriff des Kontos auf einen nicht mehr benötigten Bucket über die Registerkarte '__Policies__' dieses Buckets widerrufen;
+- ein weiteres Speicherkonto für die zusätzlichen Buckets verwenden.
+
+Siehe [Access Policy Management](./quickstart.md#access-policy-management).
+
+## Warum wird eine Anfrage aus einem Browser mit `InvalidCorsRequest` abgelehnt?
+
+Eine Anfrage mit `Origin`-Header (Browser oder ein Proxy, der ihn weiterleitet) muss zu einer Regel der **CORS-Konfiguration** des Buckets passen. Andernfalls wird sie abgelehnt (HTTP 403 – *InvalidCorsRequest*), auch mit einem gültigen vorsignierten Link. Dieselbe Anfrage ohne `Origin`-Header wird nicht aus CORS-Gründen abgelehnt.
+
+Beim Anlegen jedes Buckets wendet Cloud Temple eine Konfiguration an, die die Konsole und alle Origins akzeptiert. Wenn Sie sie geändert oder gelöscht haben, gilt Ihre Konfiguration. Siehe [CORS für einen S3-Bucket konfigurieren](./tutorials/cors.md).
+
 ## Empfohlene Anwendungsszenarien
 
 - **Interne Kundenarchivierung**: Private Buckets, die ausschließlich über die dedizierten öffentlichen IP-Adressen des Kunden zugänglich sind (Verwaltung über Whitelist).

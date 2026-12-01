@@ -1,20 +1,7 @@
 ---
-title: Vue d'ensemble
+title: Vue d'ensemble de PostgreSQL Managé
 ---
-# PostgreSQL Managé <span class="title-preview-badge">Preview</span>
-
-<div class="card-grid">
-  <div class="card">
-    <h3>Concepts</h3>
-    <p>Découvrez les bases et principes essentiels pour maîtriser notre infrastructure.</p>
-    <a href="./managed_postgresql/concepts" class="card-link">Explorer les concepts →</a>
-  </div>
-  <div class="card">
-    <h3>Guide de démarrage</h3>
-    <p>Commencez rapidement en suivant des instructions claires et simples.</p>
-    <a href="./managed_postgresql/quickstart" class="card-link">Lancer le Quickstart →</a>
-  </div>
-</div>
+# Vue d'ensemble de PostgreSQL Managé <span class="title-preview-badge">Preview</span>
 
 ---
 
@@ -85,3 +72,28 @@ Les sauvegardes sont gérées de manière native par le plugin **Barman Cloud** 
 - **WAL Archiving en continu** : Chaque segment du journal des transactions (WAL) est archivé en temps réel vers notre stockage S3 qualifié SecNumCloud.
 - **Sauvegardes planifiées** : Des sauvegardes complètes (Point-in-Time Recovery) sont réalisées de manière périodique selon vos besoins de rétention.
 - **Sécurité** : Toutes les données de sauvegarde sont compressées et stockées sur notre infrastructure S3 sécurisée avec chiffrement.
+
+---
+
+<div class="card-grid">
+  <div class="card">
+    <h3>Concepts</h3>
+    <p>Découvrez les bases et principes essentiels pour comprendre et maîtriser notre infrastructure.</p>
+    <a href="./managed_postgresql/concepts" class="card-link">Explorer les concepts &rarr;</a>
+  </div>
+  <div class="card">
+    <h3>Guide de démarrage</h3>
+    <p>Commencez rapidement avec nos ressources en suivant des instructions claires et simples.</p>
+    <a href="./managed_postgresql/quickstart" class="card-link">Ouvrir le guide de démarrage &rarr;</a>
+  </div>
+  <div class="card">
+    <h3>Tutoriels</h3>
+    <p>Apprenez étape par étape à configurer et utiliser nos services avec des guides détaillés.</p>
+    <a href="./managed_postgresql/tutorials" class="card-link">Découvrir les tutoriels &rarr;</a>
+  </div>
+  <div class="card">
+    <h3>Questions fréquentes</h3>
+    <p>Retrouvez les réponses aux questions les plus courantes sur ce produit.</p>
+    <a href="./managed_postgresql/faq" class="card-link">Consulter la FAQ &rarr;</a>
+  </div>
+</div>

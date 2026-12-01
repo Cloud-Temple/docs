@@ -1,164 +1,109 @@
 ---
-title: Schnellstart-Anleitung
+title: Häufig gestellte Fragen zu IAM
 ---
-import shivaTenant from '@site/docs/console/iam/images/shiva_tenant.png'
-import shivaOnboard_003 from '@site/docs/console/iam/images/shiva_onboard_003.png'
-import shivaOnboard_004 from '@site/docs/console/iam/images/shiva_onboard_004.png'
 import shivaOnboard_001 from '@site/docs/console/iam/images/shiva_onboard_001.png'
-import shivaOnboard_005 from '@site/docs/console/iam/images/shiva_onboard_005.png'
-import shivaProfil_006 from '@site/docs/console/iam/images/shiva_profil_006.png'
-import shivaProfil_007 from '@site/docs/console/iam/images/shiva_profil_007.png'
-import shivaOrgAccess from '@site/docs/console/images/shiva_org_access.png'
-import shivaIpAccessManagement_02 from '@site/docs/console/iam/images/shiva_ip_access_management_02.png'
 
-## Tenant
+# Häufig gestellte Fragen zu IAM
 
-### Erstellung eines Tenants
+Die gängigen Fragen zu Konten, Berechtigungen und dem Zugriff auf die Konsole. Die Schritt-für-Schritt-Verfahren finden Sie unter [Onboarding](../onboarding.md); die vollständige Referenz finden Sie in den [IAM-Konzepten](concepts.md).
 
-Die Erstellung eines Tenants erfolgt __selbstbedient__ über die Konsole, ohne vorherige Serviceanfrage. Über __'Administration > Tenants'__ öffnet der Button __'Neuer Tenant'__ ein zweigeteiltes Formular: die Identität des Tenants (Name und Beschreibung) und die Produkte, die darin aktiviert werden sollen.
+<a id="tenant"></a>
+<a id="création-dun-tenant"></a>
+<a id="selection-dun-tenant"></a>
 
-Das detaillierte Verfahren ist im [Quickstart Console](../console_quickstart.md) beschrieben.
+## Wie erstelle oder wähle ich einen Tenant aus?
 
-### Auswahl eines Tenants
+Die Erstellung eines Tenants erfolgt __im Self-Service__ über die Konsole, ohne vorherige Serviceanfrage: __'Administration > Tenants'__, Schaltfläche __'Neuer Tenant'__. Der Arbeits-Tenant wird über die __Tenant-Auswahl__ in der Kopfzeile ausgewählt.
 
-Die Auswahl des Tenants erfolgt von der Hauptseite der Konsole:
+Siehe [Eine Umgebung auswählen oder erstellen](../onboarding.md#schritt-3-eine-umgebung-auswählen-oder-erstellen).
 
-<img src={shivaTenant} />
+*__Hinweis:__ Die Ressourcen eines Tenants gehören ausschließlich zu diesem und werden nicht mit anderen Tenants geteilt.*
 
-*__Hinweis:__ Die Ressourcen eines Tenants sind ihm ausschließlich zugeordnet und können nicht mit anderen Tenants gemischt werden.*
+<a id="comptes-daccès-à-la-console"></a>
+<a id="création-dun-compte-utilisateur-dans-votre-organisation"></a>
 
-## Konten für den Konsolenzugriff
+## Wie füge ich einen Benutzer hinzu?
 
-Die Konten für den Konsolenzugriff werden vom Master-Konto des Auftraggebers per Einladung erstellt (unabhängig vom Authentifizierungsverzeichnis).
-Die Anmeldeinformationen sind für Ihre [Organisation](concepts.md#organisationen) global.
+Per Einladung, über __'Administration > Benutzer'__, Schaltfläche __'Neuer Benutzer'__. Die Anmeldedaten gelten global für Ihre [Organisation](concepts.md#organisationen), unabhängig vom Authentifizierungsverzeichnis.
 
-*__Hinweis:__ Die Identitätsföderation wird auf Organisationsebene verwaltet*
+*__Hinweis__: Um einen Benutzer hinzuzufügen, müssen Sie über das Recht __'iam_write'__ verfügen.*
 
-### Erstellung eines Benutzerkontos in Ihrer Organisation
+Siehe [Ihre Mitarbeiter einladen](../onboarding.md#schritt-4-ihre-mitarbeiter-einladen) und die [Referenz](concepts.md#erstellen-eines-benutzerkontos-in-ihrer-organisation).
 
-Die Erstellung eines Benutzerkontos in Ihrer Organisation erfolgt per Einladung. Um einen Benutzer in einer [Organisation](concepts.md#organisationen) einzuladen, gehen Sie im Menü __'Administration'__ links auf Ihrem Bildschirm in der grünen Leiste auf das Untermenü __'Benutzer'__.
+<a id="affectation-des-permissions-à-un-utilisateur"></a>
 
-Klicken Sie auf der Benutzereite auf den Button __'Neuer Benutzer'__.
+## Wie füge ich eine Berechtigung hinzu?
 
-<img src={shivaOnboard_003} />
+Standardmäßig hat ein Benutzer keine Rechte. Öffnen Sie auf der Benutzerseite das Menü __'Aktionen'__ des Benutzers und wählen Sie __'Bearbeiten'__. Berechtigungen werden __Tenant für Tenant__ vergeben: Es gibt keine globale Zuweisung auf Organisationsebene.
 
-Geben Sie anschließend die E-Mail-Adresse des Benutzers an.
+Siehe die [Zuweisung von Berechtigungen in einem Tenant](concepts.md#zuweisung-von-berechtigungen-in-einem-tenant).
 
-<img src={shivaOnboard_004} />
+## Warum kann ich keine Berechtigung hinzufügen?
 
-Der Benutzer erhält dann eine Bestätigungs-E-Mail.
+Um eine Berechtigung hinzuzufügen, benötigen Sie die Berechtigung __'iam_write'__ sowie die __Berechtigung, die Sie hinzufügen möchten__.
 
-<img src={shivaOnboard_001} />
+<a id="permissions"></a>
 
-Sobald die Bestätigung abgeschlossen ist, kann sich der Benutzer in der Konsole anmelden.
+## Welche Berechtigungen sind für Benutzerkonten der Konsole verfügbar?
 
-### Zuweisung von Berechtigungen an einen Benutzer
+Siehe die Liste der [verfügbaren Berechtigungen](concepts.md#verfügbare-berechtigungen-für-benutzer-ihrer-organisation) und ihre Definition.
 
-Die Verwaltung der Benutzerrechte erfolgt von der Benutzereite.
+## Wie prüfe ich die Zugriffe/Berechtigungen der Benutzer?
 
-<img src={shivaOnboard_003} />
+Rufen Sie die Seite __'Benutzer'__ auf und klicken Sie auf die Schaltfläche __'CSV exportieren'__: Sie erhalten die Liste der Benutzer und ihrer Zugriffe.
 
-Standardmäßig verfügt ein Benutzer über keine Rechte. Es ist daher erforderlich, dass der Administrator, der die Einladung ausgesprochen hat, ihm die für seine Tätigkeit erforderlichen Rechte zuweist. Es genügt, auf das Menü __'Aktionen'__ des Benutzers zu klicken und die Option __'Bearbeiten'__ auszuwählen.
+## Wie lösche ich einen Benutzer?
 
-Das Menü zur Aktivierung der Rechte wird dann angezeigt:
+Klicken Sie im Menü __'Administration'__ in der grünen Leiste links auf dem Bildschirm, im Untermenü __'Benutzer'__, auf das Symbol __'Aktionen'__ des betreffenden Benutzers und wählen Sie __'Löschen'__.
 
-<img src={shivaOnboard_005} />
+*__Hinweis__:*
 
-Die Konfiguration der Berechtigungen ist für jeden [Tenant](concepts.md#tenant) der
-[Organisation](concepts.md#organisationen) durchzuführen.
+- *Sie können sich weder selbst löschen noch einen Benutzer vom Typ __'Eigentümer'__ löschen.*
+- *Handelt es sich um einen föderierten Benutzer, __stellen Sie sicher, dass der Benutzer auch im Identitätsverzeichnis gelöscht wurde__.*
 
-Die Liste der Berechtigungen und deren Definition ist [hier](#berechtigungen) verfügbar.
+## Warum sind einige Benutzer ausgegraut?
 
-### Sprache eines Benutzers ändern
-
-Die Sprachänderung eines Benutzers erfolgt in seinem __'Profil'__ oben rechts auf dem Bildschirm, in den __'Benutzereinstellungen'__.
-
-<img src={shivaProfil_006} />
-
-Die Konfiguration erfolgt für jeden Tenant [Tenant](concepts.md#tenant).
-
-### Abonnement für thematische Benachrichtigungen
-
-Die Verwaltung der Abonnements ermöglicht es, E-Mails zu den aktivierten Themen zu erhalten, die automatisch bei Eintreten entsprechender Ereignisse gesendet werden.
-
-Sie ist im Benutzerprofil im Reiter "Meine Abonnements" verfügbar:
-
-<img src={shivaProfil_007} />
-
-Zum Beispiel werden bei einem Vorfall spezifische E-Mail-Benachrichtigungen zu diesem Thema generiert.
-
-Die Liste der verfügbaren Themen kann sich weiterentwickeln und schrittweise erweitert werden, um sich an die Bedürfnisse und Veränderungen in unserer Betriebsumgebung anzupassen.
-
-## Berechtigungen
-
-### Welche Berechtigungen sind für Benutzerkonten der Konsole verfügbar?
-
-Hier ist die Liste der [verfügbaren Berechtigungen](#berechtigungen).
-
-### Wie füge ich eine Berechtigung hinzu?
-
-Das [Verfahren zur Zuweisung von Berechtigungen ist hier verfügbar](#berechtigungen)
-
-### Warum kann ich keine Berechtigung hinzufügen?
-
-Um eine Berechtigung hinzuzufügen, müssen Sie die Berechtigung __'iam_write'__ sowie die __Berechtigung, die Sie hinzufügen möchten__, besitzen.
-
-### Wie füge ich einen Benutzer hinzu?
-
-*__Hinweis__ : Um einen Benutzer hinzuzufügen, müssen Sie das Recht __'iam_write'__ besitzen.*
-
-### Wie auditieren ich die Zugriffe/Berechtigungen der Benutzer?
-
-Gehen Sie auf die Benutzereite und klicken Sie auf den Button __'CSV exportieren'__ :
-
-### Wie lösche ich einen Benutzer?
-
-Im Menü __'Administration'__ in der grünen Leiste links auf dem Bildschirm, im Untermenü __'Benutzer'__, klicken Sie auf das Symbol __'Aktion'__ des Zielbenutzers und wählen Sie __'Löschen'__.
-
-*__Hinweis__ :*
-
-- *Um einen Benutzer hinzuzufügen, müssen Sie das Recht __'iam_write'__ besitzen.*
-- *Handelt es sich um einen föderierten Benutzer, __stellen Sie sicher, dass der Benutzer auch aus dem Identitätsverzeichnis gelöscht wurde__.*
-
-### Wie setze ich mein Passwort zurück?
-
-Es ist möglich, das Passwort von der Anmeldeseite der Konsole zurückzusetzen, indem Sie auf __'Passwort vergessen?'__ klicken.
-
-### Warum sind einige Benutzer ausgegraut?
-
-Die ausgegrauten Benutzer sind diejenigen, die ihr Konto nicht bestätigt haben. Bei der Kontenerstellung hat der Benutzer eine Bestätigungs-E-Mail erhalten.
+Ausgegraute Benutzer sind diejenigen, die ihr Konto noch nicht bestätigt haben. Bei der Erstellung des Kontos hat der Benutzer eine Bestätigungs-E-Mail erhalten.
 
 <img src={shivaOnboard_001} />
 
-Sobald die Bestätigung abgeschlossen ist, kann sich der Benutzer in der Konsole anmelden.
+Das Konto bleibt ausgegraut, solange die Bestätigung nicht abgeschlossen ist. Wenn der Link abgelaufen ist, verwenden Sie die Aktion __'Neuanmeldung'__: siehe die [Neuanmeldung eines Benutzers](concepts.md#neuanmeldung-eines-benutzers).
 
-Das Konto bleibt ausgegraut, bis die Bestätigung abgeschlossen ist.
+## Wie setze ich mein Passwort zurück?
 
-### Was ist ein Personal Access Token (PAT)?
+Sie können Ihr Passwort auf der Anmeldeseite der Konsole zurücksetzen, indem Sie auf __'Passwort vergessen?'__ klicken.
 
-Die Generierung eines API-Schlüssels, auch __Personal Access Token (PAT)__ genannt,
-ist eine sichere Methode, sich ohne grafische Benutzeroberfläche mit den API der Konsole zu verbinden.
+## Was ist MFA und ist sie verpflichtend?
 
-### Was ist MFA und ist es obligatorisch?
+MFA (Multi-Faktor-Authentifizierung) ist ein Konzept zur Überprüfung der Identität eines Benutzers in zwei Schritten, die sogenannte __Zwei-Faktor-Authentifizierung__.
 
-MFA (Multi-Faktor-Authentifizierung) ist ein Konzept zur Identitätsprüfung eines Benutzers in zwei Schritten, auch __Zwei-Faktor-Authentifizierung__ genannt.
+Der Benutzer muss zwei unterschiedliche Identitätsnachweise erbringen. Bei der Konsole ist die Zwei-Faktor-Authentifizierung verpflichtend und erfordert die Eingabe eines Einmalcodes, nachdem der Benutzer das Passwort seines Kontos eingegeben hat.
 
-Der Benutzer muss zwei verschiedene Identitätsnachweise erbringen. Im Fall der Konsole ist die Zwei-Faktor-Authentifizierung obligatorisch und erfordert die Eingabe eines Einmal-Codes, nachdem der Benutzer das Passwort seines Kontos eingegeben hat.
+## Was ist ein Personal Access Token (PAT)?
 
-## Zugriffsverwaltung und Authentifizierung
+Die Erstellung eines API-Schlüssels, auch als __Personal Access Token (PAT)__ bezeichnet, ist eine sichere Methode, um sich an die APIs der Konsole anzumelden, ohne eine grafische Benutzeroberfläche zu verwenden. Siehe die [API-Dokumentation](../api.md).
 
-### Zugriffsgenehmigung auf die Konsole : autorisierte IPs
+<a id="gestion-des-accès-et-authentification"></a>
+<a id="autorisation-daccès-à-la-console--ip-autorisées"></a>
 
-Der Zugriff auf die Cloud-Verwaltungskonsole ist streng auf zuvor autorisierte IP-Adressen beschränkt, im Einklang mit den Anforderungen der SecNumCloud-Zertifizierung. Diese Beschränkung gewährleistet ein erhöhtes Sicherheitsniveau, indem der Zugriff nur Benutzern aus angegebenen IP-Bereichen ermöglicht wird, wodurch das Risiko unbefugter Zugriffe minimiert und die Cloud-Infrastruktur nach den höchsten Sicherheitsstandards geschützt wird.
+## Wie autorisiere ich eine neue IP-Adresse für den Zugriff auf die Konsole?
 
-Die Liste gehört zur __Organisation__ : eine von einem beliebigen Tenant hinzugefügte Adresse autorisiert den Zugriff auf die Konsole für die gesamte Organisation. Sie wird im Reiter __'Administration > Zugriff'__ eingesehen und ergänzt.
+Da die Konsole auf einer SecNumCloud-qualifizierten Infrastruktur gehostet wird, ist der Zugriff auf sie auf autorisierte öffentliche IP-Adressen beschränkt. Die Liste gehört zur __Organisation__: Sie wird über __'Administration > Zugriff'__ eingesehen und ergänzt, mit den Rechten `console_public_access_read` und `console_public_access_write`. Das Entfernen einer Adresse erfolgt über eine Support-Anfrage in der Konsole.
 
-<img src={shivaOrgAccess} />
+Siehe [Eine IP-Adresse hinzufügen](../onboarding.md#eine-ip-adresse-hinzufügen).
 
-Dazu muss der Benutzer über das Recht `console_public_access_read` zur Einsicht der autorisierten IPs und über das Recht `console_public_access_write` zum Hinzufügen einer öffentlichen IP-Adresse zur Liste verfügen.
+## Wie föderiere ich die Authentifizierung mit unserem Verzeichnis?
 
-Es ist dann möglich, eine neue IP hinzuzufügen:
+Die Identitätsföderation wird auf Organisationsebene konfiguriert: siehe die [Authentifizierungsmechanismen](concepts.md#authentifizierungsmechanismen) und die [Tutorials zur Identitätsföderation](/console/iam/tutorials).
 
-<img src={shivaIpAccessManagement_02} />
+<a id="changer-la-langue-dun-utilisateur"></a>
 
-Hinweis: *Die Löschung einer autorisierten IP erfolgt über eine Supportanfrage in der Cloud Temple-Konsole.*
+## Wie ändere ich die Sprache eines Benutzers?
+
+In seinem __'Profil'__, oben rechts auf dem Bildschirm, unter __'Benutzereinstellungen'__. Siehe [Sprache eines Benutzers ändern](concepts.md#sprache-eines-benutzers-ändern).
+
+<a id="abonnement-aux-notifications-thématiques"></a>
+
+## Wie erhalte ich Benachrichtigungen per E-Mail?
+
+Aktivieren Sie im Benutzerprofil auf der Registerkarte __'Meine Abonnements'__ die gewünschten Themen. Siehe das [Abonnement für themenspezifische Benachrichtigungen](concepts.md#abonnement-für-themenspezifische-benachrichtigungen).

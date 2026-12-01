@@ -20,6 +20,7 @@ This section contains a set of tutorials to help you get started with and use th
 ### Zugriffsverwaltung
 
 * [Zugriff auf meinen Bucket verwalten](./tutorials/bucket-access.md)
+* [CORS für einen S3-Bucket konfigurieren](./tutorials/cors.md)
 
 ### Advanced Use Cases
 

@@ -56,6 +56,23 @@ Il servizio verifica:
 
 Ogni condizione non soddisfatta comporta il rifiuto dell'accesso.
 
+## Perché un account di archiviazione non può accedere a un bucket aggiuntivo?
+
+Un account di archiviazione può accedere al massimo a **10 bucket**. Oltre questo limite, l'assegnazione dell'accesso a un 11° bucket non riesce. Il limite riguarda l'**account di archiviazione**, non il bucket.
+
+Due soluzioni:
+
+- revocare l'accesso dell'account a un bucket di cui non ha più bisogno, dalla scheda '__Policies__' di quel bucket;
+- utilizzare un altro account di archiviazione per i bucket aggiuntivi.
+
+Vedere [Gestione delle politiche di accesso](./quickstart.md#gestione-delle-politiche-di-accesso).
+
+## Perché una richiesta da un browser viene rifiutata con `InvalidCorsRequest`?
+
+Una richiesta che porta un'intestazione `Origin` (browser, o proxy che la inoltra) deve corrispondere a una regola della **configurazione CORS** del bucket. Altrimenti viene rifiutata (HTTP 403 – *InvalidCorsRequest*), anche con un link pre-firmato valido. La stessa richiesta senza intestazione `Origin` non viene rifiutata per un motivo CORS.
+
+Alla creazione di ogni bucket, Cloud Temple applica una configurazione che accetta la Console e tutte le origini. Se l'avete modificata o eliminata, è la vostra configurazione a fare fede. Vedere [Configurare il CORS di un bucket S3](./tutorials/cors.md).
+
 ## Scenari di utilizzo consigliati
 
 - **Archiviazione interna cliente**: bucket privati accessibili esclusivamente dalle IP pubbliche dedicate del cliente (gestione tramite whitelist).

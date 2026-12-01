@@ -1,164 +1,109 @@
 ---
-title: Guía de inicio
+title: Preguntas frecuentes sobre IAM
 ---
-import shivaTenant from '@site/docs/console/iam/images/shiva_tenant.png'
-import shivaOnboard_003 from '@site/docs/console/iam/images/shiva_onboard_003.png'
-import shivaOnboard_004 from '@site/docs/console/iam/images/shiva_onboard_004.png'
 import shivaOnboard_001 from '@site/docs/console/iam/images/shiva_onboard_001.png'
-import shivaOnboard_005 from '@site/docs/console/iam/images/shiva_onboard_005.png'
-import shivaProfil_006 from '@site/docs/console/iam/images/shiva_profil_006.png'
-import shivaProfil_007 from '@site/docs/console/iam/images/shiva_profil_007.png'
-import shivaOrgAccess from '@site/docs/console/images/shiva_org_access.png'
-import shivaIpAccessManagement_02 from '@site/docs/console/iam/images/shiva_ip_access_management_02.png'
 
-## Tenant
+# Preguntas frecuentes sobre IAM
 
-### Creación de un tenant
+Las preguntas habituales sobre las cuentas, los permisos y el acceso a la consola. Los procedimientos paso a paso se encuentran en [Onboarding](../onboarding.md); la referencia completa está en los [conceptos IAM](concepts.md).
 
-La creación de un tenant se realiza __en self-service__ desde la Consola, sin solicitud de servicio previa. Desde __'Administración > Tenants'__, el botón __'Nuevo tenant'__ abre un formulario en dos partes: la identidad del tenant (nombre y descripción) y los productos a activar en él.
+<a id="tenant"></a>
+<a id="création-dun-tenant"></a>
+<a id="selection-dun-tenant"></a>
 
-El procedimiento detallado se describe en [Quickstart Console](../console_quickstart.md).
+## ¿Cómo crear o elegir un tenant?
 
-### Selección de un tenant
+La creación de un tenant se realiza __en autoservicio__ desde la consola, sin solicitud de servicio previa: __'Administración > Tenants'__, botón __'Nuevo tenant'__. El tenant de trabajo se elige desde el __selector de tenant__ de la barra superior.
 
-La selección del tenant se realiza desde la página principal de la Consola:
+Ver [Elegir o crear un entorno](../onboarding.md#etapa-3-elegir-o-crear-un-entorno).
 
-<img src={shivaTenant} />
+*__Nota:__ Los recursos de un tenant le son propios y no se comparten con los demás tenants.*
 
-*__Nota:__ Los recursos de un tenant le son propios y no son mezclables con otros tenants.*
+<a id="comptes-daccès-à-la-console"></a>
+<a id="création-dun-compte-utilisateur-dans-votre-organisation"></a>
 
-## Cuentas de acceso a la Consola
+## ¿Cómo añadir un usuario?
 
-Las cuentas de acceso a la Consola son creadas por la cuenta maestra del patrocinador mediante invitación (independientemente del directorio de autenticación).
-Las credenciales son globales para su [Organización](concepts.md#organizaciones).
+Por invitación, desde __'Administración > Usuarios'__, botón __'Nuevo usuario'__. Las credenciales son globales a su [organización](concepts.md#organizaciones), sea cual sea el repositorio de autenticación.
 
-*__Nota:__ La federación de identidades se gestiona a nivel de organización*
+*__Nota__: Para añadir un usuario, debe poseer el permiso __'iam_write'__.*
 
-### Creación de una cuenta de usuario en su organización
+Ver [Invitar a sus colaboradores](../onboarding.md#etapa-4-invitar-a-sus-colaboradores) y la [referencia](concepts.md#creación-de-una-cuenta-de-usuario-en-su-organización).
 
-La creación de una cuenta de usuario en su organización se realiza mediante invitación. Para invitar a un usuario a una [Organización](concepts.md#organizaciones), vaya al menú __'Administración'__ a la izquierda de su pantalla en la barra verde y luego al submenú __'Usuarios'__.
+<a id="affectation-des-permissions-à-un-utilisateur"></a>
 
-Haga clic en el botón __'Nuevo Usuario'__ desde la página de usuarios.
+## ¿Cómo añadir un permiso?
 
-<img src={shivaOnboard_003} />
+Por defecto, un usuario no tiene ningún permiso. Desde la página de usuarios, abra el menú __'Acciones'__ del usuario y elija __'Editar'__. Los permisos se otorgan __tenant por tenant__: no existe una asignación global a nivel de la organización.
 
-Indique a continuación la dirección de correo electrónico del usuario
+Ver la [asignación de permisos en un tenant](concepts.md#asignación-de-permisos-en-un-tenant).
 
-<img src={shivaOnboard_004} />
-
-El usuario recibirá entonces un correo de verificación.
-
-<img src={shivaOnboard_001} />
-
-Una vez finalizada la verificación, el usuario podrá conectarse a la consola.
-
-### Asignación de permisos a un usuario
-
-La gestión de los derechos de usuario se realiza desde la página de usuario.
-
-<img src={shivaOnboard_003} />
-
-Por defecto, un usuario no tiene derechos. Por lo tanto, es necesario que el administrador que realizó la invitación le otorgue los derechos necesarios para su actividad. Basta con hacer clic en el menú __'Acciones'__ del usuario y elegir la opción __'Modificar'__.
-
-Aparece entonces el menú de activación de derechos:
-
-<img src={shivaOnboard_005} />
-
-La configuración de los permisos debe realizarse para cada [Tenant](concepts.md#tenant) de la
-[Organización](concepts.md#organizaciones).
-
-La lista de permisos y su definición está disponible [aquí](#permisos).
-
-### Cambiar el idioma de un usuario
-
-El cambio de idioma de un usuario debe realizarse en su __'Perfil'__, en la parte superior derecha de la pantalla, en los __'Parámetros de usuario'__.
-
-<img src={shivaProfil_006} />
-
-La configuración se realiza para cada tenant [Tenant](concepts.md#tenant).
-
-### Suscripción a notificaciones temáticas
-
-La gestión de las suscripciones permite recibir los correos electrónicos relacionados con las temáticas activadas que serán enviados automáticamente al producirse los eventos correspondientes.
-
-Está disponible en el perfil de usuario, en la pestaña "Mis suscripciones":
-
-<img src={shivaProfil_007} />
-
- Por ejemplo, en caso de incidente, se generarán notificaciones por correo electrónico específicas de esa temática.
-
-La lista de temáticas disponibles está sujeta a evolución y enriquecimiento progresivo para adaptarse a las necesidades y a los cambios en nuestro entorno operativo.
-
-## Permisos
-
-### ¿Cuáles son los permisos disponibles para las cuentas de usuario de la Consola?
-
-Aquí está la lista de [permisos disponibles](#permisos).
-
-### ¿Cómo añadir un permiso?
-
-Aquí está el [procedimiento de asignación de permisos disponible aquí](#permisos)
-
-### ¿Por qué no puedo añadir un permiso?
+## ¿Por qué no puedo añadir un permiso?
 
 Para añadir un permiso, necesita poseer el permiso __'iam_write'__ así como el __permiso que desea añadir__.
 
-### ¿Cómo añadir un usuario?
+<a id="permissions"></a>
 
-*__Nota__ : Para añadir un usuario, debe poseer el derecho __'iam_write'__.*
+## ¿Cuáles son los permisos disponibles para las cuentas de usuario de la consola?
 
-### ¿Cómo auditar los accesos/permisos de los usuarios?
+Consulte la lista de [permisos disponibles](concepts.md#permisos-disponibles-para-los-usuarios-de-su-organización) y su definición.
 
-Vaya a la página de usuarios y haga clic en el botón __'Exportar csv'__ :
+## ¿Cómo auditar los accesos/permisos de los usuarios?
 
-### ¿Cómo eliminar un usuario?
+Vaya a la página __'Usuarios'__ y haga clic en el botón __'Exportar CSV'__: obtendrá la lista de los usuarios y de sus accesos.
 
-En el menú __'Administración'__ en la barra verde a la izquierda de la pantalla, en el submenú __'usuario'__, haga clic en el icono __'Acción'__ del usuario objetivo y elija __'Eliminar'__.
+## ¿Cómo eliminar un usuario?
 
-*__nota__ :*
+En el menú __'Administración'__ de la barra verde a la izquierda de la pantalla, en el submenú __'Usuarios'__, haga clic en el icono __'Acciones'__ del usuario en cuestión y elija __'Eliminar'__.
 
-- *Para añadir un usuario, debe poseer el derecho __'iam_write'__.*
-- *Si se trata de un usuario federado, __asegúrese de que el usuario también ha sido eliminado desde el directorio de identidades__.*
+*__Nota__:*
 
-### ¿Cómo restablecer su contraseña?
+- *No puede eliminarse a sí mismo, ni eliminar a un usuario __'Propietario'__.*
+- *Si se trata de un usuario federado, __asegúrese de que el usuario también se haya eliminado del repositorio de identidad__.*
 
-Es posible restablecer su contraseña desde la página de conexión de la Consola haciendo clic en __'¿Contraseña olvidada?'__.
+## ¿Por qué algunos usuarios aparecen en gris?
 
-### ¿Por qué algunos usuarios aparecen en gris?
-
-Los usuarios en gris son aquellos que no han validado su cuenta. Durante la creación de la cuenta, ;'usuario ha recibido un correo de verificación.
+Los usuarios en gris son los que no han validado su cuenta. Al crearse la cuenta, el usuario recibió un correo electrónico de verificación.
 
 <img src={shivaOnboard_001} />
 
-Una vez finalizada la verificación, el usuario podrá conectarse a la consola.
+La cuenta aparece en gris mientras la verificación no se haya completado. Si el enlace ha caducado, utilice la acción __'Reinvitación'__: ver la [reinvitación de un usuario](concepts.md#reinscripción-de-un-usuario).
 
-La cuenta aparece en gris hasta que la verificación no haya sido finalizada.
+## ¿Cómo restablecer la contraseña?
 
-### ¿Qué es un Personal Access Token (PAT)?
+Es posible restablecer la contraseña desde la página de inicio de sesión de la consola haciendo clic en __'¿Olvidó la contraseña?'__.
 
-La generación de una clave API, también llamada __Personal Access Token (PAT)__,
-es una forma segura de conectarse a las API de la Consola sin pasar por una interfaz gráfica.
+## ¿Qué es el MFA y es obligatorio?
 
-### ¿Qué es el MFA y es obligatorio?
+El MFA (multi-factor authentication) es un concepto de verificación de la identidad de un usuario en dos pasos, denominado __autenticación de doble factor__.
 
-El MFA (multi-factor authentication) es un concepto de verificación de la identidad de un usuario en dos etapas, llamado __autenticación de doble factor__.
+El usuario debe proporcionar dos pruebas de identidad distintas. En el caso de la consola, la autenticación de doble factor es obligatoria y requiere introducir un código de un solo uso una vez que el usuario ha introducido la contraseña de su cuenta.
 
-El usuario debe proporcionar dos pruebas de identidad distintas. En el caso de la Consola, la autenticación de doble factor es obligatoria y requiere introducir un código de un solo uso una vez que el usuario ha introducido la contraseña de su cuenta.
+## ¿Qué es un Personal Access Token (PAT)?
 
-## Gestión de accesos y autenticación
+La generación de una clave API, también llamada __Personal Access Token (PAT)__, es una forma segura de conectarse a las API de la consola sin pasar por una interfaz gráfica. Consulte la [documentación de la API](../api.md).
 
-### Autorización de acceso a la Consola: IPs autorizadas
+<a id="gestion-des-accès-et-authentification"></a>
+<a id="autorisation-daccès-à-la-console--ip-autorisées"></a>
 
-El acceso a la consola de gestión cloud está estrictamente limitado a las direcciones IP previamente autorizadas, en conformidad con los requisitos de la calificación SecNumCloud. Esta restricción garantiza un nivel de seguridad reforzado al permitir el acceso solo a los usuarios provenientes de rangos de IP especificados, minimizando así los riesgos de acceso no autorizado y protegiendo la infraestructura cloud según los estándares de seguridad más elevados.
+## ¿Cómo autorizar una nueva dirección IP para acceder a la consola?
 
-La lista es la de la __organización__: una dirección añadida desde cualquier tenant autoriza el acceso a la Consola para toda la organización. Se consulta y se enriquece desde la pestaña __'Administración > Accesos'__.
+Al estar la consola alojada en una infraestructura cualificada SecNumCloud, su acceso está limitado a las direcciones IP públicas autorizadas. La lista es la de la __organización__: se consulta y se amplía desde __'Administración > Acceso'__, con los permisos `console_public_access_read` y `console_public_access_write`. La eliminación de una dirección se realiza mediante una solicitud de soporte en la consola.
 
-<img src={shivaOrgAccess} />
+Ver [Añadir una dirección IP](../onboarding.md#añadir-una-dirección-ip).
 
-Para ello, el usuario debe disponer del derecho `console_public_access_read` para consultar las IPs autorizadas, y del derecho `console_public_access_write` para añadir una dirección IP pública a la lista.
+## ¿Cómo federar la autenticación con nuestro directorio?
 
-Es entonces posible añadir una nueva IP:
+La federación de identidad se configura a nivel de la organización: consulte los [mecanismos de autenticación](concepts.md#mecanismos-de-autenticación) y los [tutoriales de federación de identidad](/console/iam/tutorials).
 
-<img src={shivaIpAccessManagement_02} />
+<a id="changer-la-langue-dun-utilisateur"></a>
 
-Nota: *La eliminación de una IP autorizada se realiza mediante una solicitud de soporte en la consola Cloud Temple.*
+## ¿Cómo cambiar el idioma de un usuario?
+
+En su __'Perfil'__, en la parte superior derecha de la pantalla, en la __'Configuración de usuario'__. Ver [Cambiar el idioma de un usuario](concepts.md#cambiar-el-idioma-de-un-usuario).
+
+<a id="abonnement-aux-notifications-thématiques"></a>
+
+## ¿Cómo recibir las notificaciones por correo electrónico?
+
+En el perfil de usuario, pestaña __'Mis suscripciones'__, active las temáticas deseadas. Ver la [suscripción a las notificaciones temáticas](concepts.md#suscripción-a-notificaciones-temáticas).

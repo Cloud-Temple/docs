@@ -26,6 +26,9 @@ const config: Config = {
   // Default baseUrl for GitHub Pages deployment (/docs/ = repo name)
   // Override with BASE_URL=/ environment variable for custom domain deployments
   baseUrl: process.env.BASE_URL ?? "/docs/",
+  customFields: {
+    roadmapDataUrl: process.env.ROADMAP_DATA_URL ?? 'https://docs-staging.eegng2ef02.s3.fr1.cloud-temple.com/roadmap-data/',
+  },
 
   // GitHub repository config (used for "Edit this page" links)
   organizationName: 'Cloud-Temple',
@@ -62,15 +65,8 @@ const config: Config = {
   },
   stylesheets: [
     {
-      href: 'https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap',
+      href: 'https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Nunito:wght@400;500;600;700&display=swap',
       type: 'text/css',
-    },
-    {
-      href: 'https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css',
-      type: 'text/css',
-      integrity:
-        'sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV',
-      crossorigin: 'anonymous',
     },
   ],
 
@@ -91,19 +87,22 @@ const config: Config = {
       '@docusaurus/preset-classic',
       {
         docs: {
+          // Fichiers ignorés par le plugin docs : partiels (_*), tests.
+          exclude: ['**/_*.{js,jsx,ts,tsx,md,mdx}', '**/_*/**', '**/*.test.*', '**/__tests__/**'],
           routeBasePath: '/', // Serve the docs at the site's root ("/docs/" by default)
           sidebarPath: './sidebars.ts',
           remarkPlugins: [remarkMath],
           rehypePlugins: [rehypeKatex],
           // Remove this to remove the "edit this page" links.
           editUrl:
-            'https://github.com/Cloud-Temple/docs/edit/dev/',
+            'https://github.com/Cloud-Temple/docs/edit/staging/',
         },
         theme: {
-          customCss: './src/css/custom.css',
+          customCss: [require.resolve('katex/dist/katex.min.css'), './src/css/custom.css'],
         },
         blog: false, // Optional: disable the blog plugin
         sitemap: {
+          ignorePatterns: ['**/roadmap', '**/roadmap/'],
           lastmod: 'date',
           changefreq: 'weekly',
           priority: 0.5,
@@ -114,13 +113,17 @@ const config: Config = {
   ],
 
   themeConfig: {
+    // Le site cloud-temple.com est sombre : la doc s'ouvre en sombre, le mode clair reste disponible.
+    colorMode: { defaultMode: 'dark', respectPrefersColorScheme: false },
     // Replace with your project's social card
     image: 'img/logo.svg',
     navbar: {
       title: '',
       logo: {
         alt: 'Cloud Temple Logo',
-        src: 'img/logo.svg',
+        // Barre de navigation anthracite dans les deux modes (charte du site) : logo blanc partout.
+        src: 'img/logo-dark.svg',
+        srcDark: 'img/logo-dark.svg',
         href: '/home'
       },
       items: [
@@ -137,6 +140,8 @@ const config: Config = {
     },
     footer: {
       style: 'dark',
+      // Logo blanc, comme le pied de page du site cloud-temple.com.
+      logo: { alt: 'Cloud Temple', src: 'img/logo-dark.svg', href: 'https://www.cloud-temple.com', width: 170 },
       links: [
         {
           title: 'Tools',
@@ -144,6 +149,10 @@ const config: Config = {
             {
               label: 'Status page',
               href: 'https://status.cloud-temple.com/',
+            },
+            {
+              label: 'Documentation history',
+              to: '/changelog',
             },
             {
               label: 'Tutorials',
@@ -171,7 +180,7 @@ const config: Config = {
               href: 'https://cloud-temple.com',
             },
             {
-              label: 'Cloud Temple Roadmap',
+              label: 'Roadmap',
               href: 'https://github.com/orgs/Cloud-Temple/projects/2',
             }
           ],
@@ -210,11 +219,10 @@ const config: Config = {
       ],
       copyright: `
       <div style="text-align: center;">
-        <a href="${process.env.BASE_URL ?? "/docs/"}privacy">Privacy Policy</a>
+        <a href="https://www.cloud-temple.com/contracts" target="_blank" rel="noopener noreferrer">Contracts</a> |
+        <a href="https://www.cloud-temple.com/politique-de-confidentialite/" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
         <br />
         Copyright © 2026 Cloud Temple.
-        <br />
-        <span style="font-size: 0.8em; color: var(--ifm-footer-link-color);">Version: ${process.env.APP_VERSION || 'dev'}</span>
       </div>
     `,
     },

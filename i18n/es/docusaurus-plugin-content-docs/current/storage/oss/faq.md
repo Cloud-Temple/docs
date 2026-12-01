@@ -56,6 +56,23 @@ El servicio verifica:
 
 Cualquier condición no cumplida provoca el rechazo del acceso.
 
+## ¿Por qué una cuenta de almacenamiento no puede acceder a un bucket adicional?
+
+Una cuenta de almacenamiento puede acceder a **10 buckets** como máximo. Más allá, la asignación de acceso a un 11.º bucket falla. El límite se aplica a la **cuenta de almacenamiento**, no al bucket.
+
+Dos soluciones:
+
+- revocar el acceso de la cuenta a un bucket que ya no necesita, desde la pestaña '__Policies__' de ese bucket;
+- utilizar otra cuenta de almacenamiento para los buckets adicionales.
+
+Consulte [Gestión de políticas de acceso](./quickstart.md#gestión-de-políticas-de-acceso).
+
+## ¿Por qué una solicitud desde un navegador es rechazada con `InvalidCorsRequest`?
+
+Una solicitud que lleva una cabecera `Origin` (navegador, o proxy que la reenvía) debe corresponder a una regla de la **configuración CORS** del bucket. Si no, es rechazada (HTTP 403 – *InvalidCorsRequest*), incluso con un enlace prefirmado válido. La misma solicitud sin cabecera `Origin` no se rechaza por un motivo CORS.
+
+Al crear cada bucket, Cloud Temple aplica una configuración que acepta la Consola y todos los orígenes. Si la ha modificado o eliminado, es su configuración la que se aplica. Consulte [Configurar CORS en un bucket S3](./tutorials/cors.md).
+
 ## Escenarios de uso recomendados
 
 - **Archivado interno del cliente**: buckets privados accesibles únicamente desde las IP públicas dedicadas del cliente (gestión mediante lista blanca).

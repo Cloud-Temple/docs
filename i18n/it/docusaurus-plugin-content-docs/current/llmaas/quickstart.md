@@ -1,38 +1,38 @@
 ---
-title: Guida di Avvio
+title: Guida introduttiva a LLMaaS
 sidebar_position: 3
 ---
 
-# Guida Rapida di Avvio
+# Guida introduttiva a LLMaaS
 
-Questa guida ti consente di effettuare la tua prima richiesta all'API LLMaaS in meno di 5 minuti.
+Questa guida vi consente di effettuare la vostra prima richiesta all'API LLMaaS in meno di 5 minuti.
 
 ## Prerequisiti
 
 - Accesso alla Console Cloud Temple
-- Account con permessi LLMaaS attivati
+- Account con permessi LLMaaS abilitati
 
 ## Passo 1: Generare una chiave API
 
-1. Accedi alla Console Cloud Temple
-2. Apri **LLMaaS** > **Chiavi API**
-3. Clicca su **Crea una chiave API**
-4. Copia e salva la chiave (verrà visualizzata solo una volta)
+1. Accedete alla Console Cloud Temple
+2. Aprite **LLMaaS** > **Chiavi API**
+3. Cliccate su **Crea una chiave API**
+4. Copiate e salvate la chiave (verrà visualizzata una sola volta)
 
 ## Passo 2: Testare la connessione
 
-Verifica che la tua chiave funzioni elencando i modelli disponibili:
+Verificare che la chiave funzioni elencando i modelli disponibili:
 
 ```bash
 curl -X GET "https://api.ai.cloud-temple.com/v1/models" \
   -H "Authorization: Bearer VOTRE_CLE_API"
 ```
 
-Dovresti ricevere un elenco JSON dei modelli disponibili.
+Dovreste ricevere un elenco JSON dei modelli disponibili.
 
 ## Passo 3: Prima richiesta
 
-Effettua la tua prima generazione di testo con un modello rapido:
+Effettuate la vostra prima generazione di testo con un modello veloce:
 
 ```bash
 curl -X POST "https://api.ai.cloud-temple.com/v1/chat/completions" \
@@ -51,9 +51,9 @@ curl -X POST "https://api.ai.cloud-temple.com/v1/chat/completions" \
   }'
 ```
 
-## Passo 4: Testare con Python
+## Passo 4 : Testare con Python
 
-Installa la libreria requests e testa con codice Python:
+Installare la libreria requests e testare con codice Python:
 
 ```bash
 pip install requests
@@ -63,17 +63,17 @@ pip install requests
 import requests
 import json
 
-# Configuration
+# Configurazione
 API_KEY = "VOTRE_CLE_API"
 BASE_URL = "https://api.ai.cloud-temple.com/v1"
 
-# Headers
+# Intestazioni
 headers = {
     "Content-Type": "application/json",
     "Authorization": f"Bearer {API_KEY}"
 }
 
-# Requête
+# Richiesta
 payload = {
     "model": "gpt-oss:120b",
     "messages": [
@@ -102,15 +102,15 @@ else:
 
 ## Scelta del modello
 
-Gli esempi utilizzano `gpt-oss:120b`. Prima dell'esecuzione, verifica che questo identificativo sia presente in `/v1/models` e consulta il suo [ciclo di vita](https://llmaas.status.cloud-temple.app/lifecycle).
+Gli esempi utilizzano `gpt-oss:120b`. Prima dell'esecuzione, verificate che questo identificatore sia presente in `/v1/models` e consultatene il [ciclo di vita](https://llmaas.status.cloud-temple.app/lifecycle).
 
-Per la tua applicazione, scegli in base alle capacità necessarie, alla qualità sui tuoi dati e all'orizzonte di supporto. La [guida del catalogo](./models.md) dettaglia questi criteri. Gli esempi di visione richiedono un modello multimodale e quelli di tool calling un modello che supporti il *tool calling*.
+Per la vostra applicazione, scegliete in base alle capacità necessarie, alla qualità sui vostri dati e all'orizzonte di supporto. La [guida del catalogo](./models.md) dettagli questi criteri. Gli esempi di visione richiedono un modello multimodale e quelli di chiamata di strumenti un modello che supporti il *tool calling*.
 
-Le impostazioni di ragionamento dipendono dal modello. Non dare per scontato che un'istruzione testuale attivi o disattivi questa modalità per tutti i modelli della stessa famiglia.
+Le impostazioni di ragionamento dipendono dal modello. Non date per scontato che un'istruzione testuale attivi o disattivi questa modalità per tutti i modelli della stessa famiglia.
 
 ## Parametri consigliati
 
-Per iniziare, utilizza questi parametri:
+Per iniziare, utilizzate questi parametri:
 
 ```json
 {
@@ -121,7 +121,7 @@ Per iniziare, utilizza questi parametri:
 }
 ```
 
-Questi parametri impostano la temperatura a 0,7, limitano l'output a 200 token, mantengono `top_p` a 1 e disattivano lo streaming per ricevere la risposta completa.
+Questi parametri impostano la temperatura a 0,7, limitano l'output a 200 token, mantengono `top_p` a 1 e disabilitano lo streaming per ricevere la risposta completa.
 
 ## Gestione degli errori comuni
 
@@ -129,29 +129,29 @@ Questi parametri impostano la temperatura a 0,7, limitano l'output a 200 token, 
 ```json
 {"error": {"message": "Invalid API key", "type": "invalid_request_error"}}
 ```
-**Soluzione**: Verifica la tua chiave API nella Console Cloud Temple.
+**Soluzione** : Verificate la vostra chiave API nella Console Cloud Temple.
 
 ### Errore 400 - Modello non trovato
 ```json
 {"error": {"message": "Model not found", "type": "invalid_request_error"}}
 ```
-**Soluzione**: Utilizza `/v1/models` per elencare i modelli disponibili.
+**Soluzione** : Utilizzare `/v1/models` per elencare i modelli disponibili.
 
-### Errore 429 - Limite di frequenza
+### Errore 429 - Limite di velocità
 ```json
 {"error": {"message": "Rate limit exceeded", "type": "rate_limit_error"}}
 ```
-**Soluzione**: Attendi qualche secondo e riprova.
+**Soluzione** : Attendere alcuni secondi e riprovare.
 
 ## Monitoraggio dell'utilizzo
 
-Nella Console Cloud Temple, puoi:
-- Visualizzare le tue richieste in tempo reale
-- Consultare il tuo consumo di token
-- Configurare alert di costo
+Nella Console Cloud Temple, potete:
+- Visualizzare le richieste in tempo reale
+- Consultare il consumo di token
+- Configurare avvisi sui costi
 - Analizzare le prestazioni per modello
 
-## Andare oltre: Esempi di Tool Calling e Vision
+## Approfondimenti: Esempi di Tool Calling e Vision
 
 Questa sezione fornisce esempi di script Python semplici e autonomi per illustrare funzionalità specifiche dell'API LLMaaS. Ogni esempio è progettato per essere eseguito direttamente, con istruzioni chiare per la configurazione e l'utilizzo.
 
@@ -163,23 +163,23 @@ Questa sezione fornisce esempi di script Python semplici e autonomi per illustra
 
 ### 1. Esempio Semplice di Tool Calling
 
-Il "Tool Calling" (o chiamata di funzione) consente a un modello linguistico di richiedere l'esecuzione di una funzione che hai definito nel tuo codice. È una funzionalità potente per collegare i LLM a strumenti esterni (API, database, ecc.).
+Il "Tool Calling" (o chiamata di funzione) consente a un modello linguistico di richiedere l'esecuzione di una funzione che avete definito nel vostro codice. È una funzionalità potente per connettere i LLM a strumenti esterni (API, database, ecc.).
 
 Il flusso è il seguente:
-1.  L'utente pone una domanda che richiede uno strumento (es: "che tempo fa?").
-2.  Invi la domanda e l'elenco degli strumenti disponibili all'API.
+1.  L'utente pone una domanda che richiede uno strumento (es.: "che tempo fa?").
+2.  Inviate la domanda e l'elenco degli strumenti disponibili all'API.
 3.  Il modello, invece di rispondere direttamente, restituisce una richiesta `tool_calls` che chiede di eseguire una funzione specifica con determinati argomenti.
-4.  Il tuo codice esegue la funzione richiesta.
-5.  Rinvii il risultato della funzione al modello.
+4.  Il vostro codice esegue la funzione richiesta.
+5.  Restituite il risultato della funzione al modello.
 6.  Il modello utilizza questo risultato per formulare una risposta finale all'utente.
 
 **Struttura dei file**
 
-Per questo esempio, crea una directory `simple_tool_calling` con i seguenti file:
+Per questo esempio, create una directory `simple_tool_calling` con i seguenti file:
 
 -   `test_tool_calling.py`: Lo script principale.
 -   `requirements.txt`: Le dipendenze Python.
--   `.env`: Il file di configurazione da compilare con la tua chiave API.
+-   `.env`: Il file di configurazione da compilare con la vostra chiave API.
 
 **`requirements.txt`**
 ```txt
@@ -189,14 +189,14 @@ python-dotenv
 
 **`.env`**
 ```env
-# URL de base de l'API LLMaaS
+# URL base dell'API LLMaaS
 API_URL="https://api.ai.cloud-temple.com/v1"
 
-# Votre clé API LLMaaS
+# La tua chiave API LLMaaS
 API_KEY="votre_cle_api_ici"
 
-# Optionnel: Modèle par défaut à utiliser pour le test
-# Assurez-vous que ce modèle est compatible avec le "tool calling"
+# Opzionale: Modello predefinito da utilizzare per il test
+# Assicurati che questo modello sia compatibile con il "tool calling"
 DEFAULT_MODEL="gpt-oss:120b"
 ```
 
@@ -216,16 +216,16 @@ import json
 import httpx
 from dotenv import load_dotenv
 
-# --- Configuration ---
-# Charger les variables d'environnement depuis un fichier .env
+# --- Configurazione ---
+# Carica le variabili d'ambiente da un file .env
 load_dotenv()
 
 API_URL = os.getenv("API_URL", "https://api.ai.cloud-temple.com/v1")
 API_KEY = os.getenv("API_KEY")
-# Utiliser un modèle connu pour bien gérer le tool calling
+# Utilizzare un modello noto per gestire correttamente il tool calling
 MODEL = os.getenv("DEFAULT_MODEL", "gpt-oss:120b")
 
-# --- Définition de l'outil ---
+# --- Definizione dello strumento ---
 
 def calculator(expression: str) -> str:
     """Calcule une opération entre deux nombres, par exemple : 15 + 20."""
@@ -254,7 +254,7 @@ def calculator(expression: str) -> str:
     except (ValueError, OverflowError, ZeroDivisionError) as e:
         return f"Erreur de calcul: {e}"
 
-# Description de l'outil au format attendu par l'API
+# Descrizione dello strumento nel formato previsto dall'API
 TOOLS_AVAILABLE = [
     {
         "type": "function",
@@ -275,12 +275,12 @@ TOOLS_AVAILABLE = [
     }
 ]
 
-# Mapping entre le nom de l'outil et la fonction Python à appeler
+# Mappatura tra il nome dello strumento e la funzione Python da chiamare
 TOOL_FUNCTIONS_MAP = {
     "calculator": calculator
 }
 
-# --- Logique principale ---
+# --- Logica principale ---
 
 def run_chat_with_tool_calling():
     """
@@ -294,11 +294,11 @@ def run_chat_with_tool_calling():
     print(f"🤖 Modèle utilisé : {MODEL}")
     print("-" * 30)
 
-    # 1. Premier appel à l'API avec la question de l'utilisateur
+    # 1. Prima chiamata all'API con la domanda dell'utente
     # ---------------------------------------------------------
     print("➡️ Étape 1: Envoi de la requête initiale au LLM...")
 
-    # L'historique des messages commence avec la question de l'utilisateur
+    # La cronologia dei messaggi inizia con la domanda dell'utente
     messages = [
         {"role": "user", "content": "Bonjour, peux-tu calculer 15 + 20 ?"}
     ]
@@ -329,11 +329,11 @@ def run_chat_with_tool_calling():
         print(f"❌ Erreur API (Request) lors de l'étape 1: {e}")
         return
 
-    # Le message de l'assistant contient la demande d'appel d'outil
+    # Il messaggio dell'assistente contiene la richiesta di chiamata dello strumento
     assistant_message = response_data["choices"][0]["message"]
     messages.append(assistant_message)
 
-    # 2. Vérification et exécution de l'appel d'outil
+    # 2. Verifica ed esecuzione della chiamata dello strumento
     # ------------------------------------------------
     print("\n✅ Le LLM a demandé d'utiliser un outil.")
 
@@ -353,7 +353,7 @@ def run_chat_with_tool_calling():
     if function_name in TOOL_FUNCTIONS_MAP:
         function_to_call = TOOL_FUNCTIONS_MAP[function_name]
         try:
-            # Les arguments sont une chaîne JSON, il faut les parser
+            # Gli argomenti sono una stringa JSON, è necessario analizzarli
             function_args = json.loads(function_args_str)
             tool_result = function_to_call(**function_args)
             print(f"   - Résultat de l'outil : {tool_result}")
@@ -364,11 +364,11 @@ def run_chat_with_tool_calling():
         print(f"❌ Outil inconnu : {function_name}")
         tool_result = f"Erreur: Outil '{function_name}' non trouvé."
 
-    # 3. Second appel à l'API avec le résultat de l'outil
+    # 3. Seconda chiamata all'API con il risultato dello strumento
     # ----------------------------------------------------
     print("\n➡️ Étape 2: Envoi du résultat de l'outil au LLM...")
 
-    # On ajoute le résultat de l'outil à l'historique des messages
+    # Si aggiunge il risultato dello strumento alla cronologia dei messaggi
     messages.append(
         {
             "role": "tool",
@@ -377,7 +377,7 @@ def run_chat_with_tool_calling():
         }
     )
 
-    # On refait un appel SANS les outils cette fois-ci pour obtenir la réponse finale
+    # Si effettua una nuova chiamata SENZA gli strumenti questa volta per ottenere la risposta finale
     payload_final = {
         "model": MODEL,
         "messages": messages,
@@ -409,14 +409,14 @@ if __name__ == "__main__":
 
 **Utilizzo**
 
-1.  **Dal directory parent, apri la directory creata e installa le dipendenze:**
+1.  **Dalla directory padre, aprite la directory creata e quindi installate le dipendenze:**
     ```bash
     cd simple_tool_calling
     python -m pip install -r requirements.txt
     ```
-2.  **Configura la tua chiave API:**
-    Nel file `.env` presentato sopra, sostituisci `"votre_cle_api_ici"` con la tua chiave API LLMaaS. Verifica anche che `DEFAULT_MODEL` indichi un modello disponibile con le capacità richieste.
-3.  **Dalla stessa directory, esegui lo script:**
+2.  **Configurate la vostra chiave API:**
+    Nel file `.env` mostrato sopra, sostituite `"votre_cle_api_ici"` con la vostra chiave API LLMaaS. Verificate anche che `DEFAULT_MODEL` indichi un modello disponibile con le capacità richieste.
+3.  **Da questa stessa directory, eseguite lo script:**
     ```bash
     python test_tool_calling.py
     ```
@@ -427,12 +427,12 @@ I modelli multimodali possono analizzare sia testo che immagini. Questo esempio 
 
 **Struttura dei file**
 
-Creare una directory `simple_vision` con i seguenti file :
+Create una directory `simple_vision` con i seguenti file :
 
 -   `test_vision.py`: Lo script principale.
--   `requirements.txt`: Le dipendenze (incluso `Pillow` per generare l'immagine).
--   `.env`: Il file di configurazione da completare con la propria chiave API.
--   `image_example.png`: L'immagine da analizzare (lo script la genererà automaticamente se assente).
+-   `requirements.txt`: Le dipendenze (inclusa `Pillow` per generare l'immagine).
+-   `.env`: Il file di configurazione da compilare con la vostra chiave API.
+-   `image_example.png`: L'immagine da analizzare (lo script la genererà per voi se manca).
 
 **`requirements.txt`**
 ```txt
@@ -469,17 +469,17 @@ import base64
 import httpx
 from dotenv import load_dotenv
 
-# --- Configuration ---
-# Charger les variables d'environnement depuis un fichier .env
+# --- Configurazione ---
+# Carica le variabili d'ambiente da un file .env
 load_dotenv()
 
 API_URL = os.getenv("API_URL", "https://api.ai.cloud-temple.com/v1")
 API_KEY = os.getenv("API_KEY")
-# Utiliser un modèle de vision.
+# Utilizzare un modello di visione.
 MODEL = os.getenv("DEFAULT_MODEL", "granite3.2-vision:2b")
 IMAGE_PATH = "image_example.png" # L'image doit être dans le même répertoire
 
-# --- Fonctions ---
+# --- Funzioni ---
 
 def encode_image_to_base64(image_path: str) -> str:
     """
@@ -504,7 +504,7 @@ def generate_example_image():
         from PIL import Image, ImageDraw
         if not os.path.exists(IMAGE_PATH):
             print(f"🖼️  L'image '{IMAGE_PATH}' n'existe pas, génération en cours...")
-            # Crée une image simple : un carré rouge sur fond blanc
+            # Crea un'immagine semplice: un quadrato rosso su sfondo bianco
             img = Image.new('RGB', (200, 200), color = 'white')
             draw = ImageDraw.Draw(img)
             draw.rectangle([50, 50, 150, 150], fill='red', outline='black')
@@ -518,7 +518,7 @@ def generate_example_image():
         print(f"❌ Erreur lors de la génération de l'image: {e}")
 
 
-# --- Logique principale ---
+# --- Logica principale ---
 
 def run_vision_test():
     """
@@ -528,10 +528,10 @@ def run_vision_test():
         print("❌ Erreur: La variable d'environnement API_KEY n'est pas définie.")
         return
 
-    # Générer l'image d'exemple si nécessaire
+    # Genera l'immagine di esempio se necessario
     generate_example_image()
 
-    # Encoder l'image en base64
+    # Codifica l'immagine in base64
     base64_image = encode_image_to_base64(IMAGE_PATH)
     if not base64_image:
         return
@@ -540,7 +540,7 @@ def run_vision_test():
     print(f"🖼️ Image envoyée : {IMAGE_PATH}")
     print("-" * 30)
 
-    # Construction du payload au format multimodal
+    # Costruzione del payload in formato multimodale
     payload = {
         "model": MODEL,
         "messages": [
@@ -594,32 +594,33 @@ if __name__ == "__main__":
 
 **Utilizzo**
 
-1.  **Dal directory parent, aprire la directory creata e installare le dipendenze :**
+1.  **Dalla directory padre, aprite la directory creata e installate le dipendenze :**
     ```bash
     cd simple_vision
     python -m pip install -r requirements.txt
     ```
-2.  **Configurare la propria chiave API :**
-    Nel file `.env` presentato sopra, sostituire `"votre_cle_api_ici"` con la propria chiave API LLMaaS. Verificare anche che `DEFAULT_MODEL` indichi un modello disponibile con le capacità richieste.
-3.  **Dalla stessa directory, eseguire lo script :**
+2.  **Configurate la vostra chiave API :**
+    Nel file `.env` mostrato sopra, sostituite `"votre_cle_api_ici"` con la vostra chiave API LLMaaS. Verificate anche che `DEFAULT_MODEL` indichi un modello disponibile con le capacità richieste.
+3.  **Da questa stessa directory, eseguite lo script :**
     ```bash
     python test_vision.py
     ```
     Lo script genererà automaticamente un'immagine `image_example.png` se non esiste.
 
 ---
-## Prossimi passi
 
-Una volta completato con successo il primo test :
+## Prossimi passaggi
 
-1. **Esplora i modelli** : Testa diversi modelli in base alle tue esigenze
-2. **Ottimizza i prompt** : Migliora la qualità delle risposte
-3. **Integra nella tua applicazione** : Consulta la [documentazione API](./api)
-4. **Casi d'uso avanzati** : Vedi i [tutorial](./tutorials)
+Una volta completato con successo il primo test:
+
+1. **Esplorate i modelli** : Testate diversi modelli in base alle vostre esigenze
+2. **Ottimizzate i prompt** : Migliorate la qualità delle risposte
+3. **Integrate nella vostra applicazione** : Consultate la [documentazione API](./api)
+4. **Casi d'uso avanzati** : Vedete i [tutorial](./tutorials)
 
 ## Supporto
 
 In caso di problemi :
-- Consulta la [documentazione API completa](./api)
-- Verifica lo stato del servizio nella Console
-- Contatta il supporto tramite la Console Cloud Temple
+- Consultare la [documentazione API completa](./api)
+- Verificare lo stato del servizio nella Console
+- Contattare il supporto tramite la Console Cloud Temple
