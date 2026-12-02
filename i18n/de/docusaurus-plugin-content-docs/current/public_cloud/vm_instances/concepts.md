@@ -2,107 +2,107 @@
 title: Konzepte
 ---
 
-## Einführung
+## Vorstellung
 
-Der Dienst **VM Instances** ist ein geteiltes Compute-Produkt, mit dem Sie virtuelle Maschinen bedarfsgerecht bereitstellen können, ohne die zugrunde liegende Infrastruktur verwalten zu müssen. Er bietet mehrere Service-Klassen – von der kostengünstigen Entwicklung bis zur kritischen Produktion – und ist nativ in die Cloud Temple-Netzwerke integriert. Sie können mit einer einzigen VM beginnen und Ihre Nutzung ohne Mindestmenge weiterentwickeln.
+Der Service **VM Instances** ist ein geteiltes Compute-Produkt, das das Bereitstellen virtueller Maschinen auf Abruf ermöglicht, ohne die zugrunde liegende Infrastruktur verwalten zu müssen. Er bietet mehrere Serviceklassen, von der kostengünstigen Entwicklung bis hin zur kritischen Produktion, und integriert sich nativ in die Cloud-Temple-Netzwerke. Sie können mit einer einzelnen VM starten und Ihren Bedarf ohne Mindestmenge skalieren.
 
 ### Zielgruppen und Anwendungsfälle
 
-- **Entwicklungsteams**: Test- und Abnahmeumgebungen mit kontrollierten Kosten.
-- **Web- und Anwendungsproduktion**: Hosting von Geschäftsanwendungen und Websites.
-- **Datenintensive Anwendungen**: Datenbanken, Datenverarbeitung.
+- **Entwicklungsteams**: Test- und Abnahmeanwenderungen mit kontrollierten Kosten.
+- **Web- und Anwendungsbetrieb**: Hosting von Business-Anwendungen und Websites.
+- **Datenaufwändige Anwendungen**: Datenbanken, Datenverarbeitung.
 - **Unternehmen und öffentlicher Sektor**: Hosting von Daten in einer souveränen Umgebung.
 
 ## Vorteile
 
-| Vorteil                | Beschreibung                                                                                        |
+| Vorteil               | Beschreibung                                                                                         |
 |------------------------|-----------------------------------------------------------------------------------------------------|
-| Flexibilität und Auswahl | Mehrere Service-Klassen und Flavors, um die Kosten an jede Nutzung anzupassen.                    |
-| Einfache Verwaltung    | Die Infrastruktur wird vollständig verwaltet; die VMs werden in wenigen Minuten aus dem Marketplace bereitgestellt. |
-| Souveränität           | Daten in Frankreich gehostet, auf einem SecNumCloud-qualifizierten Dienst.                          |
-| Vollständige Integration | Kompatibel mit VPC und Private Backbone, steuerbar per API und Terraform.                         |
-| Skalierbarkeit         | Keine Mindestmenge: Sie beginnen mit einer einzigen VM.                                             |
+| Flexibilität und Auswahl   | Mehrere Serviceklassen und Vorlagen, um die Kosten an jeden Anwendungsfall anzupassen.                       |
+| Einfache Verwaltung  | Die Infrastruktur wird vollständig verwaltet; VMs werden in wenigen Minuten aus der Marketplace bereitgestellt. |
+| Souveränität           | Daten werden in Frankreich gehostet, auf einem SecNumCloud-zertifizierten Service.                                   |
+| Vollständige Integration   | Kompatibel mit VPC und Private Backbone, steuerbar per API und Terraform.                  |
+| Skalierbarkeit            | Keine Mindestmenge: Sie starten mit einer einzelnen VM.                                                   |
 
 ## Funktionen
 
-| Funktion                   | Beschreibung                                                                                      |
+| Funktion             | Beschreibung                                                                                       |
 |----------------------------|---------------------------------------------------------------------------------------------------|
-| Service-Klassen            | Development, General Purpose und Performance (dedizierte vCPUs).                                  |
-| Vordefinierte und benutzerdefinierte Flavors | Sofort einsatzbereite Flavors oder frei gewählte Anzahl von vCPUs und RAM-Menge. |
-| Bereitstellung aus dem Marketplace | Erstellung von VMs aus den offiziellen Images des Cloud Temple Marketplaces.              |
-| Cloud-init                 | Automatische Vorkonfiguration der Instanzen beim Start.                                           |
-| Wahl der Zone              | Auswahl der Verfügbarkeitszone bei der Bereitstellung.                                            |
-| Snapshots                  | Erstellung und Verwaltung von Snapshots über die Konsole.                                         |
-| Persistenter Speicher      | Flash-Systemlaufwerk und zusätzliche Flash-Volumes, in der Klasse Standard oder Enterprise.       |
-| Netzwerk                   | Bis zu 7 Netzwerkkarten, VPC mit Floating IP, Private Backbone.                                   |
-| Sicherung (optional)       | Richtlinie `Backup 30 snapshots` mit einem täglichen Snapshot.                                    |
+| Serviceklassen         | Development, General Purpose und Performance (dedizierte vCPU).                                        |
+| Vordefinierte und benutzerdefinierte Vorlagen | Fertige Vorlagen oder frei wählbare Anzahl an vCPU und RAM-Menge.             |
+| Marketplace-Bereitstellung    | Erstellung von VMs aus den offiziellen Images der Cloud-Temple-Marketplace.                      |
+| Cloud-init                 | Automatische Vorkonfiguration der Instanzen beim Start.                                         |
+| Zonenauswahl           | Auswahl der Verfügbarkeitszone bei der Bereitstellung.                                             |
+| Snapshots                  | Erstellung und Verwaltung von Snapshots über die Konsole.                                               |
+| Persistenter Speicher        | Systemdisk und zusätzliche Flash-Volumes in der Klasse Standard oder Enterprise.                   |
+| Netzwerk                     | Bis zu 7 Netzwerkkarten, VPC mit Floating IP, Private Backbone.                                 |
+| Backup (optional)   | Tägliche automatische Sicherung mit einer Aufbewahrungsfrist je nach VM-Familie.                    |
 
 ### Bereitstellung und Images
 
-VM Instances werden aus den **offiziellen Images des Cloud Temple Marketplaces** bereitgestellt. Die verfügbaren Templates stammen aus dem [für OpenIaaS gefilterten Marketplace](https://www.cloud-temple.com/marketplace/?m_deployment%5B%5D=openiaas&post_type=marketplace). Dieser Katalog ausgewählter Images garantiert getestete, gewartete und einsatzbereite Umgebungen für jedes unterstützte Betriebssystem.
+Die VM Instances werden aus den **offiziellen Images der Cloud-Temple-Marketplace** bereitgestellt. Die verfügbaren Templates sind diejenigen der [für OpenIaaS gefilterten Marketplace](https://www.cloud-temple.com/marketplace/?m_deployment%5B%5D=openiaas&post_type=marketplace). Dieses Katalog ausgewählter Images gewährleistet getestete, gewartete und einsatzbereite Umgebungen für jedes unterstützte Betriebssystem.
 
-Der Dienst unterstützt **Cloud-init** für die automatische Vorkonfiguration von Instanzen beim Start (Einschleusen von SSH-Schlüsseln, Netzwerkkonfiguration, Initialisierungsskripte usw.).
+Der Service unterstützt **Cloud-init** für die automatische Vorkonfiguration der Instanzen beim Start (Einspeisung von SSH-Schlüsseln, Netzwerkkonfiguration, Initialisierungsskripte usw.).
 
-### Migration eines Betriebssystems außerhalb des Marketplaces
+### Migration eines OS außerhalb der Marketplace
 
-Ein Betriebssystem, das nicht im Marketplace verfügbar ist, kann vorbehaltlich einer technischen Validierung durch eine **Veeam-Wiederherstellung im Bare-Metal-Recovery-Modus** migriert werden. Die Funktionsfähigkeit der VM-Infrastruktur ist dann garantiert, nicht jedoch die des Gast-Betriebssystems, seiner Anwendungen oder der erforderlichen Agenten, wenn diese nicht korrekt installiert oder konfiguriert sind. Der Support für das Gast-Betriebssystem ist dann eingeschränkt.
+Ein Betriebssystem, das in der Marketplace nicht verfügbar ist, kann unter Vorbehalt der technischen Validierung durch eine Migration per **Veeam im Bare-Metal-Recovery-Modus** migriert werden. Die Funktionsweise der VM-Infrastruktur ist dann gewährleistet, jedoch nicht die des Gast-Betriebssystems, seiner Anwendungen oder der erforderlichen Agenten, wenn diese nicht korrekt installiert oder konfiguriert sind. Der Support für das Gast-Betriebssystem ist dann eingeschränkt.
 
 ### Automatisierung
 
-Der Dienst ist vollständig steuerbar über:
+Der Service ist vollständig steuerbar über:
 
-- **Cloud Temple-Konsole**: grafische Benutzeroberfläche für das tägliche Management und die Visualisierung der Metriken (CPU, RAM, Festplatte);
-- **Cloud Temple REST API**: programmgesteuerte Steuerung des VM-Lebenszyklus;
-- **Cloud Temple Terraform Provider**: Infrastructure as Code.
+- **Cloud-Temple-Konsole**: grafische Oberfläche für die tägliche Verwaltung und die Visualisierung der Metriken (CPU, RAM, Disk);
+- **Cloud-Temple REST API**: programmatische Steuerung des VM-Lebenszyklus;
+- **Cloud-Temple Terraform Provider**: Infrastructure as Code.
 
 ## Architektur
 
-VM Instances laufen auf einer geteilten Infrastruktur mit strikter logischer Isolation zwischen den Kunden. Alle Volumes sind **persistente Flash-Volumes, die über das Netzwerk angebunden sind** (*network-attached*): Es gibt keinen lokalen flüchtigen Speicher, und Ihre Daten bleiben unabhängig vom Status der virtuellen Maschine erhalten.
+Die VM Instances werden auf einer geteilten Infrastruktur ausgeführt, mit strikter logischer Isolation zwischen den Kunden. Alle Volumes sind **persistente Flash-Volumes, die per Netzwerk eingehängt werden** (*network-attached*): Es gibt keinen ephemeren lokalen Speicher, und Ihre Daten werden unabhängig vom Zustand der virtuellen Maschine aufbewahrt.
 
-Jede VM wird über ihre Netzwerkkarten mit dem **VPC** oder dem **Private Backbone** verbunden und kann aus dem Marketplace in der Verfügbarkeitszone Ihrer Wahl bereitgestellt werden.
+Jede VM verbindet sich über ihre Netzwerkkarten mit dem **VPC** oder dem **Private Backbone** und kann aus der Marketplace in der von Ihnen gewünschten Verfügbarkeitszone bereitgestellt werden.
 
 ## Regionen und Verfügbarkeitszonen
 
-Der VM Instances-Dienst ist in der Region **FR1** bereitgestellt. Bei der Erstellung einer virtuellen Maschine können Sie die **Verfügbarkeitszone (AZ)** auswählen, in der sie gehostet wird. Diese Wahl erfordert keine Aktivierung von Verfügbarkeitszonen im IaaS-Angebot.
+Der Service VM Instances wird in der Region **FR1** bereitgestellt. Bei der Erstellung einer virtuellen Maschine können Sie die **Verfügbarkeitszone (AZ)** auswählen, in der sie gehostet werden soll. Diese Auswahl erfordert keine Aktivierung der Verfügbarkeitszonen des IaaS-Angebots.
 
-Weitere Informationen zu Verfügbarkeitszonen und Cloud Temple-Regionen finden Sie unter:
+Weitere Informationen zu Verfügbarkeitszonen und Cloud-Temple-Regionen finden Sie unter:
 
 - [Konzepte der Verfügbarkeitszonen](../../additional_content/concepts_regional.md#verfügbarkeitszonen)
 - [Konzepte der Regionen](../../additional_content/concepts_regional.md)
 
-## Technische Spezifikationen
+## Technische Merkmale
 
-### Service-Klassen
+### Serviceklassen
 
-Der Dienst bietet drei Service-Klassen, die auf verschiedene Arten von Arbeitslasten zugeschnitten sind:
+Der Service bietet drei Serviceklassen, die an verschiedene Workload-Typen angepasst sind:
 
 | Klasse | Beschreibung | Ressourcen |
 |--------|-------------|------------|
-| **Development** | Kostenoptimiert, für Test-, Integrations- und Abnahmeumgebungen. Geeignet für nicht-kritische Arbeitslasten mit variabler Nutzung. | Geteilt |
-| **General Purpose** | Optimales Gleichgewicht zwischen vCPU und RAM für Standardarbeitslasten (Webanwendungen, Microservices, mittelgroße Datenbanken). | Geteilt |
-| **Performance** | Entwickelt für ressourcenintensive Arbeitslasten, die hohe CPU-Leistung erfordern. **Die vCPUs sind dediziert**, um konstante Leistung zu gewährleisten. | Dedizierte vCPUs |
+| **Development** | Kostenoptimiert, für Test-, Integrations- und Abnahmeanwenderungen. Geeignet für nicht kritische Workloads mit variabler Auslastung. | Geteilt |
+| **General Purpose** | Optimales vCPU/RAM-Verhältnis für Standard-Workloads (Webanwendungen, Microservices, Datenbanken mittlerer Größe). | Geteilt |
+| **Performance** | Entwickelt für anspruchsvolle Workloads, die hohe CPU-Leistung erfordern. **Die vCPUs sind dediziert**, um konstante Leistung zu gewährleisten. | Dedizierte vCPU |
 
-### Flavors (Gabarits)
+### Vorlagen (Flavors)
 
-Für jede Service-Klasse werden vordefinierte Flavors angeboten. Es ist auch möglich, **benutzerdefinierte Flavors** zu erstellen, indem die Anzahl der vCPUs und die RAM-Menge frei gewählt werden.
+Für jede Serviceklasse werden vordefinierte Vorlagen angeboten. Es ist ebenfalls möglich, **benutzerdefinierte Vorlagen** zu erstellen, indem Sie frei die Anzahl der vCPUs und die RAM-Menge wählen.
 
 #### Development
 
-Optimiert für Test-, Integrations- und Abnahmeumgebungen mit kontrollierten Kosten.
+Optimiert für Test-, Integrations- und Abnahmeanwenderungen mit kontrollierten Kosten.
 
-| Flavor | vCPU | RAM | Verwendungszweck |
+| Flavor | vCPU | RAM | Typischer Anwendungsfall |
 |--------|------|-----|------------|
-| dev.small | 1 | 2 GB | Unit-Tests, leichtes CI |
+| dev.small | 1 | 2 GB | Unit-Test, leichte CI |
 | dev.medium | 2 | 4 GB | Integration, interne Tools |
-| dev.large | 4 | 8 GB | Abnahmeumgebung |
+| dev.large | 4 | 8 GB | Abnahmeanwenderung |
 
 #### General Purpose
 
-Geeignet für Webanwendungen, Microservices und mittelgroße Datenbanken.
+Geeignet für Webanwendungen, Microservices und Datenbanken mittlerer Größe.
 
-| Flavor | vCPU | RAM | Verwendungszweck |
+| Flavor | vCPU | RAM | Typischer Anwendungsfall |
 |--------|------|-----|------------|
-| gp.small | 1 | 4 GB | Microservice, Funktionstests |
+| gp.small | 1 | 4 GB | Microservice, Funktionstest |
 | gp.medium | 2 | 8 GB | Webserver, leichte Anwendung |
 | gp.large | 4 | 16 GB | Standardanwendung |
 | gp.xlarge | 8 | 32 GB | Mittlere Datenbank |
@@ -112,129 +112,138 @@ Geeignet für Webanwendungen, Microservices und mittelgroße Datenbanken.
 
 Die **vCPUs sind dediziert**, um konstante Leistung auch unter hoher Last zu gewährleisten.
 
-| Flavor | vCPU | RAM | Verwendungszweck |
+| Flavor | vCPU | RAM | Typischer Anwendungsfall |
 |--------|------|-----|------------|
-| perf.medium | 2 | 4 GB | Leichte Berechnungen, CI/CD |
-| perf.large | 4 | 8 GB | Batch-Verarbeitung, Codierung |
-| perf.xlarge | 8 | 16 GB | Intensive Berechnungen |
+| perf.medium | 2 | 4 GB | Leichte Berechnung, CI/CD |
+| perf.large | 4 | 8 GB | Batch-Verarbeitung, Encoding |
+| perf.xlarge | 8 | 16 GB | Intensive Berechnung |
 | perf.2xlarge | 16 | 32 GB | Simulation, Analytics |
 
-#### Benutzerdefinierte Flavors
+#### Benutzerdefinierte Vorlagen
 
-Es ist möglich, einen benutzerdefinierten Flavor zu erstellen, indem frei ausgewählt wird:
+Es ist möglich, eine benutzerdefinierte Vorlage zu erstellen, indem Sie frei auswählen:
 
 - Die Anzahl der vCPUs
-- Die Menge des RAMs
+- Die RAM-Menge
 
-Diese Flexibilität ermöglicht eine präzise Anpassung der Dimensionierung an die Anwendungsanforderungen bei gleichzeitiger Optimierung der Kosten.
+Diese Flexibilität ermöglicht es, die Dimensionierung präzise an die Anwendungserfordernisse anzupassen und gleichzeitig die Kosten zu optimieren.
 
 :::note
-Die Spezifikationen der Flavors können sich ändern. Konsultieren Sie die Cloud Temple-Konsole für die aktuelle Liste.
+Die Spezifikationen der Vorlagen können sich ändern. Bitte konsultieren Sie die Cloud-Temple-Konsole für die aktuelle Liste.
 :::
 
 ### Speicher
 
-Alle Volumes des VM Instances-Dienstes sind **persistente Flash-Volumes, die über das Netzwerk angebunden sind** (*network-attached*). Es gibt keinen lokalen flüchtigen Speicher: Ihre Daten bleiben unabhängig vom Status der virtuellen Maschine erhalten.
+Alle Volumes des Services VM Instances sind **persistente Flash-Volumes, die per Netzwerk eingehängt werden** (*network-attached*). Es gibt keinen ephemeren lokalen Speicher: Ihre Daten werden unabhängig vom Zustand der virtuellen Maschine aufbewahrt.
 
-#### Systemlaufwerk
+#### Systemdisk
 
-Jede virtuelle Maschine verfügt automatisch über ein **Flash-Systemlaufwerk** zum Hosten des Betriebssystems. Dieses Laufwerk ist eine Speicherressource des Dienstes und nicht kostenlos; seine Größe hängt vom gewählten Betriebssystem ab:
+Jede virtuelle Maschine verfügt automatisch über eine **Flash-Systemdisk** zur Aufnahme des Betriebssystems. Diese Disk ist eine Speicherressource des Services und ist nicht kostenlos; ihre Größe hängt vom gewählten Betriebssystem ab:
 
-- Größe: zwischen **15 und 100 GB** je nach ausgewähltem Betriebssystem.
+- Größe: zwischen **15 und 100 GB** je nach ausgewähltem OS.
 
-Das Systemlaufwerk wird pro **GB** abgerechnet. Die automatische Erstellung zusammen mit der VM bedeutet, dass es für die Bereitstellung des Betriebssystems erforderlich ist, nicht jedoch, dass es kostenlos enthalten ist.
+Die Systemdisk wird pro **GB** abgerechnet. Ihre automatische Erstellung mit der VM bedeutet, dass sie für die Bereitstellung des OS erforderlich ist, und nicht, dass sie kostenlos enthalten ist.
 
 #### Zusätzliche Volumes
 
-Es ist möglich, jeder virtuellen Maschine zusätzliche Speicher-Volumes hinzuzufügen:
+Es ist möglich, zusätzliche Speichervolumes zu jeder virtuellen Maschine hinzuzufügen:
 
-- **Größe**: von **1 bis 2 048 GB** pro Volume
+- **Größe**: von **1 bis 2.048 GB** pro Volume
 - **Maximale Anzahl**: 16 Volumes pro VM
-- **Limit pro Familie**: **2 TB pro VM** in Development und General Purpose; **16 TB pro VM** in Enterprise
-- **Granularität**: Zuweisung in GB-Schritten
-- **Abrechnung**: nach zugewiesenem GB, mit Wahl der Speicherklasse
+- **Obergrenze pro Familie**: **2 TB pro VM** in Development und General Purpose; **16 TB pro VM** in Enterprise
+- **Granularität**: Allokation pro GB
+- **Abrechnung**: pro zugeordnetem GB, mit Wahl der Speicherklasse
 
 #### Speicherklassen
 
-Für zusätzliche Volumes stehen zwei Blockspeicherklassen zur Verfügung:
+Zwei Block-Speicherklassen sind für die zusätzlichen Volumes verfügbar:
 
 | Klasse | Verwendung | Leistung | Minimale Größe | Maximale Größe |
 | --- | --- | --- | --- | --- |
-| **Enterprise** | Hochleistungs-Blockspeicher für latenzsensitive Arbeitslasten. | **7 500 IOPS/TB** | **1 GB** | **2 048 GB** |
-| **Standard** | Standard-Blockspeicher, geeignet für die meisten Arbeitslasten. | **1 500 IOPS/TB** | **1 GB** | **2 048 GB** |
+| **Enterprise** | Hochleistungs-Block-Speicher für latenzsensible Workloads. | **7.500 IOPS/TB** | **1 GB** | **2.048 GB** |
+| **Standard** | Standard-Block-Speicher, geeignet für die meisten Workloads. | **1.500 IOPS/TB** | **1 GB** | **2.048 GB** |
 
-Diese Klassen basieren auf dem [Blockspeicher](../../storage/block/block_storage.md) von Cloud Temple, dessen Seite die Technologie und die Architektur beschreibt.
+Diese Klassen basieren auf dem [Block-Speicher](../../storage/block/block_storage.md) von Cloud Temple, dessen Seite die Technologie und die Architektur beschreibt.
 
 ### Netzwerk
 
 #### Netzwerkschnittstelle
 
-Jede VM-Instanz kann über **1 bis 7 Netzwerkkarten** verfügen. Jede Netzwerkkarte ist mit **einem einzigen Netzwerk** verbunden.
+Jede VM-Instanz kann über **1 bis 7 Netzwerkkarten** verfügen. Jede Netzwerkkarte ist mit **einem einzigen Netzwerk** assoziiert.
 
-#### Netzwerkkompatibilität
+#### Netzwerk-Kompatibilität
 
-Diese Schnittstelle kann an zwei Arten von Cloud Temple-Netzwerken angeschlossen werden:
+Diese Schnittstelle kann mit zwei Typen von Cloud-Temple-Netzwerken verbunden werden:
 
-- **Backbone-Privatnetzwerk**: Ein geteiltes Privatnetzwerk mit strikter logischer Isolation zwischen Mandanten. Ideal zur Verbindung Ihrer Cloud Temple-Ressourcen in einer kontrollierten Umgebung. [Mehr erfahren](../../network/private_network/private_network.md)
-- **VPC (Virtual Private Cloud)**: Ein vollständig verwaltetes Privatnetzwerk, das eine erweiterte Segmentierung und eine feine Netzwerkkonfiguration Ihrer Umgebungen ermöglicht. [Mehr erfahren](../../network/vpc/vpc.md)
+- **Privates Backbone-Netzwerk**: geteiltes privates Netzwerk mit strikter logischer Isolation zwischen den Tenants. Ideal, um Ihre Cloud-Temple-Ressourcen in einer kontrollierten Umgebung zu interconnecten. [Mehr erfahren](../../network/private_network/private_network.md)
+- **VPC (Virtual Private Cloud)**: vollständig verwaltetes privates Netzwerk, das eine erweiterte Segmentierung und eine feingranulare Netzwerkkonfiguration Ihrer Umgebungen ermöglicht. [Mehr erfahren](../../network/vpc/vpc.md)
 
 #### Floating IP
 
-In einem **VPC**-Netzwerk kann einer VM-Instanz eine **Floating IP** zugeordnet werden. Eine Floating IP ist eine öffentliche IP-Adresse, die Sie frei an eine Instanz anhängen oder von ihr trennen können, unabhängig von deren Lebenszyklus.
+Auf einem **VPC**-Netzwerk ist es möglich, eine **Floating IP** einer VM-Instanz zuzuordnen. Eine Floating IP ist eine öffentliche IP-Adresse, die Sie unabhängig von ihrem Lebenszyklus frei an eine Instanz anhängen oder lösen können.
 
 #### Virtuelle Appliances
 
-Die virtuellen Appliances **Stormshield** und **FortiVM** sind mit der **Enterprise-Familie** kompatibel, vorbehaltlich der Einhaltung der technischen Voraussetzungen und des geltenden Supportumfangs.
+Die virtuellen Appliances **Stormshield** und **FortiVM** sind mit der **Enterprise-Familie** kompatibel, vorbehaltlich der Einhaltung der technischen Voraussetzungen und des anwendbaren Support-Umfangs.
 
 ### Grenzen
 
-- **Volumes**: 16 zusätzliche Volumes pro VM, jeweils von 1 bis 2 048 GB.
+- **Volumes**: 16 zusätzliche Volumes pro VM, jeweils von 1 bis 2.048 GB.
 - **Netzwerkkarten**: 7 pro VM, mit einem einzigen Netzwerk pro Karte.
-- **Nicht reservierte Kapazität**: Die Erstellung und der Neustart einer VM unterliegen der verfügbaren Kapazität. Nur eine reservierte Instanz garantiert die Kapazität, im Rahmen ihrer Reservierung.
+- **Nicht reservierte Kapazität**: Die Erstellung und der Neustart einer VM sind an die verfügbare Kapazität gebunden. Nur eine reservierte Instanz garantiert die Kapazität, im Rahmen ihrer Reservierung.
 
-## Sicherheit und Compliance
+## Sicherheit und Konformität
 
-VM Instances ist nach HDS und ISO 27001 zertifiziert und SecNumCloud-qualifiziert.
+VM Instances ist HDS- und ISO-27001-zertifiziert und SecNumCloud-qualifiziert.
 
 - **Isolation**: geteilte Umgebung mit strikter logischer Isolation zwischen den Kunden.
-- **Verschlüsselung**: Die Verschlüsselung ruhender Daten der zugrunde liegenden Speicherinfrastruktur wird durch den Dienst gewährleistet. Die anwendungsseitige Verschlüsselung der Daten (Dateisystem, Datenbank) liegt in Ihrer Verantwortung.
-- **Datenresidenz**: Daten in Frankreich gehostet.
+- **Verschlüsselung**: Die Verschlüsselung der zugrunde liegenden Speicherinfrastruktur im Ruhezustand wird vom Service gewährleistet. Die anwendungsspezifische Verschlüsselung der Daten (Dateisystem, Datenbank) liegt in Ihrer Verantwortung.
+- **Datenresidenz**: Daten werden in Frankreich gehostet.
 
 <a id="protection-des-données"></a>
 
-## Sicherung und Kontinuität
+## Backup und Kontinuität
 
-### Sicherung (optional)
+### Backup (optional)
 
-Zwei Sicherungsrichtlinien sind verfügbar: **`No Backup`** und **`Backup 30 snapshots`**. Bei `Backup 30 snapshots` wird jeden Abend zwischen **20:00 und 22:00 Uhr** automatisch ein Snapshot erstellt. Wenn der Kunde tagsüber eine zusätzliche Sicherung auslöst, werden an diesem Tag zwei Snapshots erstellt: Die aktive Aufbewahrungsfrist beträgt dann **29 Tage** statt 30. Diese Option wird **zusätzlich berechnet**.
+Das automatische Backup ist eine optionale, zusätzlich berechnete Funktion. Wenn es aktiviert ist, wird es einmal täglich zwischen **20:00 und 22:00 Uhr** ausgeführt. Die automatische Frequenz ist fest. Die Politik `No Backup` deaktiviert das automatische Backup.
+
+| VM-Familie | Aufbewahrungsrichtlinien |
+| --- | --- |
+| **Development (DEV)** und **General Purpose (GP)** | 7, 30 oder 90 Wiederherstellungspunkte. |
+| **Enterprise** | 7, 30 oder 90 Tage. |
+
+Bei **DEV** und **GP** zählen mehrere am selben Tag durchgeführte Backups jeweils als ein Wiederherstellungspunkt. Zum Beispiel: Bei einer Politik von **30 Wiederherstellungspunkten** und 30 am selben Tag durchgeführten Backups entsprechen die 30 aufbewahrten Punkte diesem einzigen Tag.
+
+Die Backups werden in dedizierten Buckets des S3-Services von Cloud Temple gespeichert. Diese Buckets sind nicht direkt für Kunden zugänglich. Die VM-Instance-Backups unterstützen weder die Unveränderlichkeit über S3 Object Lock noch die Datei-für-Datei-Wiederherstellung.
 
 :::info
-Die Replikation von VMs ist nicht enthalten.
+Die VM-Replikation ist nicht enthalten.
 :::
 
 <a id="sla-et-disponibilité"></a>
 
-## Dienstverfügbarkeit
+## Serviceverfügbarkeit
 
-Das Verfügbarkeitsziel beträgt **99,95 % pro VM Instance**, gemessen über einen Monat. Es umfasst die Rechenressourcen (CPU, RAM); für die Netzwerkkonnektivität und den persistenten Speicher gelten eigene Verpflichtungen. Die Ressourcengarantie hängt von der gewählten Service-Klasse ab.
+Das Verfügbarkeitsziel beträgt **99,95 % pro VM-Instanz**, gemessen über einen Monat. Es deckt die Compute-Ressourcen (CPU, RAM) ab; die Netzwerk-Konnektivität und der persistente Speicher haben eigene Verpflichtungen. Die Ressourcen-Garantie hängt von der gewählten Serviceklasse ab.
 
-Die VM-Tools, die auf den Images des Marketplaces vorinstalliert sind, sind für die Messung der Verfügbarkeit erforderlich: Es wird empfohlen, sie weder zu deaktivieren noch zu entfernen.
+Die VM-Tools, die auf den Marketplace-Images vorinstalliert sind, sind für die Verfügbarkeitsmessung erforderlich: Es wird empfohlen, sie nicht zu deaktivieren oder zu löschen.
 
 ## Verantwortlichkeiten
 
-Die Aufteilung der Verantwortlichkeiten zwischen dem Kunden und Cloud Temple ist in der [Verantwortlichkeitsmatrix (RACI) VM Instances](../../contractual/vm-instances/raci.md) beschrieben.
+Die Aufteilung der Verantwortlichkeiten zwischen dem Kunden und Cloud Temple ist in der [Verantwortungsmatrix (RACI) VM Instances](../../contractual/vm-instances/raci.md) detailliert beschrieben.
 
-Der Zugang zum Dienst erfordert für einen **Direktkunden** mindestens den **Standard-Support**, auch wenn der Kunde das Betriebssystem und die Anwendungen selbst verwaltet. Der **Basic-Support** ist für Kunden bestimmt, die von einem geschulten Partner begleitet werden.
+Der Zugang zum Service für einen **Direktkunden** erfordert mindestens den **Standard-Support**, selbst wenn der Kunde das OS und die Anwendungen selbst verwaltet. Der **Basic-Support** ist für Kunden bestimmt, die von einem geschulten Partner begleitet werden.
 
 ## Reversibilität
 
-| Vorgang                   | Ergebnis                              | Frist       | Kosten     |
+| Operation                 | Lieferbare                              | Frist       | Kosten       |
 |---------------------------|---------------------------------------|-------------|------------|
-| Datenexport               | Festplatten-Images in Standardformaten | 30 Tage    | Kostenlos  |
-| Migrationsunterstützung   | Technischer Support                   | Auf Anfrage | Nach Angebot |
-| Sichere Löschung          | Vernichtungszertifikat                | 7 Tage      | Inbegriffen |
+| Datenexport        | Disk-Images in Standardformaten | 30 Tage | Kostenlos |
+| Migrationsunterstützung | Technischer Support                     | Auf Anfrage | Auf Angebot  |
+| Sichere Löschung           | Zertifikat über die Zerstörung             | 7 Tage     | Enthalten     |
 
-## Preise
+## Preisgestaltung
 
-Compute wird stündlich abgerechnet, ohne monatliche Bindung; jede angefangene Stunde wird berechnet. Das Anhalten einer VM unterbricht die Abrechnung der vCPUs und des RAMs, nicht jedoch die des Speichers. Die Abrechnungsregeln und Kontingente sind in den [FAQ zu VM Instances](./faq.md) ausführlich beschrieben. Die Preise sind auf der Produktseite auf der Cloud Temple-Website veröffentlicht:
+Der Compute wird stündlich abgerechnet, ohne monatliche Bindung; jede begonnene Stunde ist geschuldet. Das Stoppen einer VM suspendiert die Abrechnung der vCPUs und des RAM, aber nicht die des Speichers. Die Details der Abrechnungsregeln und der Kontingente sind in der [FAQ VM Instances](./faq.md) beschrieben. Die Preise werden auf der Produktseite der Cloud-Temple-Website veröffentlicht:
 [VM Instances — Preise](https://www.cloud-temple.com/produits/vm-instances/).

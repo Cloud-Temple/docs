@@ -931,16 +931,16 @@
       "it": "03ce6808894a3b12567fc584a7cf355f64dbe8bb4dc78dfc829825517bbd2340"
     },
     "public_cloud/vm_instances/concepts.md": {
-      "en": "c1b198359a8515fbb5490e7af806c0b004506b0c5ad1fc5d2ce1170e761df1f0",
-      "de": "c1b198359a8515fbb5490e7af806c0b004506b0c5ad1fc5d2ce1170e761df1f0",
-      "es": "c1b198359a8515fbb5490e7af806c0b004506b0c5ad1fc5d2ce1170e761df1f0",
-      "it": "c1b198359a8515fbb5490e7af806c0b004506b0c5ad1fc5d2ce1170e761df1f0"
+      "en": "f16ecbc63ee2d11240a31fe16a579a64a3d9b07b83e3f7cf3cd6b3205c77517b",
+      "de": "f16ecbc63ee2d11240a31fe16a579a64a3d9b07b83e3f7cf3cd6b3205c77517b",
+      "es": "f16ecbc63ee2d11240a31fe16a579a64a3d9b07b83e3f7cf3cd6b3205c77517b",
+      "it": "f16ecbc63ee2d11240a31fe16a579a64a3d9b07b83e3f7cf3cd6b3205c77517b"
     },
     "public_cloud/vm_instances/faq.md": {
-      "es": "5414e211efc6ce7c9ff9cdc0f16795f8690851fead6d135a06985fb84e9a646c",
-      "de": "5414e211efc6ce7c9ff9cdc0f16795f8690851fead6d135a06985fb84e9a646c",
-      "en": "5414e211efc6ce7c9ff9cdc0f16795f8690851fead6d135a06985fb84e9a646c",
-      "it": "5414e211efc6ce7c9ff9cdc0f16795f8690851fead6d135a06985fb84e9a646c"
+      "es": "f3c1ff5c4bd0477dae8931939551bffe4e4dbded4001242b1e1f8a688ba2a3fb",
+      "de": "f3c1ff5c4bd0477dae8931939551bffe4e4dbded4001242b1e1f8a688ba2a3fb",
+      "en": "f3c1ff5c4bd0477dae8931939551bffe4e4dbded4001242b1e1f8a688ba2a3fb",
+      "it": "f3c1ff5c4bd0477dae8931939551bffe4e4dbded4001242b1e1f8a688ba2a3fb"
     },
     "public_cloud/vm_instances/quickstart.md": {
       "en": "b9e023c97058af22af3cfe2c9f9d618a2aaf83ad079a794aa945bbdbca3831b8",
@@ -1207,6 +1207,6 @@
       "it": "3937788bc775c711d2c8610b2d19e4f0fd810d7f68dcb946d223918cd5fefd15"
     }
   },
-  "last_update": "2026-12-01T12:08:35.360747",
+  "last_update": "2026-12-02T10:56:38.177745",
   "version": "2.0"
 }

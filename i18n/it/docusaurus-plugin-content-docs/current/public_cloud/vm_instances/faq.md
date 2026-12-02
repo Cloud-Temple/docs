@@ -5,9 +5,9 @@ sidebar_position: 4
 
 # Domande frequenti su VM Instances
 
-## Cosa sono i quota VM Instances ?
+## Cosa sono le quote VM Instances ?
 
-I **quota** definiscono la quantità massima di risorse che il vostro tenant
+Le **quote** definiscono la quantità massima di risorse che il vostro tenant
 può utilizzare per le proprie VM Instances. Sono definiti tre limiti:
 
 | Quota | Risorsa conteggiata |
@@ -38,15 +38,15 @@ Cloud Temple**. Una quota autorizza un consumo massimo; non costituisce
 una prenotazione di capacità fisica. Per un'istanza non riservata, la
 creazione o il riavvio resta subordinato alla capacità disponibile.
 
-## Come aumentare i propri quota ?
+## Come aumentare le proprie quote ?
 
-Per aumentare i propri quota VM Instances, aprire una **richiesta di supporto
+Per aumentare le proprie quote VM Instances, aprire una **richiesta di supporto
 Cloud Temple** specificando il tenant interessato, i nuovi limiti desiderati
 in vCPU, RAM e storage, nonché il proprio fabbisogno.
 
-## Qual è il legame tra quota e fatturazione ?
+## Qual è il legame tra quote e fatturazione ?
 
-I quota definiscono i propri **limiti autorizzati**. La fatturazione dipende dalle
+Le quote definiscono i propri **limiti autorizzati**. La fatturazione dipende dalle
 risorse utilizzate e dai servizi sottoscritti: il limite di quota non
 corrisponde alla quantità di risorse fatturate.
 
@@ -86,7 +86,7 @@ costituisce una prenotazione di capacità.
 Per ottenere un impegno di capacità, è necessario sottoscrivere un'**istanza
 riservata**, nel perimetro e secondo le condizioni della prenotazione.
 La tariffazione oraria e il carattere dedicato delle vCPU Performance non
-costituiscono, da soli, una prenotazione.
+costituiscono, di per sé, una prenotazione.
 
 ## È necessario sottoscrivere un'attivazione di zona di disponibilità per VMI ?
 
@@ -122,7 +122,7 @@ della VM a Internet. Vedere i [concetti di rete](./concepts#rete) e i
 
 ## Come realizzare un test prima di scegliere la configurazione ?
 
-È possibile testare una configurazione VM Instances in **self-service**, su
+È possibile testare una configurazione VM Instances in **libero servizio**, su
 i propri software e set di dati, prima di scegliere il dimensionamento.
 
 Il **compute è fatturato all'ora, senza impegno mensile**. Questa
@@ -135,7 +135,7 @@ Le altre risorse e gli abbonamenti necessari al test, in particolare lo storage,
 la rete, il tenant e il supporto, restano soggetti alle loro proprie condizioni
 tariffarie. Il costo totale del test non si limita quindi al compute.
 
-Confrontare il tempo di calcolo e il picco di RAM sul proprio set di dati, quindi
+Confrontare il tempo di calcolo e il picco di RAM sul proprio set di dati, poi
 arrestare la VM alla fine del test per sospendere la fatturazione CPU/RAM. I
 volumi persistenti consentono di conservare il proprio ambiente per il seguito.
 
@@ -179,11 +179,11 @@ Vedere la [guida di avvio](./quickstart).
 
 ## È possibile migrare una VM con un OS non disponibile nella Marketplace ?
 
-Sì, una migrazione può essere studiata tramite ripristino **Veeam in modalità Bare Metal Recovery**. Questa procedura consente in particolare di trattare un OS non proposto nel catalogo standard.
+Sì, una migrazione può essere studiata tramite ripristino **Veeam in modalità Bare Metal Recovery**. Questa procedura consente in particolare di gestire un OS non proposto nel catalogo standard.
 
 Per una VM ripristinata da un ambiente cliente, il supporto riguarda l'infrastruttura VM. Il corretto funzionamento dell'OS guest, delle applicazioni e degli agenti necessari non è garantito se questi non sono installati o configurati correttamente. Il supporto dell'OS guest è in tal caso limitato.
 
-L'importazione di dischi **VHD/VMDK** non è disponibile. Seguite l'evoluzione del prodotto sulla [Roadmap](https://github.com/orgs/Cloud-Temple/projects/2/views/1?filterQuery=secondary-product%3A%22VM+Instances%22).
+L'importazione di dischi **VHD/VMDK** non è disponibile. Seguire l'evoluzione del prodotto sulla [Roadmap](https://github.com/orgs/Cloud-Temple/projects/2/views/1?filterQuery=secondary-product%3A%22VM+Instances%22).
 
 ## Il disco di sistema è incluso gratuitamente ?
 
@@ -192,6 +192,26 @@ No. Un disco di sistema viene creato automaticamente con ogni VM per ospitare l'
 ## Stormshield e FortiVM sono compatibili con VM Instances ?
 
 Sì, le appliance virtuali Stormshield e FortiVM sono compatibili con la **famiglia Enterprise**, subordinatamente al rispetto dei prerequisiti tecnici e del perimetro di supporto applicabile.
+
+## È possibile aumentare la frequenza dei backup automatici ?
+
+La frequenza è fissa. Quando il backup automatico è attivato, viene eseguito una volta al giorno. Le politiche disponibili sono descritte nella sezione **Backup e continuità** della [pagina Concepts](./concepts.md).
+
+## Come viene calcolata la ritenzione dei backup ?
+
+Su **Development (DEV)** e **General Purpose (GP)**, la ritenzione è espressa in numero di punti di ripristino. Con una politica di 30 punti, se 30 backup vengono effettuati lo stesso giorno, i 30 punti conservati corrispondono a quel solo giorno. Su **Enterprise**, la ritenzione è espressa in giorni.
+
+## I backup VM Instances sono immutabili ?
+
+L'immutabilità tramite S3 Object Lock non è disponibile per i backup VM Instances.
+
+## È possibile ripristinare un file da un backup ?
+
+Il ripristino file per file non è disponibile per i backup VM Instances.
+
+## Dove sono memorizzati i backup ?
+
+I backup sono memorizzati in bucket dedicati del servizio S3 di Cloud Temple. I clienti non hanno accesso diretto a questi bucket.
 
 ## La replicazione automatica di una VM tra zone di disponibilità è inclusa ?
 

@@ -193,6 +193,26 @@ Non. Un disque système est créé automatiquement avec chaque VM pour héberger
 
 Oui, les appliances virtuelles Stormshield et FortiVM sont compatibles avec la **famille Enterprise**, sous réserve du respect des prérequis techniques et du périmètre de support applicable.
 
+## Peut-on augmenter la fréquence des sauvegardes automatiques ?
+
+La fréquence est fixe. Lorsque la sauvegarde automatique est activée, elle s'exécute une fois par jour. Les politiques disponibles sont décrites dans la section **Sauvegarde et continuité** de la [page Concepts](./concepts.md).
+
+## Comment la rétention des sauvegardes est-elle calculée ?
+
+Sur **Development (DEV)** et **General Purpose (GP)**, la rétention est exprimée en nombre de points de restauration. Avec une politique de 30 points, si 30 sauvegardes sont effectuées le même jour, les 30 points conservés correspondent à cette seule journée. Sur **Enterprise**, la rétention est exprimée en jours.
+
+## Les sauvegardes VM Instances sont-elles immuables ?
+
+L'immuabilité via S3 Object Lock n'est pas disponible pour les sauvegardes VM Instances.
+
+## Peut-on restaurer un fichier depuis une sauvegarde ?
+
+La restauration fichier par fichier n'est pas disponible pour les sauvegardes VM Instances.
+
+## Où sont stockées les sauvegardes ?
+
+Les sauvegardes sont stockées dans des buckets dédiés du service S3 de Cloud Temple. Les clients n'ont pas d'accès direct à ces buckets.
+
 ## La réplication automatique d'une VM entre zones de disponibilité est-elle incluse ?
 
 Non. La réplication de VM n'est pas incluse par défaut dans VM Instances.
