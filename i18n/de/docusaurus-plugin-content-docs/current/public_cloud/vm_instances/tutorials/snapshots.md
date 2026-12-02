@@ -7,6 +7,12 @@ Snapshots ermöglichen es, den Zustand einer VM zu einem bestimmten Zeitpunkt zu
 ## Voraussetzungen
 
 - Eine VM Instance in Ihrem Tenant
+- Zum Anzeigen der Snapshots: die Berechtigung `public_cloud_vm_instances_read`
+- Zum Erstellen, Löschen oder Wiederherstellen eines Snapshots: die Berechtigung `public_cloud_vm_instances_snapshot` **oder** die Berechtigung `public_cloud_vm_instances_management`
+
+:::info[Nur die Snapshots delegieren]
+Die Berechtigung `public_cloud_vm_instances_snapshot` gewährt Zugriff auf die Snapshots, ohne Recht zum Ändern oder Löschen der VM selbst. Sie ermöglicht es, einen dedizierten Benutzer oder ein dediziertes persönliches Zugriffstoken (PAT) anzulegen, zum Beispiel für ein Skript, das vor einem Eingriff einen Snapshot erstellt. Siehe den [auf Snapshots beschränkten PAT](../../../console/api.md#auf-snapshots-beschränkter-pat).
+:::
 
 ## Schritt 1 — Auf Snapshots zugreifen
 

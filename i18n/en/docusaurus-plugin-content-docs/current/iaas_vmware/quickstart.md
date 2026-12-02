@@ -133,6 +133,31 @@ The __'Advanced'__ tab allows you to view more specific information such as "VMw
 
 <img src={shivaVmInfosAvancees} />
 
+### Virtual machine snapshots
+
+A snapshot captures the state of a virtual machine at a given point in time. It serves as a rollback point before an intervention, such as an update or a migration.
+
+The following operations are available on a virtual machine's snapshots:
+
+- create a snapshot;
+- modify its name and description;
+- delete it;
+- restore the virtual machine to the state of the snapshot.
+
+The required permissions are as follows:
+
+| Operation | Permission |
+|---|---|
+| View snapshots | `compute_iaas_vmware_read` |
+| Create, modify, delete or restore a snapshot | `compute_iaas_vmware_snapshot` **or** `compute_iaas_vmware_management` |
+| Restore a virtual machine attached to a VPC network | In addition to the previous row: `vpc_write` |
+
+Disk consolidation and the other virtual machine management operations (modification, deletion, etc.) remain reserved for the `compute_iaas_vmware_management` permission. To delegate only snapshots, for example to a script, see the [snapshot-only PAT](../console/api.md#snapshot-only-pat).
+
+:::warning[Restoring a snapshot]
+Restoring a snapshot returns the virtual machine to the state of the snapshot: any data written since then is lost. A `compute_iaas_vmware_snapshot` permission therefore remains a sensitive right.
+:::
+
 ### Editing the RAM or CPU of a virtual machine
 
 Go to the __'Virtual Machines'__ tab, view the details of a virtual machine,

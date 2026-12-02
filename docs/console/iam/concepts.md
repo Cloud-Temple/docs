@@ -295,13 +295,13 @@ Le propriétaire de tenant est un rôle distinct du [propriétaire de l'organisa
 
 - Ce temps de propagation est normal et permet de s'assurer que les droits d'accès sont correctement appliqués à l'ensemble des services et ressources associés.
 
-#### 2. Permissions d'un propriétaire
+#### 3. Permissions d'un propriétaire
 
 - Un propriétaire se verra attribuer l'ensemble des permissions liées aux produits activés sur son tenant.
 
 - Il n'est pas possible de modifier les permissions d'un propriétaire.
 
-#### 3. Retrait d'un propriétaire
+#### 4. Retrait d'un propriétaire
 
 - Pour retirer un propriétaire du tenant, l'utilisateur doit soumettre une demande au support.
 
@@ -325,94 +325,100 @@ Dans le menu **Gestionnaire des coûts**, ouvrez l'onglet "Rapport de consommati
 
 La Console permet une gestion fine des droits des utilisateurs d'une organisation, avec une __ségrégation par tenant__.
 Initialement, c'est le compte principal du commanditaire qui permet la configuration initiale des comptes et des permissions associées.
-Par la suite, le droit __'iam_write'__ permet à un compte d'administrer les permissions des autres utilisateurs, dans le tenant où ce droit lui a été accordé.
+Par la suite, la permission `iam_write` permet à un compte d'administrer les permissions des autres utilisateurs, dans le tenant où elle lui a été accordée.
 
 ### Permissions disponibles pour les utilisateurs de votre organisation
 
-Lorsqu’un utilisateur est créé, il ne possède aucune permission par défaut. Chaque permission est attribuée individuellement et fonctionne de manière unitaire, sans chevauchement avec d’autres permissions, sauf exception signalée, comme les permissions de type “snapshot”. Elles s’appliquent en conjonction, ce qui signifie qu’un utilisateur doit disposer de toutes les permissions requises pour effectuer une action spécifique.
+Lorsqu'un utilisateur est créé, il ne possède aucune permission. Les permissions s'attribuent une par une, pour chaque utilisateur et pour chaque tenant de votre organisation.
 
-Les permissions suivantes sont configurables pour chaque utilisateur et pour chaque tenant de votre organisation :
+Elles s'appliquent en conjonction : pour effectuer une action, un utilisateur doit disposer de toutes les permissions qu'elle requiert. Chaque permission couvre ses propres actions, sans chevauchement avec les autres, sauf exception signalée. Par exemple, les actions sur les snapshots d'une machine virtuelle sont ouvertes à la fois par la permission de type `snapshot` et par la permission de type `management` de la même offre.
 
-- Permissions de type “read” : permettent uniquement la consultation des ressources sans possibilité de modification.
-- Permissions de type “write” : autorisent la modification des configurations.
-- Permissions de type “management“ : autorisent la gestion avancées des ressources.
-- Permissions de type “console_access“ : autorisent les connexions type PMAD sur les ressources.
-- Permissions de type “virtual_machine_power“ : autorisent la gestion de l'alimentation d'une machine virtuelle.
-- Permissions de type “snapshot” : autorisent la création, la suppression et la restauration des snapshots d'une machine virtuelle, ainsi que leur modification (nom, description) sur les offres IaaS VMware et OpenIaaS. Elles ne donnent aucun droit sur la machine virtuelle elle-même. La permission “management” de la même offre ouvre aussi ces actions. La consultation des snapshots relève de la permission “read”.
+__Ce sont des permissions, pas des rôles.__ Pour modifier une configuration, il faut donc à la fois la permission de type `read` et la permission de type `write` correspondantes.
 
-- __Ce sont des permissions, pas des rôles.__ À ce titre, il est nécessaire d'avoir la permission READ et WRITE pour modifier une configuration.
+Les principaux types de permission se reconnaissent au suffixe de leur nom :
+
+| Type                    | Ce que la permission autorise                                                                                                                                         |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `read`                  | Consultation des ressources, sans possibilité de modification                                                                                                         |
+| `write`                 | Modification des configurations                                                                                                                                       |
+| `management`            | Gestion avancée des ressources                                                                                                                                        |
+| `console_access`        | Connexion à la console des ressources (accès de type PMAD)                                                                                                            |
+| `virtual_machine_power` | Gestion de l'alimentation d'une machine virtuelle                                                                                                                     |
+| `snapshot`              | Création, suppression et restauration des snapshots d'une machine virtuelle, et modification de leur nom et de leur description sur les offres IaaS VMware et OpenIaaS |
+
+Une permission de type `snapshot` ne donne aucun droit sur la machine virtuelle elle-même. La consultation des snapshots relève de la permission de type `read`.
 
 :::warning[Restauration d'un snapshot]
-Restaurer un snapshot ramène la machine virtuelle à l'état du snapshot : les données écrites depuis sont perdues. Une permission “snapshot” reste donc un droit sensible.
+Restaurer un snapshot ramène la machine virtuelle à l'état du snapshot : les données écrites depuis sont perdues. Une permission de type `snapshot` reste donc un droit sensible.
 :::
 
 Dernière mise à jour le: 01/12/2026
 
-| Nom de la permission                          | Description de la permission                                                                                                  |
-| --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| activity_read                                 | Consultation des journaux logs et activités                                                                                   |
-| activity_write                                | Gestion des journaux logs et activités                                                                                        |
-| backup_iaas_opensource_read                   | Offre OpenIaaS - Gestion des ressources de type backup - consultation                                                         |
-| backup_iaas_opensource_write                  | Offre OpenIaaS - Gestion des ressources de type backup - modification                                                         |
-| backup_iaas_spp_read                          | Offre Vmware - Gestion des ressources de type backup - consultation                                                           |
-| backup_iaas_spp_write                         | Offre Vmware - Gestion des ressources de type backup - modification                                                           |
-| bastion_read                                  | Consultation des ressources de type bastion                                                                                   |
-| bastion_write                                 | Gestion des ressources (appliances, sessions,...) de type Bastion                                                             |
-| bastion_console_access                        | Autorisation d'accès à la console (ssh/rdp) d'une ressource protégée par une appliance Bastion                               |
-| compute_iaas_opensource_console_access        | Offre OpenIaaS - Ouverture de la console d'une machine virtuelle                                                              |
-| compute_iaas_opensource_infrastructure_read   | Offre OpenIaaS - Consultation de données avancées des ressources Xen Orchestra                                                |
-| compute_iaas_opensource_infrastructure_write  | Offre OpenIaaS - Gestion avancée des ressources Xen Orchestra                                                                 |
-| compute_iaas_opensource_read                  | Offre OpenIaaS - Consultation des ressources de type Machines Virtuelles                                                      |
-| compute_iaas_opensource_management            | Offre OpenIaaS - Gestion des ressources de type Machines Virtuelles, y compris les snapshots                                  |
-| compute_iaas_opensource_snapshot              | Offre OpenIaaS - Création, modification, suppression et restauration des snapshots d'une machine virtuelle                    |
-| compute_iaas_opensource_virtual_machine_power | Offre OpenIaaS - Gestion de l'alimentation d'une machine virtuelle                                                            |
-| compute_iaas_opensource_replication_recover   | Offre OpenIaaS - Gestion de la réplication                                                                                    |
-| compute_iaas_vmware_console_access            | Offre Vmware - Ouverture de la console d'une machine virtuelle                                                                |
-| compute_iaas_vmware_infrastructure_read       | Offre Vmware - Consultation de données avancées des ressources VMware (règles affinité/anti-affinité, configuration drs, etc) |
-| compute_iaas_vmware_infrastructure_write      | Offre Vmware - Gestion avancée des ressources VMware                                                                          |
-| compute_iaas_vmware_read                      | Offre Vmware - Consultation des ressources de type Machines Virtuelles                                                        |
-| compute_iaas_vmware_management                | Offre Vmware - Gestion des ressources de type Machines Virtuelles, y compris les snapshots (permet le chiffrement d'une machine virtuelle) |
-| compute_iaas_vmware_snapshot                  | Offre Vmware - Création, modification, suppression et restauration des snapshots d'une machine virtuelle                      |
-| compute_iaas_vmware_virtual_machine_power     | Offre Vmware - Gestion de l'alimentation d'une machine virtuelle                                                              |
-| baremetal_management                          | Offre Bare Metal - Gestion des ressources de type Bare Metal                                                                  |
-| baremetal_read                                | Offre Bare Metal - Consultation des ressources de type Bare Metal                                                             |
-| baremetal_console_access                      | Offre Bare Metal - Ouverture de la console d'un Bare Metal                                                                    |
-| console_public_access_read                    | Consultation des IPs autorisées à accéder à la console                                                                        |
-| console_public_access_write                   | Ajout d'IPs autorisées à accéder à la console                                                                                 |
-| documentation_read                            | Consultation des ressources documentation de confluence                                                                       |
-| housing_read                                  | Consultation des ressources de type colocation                                                                                |
-| iam_offline_access                            | Création et suppression d'Access Token Personnels (PAT)                                                                       |
-| iam_read                                      | Consultation des droits utilisateurs                                                                                          |
-| iam_write                                     | Gestion des droits utilisateurs                                                                                               |
-| intervention_read                             | Consultation des changements et mises en production prévues sur la plateforme                                                 |
-| inventory_read                                | Consultation des ressources de type Inventaire                                                                                |
-| inventory_write                               | Gestion des ressources de type Inventaire                                                                                     |
-| monitoring_read                               | Consultation du monitoring                                                                                                    |
-| monitoring_write                              | Gestion du monitoring                                                                                                         |
-| metric_read                                   | Consultation des données de santé sur les machines virtuelles et hosts                                                        |
-| network_read                                  | Consultation des ressources réseau                                                                                            |
-| network_write                                 | Gestion des ressources réseau                                                                                                 |
-| order_read                                    | Consultation des commandes infrastructures                                                                                    |
-| order_write                                   | Création de commande infrastructure                                                                                           |
-| object-storage_iam_management                 | Permet de gérer les compte de stockage sur le produit S3                                                                      |
-| object-storage_read                           | Permet de voir les buckets et les configurations des buckets                                                                  |
-| object-storage_write                          | Permet d'éditer les buckets et les configurations des buckets                                                                 |
-| openshift_management                          | Permet de se connecter sur les plateforms OpenShift (scopé au tenant)                                                         |
-| support_management                            | Consultation de l'ensemble des tickets support du tenant                                                                      |
-| support_read                                  | Consultation de ses tickets support du tenant                                                                                 |
-| support_write                                 | Création d'un ticket support sur le tenant                                                                                    |
-| tag_read                                      | Consultation des tags, excepté les tags RTMS                                                                                  |
-| tag_write                                     | Gestion des tags, excepté les tags RTMS                                                                                       |
-| ticket_comment_read                           | Consultation des commentaires                                                                                                 |
-| ticket_comment_write                          | Gestion des commentaires                                                                                                      |
-| ticket_read                                   | Consultation des tickets                                                                                                      |
-| ticket_write                                  | Gestion des tickets                                                                                                           |
-| incident_management                           | Gestion des incidents                                                                                                         |
-| incident_read                                 | Consultation des incidents                                                                                                    |
-| billing_read                                  | Consultation des dashboards de consommations                                                                                  |
-| vpc_read                                      | Offre VPC - Consultation des ressources réseaux type VPC                                                                      |
-| vpc_write                                     | Offre VPC - Gestion des ressources réseaux type VPC                                                                           |
-| public_cloud_vm_instances_management          | Offre VM Instances - Gestion des machines virtuelles, y compris les snapshots                                                 |
-| public_cloud_vm_instances_snapshot            | Offre VM Instances - Création, suppression et restauration des snapshots des machines virtuelles                              |
-| public_cloud_vm_instances_read                | Offre VM Instances - Consultation des machines virtuelles                                                                     |
-| public_cloud_vm_instances_console_access      | Offre VM Instances - Ouverture de la console des machines virtuelles                                                          |
+| Nom de la permission                          | Description de la permission                                                                                                           |
+| --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| activity_read                                 | Consultation des journaux et des activités                                                                                             |
+| activity_write                                | Gestion des journaux et des activités                                                                                                  |
+| backup_iaas_opensource_read                   | Offre OpenIaaS - Consultation des ressources de sauvegarde                                                                             |
+| backup_iaas_opensource_write                  | Offre OpenIaaS - Modification des ressources de sauvegarde                                                                             |
+| backup_iaas_spp_read                          | Offre VMware - Consultation des ressources de sauvegarde                                                                               |
+| backup_iaas_spp_write                         | Offre VMware - Modification des ressources de sauvegarde                                                                               |
+| baremetal_console_access                      | Offre Bare Metal - Ouverture de la console d'un serveur Bare Metal                                                                     |
+| baremetal_management                          | Offre Bare Metal - Gestion des serveurs Bare Metal                                                                                     |
+| baremetal_read                                | Offre Bare Metal - Consultation des serveurs Bare Metal                                                                                |
+| bastion_console_access                        | Offre Bastion - Accès à la console (SSH, RDP) d'une ressource protégée par une appliance Bastion                                       |
+| bastion_read                                  | Offre Bastion - Consultation des ressources Bastion                                                                                    |
+| bastion_write                                 | Offre Bastion - Gestion des ressources Bastion (appliances, sessions, etc.)                                                            |
+| billing_read                                  | Consultation des tableaux de bord de consommation                                                                                      |
+| compute_iaas_opensource_console_access        | Offre OpenIaaS - Ouverture de la console d'une machine virtuelle                                                                       |
+| compute_iaas_opensource_infrastructure_read   | Offre OpenIaaS - Consultation des données avancées des ressources Xen Orchestra                                                        |
+| compute_iaas_opensource_infrastructure_write  | Offre OpenIaaS - Gestion avancée des ressources Xen Orchestra                                                                          |
+| compute_iaas_opensource_management            | Offre OpenIaaS - Gestion des machines virtuelles, y compris leurs snapshots                                                            |
+| compute_iaas_opensource_read                  | Offre OpenIaaS - Consultation des machines virtuelles                                                                                  |
+| compute_iaas_opensource_replication_recover   | Offre OpenIaaS - Gestion de la réplication                                                                                             |
+| compute_iaas_opensource_snapshot              | Offre OpenIaaS - Création, modification, suppression et restauration des snapshots d'une machine virtuelle                             |
+| compute_iaas_opensource_virtual_machine_power | Offre OpenIaaS - Gestion de l'alimentation d'une machine virtuelle                                                                     |
+| compute_iaas_vmware_console_access            | Offre VMware - Ouverture de la console d'une machine virtuelle                                                                         |
+| compute_iaas_vmware_infrastructure_read       | Offre VMware - Consultation des données avancées des ressources VMware (règles d'affinité et d'anti-affinité, configuration DRS, etc.) |
+| compute_iaas_vmware_infrastructure_write      | Offre VMware - Gestion avancée des ressources VMware                                                                                   |
+| compute_iaas_vmware_management                | Offre VMware - Gestion des machines virtuelles, y compris leurs snapshots et leur chiffrement                                          |
+| compute_iaas_vmware_read                      | Offre VMware - Consultation des machines virtuelles                                                                                    |
+| compute_iaas_vmware_snapshot                  | Offre VMware - Création, modification, suppression et restauration des snapshots d'une machine virtuelle                               |
+| compute_iaas_vmware_virtual_machine_power     | Offre VMware - Gestion de l'alimentation d'une machine virtuelle                                                                       |
+| console_public_access_read                    | Consultation des adresses IP autorisées à accéder à la Console                                                                         |
+| console_public_access_write                   | Ajout d'adresses IP autorisées à accéder à la Console                                                                                  |
+| documentation_read                            | Consultation de la documentation hébergée sur Confluence                                                                               |
+| housing_read                                  | Consultation des ressources de colocation                                                                                              |
+| iam_offline_access                            | Création et suppression des jetons d'accès personnels (PAT)                                                                            |
+| iam_read                                      | Consultation des droits des utilisateurs                                                                                               |
+| iam_write                                     | Gestion des droits des utilisateurs                                                                                                    |
+| incident_management                           | Gestion des incidents                                                                                                                  |
+| incident_read                                 | Consultation des incidents                                                                                                             |
+| intervention_read                             | Consultation des changements et des mises en production prévus sur la plateforme                                                       |
+| inventory_read                                | Consultation de l'inventaire                                                                                                           |
+| inventory_write                               | Gestion de l'inventaire                                                                                                                |
+| metric_read                                   | Consultation des données de santé des machines virtuelles et des hôtes                                                                 |
+| monitoring_read                               | Consultation du monitoring                                                                                                             |
+| monitoring_write                              | Gestion du monitoring                                                                                                                  |
+| network_read                                  | Consultation des ressources réseau                                                                                                     |
+| network_write                                 | Gestion des ressources réseau                                                                                                          |
+| object-storage_iam_management                 | Offre Object Storage - Gestion des comptes de stockage S3                                                                              |
+| object-storage_read                           | Offre Object Storage - Consultation des buckets et de leur configuration                                                               |
+| object-storage_write                          | Offre Object Storage - Modification des buckets et de leur configuration                                                               |
+| openshift_management                          | Offre OpenShift - Connexion aux plateformes OpenShift du tenant                                                                        |
+| order_read                                    | Consultation des commandes d'infrastructure                                                                                            |
+| order_write                                   | Création de commandes d'infrastructure                                                                                                 |
+| public_cloud_vm_instances_console_access      | Offre VM Instances - Ouverture de la console d'une machine virtuelle                                                                   |
+| public_cloud_vm_instances_management          | Offre VM Instances - Gestion des machines virtuelles, y compris leurs snapshots                                                        |
+| public_cloud_vm_instances_read                | Offre VM Instances - Consultation des machines virtuelles                                                                              |
+| public_cloud_vm_instances_snapshot            | Offre VM Instances - Création, suppression et restauration des snapshots d'une machine virtuelle                                       |
+| support_management                            | Consultation de l'ensemble des tickets de support du tenant                                                                            |
+| support_read                                  | Consultation de ses propres tickets de support sur le tenant                                                                           |
+| support_write                                 | Création d'un ticket de support sur le tenant                                                                                          |
+| tag_read                                      | Consultation des tags, hors tags RTMS                                                                                                  |
+| tag_write                                     | Gestion des tags, hors tags RTMS                                                                                                       |
+| ticket_comment_read                           | Consultation des commentaires des tickets                                                                                              |
+| ticket_comment_write                          | Gestion des commentaires des tickets                                                                                                   |
+| ticket_read                                   | Consultation des tickets                                                                                                               |
+| ticket_write                                  | Gestion des tickets                                                                                                                    |
+| vpc_read                                      | Offre VPC - Consultation des ressources réseau VPC                                                                                     |
+| vpc_write                                     | Offre VPC - Gestion des ressources réseau VPC                                                                                          |

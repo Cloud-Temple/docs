@@ -184,7 +184,7 @@ View the VM's network interfaces (network name, MAC address, IPv4/IPv6 address).
 
 ![Détail VM - Snapshots](@site/docs/public_cloud/vm_instances/images/vm_instances_detail_snapshots.png)
 
-Create and manage snapshots of your VM via the **+ Create a snapshot** button.
+Create and manage snapshots of your VM via the **+ Create a snapshot** button. The required permissions are detailed in the [Take and Manage Snapshots](./tutorials/snapshots.md#prerequisites) tutorial.
 
 ## Automation and Infrastructure as Code
 
