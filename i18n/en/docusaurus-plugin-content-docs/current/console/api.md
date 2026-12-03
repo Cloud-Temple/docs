@@ -102,7 +102,7 @@ If you do not record this information, you will need to destroy and recreate the
 
 <img src={ShivaProfil004} style={{maxWidth: '600px', width: '100%'}} />
 
-For security reasons, it is recommended to create multiple tokens each with a specific purpose (one token per application or per business process) rather than creating a single token with all permissions.
+For security reasons, it is recommended to create multiple tokens each with a specific purpose (one token per application or per business process) rather than creating a single token with all permissions. See for example the [snapshot-only PAT](#snapshot-only-pat).
 
 You then see the newly created token and its future expiration date.
 
@@ -115,6 +115,26 @@ When you use your __Personal Access Token (PAT)__ to authenticate with the API, 
 - __Verification__: You can check the issuance date (`iat`) and expiration date (`exp`) by decoding the JWT locally. Do not transmit an active token to a third-party decoding service. Decoding alone does not verify its signature.
 
 Once the token has expired, you will need to re-authenticate with your PAT to obtain a new one. It is therefore recommended to manage this lifecycle in your scripts and applications by providing automatic token renewal.
+:::
+
+#### Snapshot-only PAT
+
+A snapshot-only PAT manages virtual machine snapshots, without being able to modify or delete the virtual machines themselves. Example use: a script that takes a snapshot before an intervention (update, migration).
+
+| Offering | PAT permissions |
+|---|---|
+| IaaS VMware | `compute_iaas_vmware_snapshot`, `compute_iaas_vmware_read`, `activity_read` |
+| OpenIaaS | `compute_iaas_opensource_snapshot`, `compute_iaas_opensource_read`, `activity_read` |
+| VM Instances | `public_cloud_vm_instances_snapshot`, `public_cloud_vm_instances_read`, `activity_read` |
+
+- The `*_read` permission allows viewing the virtual machines and their snapshots.
+- The `activity_read` permission allows tracking the result of the requested operations (see [Activities](#activities)).
+- On IaaS VMware and OpenIaaS, restoring a virtual machine attached to a VPC network also requires `vpc_write`.
+
+You can only assign to a PAT permissions that you hold yourself on the tenant. __A permission you do not hold is ignored, without any error message.__ Apart from tenant owners, who already have all permissions of the enabled products, `*_snapshot` permissions are not automatically assigned to existing users or PATs, even when they hold the offering's `*_management` permission. A user in this situation must first be granted the `*_snapshot` permission in order to delegate it to a PAT.
+
+:::warning[Restoring a snapshot]
+Restoring a snapshot returns the virtual machine to the state of the snapshot: any data written since then is lost. A `*_snapshot` permission therefore remains a sensitive right.
 :::
 
 ### Troubleshooting PAT authentication

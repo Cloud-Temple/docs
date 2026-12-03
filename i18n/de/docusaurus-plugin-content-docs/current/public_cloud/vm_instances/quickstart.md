@@ -183,7 +183,7 @@ Rufen Sie die Netzwerkschnittstellen der VM ab (Netzwerkname, MAC-Adresse, IPv4/
 
 ![Detail VM - Snapshots](@site/docs/public_cloud/vm_instances/images/vm_instances_detail_snapshots.png)
 
-Erstellen und verwalten Sie Snapshots Ihrer VM über die Schaltfläche **+ Snapshot erstellen**.
+Erstellen und verwalten Sie Snapshots Ihrer VM über die Schaltfläche **+ Snapshot erstellen**. Die erforderlichen Berechtigungen sind im Tutorial [Snapshots erstellen und verwalten](./tutorials/snapshots.md#voraussetzungen) beschrieben.
 
 ## Automatisierung und Infrastructure as Code
 

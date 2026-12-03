@@ -102,7 +102,7 @@ Si no anota esta información, deberá destruir y recrear el token.
 
 <img src={ShivaProfil004} style={{maxWidth: '600px', width: '100%'}} />
 
-Por una cuestión de seguridad, se recomienda crear varios tokens que tengan cada uno una utilidad específica (un token para cada aplicación o cada proceso de negocio) en lugar de crear 1 token con el conjunto de los derechos.
+Por una cuestión de seguridad, se recomienda crear varios tokens que tengan cada uno una utilidad específica (un token para cada aplicación o cada proceso de negocio) en lugar de crear 1 token con el conjunto de los derechos. Vea por ejemplo el [PAT limitado a los snapshots](#pat-limitado-a-los-snapshots).
 
 Ve después el nuevo token creado y su futura fecha de expiración.
 
@@ -115,6 +115,26 @@ Cuando utiliza su __Personal Access Token (PAT)__ para autenticarse ante la API,
 - __Verificación__: Puede consultar la fecha de emisión (`iat`) y la fecha de expiración (`exp`) decodificando el JWT localmente. No transmita un token activo a un servicio de decodificación de terceros. La decodificación sola no verifica su firma.
 
 Una vez que el token ha expirado, deberá volver a autenticarse con su PAT para obtener uno nuevo. Por lo tanto, se recomienda gestionar este ciclo de vida en sus scripts y aplicaciones previendo una renovación automática del token.
+:::
+
+#### PAT limitado a los snapshots
+
+Un PAT limitado a los snapshots gestiona los snapshots de las máquinas virtuales, sin poder modificar ni eliminar las propias máquinas virtuales. Ejemplo de uso: un script que toma un snapshot antes de una intervención (actualización, migración).
+
+| Oferta | Permisos del PAT |
+|---|---|
+| IaaS VMware | `compute_iaas_vmware_snapshot`, `compute_iaas_vmware_read`, `activity_read` |
+| OpenIaaS | `compute_iaas_opensource_snapshot`, `compute_iaas_opensource_read`, `activity_read` |
+| VM Instances | `public_cloud_vm_instances_snapshot`, `public_cloud_vm_instances_read`, `activity_read` |
+
+- El permiso `*_read` permite consultar las máquinas virtuales y sus snapshots.
+- El permiso `activity_read` permite seguir el resultado de las operaciones solicitadas (ver [Las actividades](#las-actividades)).
+- En IaaS VMware y OpenIaaS, la restauración de una máquina virtual conectada a una red VPC requiere además `vpc_write`.
+
+Solo puede asignar a un PAT permisos que usted mismo posea en el tenant. __Un permiso que usted no posee se ignora, sin mensaje de error.__ Aparte de los propietarios del tenant, que ya disponen de todos los permisos de los productos activados, los permisos `*_snapshot` no se asignan automáticamente ni a los usuarios ni a los PAT existentes, incluso cuando poseen el permiso `*_management` de la oferta. Un usuario en este caso debe recibir primero el permiso `*_snapshot` para delegarlo en un PAT.
+
+:::warning[Restauración de un snapshot]
+Restaurar un snapshot devuelve la máquina virtual al estado del snapshot: los datos escritos desde entonces se pierden. Por lo tanto, un permiso `*_snapshot` sigue siendo un derecho sensible.
 :::
 
 ### Solución de problemas de la autenticación PAT

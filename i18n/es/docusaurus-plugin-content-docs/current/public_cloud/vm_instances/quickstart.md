@@ -184,7 +184,7 @@ Consulte las interfaces de red de la VM (nombre de la red, dirección MAC, direc
 
 ![Detalle VM - Snapshots](@site/docs/public_cloud/vm_instances/images/vm_instances_detail_snapshots.png)
 
-Cree y gestione snapshots de su VM mediante el botón **+ Crear un snapshot**.
+Cree y gestione snapshots de su VM mediante el botón **+ Crear un snapshot**. Los permisos requeridos se detallan en el tutorial [Tomar y gestionar snapshots](./tutorials/snapshots.md#requisitos-previos).
 
 ## Automatización e Infrastructure as Code
 

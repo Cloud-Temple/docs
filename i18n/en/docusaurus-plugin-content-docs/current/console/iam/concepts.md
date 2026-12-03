@@ -297,13 +297,13 @@ The tenant owner is a role distinct from the [organization owner](#managing-orga
 
 - This propagation time is normal and ensures that access rights are correctly applied across all associated services and resources.
 
-#### 2. Owner Permissions
+#### 3. Owner Permissions
 
 - An owner will be granted all permissions associated with the products enabled on their tenant.
 
 - It is not possible to modify an owner's permissions.
 
-#### 3. Owner Removal
+#### 4. Owner Removal
 
 - To remove an owner from the tenant, the user must submit a request to support.
 
@@ -327,86 +327,100 @@ In the **Cost Manager** menu, open the "Consumption Report" tab and then select 
 
 The Console enables fine-grained management of user permissions within an organization, with __tenant segregation__.
 Initially, the sponsor's primary account is responsible for the initial configuration of accounts and their associated permissions.
-Subsequently, the __'iam_write'__ permission allows an account to manage the permissions of other users, in the tenant where that right has been granted.
+Subsequently, the `iam_write` permission allows an account to manage the permissions of other users, in the tenant where it has been granted.
 
 ### Permissions available for users in your organization
 
-When a user is created, they have no permissions by default. Each permission is assigned individually and operates independently, without overlapping with other permissions. They apply in conjunction, meaning a user must have all required permissions to perform a specific action.
+When a user is created, they have no permissions. Permissions are assigned one by one, for each user and for each tenant in your organization.
 
-The following permissions are configurable for each user and for each tenant in your organization:
+They apply in conjunction: to perform an action, a user must have all the permissions it requires. Each permission covers its own actions, without overlapping with the others, unless otherwise stated. For example, actions on a virtual machine's snapshots are enabled both by the `snapshot` type permission and by the `management` type permission of the same offering.
 
-- “read” type permissions: allow only resource viewing without modification capabilities.
-- “write” type permissions: allow modification of configurations.
-- “management” type permissions: allow advanced resource management.
-- “console_access” type permissions: allow PMAD-type connections to resources.
-- “virtual_machine_power” type permissions: allow management of a virtual machine's power state.
+__These are permissions, not roles.__ To modify a configuration, you therefore need both the corresponding `read` type permission and `write` type permission.
 
-- __These are permissions, not roles.__ As such, both READ and WRITE permissions are required to modify a configuration.
+The main permission types can be recognized by the suffix of their name:
 
-Last updated on: 20/04/2026
+| Type                    | What the permission allows                                                                                                                                    |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `read`                  | Viewing of resources, without modification capabilities                                                                                                       |
+| `write`                 | Modification of configurations                                                                                                                                |
+| `management`            | Advanced resource management                                                                                                                                  |
+| `console_access`        | Connection to the console of resources (PMAD-type access)                                                                                                     |
+| `virtual_machine_power` | Management of a virtual machine's power state                                                                                                                 |
+| `snapshot`              | Creation, deletion and restoration of a virtual machine's snapshots, and modification of their name and description on the IaaS VMware and OpenIaaS offerings |
 
-| Permission Name                                 | Permission Description                                                                                                      |
-| ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| activity_read                                   | Viewing of logs and activities                                                                                              |
-| activity_write                                  | Management of logs and activities                                                                                           |
-| backup_iaas_opensource_read                     | OpenIaaS Offering - Backup resource management - viewing                                                                    |
-| backup_iaas_opensource_write                    | OpenIaaS Offering - Backup resource management - modification                                                               |
-| backup_iaas_spp_read                            | VMware Offering - Backup resource management - viewing                                                                      |
-| backup_iaas_spp_write                           | VMware Offering - Backup resource management - modification                                                                 |
-| bastion_read                                    | Viewing of bastion resources                                                                                                |
-| bastion_write                                   | Management of Bastion resources (appliances, sessions, etc.)                                                                |
-| bastion_console_access                          | Authorization to access the console (ssh/rdp) of a resource protected by a Bastion appliance                               |
-| compute_iaas_opensource_console_access          | OpenIaaS Offering - Opening the console of a virtual machine                                                                |
-| compute_iaas_opensource_infrastructure_read     | OpenIaaS Offering - Viewing advanced data of Xen Orchestra resources                                                        |
-| compute_iaas_opensource_infrastructure_write    | OpenIaaS Offering - Advanced management of Xen Orchestra resources                                                          |
-| compute_iaas_opensource_read                    | OpenIaaS Offering - Viewing of Virtual Machine resources                                                                    |
-| compute_iaas_opensource_management              | OpenIaaS Offering - Management of Virtual Machine resources                                                                 |
-| compute_iaas_opensource_virtual_machine_power   | OpenIaaS Offering - Management of a virtual machine's power state                                                           |
-| compute_iaas_opensource_replication_recover     | OpenIaaS Offering - Management of replication                                                                               |
-| compute_iaas_vmware_console_access              | VMware Offering - Opening the console of a virtual machine                                                                  |
-| compute_iaas_vmware_infrastructure_read         | VMware Offering - Viewing advanced data of VMware resources (affinity/anti-affinity rules, drs configuration, etc.)         |
-| compute_iaas_vmware_infrastructure_write        | VMware Offering - Advanced management of VMware resources                                                                   |
-| compute_iaas_vmware_read                        | VMware Offering - Viewing of Virtual Machine resources                                                                      |
-| compute_iaas_vmware_management                  | VMware Offering - Management of Virtual Machine resources (allows encryption of a virtual machine)                          |
-| compute_iaas_vmware_virtual_machine_power       | VMware Offering - Management of a virtual machine's power state                                                             |
-| baremetal_management                            | Bare Metal Offering - Management of Bare Metal resources                                                                    |
-| baremetal_read                                  | Bare Metal Offering - Viewing of Bare Metal resources                                                                       |
-| baremetal_console_access                        | Bare Metal Offering - Opening the console of a Bare Metal instance                                                          |
-| console_public_access_read                      | Viewing of IPs authorized to access the console                                                                             |
-| console_public_access_write                     | Adding IPs authorized to access the console                                                                                 |
-| documentation_read                              | Viewing of Confluence documentation resources                                                                               |
-| housing_read                                    | Viewing of colocation resources                                                                                             |
-| iam_offline_access                              | Creation and deletion of Personal Access Tokens (PAT)                                                                       |
-| iam_read                                        | Viewing of user permissions                                                                                                 |
-| iam_write                                       | Management of user permissions                                                                                              |
-| intervention_read                               | Viewing of planned changes and deployments on the platform                                                                  |
-| inventory_read                                  | Viewing of Inventory resources                                                                                              |
-| inventory_write                                 | Management of Inventory resources                                                                                           |
-| monitoring_read                                 | Viewing of monitoring                                                                                                       |
-| monitoring_write                                | Management of monitoring                                                                                                    |
-| metric_read                                     | Viewing of health data on virtual machines and hosts                                                                        |
-| network_read                                    | Viewing of network resources                                                                                                |
-| network_write                                   | Management of network resources                                                                                             |
-| order_read                                      | Viewing of infrastructure orders                                                                                            |
-| order_write                                     | Creation of infrastructure orders                                                                                           |
-| object-storage_iam_management                   | Allows management of storage accounts on the S3 product                                                                     |
-| object-storage_read                             | Allows viewing of buckets and bucket configurations                                                                         |
-| object-storage_write                            | Allows editing of buckets and bucket configurations                                                                         |
-| openshift_management                            | Allows connection to OpenShift platforms (scoped to tenant)                                                                 |
-| support_management                              | Viewing of all tenant support tickets                                                                                       |
-| support_read                                    | Viewing of own tenant support tickets                                                                                       |
-| support_write                                   | Creation of a support ticket on the tenant                                                                                  |
-| tag_read                                        | Viewing of tags, except RTMS tags                                                                                           |
-| tag_write                                       | Management of tags, except RTMS tags                                                                                        |
-| ticket_comment_read                             | Viewing of comments                                                                                                         |
-| ticket_comment_write                            | Management of comments                                                                                                      |
-| ticket_read                                     | Viewing of tickets                                                                                                          |
-| ticket_write                                    | Management of tickets                                                                                                       |
-| incident_management                             | Management of incidents                                                                                                     |
-| incident_read                                   | Viewing of incidents                                                                                                        |
-| billing_read                                    | Viewing of consumption dashboards                                                                                           |
-| vpc_read                                        | VPC Offering - Viewing of VPC-type network resources                                                                        |
-| vpc_write                                       | VPC Offering - Management of VPC-type network resources                                                                     |
-| public_cloud_vm_instances_management            | VM Instances Offering - Management of virtual machines                                                                      |
-| public_cloud_vm_instances_read                  | VM Instances Offering - Viewing of virtual machines                                                                         |
-| public_cloud_vm_instances_console_access        | VM Instances Offering - Opening the console of virtual machines                                                             |
+A `snapshot` type permission grants no rights on the virtual machine itself. Viewing snapshots falls under the `read` type permission.
+
+:::warning[Restoring a snapshot]
+Restoring a snapshot returns the virtual machine to the state of the snapshot: any data written since then is lost. A `snapshot` type permission therefore remains a sensitive right.
+:::
+
+Last updated on: 01/12/2026
+
+| Permission Name                               | Permission Description                                                                                                  |
+| --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| activity_read                                 | Viewing of logs and activities                                                                                          |
+| activity_write                                | Management of logs and activities                                                                                       |
+| backup_iaas_opensource_read                   | OpenIaaS Offering - Viewing of backup resources                                                                         |
+| backup_iaas_opensource_write                  | OpenIaaS Offering - Modification of backup resources                                                                    |
+| backup_iaas_spp_read                          | VMware Offering - Viewing of backup resources                                                                           |
+| backup_iaas_spp_write                         | VMware Offering - Modification of backup resources                                                                      |
+| baremetal_console_access                      | Bare Metal Offering - Opening the console of a Bare Metal server                                                        |
+| baremetal_management                          | Bare Metal Offering - Management of Bare Metal servers                                                                  |
+| baremetal_read                                | Bare Metal Offering - Viewing of Bare Metal servers                                                                     |
+| bastion_console_access                        | Bastion Offering - Access to the console (SSH, RDP) of a resource protected by a Bastion appliance                      |
+| bastion_read                                  | Bastion Offering - Viewing of Bastion resources                                                                         |
+| bastion_write                                 | Bastion Offering - Management of Bastion resources (appliances, sessions, etc.)                                         |
+| billing_read                                  | Viewing of consumption dashboards                                                                                       |
+| compute_iaas_opensource_console_access        | OpenIaaS Offering - Opening the console of a virtual machine                                                            |
+| compute_iaas_opensource_infrastructure_read   | OpenIaaS Offering - Viewing advanced data of Xen Orchestra resources                                                    |
+| compute_iaas_opensource_infrastructure_write  | OpenIaaS Offering - Advanced management of Xen Orchestra resources                                                      |
+| compute_iaas_opensource_management            | OpenIaaS Offering - Management of virtual machines, including their snapshots                                           |
+| compute_iaas_opensource_read                  | OpenIaaS Offering - Viewing of virtual machines                                                                         |
+| compute_iaas_opensource_replication_recover   | OpenIaaS Offering - Management of replication                                                                           |
+| compute_iaas_opensource_snapshot              | OpenIaaS Offering - Creation, modification, deletion and restoration of a virtual machine's snapshots                   |
+| compute_iaas_opensource_virtual_machine_power | OpenIaaS Offering - Management of a virtual machine's power state                                                       |
+| compute_iaas_vmware_console_access            | VMware Offering - Opening the console of a virtual machine                                                              |
+| compute_iaas_vmware_infrastructure_read       | VMware Offering - Viewing advanced data of VMware resources (affinity and anti-affinity rules, DRS configuration, etc.) |
+| compute_iaas_vmware_infrastructure_write      | VMware Offering - Advanced management of VMware resources                                                               |
+| compute_iaas_vmware_management                | VMware Offering - Management of virtual machines, including their snapshots and encryption                              |
+| compute_iaas_vmware_read                      | VMware Offering - Viewing of virtual machines                                                                           |
+| compute_iaas_vmware_snapshot                  | VMware Offering - Creation, modification, deletion and restoration of a virtual machine's snapshots                     |
+| compute_iaas_vmware_virtual_machine_power     | VMware Offering - Management of a virtual machine's power state                                                         |
+| console_public_access_read                    | Viewing of IP addresses authorized to access the Console                                                                |
+| console_public_access_write                   | Adding IP addresses authorized to access the Console                                                                    |
+| documentation_read                            | Viewing of documentation hosted on Confluence                                                                           |
+| housing_read                                  | Viewing of colocation resources                                                                                         |
+| iam_offline_access                            | Creation and deletion of Personal Access Tokens (PAT)                                                                   |
+| iam_read                                      | Viewing of user permissions                                                                                             |
+| iam_write                                     | Management of user permissions                                                                                          |
+| incident_management                           | Management of incidents                                                                                                 |
+| incident_read                                 | Viewing of incidents                                                                                                    |
+| intervention_read                             | Viewing of planned changes and deployments on the platform                                                              |
+| inventory_read                                | Viewing of the inventory                                                                                                |
+| inventory_write                               | Management of the inventory                                                                                             |
+| metric_read                                   | Viewing of health data of virtual machines and hosts                                                                    |
+| monitoring_read                               | Viewing of monitoring                                                                                                   |
+| monitoring_write                              | Management of monitoring                                                                                                |
+| network_read                                  | Viewing of network resources                                                                                            |
+| network_write                                 | Management of network resources                                                                                         |
+| object-storage_iam_management                 | Object Storage Offering - Management of S3 storage accounts                                                             |
+| object-storage_read                           | Object Storage Offering - Viewing of buckets and their configuration                                                    |
+| object-storage_write                          | Object Storage Offering - Modification of buckets and their configuration                                               |
+| openshift_management                          | OpenShift Offering - Connection to the tenant's OpenShift platforms                                                     |
+| order_read                                    | Viewing of infrastructure orders                                                                                        |
+| order_write                                   | Creation of infrastructure orders                                                                                       |
+| public_cloud_vm_instances_console_access      | VM Instances Offering - Opening the console of a virtual machine                                                        |
+| public_cloud_vm_instances_management          | VM Instances Offering - Management of virtual machines, including their snapshots                                       |
+| public_cloud_vm_instances_read                | VM Instances Offering - Viewing of virtual machines                                                                     |
+| public_cloud_vm_instances_snapshot            | VM Instances Offering - Creation, deletion and restoration of a virtual machine's snapshots                             |
+| support_management                            | Viewing of all support tickets of the tenant                                                                            |
+| support_read                                  | Viewing of one's own support tickets on the tenant                                                                      |
+| support_write                                 | Creation of a support ticket on the tenant                                                                              |
+| tag_read                                      | Viewing of tags, excluding RTMS tags                                                                                    |
+| tag_write                                     | Management of tags, excluding RTMS tags                                                                                 |
+| ticket_comment_read                           | Viewing of ticket comments                                                                                              |
+| ticket_comment_write                          | Management of ticket comments                                                                                           |
+| ticket_read                                   | Viewing of tickets                                                                                                      |
+| ticket_write                                  | Management of tickets                                                                                                   |
+| vpc_read                                      | VPC Offering - Viewing of VPC network resources                                                                         |
+| vpc_write                                     | VPC Offering - Management of VPC network resources                                                                      |

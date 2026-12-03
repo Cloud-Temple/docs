@@ -7,6 +7,12 @@ Snapshots allow you to capture the state of a VM at a given point in time. They 
 ## Prerequisites
 
 - A VM Instance in your tenant
+- To view snapshots: the `public_cloud_vm_instances_read` permission
+- To create, delete or restore a snapshot: the `public_cloud_vm_instances_snapshot` permission **or** the `public_cloud_vm_instances_management` permission
+
+:::info[Delegating only snapshots]
+The `public_cloud_vm_instances_snapshot` permission grants access to snapshots without any right to modify or delete the VM itself. It allows you to create a dedicated user or Personal Access Token (PAT), for example for a script that takes a snapshot before an intervention. See the [snapshot-only PAT](../../../console/api.md#snapshot-only-pat).
+:::
 
 ## Step 1 — Access snapshots
 
