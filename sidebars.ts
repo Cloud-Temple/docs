@@ -399,6 +399,7 @@ const sidebars: SidebarsConfig = {
             page('oss', 'quickstart', 'storage/oss/quickstart'),
             tutorials('oss', { type: 'doc', id: 'storage/oss/tutorials' }, [
               'storage/oss/tutorials/bucket-access',
+              'storage/oss/tutorials/cors',
               'storage/oss/tutorials/cloudberry-explorer',
               'storage/oss/tutorials/winscp',
               'storage/oss/tutorials/mc-mirror',
@@ -484,6 +485,7 @@ const sidebars: SidebarsConfig = {
         tutorials('marketplace', { type: 'generated-index', slug: '/marketplace/tutorials' }, [
           'marketplace/tutorials/deploy_openiaas',
           'marketplace/tutorials/deploy_vmware',
+          'marketplace/tutorials/deploy_vminstance',
           'marketplace/tutorials/contact_partner',
           'marketplace/tutorials/customize_image_openiaas',
           'marketplace/tutorials/customize_image_vmware',
