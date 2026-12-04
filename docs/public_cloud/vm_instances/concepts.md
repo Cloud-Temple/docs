@@ -35,7 +35,7 @@ Le service **VM Instances** est un produit de compute mutualisé qui permet de d
 | Snapshots                  | Création et gestion de snapshots depuis la Console.                                               |
 | Stockage persistant        | Disque système et volumes additionnels Flash, en classe Standard ou Enterprise.                   |
 | Réseau                     | Jusqu'à 7 cartes réseau, VPC avec IP flottante, Private Backbone.                                 |
-| Sauvegarde (optionnelle)   | Politique `Backup 30 snapshots` avec un snapshot quotidien.                                       |
+| Sauvegarde (optionnelle)   | Sauvegarde automatique quotidienne avec une rétention selon la famille de VM.                    |
 
 ### Déploiement et images
 
@@ -206,7 +206,16 @@ VM Instances est certifié HDS et ISO 27001, et qualifié SecNumCloud.
 
 ### Sauvegarde (optionnelle)
 
-Deux politiques de sauvegarde sont disponibles : **`No Backup`** et **`Backup 30 snapshots`**. Avec `Backup 30 snapshots`, un snapshot est créé automatiquement chaque soir entre **20 h et 22 h**. Si le client déclenche un backup supplémentaire en journée, deux snapshots sont créés le même jour : la rétention active couvre alors **29 jours** au lieu de 30. Cette option est **facturée en supplément**.
+La sauvegarde automatique est une option facturée en supplément. Lorsqu'elle est activée, elle s'exécute une fois par jour, entre **20 h et 22 h**. La fréquence automatique est fixe. La politique `No Backup` désactive la sauvegarde automatique.
+
+| Famille de VM | Politiques de rétention |
+| --- | --- |
+| **Development (DEV)** et **General Purpose (GP)** | 7, 30 ou 90 points de restauration. |
+| **Enterprise** | 7, 30 ou 90 jours. |
+
+Sur **DEV** et **GP**, plusieurs sauvegardes effectuées le même jour comptent chacune comme un point de restauration. Par exemple, avec une politique de **30 points de restauration**, si 30 sauvegardes sont effectuées le même jour, les 30 points conservés correspondent à cette seule journée.
+
+Les sauvegardes sont stockées dans des buckets dédiés du service S3 de Cloud Temple. Ces buckets ne sont pas directement accessibles aux clients. Les sauvegardes VM Instances ne prennent pas en charge l'immuabilité via S3 Object Lock ni la restauration fichier par fichier.
 
 :::info
 La réplication de VM n'est pas incluse.

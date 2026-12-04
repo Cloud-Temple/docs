@@ -5,10 +5,10 @@ sidebar_position: 4
 
 # Preguntas frecuentes sobre VM Instances
 
-## ¿Qué son las cuotas de Instancias VM?
+## ¿Qué son las cuotas de VM Instances?
 
 Las **cuotas** definen la cantidad máxima de recursos que su tenant
-puede utilizar para sus Instancias VM. Se establecen tres límites:
+puede utilizar para sus VM Instances. Se establecen tres límites:
 
 | Cuota | Recurso contabilizado |
 |---|---|
@@ -40,7 +40,7 @@ creación o el reinicio sigue sujeto a la capacidad disponible.
 
 ## ¿Cómo aumentar sus cuotas?
 
-Para aumentar sus cuotas de Instancias VM, abra una **solicitud de soporte
+Para aumentar sus cuotas de VM Instances, abra una **solicitud de soporte
 Cloud Temple** especificando el tenant concernido, los nuevos límites deseados
 en vCPU, RAM y almacenamiento, así como su necesidad.
 
@@ -91,7 +91,7 @@ constituyen, por sí solos, una reserva.
 ## ¿Es necesario suscribirse a una activación de zona de disponibilidad para VMI?
 
 No. La suscripción a una activación AZ facturada corresponde a la oferta **IaaS**;
-no es necesaria para utilizar **Instancias VM**. Sin embargo, usted elige
+no es necesaria para utilizar **VM Instances**. Sin embargo, elige
 la AZ de alojamiento durante el despliegue de la VM.
 
 El tenant es una suscripción recurrente. La activación AZ de la oferta IaaS es
@@ -115,14 +115,14 @@ el servicio SSH está configurado en el SO y si las reglas de red autorizan
 el flujo. El cliente es responsable del filtrado, en particular de la restricción
 a las IP de origen autorizadas, y de la configuración del acceso SSH.
 
-El Bastion no es un requisito previo sistemático de Instancias VM. Proporciona
+El Bastion no es un requisito previo sistemático de VM Instances. Proporciona
 otra vía de administración desde la consola, sin exposición directa
 de la VM a Internet. Ver los [conceptos de red](./concepts#red) y los
-[conceptos Bastion](../../bastion/concepts).
+[conceptos de Bastion](../../bastion/concepts).
 
 ## ¿Cómo realizar una prueba antes de elegir la configuración?
 
-Puede probar una configuración de Instancias VM en **autoservicio**, sobre
+Puede probar una configuración de VM Instances en **self-service**, sobre
 sus propios software y conjuntos de datos, antes de elegir su dimensionamiento.
 
 El **compute se factura por hora, sin compromiso mensual**. Esta
@@ -137,12 +137,12 @@ tarifarias. El coste total de la prueba no se limita, por tanto, al compute.
 
 Compare el tiempo de cálculo y el pico de RAM sobre su conjunto de datos, luego
 apague la VM al final de la prueba para suspender la facturación CPU/RAM. Los
-volúmenes persistentes permiten conservar su entorno para el futuro.
+volúmenes persistentes permiten conservar su entorno para lo que sigue.
 
 ## ¿Una lámina PERF3 suscrita al mes es una VMI?
 
 No. Una lámina PERF3 dedicada de la oferta **IaaS Open Source** corresponde a una
-suscripción IaaS distinta de Instancias VM. El compromiso de un mes de esta
+suscripción IaaS distinta de VM Instances. El compromiso de un mes de esta
 referencia no debe confundirse con el consumo horario de VMI.
 Consulte los [conceptos IaaS Open Source](../../iaas_opensource/concepts)
 y el catálogo tarifario aplicable antes de comparar las ofertas.
@@ -181,21 +181,41 @@ Ver la [guía de inicio](./quickstart).
 
 Sí, una migración puede ser estudiada mediante restauración **Veeam en modo Bare Metal Recovery**. Este procedimiento permite, en particular, tratar un SO que no está propuesto en el catálogo estándar.
 
-Para una VM restaurada desde un entorno de cliente, el soporte se refiere a la infraestructura VM. El buen funcionamiento del SO invitado, de las aplicaciones y de los agentes necesarios no está garantizado si estos no están instalados o configurados correctamente. El soporte del SO invitado es entonces limitado.
+Para una VM restaurada desde un entorno de cliente, el soporte se refiere a la infraestructura VM. El buen funcionamiento del SO invitado, de las aplicaciones y de los agentes necesarios no está garantizado si estos no están instalados o configurados correctamente. El soporte del SO invitado está entonces limitado.
 
 La importación de discos **VHD/VMDK** no está disponible. Siga la evolución del producto en la [Roadmap](https://github.com/orgs/Cloud-Temple/projects/2/views/1?filterQuery=secondary-product%3A%22VM+Instances%22).
 
-## ¿El disco de sistema está incluido gratuitamente?
+## ¿Está incluido gratuitamente el disco de sistema?
 
 No. Un disco de sistema se crea automáticamente con cada VM para alojar el SO, pero se trata de un recurso de almacenamiento facturado por **Go** según el [catálogo tarifario oficial Cloud Temple](https://www.cloud-temple.com/nos-tarifs-publics/). Los recursos vCPU, RAM y almacenamiento se facturan por separado. Los volúmenes adicionales y las copias de seguridad activadas también se facturan según el catálogo aplicable.
 
-## ¿Stormshield y FortiVM son compatibles con Instancias VM?
+## ¿Stormshield y FortiVM son compatibles con VM Instances?
 
 Sí, las appliances virtuales Stormshield y FortiVM son compatibles con la **familia Enterprise**, sujeto al cumplimiento de los requisitos técnicos y del alcance de soporte aplicable.
 
-## ¿La replicación automática de una VM entre zonas de disponibilidad está incluida?
+## ¿Se puede aumentar la frecuencia de las copias de seguridad automáticas?
 
-No. La replicación de VM no está incluida por defecto en Instancias VM.
+La frecuencia es fija. Cuando la copia de seguridad automática está activada, se ejecuta una vez al día. Las políticas disponibles están descritas en la sección **Copia de seguridad y continuidad** de la [página Conceptos](./concepts.md).
+
+## ¿Cómo se calcula la retención de las copias de seguridad?
+
+En **Development (DEV)** y **General Purpose (GP)**, la retención se expresa en número de puntos de restauración. Con una política de 30 puntos, si se realizan 30 copias de seguridad el mismo día, los 30 puntos conservados corresponden a ese único día. En **Enterprise**, la retención se expresa en días.
+
+## ¿Son inmutables las copias de seguridad de VM Instances?
+
+La inmutabilidad mediante S3 Object Lock no está disponible para las copias de seguridad de VM Instances.
+
+## ¿Se puede restaurar un archivo desde una copia de seguridad?
+
+La restauración archivo por archivo no está disponible para las copias de seguridad de VM Instances.
+
+## ¿Dónde se almacenan las copias de seguridad?
+
+Las copias de seguridad se almacenan en buckets dedicados del servicio S3 de Cloud Temple. Los clientes no tienen acceso directo a estos buckets.
+
+## ¿Está incluida la replicación automática de una VM entre zonas de disponibilidad?
+
+No. La replicación de VM no está incluida por defecto en VM Instances.
 
 La elección de una zona de disponibilidad durante el despliegue no constituye, por tanto, una
 replicación automática de la VM.
