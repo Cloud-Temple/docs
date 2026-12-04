@@ -1,7 +1,7 @@
 ---
-title: Frequently asked questions
+title: Frequently Asked Questions
 ---
 
-import { EmptySection } from '@site/src/components/EmptySection';
+## Can Hyper-V be installed and managed on a Bare Metal server?
 
-<EmptySection kind="faq" />
+You can install Microsoft Hyper-V on a Bare Metal server. Hypervisor administration is the client's responsibility under the Bare Metal offering. To delegate this administration, have the managed services scope validated with your managed services provider.
