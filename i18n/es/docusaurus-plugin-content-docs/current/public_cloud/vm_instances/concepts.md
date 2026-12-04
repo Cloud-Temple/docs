@@ -4,11 +4,11 @@ title: Concepts
 
 ## Presentación
 
-El servicio **VM Instances** es un producto de cómputo compartido que permite desplegar máquinas virtuales bajo demanda, sin gestionar la infraestructura subyacente. Ofrece varias clases de servicio, desde desarrollo con coste controlado hasta producción crítica, y se integra nativamente con las redes Cloud Temple. Puede comenzar con una sola VM y escalar su uso sin mínimo.
+El servicio **VM Instances** es un producto de cómputo compartido que permite desplegar máquinas virtuales bajo demanda, sin gestionar la infraestructura subyacente. Ofrece varias clases de servicio, desde el desarrollo con coste controlado hasta la producción crítica, y se integra nativamente con las redes Cloud Temple. Puede comenzar con una sola VM y escalar su uso sin mínimo.
 
 ### Públicos y casos de uso
 
-- **Equipos de desarrollo** : entornos de prueba y aceptación con coste controlado.
+- **Equipos de desarrollo** : entornos de prueba y de aceptación con coste controlado.
 - **Producción web y de aplicaciones** : alojamiento de aplicaciones de negocio y sitios web.
 - **Aplicaciones intensivas en datos** : bases de datos, procesamiento de datos.
 - **Empresas y sector público** : alojamiento de datos en un entorno soberano.
@@ -45,7 +45,7 @@ El servicio soporta **Cloud-init** para la preconfiguración automática de las 
 
 ### Migración de un SO fuera de la Marketplace
 
-Un sistema operativo que no está disponible en la Marketplace puede ser objeto de una migración por restauración **Veeam en modo Bare Metal Recovery**, sujeto a validación técnica. El funcionamiento de la infraestructura VM está entonces garantizado, pero no el del SO invitado, de sus aplicaciones o de los agentes necesarios cuando estos no están instalados o configurados correctamente. El soporte del SO invitado está entonces limitado.
+Un sistema operativo que no está disponible en la Marketplace puede ser objeto de una migración mediante restauración **Veeam en modo Bare Metal Recovery**, sujeto a validación técnica. El funcionamiento de la infraestructura VM está entonces garantizado, pero no el del SO invitado, de sus aplicaciones o de los agentes necesarios cuando estos no están instalados o configurados correctamente. El soporte del SO invitado está entonces limitado.
 
 ### Automatización
 
@@ -197,7 +197,7 @@ Las appliances virtuales **Stormshield** y **FortiVM** son compatibles con la **
 VM Instances está certificado HDS e ISO 27001, y calificado SecNumCloud.
 
 - **Aislamiento** : entorno compartido con aislamiento lógico estricto entre los clientes.
-- **Cifrado** : el cifrado en reposo de la infraestructura de almacenamiento subyacente está asegurado por el servicio. El cifrado a nivel de aplicación de los datos (sistema de archivos, base de datos) queda a su cargo.
+- **Cifrado** : el cifrado en reposo de la infraestructura de almacenamiento subyacente está garantizado por el servicio. El cifrado a nivel de aplicación de los datos (sistema de archivos, base de datos) queda a su cargo.
 - **Residencia de los datos** : datos alojados en Francia.
 
 <a id="protection-des-données"></a>
@@ -225,7 +225,7 @@ La replicación de VM no está incluida.
 
 ## Disponibilidad del servicio
 
-El objetivo de disponibilidad es del **99,95 % por VM Instance**, medido sobre un mes. Cubre los recursos de cómputo (CPU, RAM); la conectividad de red y el almacenamiento persistente tienen sus propios compromisos. La garantía de recursos depende de la clase de servicio elegida.
+El objetivo de disponibilidad es del **99,9 % por VM Instance**, medido sobre un mes. Cubre los recursos de cómputo (CPU, RAM); la conectividad de red y el almacenamiento persistente tienen sus propios compromisos. La garantía de recursos depende de la clase de servicio elegida.
 
 Las herramientas VM, preinstaladas en las imágenes de la Marketplace, son necesarias para la medición de disponibilidad: se recomienda no desactivarlas ni eliminarlas.
 
@@ -239,7 +239,7 @@ El acceso al servicio para un **cliente directo** requiere como mínimo el **Sop
 
 | Operación                 | Entregable                              | Plazo       | Coste       |
 |---------------------------|---------------------------------------|-------------|------------|
-| Exportación de datos        | Imágenes de discos, en formatos estándar | 30 días | Sin cargo |
+| Exportación de datos        | Imágenes de discos, en formatos estándar | 30 días | Sin coste |
 | Asistencia a la migración | Soporte técnico                     | Bajo demanda | Bajo presupuesto  |
 | Purga segura           | Certificado de destrucción             | 7 días     | Incluido     |
 

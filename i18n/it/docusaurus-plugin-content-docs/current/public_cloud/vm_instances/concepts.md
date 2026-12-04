@@ -1,27 +1,27 @@
 ---
-title: Concetti
+title: Concepts
 ---
 
 ## Presentazione
 
-Il servizio **VM Instances** è un prodotto di compute condiviso che consente di distribuire macchine virtuali on demand, senza gestire l'infrastruttura sottostante. Propone diverse classi di servizio, dallo sviluppo a costo controllato fino alla produzione critica, e si integra nativamente con le reti Cloud Temple. È possibile partire con una singola VM e far evolvere l'utilizzo senza minimi.
+Il servizio **VM Instances** è un prodotto di compute mutualizzato che consente di distribuire macchine virtuali on demand, senza gestire l'infrastruttura sottostante. Propone diverse classi di servizio, dallo sviluppo a costo controllato fino alla produzione critica, e si integra nativamente con le reti Cloud Temple. È possibile iniziare con una singola VM e far evolvere l'utilizzo senza minimo.
 
 ### Target e casi d'uso
 
-- **Squadre di sviluppo** : ambienti di test e di accettazione a costo controllato.
+- **Team di sviluppo** : ambienti di test e di accettazione a costo controllato.
 - **Produzione web e applicativa** : hosting di applicazioni business e siti web.
-- **Applicazioni ad alto consumo di dati** : database, elaborazione dati.
-- **Imprese e settore pubblico** : hosting di dati in un ambiente sovrano.
+- **Applicazioni ad alto consumo di dati** : database, elaborazione dei dati.
+- **Imprese e settore pubblico** : hosting dei dati in un ambiente sovrano.
 
 ## Vantaggi
 
 | Vantaggio               | Descrizione                                                                                         |
 |------------------------|-----------------------------------------------------------------------------------------------------|
-| Flessibilità e scelta   | Diverse classi di servizio e template per adattare il costo a ciascun utilizzo.                       |
+| Flessibilità e scelta   | Diversi classi di servizio e template per adattare il costo a ciascun utilizzo.                       |
 | Semplicità di gestione  | L'infrastruttura è interamente gestita; le VM vengono distribuite dalla Marketplace in pochi minuti. |
 | Sovranità           | Dati ospitati in Francia, su un servizio qualificato SecNumCloud.                                   |
 | Integrazione completa   | Compatibile con VPC e Private Backbone, gestibile tramite API e Terraform.                  |
-| Scalabilità            | Nessun minimo: si parte con una singola VM.                                                   |
+| Scalabilità            | Nessun minimo: si inizia con una singola VM.                                                   |
 
 ## Funzionalità
 
@@ -33,7 +33,7 @@ Il servizio **VM Instances** è un prodotto di compute condiviso che consente di
 | Cloud-init                 | Pre-configurazione automatica delle istanze all'avvio.                                         |
 | Scelta della zona           | Selezione della zona di disponibilità al momento della distribuzione.                                             |
 | Snapshots                  | Creazione e gestione di snapshot dalla Console.                                               |
-| Archiviazione persistente        | Disco di sistema e volumi aggiuntivi Flash, in classe Standard o Enterprise.                   |
+| Storage persistente        | Disco di sistema e volumi aggiuntivi Flash, in classe Standard o Enterprise.                   |
 | Rete                     | Fino a 7 schede di rete, VPC con IP flottante, Private Backbone.                                 |
 | Backup (opzionale)   | Backup automatico giornaliero con una ritenzione in base alla famiglia di VM.                    |
 
@@ -45,7 +45,7 @@ Il servizio supporta **Cloud-init** per la pre-configurazione automatica delle i
 
 ### Migrazione di un OS non presente nella Marketplace
 
-Un sistema operativo non disponibile nella Marketplace può essere oggetto di migrazione tramite ripristino **Veeam in modalità Bare Metal Recovery**, previa validazione tecnica. Il funzionamento dell'infrastruttura VM è in tal caso garantito, ma non quello dell'OS guest, delle sue applicazioni o degli agenti necessari quando questi non sono installati o configurati correttamente. Il supporto dell'OS guest è in tal caso limitato.
+Un sistema operativo non disponibile nella Marketplace può essere oggetto di una migrazione tramite ripristino **Veeam in modalità Bare Metal Recovery**, previa validazione tecnica. Il funzionamento dell'infrastruttura VM è in tal caso garantito, ma non quello dell'OS guest, delle sue applicazioni o degli agenti necessari quando questi non sono installati o configurati correttamente. Il supporto dell'OS guest è in tal caso limitato.
 
 ### Automazione
 
@@ -57,9 +57,9 @@ Il servizio è interamente gestibile tramite:
 
 ## Architettura
 
-Le VM Instances vengono eseguite su un'infrastruttura condivisa, con un'isolamento logico rigoroso tra i clienti. Tutti i volumi sono **volumi Flash persistenti montati in rete** (*network-attached*): non esiste archiviazione locale effimera, e i dati vengono conservati indipendentemente dallo stato della macchina virtuale.
+Le VM Instances vengono eseguite su un'infrastruttura mutualizzata, con un'isolamento logico rigoroso tra i clienti. Tutti i volumi sono **volumi Flash persistenti montati in rete** (*network-attached*): non esiste storage locale effimero e i dati vengono conservati indipendentemente dallo stato della macchina virtuale.
 
-Ogni VM si connette al **VPC** o al **Private Backbone** tramite le proprie schede di rete, e può essere distribuita dalla Marketplace nella zona di disponibilità di propria scelta.
+Ogni VM si connette al **VPC** o al **Private Backbone** tramite le proprie schede di rete e può essere distribuita dalla Marketplace nella zona di disponibilità di propria scelta.
 
 ## Regioni e zone di disponibilità
 
@@ -67,8 +67,8 @@ Il servizio VM Instances è distribuito nella regione **FR1**. Al momento della 
 
 Per ulteriori informazioni sulle zone di disponibilità e le regioni Cloud Temple, consultare:
 
-- [Concetti delle zone di disponibilità](../../additional_content/concepts_regional.md#zone-di-disponibilità)
-- [Concetti delle regioni](../../additional_content/concepts_regional.md)
+- [Concepts delle zone di disponibilità](../../additional_content/concepts_regional.md#zone-di-disponibilità)
+- [Concepts delle regioni](../../additional_content/concepts_regional.md)
 
 ## Caratteristiche tecniche
 
@@ -78,8 +78,8 @@ Il servizio propone tre classi di servizio adatte a diversi tipi di carichi di l
 
 | Classe | Descrizione | Risorse |
 |--------|-------------|------------|
-| **Development** | Costo ottimizzato, per ambienti di test, integrazione e accettazione. Adatto a carichi non critici a utilizzo variabile. | Condivise |
-| **General Purpose** | Equilibrio ottimale vCPU/RAM per carichi di lavoro standard (applicazioni web, micro-servizi, database di dimensioni moderate). | Condivise |
+| **Development** | Costo ottimizzato, per ambienti di test, integrazione e accettazione. Adatto a carichi non critici a utilizzo variabile. | Mutualizzate |
+| **General Purpose** | Equilibrio ottimale vCPU/RAM per carichi di lavoro standard (applicazioni web, microservizi, database di dimensioni moderate). | Mutualizzate |
 | **Performance** | Progettato per carichi di lavoro intensivi che richiedono elevate prestazioni CPU. **I vCPU sono dedicati** per garantire prestazioni costanti. | vCPU dedicati |
 
 ### Template (Flavors)
@@ -98,11 +98,11 @@ Ottimizzato per ambienti di test, integrazione e accettazione con un costo contr
 
 #### General Purpose
 
-Adatto ad applicazioni web, micro-servizi e database di dimensioni moderate.
+Adatto ad applicazioni web, microservizi e database di dimensioni moderate.
 
 | Flavor | vCPU | RAM | Utilizzo tipico |
 |--------|------|-----|------------|
-| gp.small | 1 | 4 Go | Micro-servizio, test funzionale |
+| gp.small | 1 | 4 Go | Microservizio, test funzionale |
 | gp.medium | 2 | 8 Go | Server web, applicazione leggera |
 | gp.large | 4 | 16 Go | Applicazione standard |
 | gp.xlarge | 8 | 32 Go | Database medio |
@@ -132,13 +132,13 @@ Questa flessibilità consente di adattare precisamente il dimensionamento alle e
 Le specifiche dei template possono evolvere. Consultare la console Cloud Temple per l'elenco aggiornato.
 :::
 
-### Archiviazione
+### Storage
 
-Tutti i volumi del servizio VM Instances sono **volumi Flash persistenti montati in rete** (*network-attached*). Non esiste archiviazione locale effimera: i dati vengono conservati indipendentemente dallo stato della macchina virtuale.
+Tutti i volumi del servizio VM Instances sono **volumi Flash persistenti montati in rete** (*network-attached*). Non esiste storage locale effimero: i dati vengono conservati indipendentemente dallo stato della macchina virtuale.
 
 #### Disco di sistema
 
-Ogni macchina virtuale dispone automaticamente di un **disco di sistema Flash** per ospitare il sistema operativo. Questo disco è una risorsa di archiviazione del servizio e non è gratuito; la sua dimensione dipende dal sistema operativo scelto:
+Ogni macchina virtuale dispone automaticamente di un **disco di sistema Flash** per ospitare il sistema operativo. Questo disco è una risorsa di storage del servizio e non è gratuito; la sua dimensione dipende dal sistema operativo scelto:
 
 - Dimensione: tra **15 e 100 Go** a seconda dell'OS selezionato.
 
@@ -146,41 +146,41 @@ Il disco di sistema è fatturato al **Go**. La sua creazione automatica con la V
 
 #### Volumi aggiuntivi
 
-È possibile aggiungere volumi di archiviazione supplementari a ciascuna macchina virtuale:
+È possibile aggiungere volumi di storage supplementari a ciascuna macchina virtuale:
 
 - **Dimensione** : da **1 a 2 048 Go** per volume
 - **Numero massimo** : 16 volumi per VM
 - **Soglia per famiglia** : **2 To per VM** in Development e General Purpose; **16 To per VM** in Enterprise
 - **Granularità** : allocazione al Go
-- **Fatturazione** : al Go allocato, con scelta della classe di archiviazione
+- **Fatturazione** : al Go allocato, con scelta della classe di storage
 
-#### Classi di archiviazione
+#### Classi di storage
 
-Due classi di archiviazione a blocchi sono disponibili per i volumi aggiuntivi:
+Due classi di storage a blocchi sono disponibili per i volumi aggiuntivi:
 
 | Classe | Utilizzo | Prestazioni | Dimensione minima | Dimensione massima |
 | --- | --- | --- | --- | --- |
-| **Enterprise** | Archiviazione a blocchi ad alte prestazioni per carichi di lavoro sensibili alla latenza. | **7 500 IOPS/To** | **1 Go** | **2 048 Go** |
-| **Standard** | Archiviazione a blocchi standard adatta alla maggior parte dei carichi di lavoro. | **1 500 IOPS/To** | **1 Go** | **2 048 Go** |
+| **Enterprise** | Storage a blocchi ad alte prestazioni per carichi di lavoro sensibili alla latenza. | **7 500 IOPS/To** | **1 Go** | **2 048 Go** |
+| **Standard** | Storage a blocchi standard adatto alla maggior parte dei carichi di lavoro. | **1 500 IOPS/To** | **1 Go** | **2 048 Go** |
 
-Queste classi si basano sull'[archiviazione a blocchi](../../storage/block/block_storage.md) di Cloud Temple, la cui pagina descrive la tecnologia e l'architettura.
+Queste classi si basano sullo [storage a blocchi](../../storage/block/block_storage.md) di Cloud Temple, la cui pagina descrive la tecnologia e l'architettura.
 
 ### Rete
 
 #### Interfaccia di rete
 
-Ogni VM instance può disporre di **1 a 7 schede di rete**. Ciascuna scheda di rete è associata a **una sola rete**.
+Ogni VM instance può disporre di **1 a 7 schede di rete**. Ogni scheda di rete è associata a **una sola rete**.
 
 #### Compatibilità di rete
 
 Questa interfaccia può essere connessa a due tipi di reti Cloud Temple:
 
-- **Rete privata di backbone** : rete privata condivisa con isolamento logico rigoroso tra i tenant. Ideale per interconnettere le risorse Cloud Temple in un ambiente controllato. [Maggiori informazioni](../../network/private_network/private_network.md)
+- **Rete privata di backbone** : rete privata mutualizzata con isolamento logico rigoroso tra i tenant. Ideale per interconnettere le risorse Cloud Temple in un ambiente controllato. [Maggiori informazioni](../../network/private_network/private_network.md)
 - **VPC (Virtual Private Cloud)** : rete privata interamente gestita che consente una segmentazione avanzata e una configurazione di rete dettagliata dei propri ambienti. [Maggiori informazioni](../../network/vpc/vpc.md)
 
 #### IP flottante (Floating IP)
 
-Su una rete **VPC**, è possibile associare un'**IP flottante** a una VM instance. Un'IP flottante è un indirizzo IP pubblico che è possibile allegare o staccare liberamente da un'istanza, indipendentemente dal suo ciclo di vita.
+Su una rete **VPC**, è possibile associare un **IP flottante** a una VM instance. Un IP flottante è un indirizzo IP pubblico che è possibile allegare o staccare liberamente da un'istanza, indipendentemente dal suo ciclo di vita.
 
 #### Appliance virtuali
 
@@ -196,8 +196,8 @@ Le appliance virtuali **Stormshield** e **FortiVM** sono compatibili con la **fa
 
 VM Instances è certificato HDS e ISO 27001, e qualificato SecNumCloud.
 
-- **Isolamento** : ambiente condiviso con isolamento logico rigoroso tra i clienti.
-- **Crittografia** : la crittografia a riposo dell'infrastruttura di archiviazione sottostante è garantita dal servizio. La crittografia applicativa dei dati (file system, database) resta a carico del cliente.
+- **Isolamento** : ambiente mutualizzato con isolamento logico rigoroso tra i clienti.
+- **Crittografia** : la crittografia a riposo dell'infrastruttura di storage sottostante è garantita dal servizio. La crittografia applicativa dei dati (file system, database) resta a carico del cliente.
 - **Residenza dei dati** : dati ospitati in Francia.
 
 <a id="protection-des-données"></a>
@@ -213,9 +213,9 @@ Il backup automatico è un'opzione fatturata in aggiunta. Quando è attivato, vi
 | **Development (DEV)** e **General Purpose (GP)** | 7, 30 o 90 punti di ripristino. |
 | **Enterprise** | 7, 30 o 90 giorni. |
 
-Su **DEV** e **GP**, più backup effettuati lo stesso giorno contano ciascuno come un punto di ripristino. Ad esempio, con una policy di **30 punti di ripristino**, se 30 backup vengono effettuati lo stesso giorno, i 30 punti conservati corrispondono a quel singolo giorno.
+Su **DEV** e **GP**, più backup effettuati lo stesso giorno contano ciascuno come un punto di ripristino. Ad esempio, con una policy di **30 punti di ripristino**, se 30 backup vengono effettuati lo stesso giorno, i 30 punti conservati corrispondono a quel solo giorno.
 
-I backup sono archiviati in bucket dedicati del servizio S3 di Cloud Temple. Questi bucket non sono direttamente accessibili ai clienti. I backup VM Instances non supportano l'immutabilità tramite S3 Object Lock né il ripristino file per file.
+I backup sono memorizzati in bucket dedicati del servizio S3 di Cloud Temple. Questi bucket non sono direttamente accessibili ai clienti. I backup VM Instances non supportano l'immutabilità tramite S3 Object Lock né il ripristino file per file.
 
 :::info
 La replicazione delle VM non è inclusa.
@@ -225,7 +225,7 @@ La replicazione delle VM non è inclusa.
 
 ## Disponibilità del servizio
 
-L'obiettivo di disponibilità è del **99,95 % per VM Instance**, misurato su un mese. Copre le risorse di calcolo (CPU, RAM); la connettività di rete e l'archiviazione persistente hanno i propri impegni separati. La garanzia delle risorse dipende dalla classe di servizio scelta.
+L'obiettivo di disponibilità è del **99,9 % per VM Instance**, misurato su un mese. Copre le risorse di calcolo (CPU, RAM); la connettività di rete e lo storage persistente hanno i propri impegni. La garanzia delle risorse dipende dalla classe di servizio scelta.
 
 I tool VM, preinstallati sulle immagini della Marketplace, sono necessari per la misurazione della disponibilità: è raccomandato non disattivarli né eliminarli.
 
@@ -245,5 +245,5 @@ L'accesso al servizio per un **cliente diretto** richiede almeno il **Support St
 
 ## Tariffazione
 
-Il compute è fatturato all'ora, senza impegno mensile; ogni ora iniziata è dovuta. L'arresto di una VM sospende la fatturazione dei vCPU e della RAM, ma non quella dell'archiviazione. Il dettaglio delle regole di fatturazione e dei quota è descritto nella [FAQ VM Instances](./faq.md). I prezzi sono pubblicati sulla pagina prodotto del sito Cloud Temple:
-[VM Instances — prezzi](https://www.cloud-temple.com/produits/vm-instances/).
+Il compute è fatturato all'ora, senza impegno mensile; ogni ora iniziata è dovuta. L'arresto di una VM sospende la fatturazione dei vCPU e della RAM, ma non quella dello storage. Il dettaglio delle regole di fatturazione e dei quota è descritto nella [FAQ VM Instances](./faq.md). Le tariffe sono pubblicate sulla pagina prodotto del sito Cloud Temple:
+[VM Instances — tariffe](https://www.cloud-temple.com/produits/vm-instances/).

@@ -225,7 +225,7 @@ La réplication de VM n'est pas incluse.
 
 ## Disponibilité du service
 
-L'objectif de disponibilité est de **99,95 % par VM Instance**, mesuré sur un mois. Il couvre les ressources de calcul (CPU, RAM) ; la connectivité réseau et le stockage persistant ont leurs propres engagements. La garantie de ressources dépend de la classe de service choisie.
+L'objectif de disponibilité est de **99,9 % par VM Instance**, mesuré sur un mois. Il couvre les ressources de calcul (CPU, RAM) ; la connectivité réseau et le stockage persistant ont leurs propres engagements. La garantie de ressources dépend de la classe de service choisie.
 
 Les tools VM, pré-installés sur les images de la Marketplace, sont nécessaires à la mesure de disponibilité : il est recommandé de ne pas les désactiver ni les supprimer.
 

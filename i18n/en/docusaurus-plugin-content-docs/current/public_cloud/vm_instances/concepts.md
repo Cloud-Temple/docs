@@ -15,27 +15,27 @@ The **VM Instances** service is a shared compute product that allows you to depl
 
 ## Benefits
 
-| Benefit               | Description                                                                                         |
+| Benefit                | Description                                                                                         |
 |------------------------|-----------------------------------------------------------------------------------------------------|
-| Flexibility and choice | Multiple service classes and templates to adapt cost to each use case.                       |
-| Management simplicity  | The infrastructure is fully managed; VMs are deployed from the Marketplace in minutes. |
-| Sovereignty           | Data hosted in France, on a SecNumCloud-certified service.                                   |
-| Full integration   | Compatible with VPC and Private Backbone, manageable via API and Terraform.                  |
-| Scalability            | No minimum: you start with a single VM.                                                   |
+| Flexibility and choice | Multiple service classes and templates to adapt cost to each use case.                              |
+| Management simplicity  | Infrastructure is fully managed; VMs are deployed from the Marketplace in minutes.                  |
+| Sovereignty            | Data hosted in France, on a SecNumCloud-certified service.                                          |
+| Full integration       | Compatible with VPC and Private Backbone, manageable via API and Terraform.                         |
+| Scalability            | No minimum: you start with a single VM.                                                             |
 
 ## Features
 
-| Feature             | Description                                                                                       |
-|----------------------------|---------------------------------------------------------------------------------------------------|
-| Service classes         | Development, General Purpose, and Performance (dedicated vCPU).                                        |
-| Predefined and custom templates | Ready-to-use templates, or freely chosen number of vCPU and amount of RAM.             |
-| Marketplace deployment    | VM creation from the official Cloud Temple Marketplace images.                      |
-| Cloud-init                 | Automatic pre-configuration of instances at startup.                                         |
-| Zone selection           | Availability zone selection at deployment time.                                             |
-| Snapshots                  | Snapshot creation and management from the Console.                                               |
-| Persistent storage        | System disk and additional Flash volumes, in Standard or Enterprise class.                   |
-| Network                     | Up to 7 network interfaces, VPC with floating IP, Private Backbone.                                 |
-| Backup (optional)   | Automatic daily backup with retention based on the VM family.                    |
+| Feature                  | Description                                                                                       |
+|--------------------------|---------------------------------------------------------------------------------------------------|
+| Service classes          | Development, General Purpose, and Performance (dedicated vCPU).                                   |
+| Predefined and custom templates | Ready-to-use templates, or freely chosen number of vCPUs and amount of RAM.                |
+| Marketplace deployment   | VM creation from official Cloud Temple Marketplace images.                                        |
+| Cloud-init               | Automatic pre-configuration of instances at startup.                                              |
+| Zone selection           | Selection of the availability zone at deployment.                                                 |
+| Snapshots                | Creation and management of snapshots from the Console.                                            |
+| Persistent storage       | System disk and additional Flash volumes, in Standard or Enterprise class.                        |
+| Network                  | Up to 7 network cards, VPC with floating IP, Private Backbone.                                    |
+| Backup (optional)        | Automatic daily backup with retention based on the VM family.                                     |
 
 ### Deployment and images
 
@@ -45,7 +45,7 @@ The service supports **Cloud-init** for automatic pre-configuration of instances
 
 ### Migrating an OS not available in the Marketplace
 
-An operating system that is not available in the Marketplace can be migrated via **Veeam Bare Metal Recovery**, subject to technical validation. The VM infrastructure operation is then guaranteed, but not that of the guest OS, its applications, or the required agents when they are not installed or configured correctly. Guest OS support is then limited.
+An operating system that is not available in the Marketplace can be migrated via **Veeam Bare Metal Recovery**, subject to technical validation. The VM infrastructure operation is then guaranteed, but not that of the guest OS, its applications, or the necessary agents when they are not installed or configured correctly. Guest OS support is then limited.
 
 ### Automation
 
@@ -59,7 +59,7 @@ The service is fully manageable via:
 
 VM Instances run on a shared infrastructure, with strict logical isolation between clients. All volumes are **persistent network-attached Flash volumes**: there is no ephemeral local storage, and your data is retained independently of the virtual machine's state.
 
-Each VM connects to the **VPC** or **Private Backbone** through its network interfaces, and can be deployed from the Marketplace in the availability zone of your choice.
+Each VM connects to the **VPC** or the **Private Backbone** through its network cards, and can be deployed from the Marketplace in the availability zone of your choice.
 
 ## Regions and availability zones
 
@@ -79,33 +79,33 @@ The service offers three service classes tailored to different types of workload
 | Class | Description | Resources |
 |--------|-------------|------------|
 | **Development** | Cost-optimized, for test, integration, and staging environments. Suited to non-critical workloads with variable usage. | Shared |
-| **General Purpose** | Optimal vCPU/RAM balance for standard workloads (web applications, microservices, moderate-sized databases). | Shared |
+| **General Purpose** | Optimal vCPU/RAM balance for standard workloads (web applications, microservices, medium-sized databases). | Shared |
 | **Performance** | Designed for intensive workloads requiring high CPU performance. **vCPUs are dedicated** to guarantee consistent performance. | Dedicated vCPU |
 
 ### Templates (Flavors)
 
-Predefined templates are offered for each service class. It is also possible to create **custom templates** by freely choosing the number of vCPU and the amount of RAM.
+Predefined templates are offered for each service class. It is also possible to create **custom templates** by freely choosing the number of vCPUs and the amount of RAM.
 
 #### Development
 
 Optimized for test, integration, and staging environments at a controlled cost.
 
 | Flavor | vCPU | RAM | Typical use |
-|--------|------|-----|------------|
+|--------|------|-----|-------------|
 | dev.small | 1 | 2 GB | Unit testing, light CI |
 | dev.medium | 2 | 4 GB | Integration, internal tools |
 | dev.large | 4 | 8 GB | Staging environment |
 
 #### General Purpose
 
-Suited to web applications, microservices, and moderate-sized databases.
+Suited to web applications, microservices, and medium-sized databases.
 
 | Flavor | vCPU | RAM | Typical use |
-|--------|------|-----|------------|
+|--------|------|-----|-------------|
 | gp.small | 1 | 4 GB | Microservice, functional testing |
 | gp.medium | 2 | 8 GB | Web server, lightweight application |
 | gp.large | 4 | 16 GB | Standard application |
-| gp.xlarge | 8 | 32 GB | Medium-sized database |
+| gp.xlarge | 8 | 32 GB | Medium database |
 | gp.2xlarge | 16 | 64 GB | Critical application |
 
 #### Performance
@@ -113,7 +113,7 @@ Suited to web applications, microservices, and moderate-sized databases.
 **vCPUs are dedicated** to guarantee consistent performance, even under heavy load.
 
 | Flavor | vCPU | RAM | Typical use |
-|--------|------|-----|------------|
+|--------|------|-----|-------------|
 | perf.medium | 2 | 4 GB | Light computing, CI/CD |
 | perf.large | 4 | 8 GB | Batch processing, encoding |
 | perf.xlarge | 8 | 16 GB | Intensive computing |
@@ -123,13 +123,13 @@ Suited to web applications, microservices, and moderate-sized databases.
 
 It is possible to create a custom template by freely selecting:
 
-- The number of vCPU
+- The number of vCPUs
 - The amount of RAM
 
 This flexibility allows precise sizing to application needs while optimizing costs.
 
 :::note
-Template specifications may evolve. Refer to the Cloud Temple console for the up-to-date list.
+Template specifications may evolve. Consult the Cloud Temple console for the up-to-date list.
 :::
 
 ### Storage
@@ -163,13 +163,13 @@ Two block storage classes are available for additional volumes:
 | **Enterprise** | High-performance block storage for latency-sensitive workloads. | **7,500 IOPS/TB** | **1 GB** | **2,048 GB** |
 | **Standard** | Standard block storage suited to most workloads. | **1,500 IOPS/TB** | **1 GB** | **2,048 GB** |
 
-These classes are built on Cloud Temple's [block storage](../../storage/block/block_storage.md), whose page describes the technology and architecture.
+These classes are based on Cloud Temple's [block storage](../../storage/block/block_storage.md), whose page describes the technology and architecture.
 
 ### Network
 
 #### Network interface
 
-Each VM instance can have **1 to 7 network interfaces**. Each network interface is associated with **a single network**.
+Each VM instance can have **1 to 7 network cards**. Each network card is associated with **a single network**.
 
 #### Network compatibility
 
@@ -189,7 +189,7 @@ The **Stormshield** and **FortiVM** virtual appliances are compatible with the *
 ### Limits
 
 - **Volumes**: 16 additional volumes per VM, from 1 to 2,048 GB each.
-- **Network interfaces**: 7 per VM, with a single network per interface.
+- **Network cards**: 7 per VM, with a single network per card.
 - **Unreserved capacity**: VM creation and restart are subject to available capacity. Only a reserved instance guarantees capacity, within the scope of its reservation.
 
 ## Security and compliance
@@ -225,7 +225,7 @@ VM replication is not included.
 
 ## Service availability
 
-The availability target is **99.95% per VM Instance**, measured over a month. It covers compute resources (CPU, RAM); network connectivity and persistent storage have their own commitments. Resource guarantee depends on the chosen service class.
+The availability target is **99.9% per VM Instance**, measured over a month. It covers compute resources (CPU, RAM); network connectivity and persistent storage have their own commitments. Resource guarantee depends on the chosen service class.
 
 VM tools, pre-installed on Marketplace images, are required for availability measurement: it is recommended not to disable or remove them.
 
@@ -237,13 +237,13 @@ Access to the service for a **direct client** requires at minimum **Standard Sup
 
 ## Reversibility
 
-| Operation                 | Deliverable                              | Deadline       | Cost       |
+| Operation               | Deliverable                              | Timeframe   | Cost       |
 |---------------------------|---------------------------------------|-------------|------------|
-| Data export        | Disk images, in standard formats | 30 days | Free of charge |
+| Data export        | Disk images, in standard formats | 30 days | No charge |
 | Migration assistance | Technical support                     | On request | On quote  |
 | Secure purge           | Certificate of destruction             | 7 days     | Included     |
 
 ## Pricing
 
-Compute is billed hourly, with no monthly commitment; any started hour is due. Stopping a VM suspends billing for vCPU and RAM, but not for storage. The details of billing rules and quotas are described in the [VM Instances FAQ](./faq.md). Pricing is published on the Cloud Temple product page:
+Compute is billed hourly, with no monthly commitment; any started hour is due. Stopping a VM suspends billing for vCPUs and RAM, but not for storage. The details of billing rules and quotas are described in the [VM Instances FAQ](./faq.md). Pricing is published on the Cloud Temple product page:
 [VM Instances — pricing](https://www.cloud-temple.com/produits/vm-instances/).
