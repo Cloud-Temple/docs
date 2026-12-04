@@ -21,12 +21,12 @@ Ce guide vous accompagne dans la création de votre premier Virtual Private Clou
 
 ## Prérequis
 
-Le VPC en mode dédié nécessite d'avoir souscrit à l'offre **IaaS Open Source** ; le mode mutualisé s'appuie sur l'offre VM Instances (voir les modes de déploiement dans les [concepts](./concepts.md)).
+Un VPC de type **Dédié** nécessite une souscription à l'offre **IaaS Open Source** et au moins une zone de disponibilité OpenIaaS. Le type **Mutualisé** ne demande aucune infrastructure préalable (voir les modes de déploiement dans les [concepts](./concepts.md)).
 
 ## Étape 1 : Accéder à la Console
 
 1. Connectez-vous à la Console Cloud Temple.
-2. Dans le menu de navigation, sélectionnez **Network** puis **VPC**.
+2. Dans le menu de navigation, sélectionnez **Réseau** puis **VPC**.
 
 <img src={newTabNetwork} />
 
@@ -37,12 +37,12 @@ Le VPC en mode dédié nécessite d'avoir souscrit à l'offre **IaaS Open Source
 
 2. Remplissez le formulaire guidé :
     * **Nom du VPC** : Choisissez un nom unique pour identifier votre environnement.
-    * **Description** : (Optionnel) Ajoutez une description.
+    * **Type** : **Mutualisé** ou **Dédié**, selon l'infrastructure qui hébergera le VPC. Le type Dédié n'est proposé qu'avec l'offre IaaS Open Source et au moins une zone de disponibilité OpenIaaS.
 <img src={vpcCreateModal} />
 
 3. Validez la création.
 
-> **Note** : Le provisionnement du VPC est entièrement automatisé et prend généralement moins d'une heure.
+> **Note** : Le provisionnement du VPC est entièrement automatisé.
 
 ### Alternative : Via le menu Commandes
 
@@ -63,7 +63,9 @@ Une fois votre VPC actif :
 3. Cliquez sur **Ajouter un réseau**.
 4. Configurez votre réseau :
     * **Nom** : Nom du segment réseau (ex: `backend`, `frontend`).
-    * **CIDR** : Plage d'adresses IP (ex: `192.168.1.0/24`).
+    * **Plage IP** : plage d'adresses privées en notation CIDR (ex : `192.168.1.0/24`). Elle doit appartenir aux plages RFC 1918, être de taille `/24` ou plus grande et ne pas chevaucher les autres réseaux du VPC. Les adresses attribuables aux machines commencent à l'adresse réseau + 10 (`192.168.1.10` dans cet exemple).
+
+Un VPC compte au plus 16 réseaux privés.
 
 <img src={vpcNewPrivateNetwork} />
 
@@ -91,6 +93,6 @@ Pour permettre l'accès Internet et l'exposition de services :
 
 ## Étape 5 : Connecter vos ressources
 
-Vos réseaux privés sont désormais disponibles dans toutes les zones de disponibilité (AZ) de la région. Vous pouvez y connecter vos machines virtuelles IaaS Open Source ou vos serveurs directement depuis leurs interfaces de configuration respectives.
+Vos réseaux privés sont désormais disponibles dans toutes les zones de disponibilité (AZ) de la région. Vous pouvez y connecter vos machines virtuelles IaaS Open Source, IaaS VMware ou VM Instances directement depuis leurs interfaces de configuration respectives.
 
-Pour apprendre à configurer un réseau VPC sur une machine virtuelle, consultez notre tutoriel : [Configurer une IP Statique et une VM](./tutorials/vm_configuration).
+Pour apprendre à configurer un réseau VPC sur une machine virtuelle, consultez notre tutoriel : [Configurer une IP Statique et une VM](./tutorials/vm_configuration.md).

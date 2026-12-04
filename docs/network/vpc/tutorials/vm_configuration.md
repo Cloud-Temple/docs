@@ -50,9 +50,15 @@ Cette méthode est utile pour réserver une IP avant la création de la VM ou po
 4. Dans la modale, associez l'une des IPs statiques à une adresse MAC d'une VM.
 <img src={vpcMacAddressAssociateModale} />
 
+> **Note** : Les IPs attribuables commencent à l'adresse réseau + 10 (par exemple `192.168.1.10` pour `192.168.1.0/24`). Les adresses précédentes sont réservées au VPC.
+
 ## 2. Association d'une IP Publique (Optionnel)
 
-Si vous souhaitez rendre votre VM accessible depuis Internet.
+Si vous souhaitez rendre votre VM accessible depuis Internet. La passerelle du VPC doit être activée (voir le [guide de démarrage](../quickstart.md)). Une IP publique s'associe à une seule IP statique à la fois.
+
+:::warning[Exposition sur Internet]
+Tant que le pare-feu du VPC est désactivé (état par défaut), la VM est joignable depuis Internet sur tous ses ports dès que l'association est effective.
+:::
 
 1. Depuis la vue détaillée de votre VPC, accédez à l'onglet **IPs publiques**.
 <img src={vpcDetailIpsPub} />
