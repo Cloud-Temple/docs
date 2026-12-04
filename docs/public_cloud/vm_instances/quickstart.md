@@ -154,7 +154,7 @@ Cliquez sur **Créer** pour lancer le déploiement. La VM est provisionnée en q
 
 ## Gérer vos machines virtuelles
 
-Depuis la liste, cliquez sur une VM pour déployer son panneau de détail. Quatre onglets sont disponibles :
+Depuis la liste, cliquez sur une VM pour ouvrir son panneau de détail.
 
 ### Onglet Informations
 
@@ -185,6 +185,14 @@ Consultez les interfaces réseau de la VM (nom du réseau, adresse MAC, adresse 
 ![Détail VM - Snapshots](@site/docs/public_cloud/vm_instances/images/vm_instances_detail_snapshots.png)
 
 Créez et gérez des snapshots de votre VM via le bouton **+ Créer un snapshot**. Les permissions requises sont détaillées dans le tutoriel [Prendre et gérer les snapshots](./tutorials/snapshots.md#prérequis).
+
+### Onglet Santé
+
+Dans la fiche de la VM, ouvrez l'onglet **Santé** pour consulter son historique d'utilisation du CPU et de la mémoire, les débits de lecture et d'écriture par disque et les IOPS de lecture et d'écriture de la VM.
+
+Les graphiques disque mesurent l'activité de lecture et d'écriture. La capacité provisionnée est indiquée dans la fiche de la VM.
+
+Pour exploiter ces données dans Grafana ou dans un autre outil compatible PromQL, consultez la [référence des métriques VM Instances dans Observability](../../console/metrics/concepts.md#métriques-vm-instances-dans-prometheus).
 
 ## Automatisation et Infrastructure as Code
 
