@@ -211,10 +211,10 @@
       "it": "2aa726e267e97355ca8116c22474ec7a33cc8094469067129bfaebf8fea39f46"
     },
     "contractual/network/raci_vpc.md": {
-      "en": "70f933267b1da693f91b4de24656c1a6d91e284e4ec0512fedb592d3d8235ed9",
-      "de": "70f933267b1da693f91b4de24656c1a6d91e284e4ec0512fedb592d3d8235ed9",
-      "es": "70f933267b1da693f91b4de24656c1a6d91e284e4ec0512fedb592d3d8235ed9",
-      "it": "70f933267b1da693f91b4de24656c1a6d91e284e4ec0512fedb592d3d8235ed9"
+      "en": "f93942f93d683fe8f727fc3575d0efa30cdb76c4acb94b5d52125e2c71ad2d5a",
+      "de": "f93942f93d683fe8f727fc3575d0efa30cdb76c4acb94b5d52125e2c71ad2d5a",
+      "es": "f93942f93d683fe8f727fc3575d0efa30cdb76c4acb94b5d52125e2c71ad2d5a",
+      "it": "f93942f93d683fe8f727fc3575d0efa30cdb76c4acb94b5d52125e2c71ad2d5a"
     },
     "contractual/paas/mco_mcs.md": {
       "en": "aba52aa346d13e3002447e4b3eeb01537c493f4224cacfff5fc0a1e5ff5d007a",
@@ -787,10 +787,10 @@
       "it": "1506296bc21ddd711dc6d1441fd43cabbdb0a0cf09f4c58cca9e18adb6090527"
     },
     "network/network_overview.md": {
-      "en": "cb6dc43a69bb14d1a9f8fc16798781e31a544e63305c5bb74ce97f88295dc63e",
-      "de": "cb6dc43a69bb14d1a9f8fc16798781e31a544e63305c5bb74ce97f88295dc63e",
-      "es": "cb6dc43a69bb14d1a9f8fc16798781e31a544e63305c5bb74ce97f88295dc63e",
-      "it": "cb6dc43a69bb14d1a9f8fc16798781e31a544e63305c5bb74ce97f88295dc63e"
+      "en": "1816a2323b70a94c44ddf38648d1099b52d557fe4325425989db8047d3001a25",
+      "de": "1816a2323b70a94c44ddf38648d1099b52d557fe4325425989db8047d3001a25",
+      "es": "1816a2323b70a94c44ddf38648d1099b52d557fe4325425989db8047d3001a25",
+      "it": "1816a2323b70a94c44ddf38648d1099b52d557fe4325425989db8047d3001a25"
     },
     "network/private_backbone/concepts.md": {
       "en": "ce95b4f622e049bd9dbd28b919c23e6b1e967c03a4908c4f380acd6641da7e35",
@@ -853,10 +853,10 @@
       "it": "2741f0170e09f40a993a32735b5762abbbc2140f2117713973264daab4db0ce4"
     },
     "network/vpc/concepts.md": {
-      "en": "45ff6fc5f4f66b039d0d3e53bd9bea702517294c3494fd03ed92ad0e01b696d4",
-      "de": "45ff6fc5f4f66b039d0d3e53bd9bea702517294c3494fd03ed92ad0e01b696d4",
-      "es": "45ff6fc5f4f66b039d0d3e53bd9bea702517294c3494fd03ed92ad0e01b696d4",
-      "it": "45ff6fc5f4f66b039d0d3e53bd9bea702517294c3494fd03ed92ad0e01b696d4"
+      "en": "98e8d858decf484d093d54e9767bb7d455e79024c7a4fa8c0bb725b9fbc2078d",
+      "de": "98e8d858decf484d093d54e9767bb7d455e79024c7a4fa8c0bb725b9fbc2078d",
+      "es": "98e8d858decf484d093d54e9767bb7d455e79024c7a4fa8c0bb725b9fbc2078d",
+      "it": "98e8d858decf484d093d54e9767bb7d455e79024c7a4fa8c0bb725b9fbc2078d"
     },
     "network/vpc/faq.md": {
       "en": "755f348608e1e3aa053dc2ef11019194248a2d9f31d9df231d0e17a6f0a53d9f",
@@ -865,16 +865,16 @@
       "it": "755f348608e1e3aa053dc2ef11019194248a2d9f31d9df231d0e17a6f0a53d9f"
     },
     "network/vpc/quickstart.md": {
-      "en": "84b365eda21892a0eab9c1088c6dada460db67f0faff77fb77c188fc0d3d9d44",
-      "de": "84b365eda21892a0eab9c1088c6dada460db67f0faff77fb77c188fc0d3d9d44",
-      "es": "84b365eda21892a0eab9c1088c6dada460db67f0faff77fb77c188fc0d3d9d44",
-      "it": "84b365eda21892a0eab9c1088c6dada460db67f0faff77fb77c188fc0d3d9d44"
+      "en": "8b7e818cdd8f7a224959e247e8f1e7c36b257601613c73f6155f4c4df4ff4369",
+      "de": "8b7e818cdd8f7a224959e247e8f1e7c36b257601613c73f6155f4c4df4ff4369",
+      "es": "8b7e818cdd8f7a224959e247e8f1e7c36b257601613c73f6155f4c4df4ff4369",
+      "it": "8b7e818cdd8f7a224959e247e8f1e7c36b257601613c73f6155f4c4df4ff4369"
     },
     "network/vpc/tutorials/vm_configuration.md": {
-      "en": "6882a28d4350a654fc6baf49447ecabdcdf75a80d9b00b6d88e80dc0d3465bc9",
-      "de": "6882a28d4350a654fc6baf49447ecabdcdf75a80d9b00b6d88e80dc0d3465bc9",
-      "es": "6882a28d4350a654fc6baf49447ecabdcdf75a80d9b00b6d88e80dc0d3465bc9",
-      "it": "6882a28d4350a654fc6baf49447ecabdcdf75a80d9b00b6d88e80dc0d3465bc9"
+      "en": "d391f4eccd83a67eb2a35efd5375563865f1e3e411af775a44b4cc6190d604e1",
+      "de": "d391f4eccd83a67eb2a35efd5375563865f1e3e411af775a44b4cc6190d604e1",
+      "es": "d391f4eccd83a67eb2a35efd5375563865f1e3e411af775a44b4cc6190d604e1",
+      "it": "d391f4eccd83a67eb2a35efd5375563865f1e3e411af775a44b4cc6190d604e1"
     },
     "network/vpc/vpc.md": {
       "en": "a9df3092d98ac76c8d6e8b14a7e7e4385813a47c137e4eb006f9187c578afad3",
@@ -1207,6 +1207,6 @@
       "it": "3937788bc775c711d2c8610b2d19e4f0fd810d7f68dcb946d223918cd5fefd15"
     }
   },
-  "last_update": "2026-12-04T15:21:19.661024",
+  "last_update": "2026-12-04T18:13:29.795622",
   "version": "2.0"
 }

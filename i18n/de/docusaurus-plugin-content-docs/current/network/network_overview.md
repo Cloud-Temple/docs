@@ -5,12 +5,12 @@ displayed_sidebar: docSidebar
 
 # Netzwerk
 
-Die Netzwerkdienste von Cloud Temple ermöglichen es Ihnen, eine an Ihre Architektur angepasste Topologie aufzubauen: Isolation über private Netzwerke, erweitertes Routing mit VPC oder direkte Internetkonnektivität.
+Die Netzwerkdienste von Cloud Temple ermöglichen es Ihnen, eine an Ihre Architektur angepasste Topologie aufzubauen: Isolation über private Netzwerke, verwaltete geroutete private Netzwerke und verwalteter Internetzugang mit VPC oder direkte Internetkonnektivität.
 
 <div class="card-grid">
   <div class="card">
     <h3>VPC</h3>
-    <p>Virtual Private Cloud: Segmentieren und isolieren Sie Ihre Ressourcen in dedizierten virtuellen Netzwerken mit benutzerdefiniertem Routing.</p>
+    <p>Virtual Private Cloud: Segmentieren Sie Ihre Ressourcen in untereinander gerouteten privaten Netzwerken, mit integriertem Internetzugang, öffentlichen IPs und Firewall.</p>
     <a href="./vpc" class="card-link">VPC entdecken →</a>
   </div>
   <div class="card">

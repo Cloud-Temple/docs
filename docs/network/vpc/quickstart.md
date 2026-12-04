@@ -36,7 +36,7 @@ Un VPC de type **Dédié** nécessite une souscription à l'offre **IaaS Open So
 <img src={vpcCreateButton} />
 
 2. Remplissez le formulaire guidé :
-    * **Nom du VPC** : Choisissez un nom unique pour identifier votre environnement.
+    * **Nom** : Choisissez un nom unique pour identifier votre environnement.
     * **Type** : **Mutualisé** ou **Dédié**, selon l'infrastructure qui hébergera le VPC. Le type Dédié n'est proposé qu'avec l'offre IaaS Open Source et au moins une zone de disponibilité OpenIaaS.
 <img src={vpcCreateModal} />
 

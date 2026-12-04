@@ -26,8 +26,8 @@ You can set the private IP address of your VM in two ways.
 This method allows you to configure the network and IP in a single step during interface creation.
 
 1. Access the detailed view of your virtual machine.
-2. Go to the **Network Adapters** tab.
-3. Click the **Add Network Adapter** button to add an interface.
+2. Go to the **Network adapters** tab.
+3. Click the **New network adapter** button to add an interface.
 <img src={vpcCreateNetworkAdaptersVm} />
 
 4. In the modal, select your VPC network.
@@ -46,13 +46,19 @@ This method is useful for reserving an IP address before creating a VM or for mo
 
 1. Go to the detailed view of your VPC, tab **Private Networks**.
 2. Expand the IP address pool of the relevant network.
-3. Click the "Associate with MAC address" action for an available IP.
+3. Click the "Associate with a MAC address" action for an available IP.
 4. In the modal, associate one of the static IPs with a VM's MAC address.
 <img src={vpcMacAddressAssociateModale} />
 
+> **Note**: The assignable IPs start at the network address + 10 (for example `192.168.1.10` for `192.168.1.0/24`). The preceding addresses are reserved for the VPC.
+
 ## 2. Associating a Public IP (Optional)
 
-If you want to make your VM accessible from the internet.
+If you want to make your VM accessible from the internet. The VPC gateway must be activated (see the [getting started guide](../quickstart.md)). A public IP is associated with only one static IP at a time.
+
+:::warning[Internet exposure]
+As long as the VPC firewall is disabled (default state), the VM is reachable from the Internet on all its ports as soon as the association takes effect.
+:::
 
 1. From the detailed view of your VPC, go to the **Public IPs** tab.  
 <img src={vpcDetailIpsPub} />

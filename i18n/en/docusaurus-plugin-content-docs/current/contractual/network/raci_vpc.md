@@ -8,7 +8,7 @@ slug: /contractual/network/raci-vpc
 Here is the **RACI** model defining the allocation of responsibilities between the client and Cloud Temple for the use of the **VPC (Virtual Private Cloud)** service.
 
 > **VPC Offering Specifics**  
-> The VPC is a network service **fully managed by Cloud Temple**, providing a cloud-native experience: automatic routing, built-in high availability, and native IPAM/DHCP management. Cloud Temple guarantees the operation and availability of the underlying network infrastructure (VPC routers, inter-AZ backbone, external gateway). The client is responsible for the design, configuration, and security of their network space: subnets, addressing, filtering policies, and interconnections.
+> The VPC is a network service **fully managed by Cloud Temple**, providing a cloud-native experience: automatic routing, built-in high availability, and native IPAM/DHCP management. Cloud Temple guarantees the operation and availability of the underlying network infrastructure (VPC routers, inter-AZ backbone, external gateway). The client is responsible for the design, configuration, and security of their network space: subnets, addressing, Internet exposure, and firewall rules.
 
 ---
 
@@ -66,9 +66,8 @@ The client is responsible for creating and configuring their VPC as well as the 
 | Define the VPC network architecture (number of subnets, topology)                                           | **RA** |              |
 | Create, modify, and delete **private networks (Private Networks / VLANs)** in the VPC                       | **RA** | **I**        |
 | Define the **IP addressing plan** (CIDR ranges) for private networks                                        | **RA** | **I**        |
-| Configure **DHCP pools** (dynamic ranges, DNS, gateway)                                                     | **RA** | **C**        |
-| Enable and configure the **External Gateway** (Internet access, NAT, DNAT) *(2)*                            | **RA** | **C**        |
-| Manage **static routes** within the VPC                                                                     | **RA** |              |
+| Reserve the **private IP addresses** of machines (association with a MAC address, assignment via DHCP)      | **RA** | **I**        |
+| Enable the **External Gateway** (Internet access) *(2)*                                                     | **RA** | **C**        |
 
 *(2) Enabling the External Gateway opens Internet access for the VPC. The client is responsible for the associated filtering rules and traffic control.*
 
@@ -79,8 +78,7 @@ The client is responsible for creating and configuring their VPC as well as the 
 | Activity                                                                                                    | Client | Cloud Temple |
 |-------------------------------------------------------------------------------------------------------------|--------|--------------|
 | Allocate the **public IP pool** available on the platform                                          | **I**  | **RA**       |
-| Order and associate **public IPs (floating IPs)** with its VPC                                     | **RA** | **I**        |
-| Configure **NAT / DNAT** rules for service exposure                                          | **RA** |              |
+| Order **public IPs (floating IPs)** and associate them with the private IP addresses of its machines *(address translation is automatic)* | **RA** | **I**        |
 | Manage the lifecycle of public IPs (association, release, relocation)                              | **RA** | **I**        |
 | Ensure that services exposed to the Internet comply with applicable security policies           | **RA** |              |
 
@@ -91,14 +89,14 @@ The client is responsible for creating and configuring their VPC as well as the 
 | Activity                                                                                                    | Client | Cloud Temple |
 |-------------------------------------------------------------------------------------------------------------|--------|--------------|
 | Ensure **inter-tenant network isolation** at the platform level *(3)*                                      |        | **RA**       |
-| Define and configure **micro-segmentation policies** (security groups) *(4)*                               | **RA** |              |
+| Define, enable, and maintain the VPC **firewall rules** (groups, services, flow rules) *(4)*                | **RA** |              |
 | Implement **traffic filtering** for inbound/outbound (application firewall, IDS/IPS) *(5)*                 | **RA** |              |
 | Manage **TLS certificates** and SSL termination for exposed services                                       | **RA** |              |
 | Conduct **penetration tests** on resources hosted in the VPC *(6)*                                         | **RA** | **C**        |
 | Monitor **anomalous behavior** on tenant network traffic                                                   | **RA** |              |
 
 *(3) Cloud Temple guarantees strict isolation between VPCs belonging to different tenants. No traffic can cross this barrier without explicit action from the client.*  
-*(4) The VPC includes flow policies (north-south and east-west filtering, see the [concepts](../../network/vpc/concepts.md)), but not micro-segmentation through security groups: the client implements it using dedicated security equipment.*  
+*(4) The VPC firewall filters traffic between private networks and to and from the Internet, based on groups of IP addresses and services (see the [concepts](../../network/vpc/concepts.md)). It is disabled by default and never filters traffic within a single private network: finer segmentation is the client's responsibility (machine firewalls or dedicated security equipment).*  
 *(5) Application-level traffic filtering within the VPC is the client's responsibility. Cloud Temple does not perform content inspection of tenant traffic.*  
 *(6) Penetration tests must be declared in advance to Cloud Temple, in accordance with the terms of service.*
 
@@ -109,7 +107,6 @@ The client is responsible for creating and configuring their VPC as well as the 
 | Activity                                                                                                    | Client | Cloud Temple |
 |-------------------------------------------------------------------------------------------------------------|--------|--------------|
 | Define the **interconnection** strategy with on-premise environments or other clouds                      | **RA** | **C**        |
-| Manage **BGP / routes** associated with operator interconnections                                          | **RA** | **CI**       |
 | Ensure **traffic security** across interconnections                                         | **RA** |              |
 
 ---
