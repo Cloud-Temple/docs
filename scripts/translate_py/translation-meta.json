@@ -937,10 +937,10 @@
       "it": "77773fbeaf89de8e8db500332bff5367832c05633c75db8450f8696f709dd6a4"
     },
     "public_cloud/vm_instances/faq.md": {
-      "es": "f3c1ff5c4bd0477dae8931939551bffe4e4dbded4001242b1e1f8a688ba2a3fb",
-      "de": "f3c1ff5c4bd0477dae8931939551bffe4e4dbded4001242b1e1f8a688ba2a3fb",
-      "en": "f3c1ff5c4bd0477dae8931939551bffe4e4dbded4001242b1e1f8a688ba2a3fb",
-      "it": "f3c1ff5c4bd0477dae8931939551bffe4e4dbded4001242b1e1f8a688ba2a3fb"
+      "es": "e7b7115c11e9f8b6e1e461bcaf5bf9bbdda2560049193d4d669761c049b4ba8f",
+      "de": "e7b7115c11e9f8b6e1e461bcaf5bf9bbdda2560049193d4d669761c049b4ba8f",
+      "en": "e7b7115c11e9f8b6e1e461bcaf5bf9bbdda2560049193d4d669761c049b4ba8f",
+      "it": "e7b7115c11e9f8b6e1e461bcaf5bf9bbdda2560049193d4d669761c049b4ba8f"
     },
     "public_cloud/vm_instances/quickstart.md": {
       "en": "76d76e0d826f00a5e9d4ed8b3c2a2f7d2f3d7bcad086da66beadb5a80a183a36",
@@ -1207,6 +1207,6 @@
       "it": "3937788bc775c711d2c8610b2d19e4f0fd810d7f68dcb946d223918cd5fefd15"
     }
   },
-  "last_update": "2026-12-04T15:06:03.900023",
+  "last_update": "2026-12-04T15:21:19.661024",
   "version": "2.0"
 }

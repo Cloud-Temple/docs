@@ -10,7 +10,7 @@ sidebar_position: 4
 Le **quote** definiscono la quantità massima di risorse che il vostro tenant
 può utilizzare per le proprie VM Instances. Sono definiti tre limiti:
 
-| Quota | Risorsa conteggiata |
+| Quota | Risorse conteggiate |
 |---|---|
 | **vCPU** | Numero totale di processori virtuali allocati alle istanze del tenant. |
 | **RAM** | Quantità totale di memoria allocata alle istanze del tenant. |
@@ -18,20 +18,20 @@ può utilizzare per le proprie VM Instances. Sono definiti tre limiti:
 
 Questi limiti sono condivisi tra le istanze del tenant. Riguardano le
 risorse configurate: una VM dotata di **4 vCPU** conta per 4 vCPU nel
-conteggio, anche se le sue applicazioni utilizzano poco processore. Lo
-storage è conteggiato in base alla capacità provisionata dei dischi,
-indipendentemente dallo spazio effettivamente occupato dai file.
+conteggio, anche se le sue applicazioni utilizzano poco processore. Lo storage
+è conteggiato in base alla capacità provisionata dei dischi, indipendentemente
+dallo spazio effettivamente occupato dai file.
 
 Ogni quota è indipendente: disporre di vCPU disponibili non consente di
-superare il limite di RAM o di storage.
+superare il limite di RAM o di archiviazione.
 
 Ad esempio, con una quota di **20 vCPU**, se le vostre istanze ne conteggiano
 già **16**, potete richiedere **4 vCPU aggiuntive**, subordinatamente alle
-quote di memoria e di storage e alla capacità disponibile.
+quote di memoria e di archiviazione e alla capacità disponibile.
 
 Quando un'operazione comporterebbe il superamento di una quota, essa viene rifiutata.
 Questo è in particolare il caso durante la creazione di una VM, l'aumento delle sue
-risorse o l'aggiunta di storage.
+risorse o l'aggiunta di archiviazione.
 
 È possibile consultare i propri limiti e il loro utilizzo nella **Console
 Cloud Temple**. Una quota autorizza un consumo massimo; non costituisce
@@ -42,7 +42,7 @@ creazione o il riavvio resta subordinato alla capacità disponibile.
 
 Per aumentare le proprie quote VM Instances, aprire una **richiesta di supporto
 Cloud Temple** specificando il tenant interessato, i nuovi limiti desiderati
-in vCPU, RAM e storage, nonché il proprio fabbisogno.
+in vCPU, RAM e archiviazione, nonché il proprio fabbisogno.
 
 ## Qual è il legame tra quote e fatturazione ?
 
@@ -58,7 +58,7 @@ fatturazione del compute è oraria, **ogni ora iniziata è dovuta**.
 |---|---|---|
 | **vCPU e RAM configurate** | Fatturate all'ora. | Fatturazione sospesa. |
 | **Disco di sistema e dischi aggiuntivi** | Fatturati per Go allocato. | Sempre fatturati finché sono conservati. |
-| **Storage di backup** | Fatturato in base allo storage consumato. | Resta fatturato se i backup sono conservati. |
+| **Archiviazione di backup** | Fatturata in base allo storage consumato. | Resta fatturata se i backup sono conservati. |
 | **Rete, tenant e supporto** | Secondo i servizi e gli abbonamenti sottoscritti. | Secondo i servizi e gli abbonamenti sottoscritti. |
 
 Le **istanze riservate** sono soggette alle condizioni della loro prenotazione.
@@ -100,11 +100,11 @@ sottoscrizione IaaS.
 
 ## Quale supporto è necessario per un cliente diretto o accompagnato da un partner ?
 
-Un **cliente diretto** deve sottoscrivere almeno il **Support Standard**,
+Un **cliente diretto** deve sottoscrivere almeno il **Supporto Standard**,
 anche se amministra lui stesso il sistema operativo e le applicazioni.
 
-Il **Support Basic** è destinato ai clienti accompagnati da un **partner
-formato**. Non costituisce un'alternativa al Support Standard per un
+Il **Supporto Basic** è destinato ai clienti accompagnati da un **partner
+formato**. Non costituisce un'alternativa al Supporto Standard per un
 cliente diretto. Il perimetro del partner e le condizioni del supporto sono
 da definire nella sottoscrizione.
 
@@ -122,7 +122,7 @@ della VM a Internet. Vedere i [concetti di rete](./concepts#rete) e i
 
 ## Come realizzare un test prima di scegliere la configurazione ?
 
-È possibile testare una configurazione VM Instances in **libero servizio**, su
+È possibile testare una configurazione VM Instances in **self-service**, su
 i propri software e set di dati, prima di scegliere il dimensionamento.
 
 Il **compute è fatturato all'ora, senza impegno mensile**. Questa
@@ -156,11 +156,11 @@ esigenze del carico di lavoro.
 I limiti e le combinazioni realmente disponibili sono quelli esposti nella
 Console Cloud Temple.
 
-Per ulteriori dettagli, consultare la pagina [Concepts](./concepts).
+Per maggiori dettagli, consultare la pagina [Concepts](./concepts).
 
 ## Qual è la differenza tra un template e un flavor ?
 
-Il **template** corrisponde all'immagine utilizzata per deployare il sistema
+Il **template** corrisponde all'immagine utilizzata per distribuire il sistema
 operativo o l'appliance. Il **flavor** corrisponde alle risorse allocate
 alla VM, in particolare il numero di vCPU e la quantità di RAM.
 
@@ -179,11 +179,13 @@ Vedere la [guida di avvio](./quickstart).
 
 ## È possibile migrare una VM con un OS non disponibile nella Marketplace ?
 
-Sì, una migrazione può essere studiata tramite ripristino **Veeam in modalità Bare Metal Recovery**. Questa procedura consente in particolare di gestire un OS non proposto nel catalogo standard.
+Sì, una migrazione può essere studiata tramite ripristino **Veeam in modalità Bare Metal Recovery**. Questa procedura consente in particolare di trattare un OS non proposto nel catalogo standard.
 
 Per una VM ripristinata da un ambiente cliente, il supporto riguarda l'infrastruttura VM. Il corretto funzionamento dell'OS guest, delle applicazioni e degli agenti necessari non è garantito se questi non sono installati o configurati correttamente. Il supporto dell'OS guest è in tal caso limitato.
 
-L'importazione di dischi **VHD/VMDK** non è disponibile. Seguire l'evoluzione del prodotto sulla [Roadmap](https://github.com/orgs/Cloud-Temple/projects/2/views/1?filterQuery=secondary-product%3A%22VM+Instances%22).
+## È possibile importare un disco VHD o VMDK in VM Instances ?
+
+Sì. È possibile importare un disco di dati **VHD** o **VMDK** dal servizio Storage Object del proprio tenant e seguire la progressione dell'import nella Console. Questa operazione aggiunge un disco di dati a una VM Instance. La migrazione di una VM completa, incluso il suo sistema operativo, richiede una procedura di migrazione distinta. Un export VMDK di un'istanza Amazon EC2 non è quindi sufficiente a ricreare questa istanza in VM Instances.
 
 ## Il disco di sistema è incluso gratuitamente ?
 
@@ -195,7 +197,7 @@ Sì, le appliance virtuali Stormshield e FortiVM sono compatibili con la **famig
 
 ## È possibile aumentare la frequenza dei backup automatici ?
 
-La frequenza è fissa. Quando il backup automatico è attivato, viene eseguito una volta al giorno. Le politiche disponibili sono descritte nella sezione **Backup e continuità** della [pagina Concepts](./concepts.md).
+La frequenza è fissa. Quando il backup automatico è attivato, si esegue una volta al giorno. Le politiche disponibili sono descritte nella sezione **Backup e continuità** della [pagina Concepts](./concepts.md).
 
 ## Come viene calcolata la ritenzione dei backup ?
 
