@@ -154,7 +154,7 @@ Haga clic en **Crear** para iniciar el despliegue. La VM se aprovisiona en pocos
 
 ## Gestionar sus máquinas virtuales
 
-Desde la lista, haga clic en una VM para desplegar su panel de detalle. Cuatro pestañas están disponibles:
+Desde la lista, haga clic en una VM para abrir su panel de detalle.
 
 ### Pestaña Información
 
@@ -185,6 +185,14 @@ Consulte las interfaces de red de la VM (nombre de la red, dirección MAC, direc
 ![Detalle VM - Snapshots](@site/docs/public_cloud/vm_instances/images/vm_instances_detail_snapshots.png)
 
 Cree y gestione snapshots de su VM mediante el botón **+ Crear un snapshot**. Los permisos requeridos se detallan en el tutorial [Tomar y gestionar snapshots](./tutorials/snapshots.md#requisitos-previos).
+
+### Pestaña Salud
+
+En la ficha de la VM, abra la pestaña **Salud** para consultar su historial de uso de CPU y memoria, los caudales de lectura y escritura por disco y los IOPS de lectura y escritura de la VM.
+
+Los gráficos de disco miden la actividad de lectura y escritura. La capacidad aprovisionada se indica en la ficha de la VM.
+
+Para explotar estos datos en Grafana o en otra herramienta compatible con PromQL, consulte la [referencia de métricas VM Instances en Observability](../../console/metrics/concepts.md#métricas-de-instancias-vm-en-prometheus).
 
 ## Automatización e Infrastructure as Code
 

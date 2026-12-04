@@ -139,10 +139,10 @@
       "it": "02238beed3b16d91e70a218c6efce8c383e11511682313d3f5beea79a8344f12"
     },
     "console/metrics/concepts.md": {
-      "en": "115b3ea33fc4608afd11e895b8774b8067cc41c0d51c0f56271113e94d9d75ee",
-      "de": "115b3ea33fc4608afd11e895b8774b8067cc41c0d51c0f56271113e94d9d75ee",
-      "es": "115b3ea33fc4608afd11e895b8774b8067cc41c0d51c0f56271113e94d9d75ee",
-      "it": "115b3ea33fc4608afd11e895b8774b8067cc41c0d51c0f56271113e94d9d75ee"
+      "en": "4bdfac58c1ed25945f96471c3652735cd36e392d4c788d496fecdc01983f678c",
+      "de": "4bdfac58c1ed25945f96471c3652735cd36e392d4c788d496fecdc01983f678c",
+      "es": "4bdfac58c1ed25945f96471c3652735cd36e392d4c788d496fecdc01983f678c",
+      "it": "4bdfac58c1ed25945f96471c3652735cd36e392d4c788d496fecdc01983f678c"
     },
     "console/onboarding.md": {
       "en": "47f94b040464887088be2ef11fd3a3c1c578d34637cfb5f574533068b520b7bc",
@@ -943,10 +943,10 @@
       "it": "f3c1ff5c4bd0477dae8931939551bffe4e4dbded4001242b1e1f8a688ba2a3fb"
     },
     "public_cloud/vm_instances/quickstart.md": {
-      "en": "fcfa228533bfaa5b8ccc4b3dfc99abacb4144323d6d31cced7145cf325987e42",
-      "de": "fcfa228533bfaa5b8ccc4b3dfc99abacb4144323d6d31cced7145cf325987e42",
-      "es": "fcfa228533bfaa5b8ccc4b3dfc99abacb4144323d6d31cced7145cf325987e42",
-      "it": "fcfa228533bfaa5b8ccc4b3dfc99abacb4144323d6d31cced7145cf325987e42"
+      "en": "76d76e0d826f00a5e9d4ed8b3c2a2f7d2f3d7bcad086da66beadb5a80a183a36",
+      "de": "76d76e0d826f00a5e9d4ed8b3c2a2f7d2f3d7bcad086da66beadb5a80a183a36",
+      "es": "76d76e0d826f00a5e9d4ed8b3c2a2f7d2f3d7bcad086da66beadb5a80a183a36",
+      "it": "76d76e0d826f00a5e9d4ed8b3c2a2f7d2f3d7bcad086da66beadb5a80a183a36"
     },
     "public_cloud/vm_instances/tutorials/create_vm.md": {
       "en": "632f2b8abec0ac1a80a1cec484103f426c2600bea788abd8131e5f6c5a7ca902",
@@ -1207,6 +1207,6 @@
       "it": "3937788bc775c711d2c8610b2d19e4f0fd810d7f68dcb946d223918cd5fefd15"
     }
   },
-  "last_update": "2026-12-04T14:49:04.190450",
+  "last_update": "2026-12-04T15:06:03.900023",
   "version": "2.0"
 }
