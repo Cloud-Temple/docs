@@ -116,13 +116,13 @@ el flujo. El cliente es responsable del filtrado, en particular de la restricci�
 a las IP de origen autorizadas, y de la configuración del acceso SSH.
 
 El Bastion no es un requisito previo sistemático de VM Instances. Proporciona
-otra vía de administración desde la consola, sin exposición directa
+una otra vía de administración desde la consola, sin exposición directa
 de la VM a Internet. Ver los [conceptos de red](./concepts#red) y los
-[conceptos de Bastion](../../bastion/concepts).
+[conceptos Bastion](../../bastion/concepts).
 
 ## ¿Cómo realizar una prueba antes de elegir la configuración?
 
-Puede probar una configuración de VM Instances en **self-service**, sobre
+Puede probar una configuración de VM Instances en **autoservicio**, sobre
 sus propios software y conjuntos de datos, antes de elegir su dimensionamiento.
 
 El **compute se factura por hora, sin compromiso mensual**. Esta
@@ -181,9 +181,11 @@ Ver la [guía de inicio](./quickstart).
 
 Sí, una migración puede ser estudiada mediante restauración **Veeam en modo Bare Metal Recovery**. Este procedimiento permite, en particular, tratar un SO que no está propuesto en el catálogo estándar.
 
-Para una VM restaurada desde un entorno de cliente, el soporte se refiere a la infraestructura VM. El buen funcionamiento del SO invitado, de las aplicaciones y de los agentes necesarios no está garantizado si estos no están instalados o configurados correctamente. El soporte del SO invitado está entonces limitado.
+Para una VM restaurada desde un entorno de cliente, el soporte se refiere a la infraestructura VM. El buen funcionamiento del SO invitado, de las aplicaciones y de los agentes necesarios no está garantizado si estos no están instalados o configurados correctamente. El soporte del SO invitado es entonces limitado.
 
-La importación de discos **VHD/VMDK** no está disponible. Siga la evolución del producto en la [Roadmap](https://github.com/orgs/Cloud-Temple/projects/2/views/1?filterQuery=secondary-product%3A%22VM+Instances%22).
+## ¿Se puede importar un disco VHD o VMDK en VM Instances?
+
+Sí. Puede importar un disco de datos **VHD** o **VMDK** desde el servicio de Almacenamiento de Objetos de su tenant y seguir la progresión de la importación en la Consola. Esta operación añade un disco de datos a una VM Instance. La migración de una VM completa, incluido su sistema operativo, requiere un procedimiento de migración distinto. Una exportación VMDK de una instancia Amazon EC2 no es, por tanto, suficiente para recrear esta instancia en VM Instances.
 
 ## ¿Está incluido gratuitamente el disco de sistema?
 

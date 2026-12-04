@@ -183,7 +183,9 @@ Oui, une migration peut être étudiée par restauration **Veeam en mode Bare Me
 
 Pour une VM restaurée depuis un environnement client, le support porte sur l'infrastructure VM. Le bon fonctionnement de l'OS invité, des applications et des agents nécessaires n'est pas garanti si ceux-ci ne sont pas installés ou configurés correctement. Le support de l'OS invité est alors limité.
 
-L'import de disques **VHD/VMDK** n'est pas disponible. Suivez l'évolution du produit sur la [Roadmap](https://github.com/orgs/Cloud-Temple/projects/2/views/1?filterQuery=secondary-product%3A%22VM+Instances%22).
+## Peut-on importer un disque VHD ou VMDK dans VM Instances ?
+
+Oui. Vous pouvez importer un disque de données **VHD** ou **VMDK** depuis le service Stockage Objet de votre tenant et suivre la progression de l'import dans la Console. Cette opération ajoute un disque de données à une VM Instance. La migration d'une VM complète, y compris son système d'exploitation, nécessite une procédure de migration distincte. Un export VMDK d'une instance Amazon EC2 ne suffit donc pas à recréer cette instance dans VM Instances.
 
 ## Le disque système est-il inclus gratuitement ?
 
