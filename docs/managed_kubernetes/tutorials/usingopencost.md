@@ -27,7 +27,11 @@ L'interface d'OpenCost est exposée sur une URL sécurisée, propre à votre clu
 
 `https://opencost.external-secured.identifiant.mk.ms-cloud-temple.com`
 
->ℹ️L'accès à cette URL est restreint aux adresses IP que vous avez déclarées au support Cloud Temple. Si vous ne parvenez pas à y accéder, veuillez contacter le support pour vérifier les règles de firewall.
+:::info
+
+L'accès à cette URL est restreint aux adresses IP que vous avez déclarées au support Cloud Temple. Si vous ne parvenez pas à y accéder, veuillez contacter le support pour vérifier les règles de firewall.
+
+:::
 
 
 <img src={opencostui} alt="OpenCost UI"/>
@@ -100,27 +104,30 @@ Une fois ce fichier sauvegardé, Cline chargera automatiquement le MCP `opencost
 
 ### 2. Interroger OpenCost avec le MCP
 
->ℹ️[Prérequis]
->Pour interagir avec le MCP en langage naturel, l'IA sous-jacente doit avoir accès à des modèles de langage (LLMs), soit localement (LMStudio, etc), soit via une connexion à des services publics comme GPT-5 ou Gemini, soit en utilisant notre produit **[LLM-as-a-Service](/llmaas)** souveraine.
+:::info[Prérequis]
+
+Pour interagir avec le MCP en langage naturel, l'IA sous-jacente doit avoir accès à des modèles de langage (LLMs), soit localement (LMStudio, etc), soit via une connexion à des services publics comme GPT-5 ou Gemini, soit en utilisant notre produit **[LLM-as-a-Service](/llmaas)** souveraine.
+
+:::
 
 
 Après configuration, vous pouvez utiliser les outils LLM pour effectuer des requêtes en langage naturel sur ce serveur MCP.
 
 #### Exemple
 
-"utilise le MCP "opencost-bestie", et dis moi quelle pourcentage des couts du cluster ne sont pas alloués à des ressources"
+"utilise le MCP "opencost-bestie", et dis moi quel pourcentage des coûts du cluster ne sont pas alloués à des ressources"
 Vous obtiendrez ceci:
 <img src={opencostmcp} alt="réponse IA opencost"/>
 
 #### Exemple 2
 
-"utilise le MCP "opencost-bestie",  et liste moi les couts associés aux volumes persistents sur la journée d'hier"
+"utilise le MCP "opencost-bestie",  et liste moi les coûts associés aux volumes persistants sur la journée d'hier"
 
 <img src={opencostmcp2} alt="réponse IA opencost 2"/>
 
 #### Exemple 3
 
-"utilise le MCP opencost-bestie, et dis moi quelle pourcentage des couts du cluster alloués à l'application avec le label "nginx" . (filtre de la forme filter: "label:app:frontend" )"
+"utilise le MCP opencost-bestie, et dis moi quel pourcentage des coûts du cluster alloués à l'application avec le label "nginx" . (filtre de la forme filter: "label:app:frontend" )"
 
 <img src={opencostmcp3} alt="réponse IA opencost 3"/>
 

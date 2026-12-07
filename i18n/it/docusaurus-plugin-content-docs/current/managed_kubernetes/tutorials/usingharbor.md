@@ -2,41 +2,45 @@
 title: Utilizzare Harbor
 ---
 
-Harbor è un registro di artefatti OCI (immagini di container, chart Helm, SBOM, firme, ecc.) che offre una gestione granulare dei progetti, un controllo degli accessi, scansioni delle vulnerabilità, politiche di ritenzione e gestione delle firme. Questa guida spiega come utilizzarlo con Cloud Temple Managed Kubernetes, dalla connessione al registro fino all'integrazione nelle vostre distribuzioni Kubernetes e nei vostri pipeline CI/CD.
+Harbor è un registro di artefatti OCI (immagini di container, chart Helm, SBOM, firme, ecc.) che offre una gestione granulare dei progetti, un controllo degli accessi, scansioni delle vulnerabilità, politiche di retention e la gestione delle firme. Questa guida spiega come utilizzarlo con Cloud Temple Managed Kubernetes, dalla connessione al registro fino all'integrazione nei vostri deployment Kubernetes e nei vostri pipeline CI/CD.
 
->ℹ️
-In questa guida, sostituire le seguenti variabili con i vostri valori:
+:::info[Variabili]
 
-- `<IDENTIFIANT>` : codice del vostro cluster (es: `ctodev`)
-- `<HARBOR_URL>` : URL pubblica di Harbor costruita come segue: `harbor.external-secured.<IDENTIFIANT>.mk.ms-cloud-temple.com` (es: `harbor.external-secured.ctodev.mk.ms-cloud-temple.com`)
-- `<PROJET>` : nome del vostro progetto Harbor
-- `<NAMESPACE>` : namespace Kubernetes di destinazione
-- `<ROBOT_USERNAME>` / `<ROBOT_TOKEN>` : credenziali di un account robot Harbor
+In questa guida, sostituite le seguenti variabili con i vostri valori:
+
+- `<IDENTIFIANT>`: codice del vostro cluster (es: `ctodev`)
+- `<HARBOR_URL>`: URL pubblico Harbor costruito come segue: `harbor.external-secured.<IDENTIFIANT>.mk.ms-cloud-temple.com` (es: `harbor.external-secured.ctodev.mk.ms-cloud-temple.com`)
+- `<PROJET>`: nome del vostro progetto Harbor
+- `<NAMESPACE>`: namespace Kubernetes di destinazione
+- `<ROBOT_USERNAME>` / `<ROBOT_TOKEN>`: credenziali di un account robot Harbor
+
+:::
+
 
 ## Prerequisiti
 
 - Un cluster Managed Kubernetes e l'accesso alla sua interfaccia Harbor (`<HARBOR_URL>`)
-- Un progetto Harbor esistente (o diritti per crearne uno)
+- Un progetto Harbor esistente (o i diritti per crearne uno)
 - Strumenti installati localmente:
   - Docker o Podman
   - kubectl (configurato sul vostro cluster)
   - Helm v3.8+ (supporto OCI)
-  - Opzionale: `cosign` per firme delle immagini
+  - Facoltativo: `cosign` per le firme delle immagini
 - Accesso di rete in uscita verso `<HARBOR_URL>` in HTTPS (443)
 - Nessun certificato aggiuntivo richiesto: il certificato TLS di Harbor è pubblico e riconosciuto
 
 ## Concetti essenziali
 
-- Progetto: spazio logico (pubblico o privato) che contiene repository.
+- Progetto: spazio logico (pubblico o privato) che contiene dei repository.
 - Repository: raccolta di tag per una data immagine (`<PROJET>/app-web:1.0.0`).
-- Account robot: identità tecniche con privilegi limitati, destinate al CI/CD.
-- Scansioni delle vulnerabilità: analisi automatica (es: Trivy) al caricamento e su richiesta.
-- Politiche: immutabilità dei tag, conservazione, regole di sicurezza.
+- Account robot: identità tecniche a privilegi limitati, destinate ai CI/CD.
+- Scansioni delle vulnerabilità: analisi automatica (es: Trivy) al momento dell'upload e su richiesta.
+- Politiche: immutabilità dei tag, retention, regole di sicurezza.
 - Artefatti OCI: immagini, chart Helm (OCI), SBOM, firme.
 
 ## Connessione al registro (Docker / Podman)
 
-Preferire un **account robot** associato al progetto per le operazioni CI/CD.
+Preferite un **account robot** associato al progetto per le operazioni CI/CD.
 
 ```bash
 # Docker
@@ -46,25 +50,32 @@ docker login <HARBOR_URL>
 podman login <HARBOR_URL>
 ```
 
-- Utente: `<ROBOT_USERNAME>` (ex: `robot$monprojet+pusher`)
+- Utente: `<ROBOT_USERNAME>` (es: `robot$monprojet+pusher`)
 - Password: `<ROBOT_TOKEN>`
 
->ℹ️[Certificati]
->L'istanza Harbor gestita da Cloud Temple presenta un certificato pubblico riconosciuto. Non è normalmente necessaria alcuna configurazione CA aggiuntiva in Docker o Podman.
+:::info[Certificati]
+
+L'istanza Harbor gestita da Cloud Temple presenta un certificato pubblico riconosciuto. Non è normalmente necessaria alcuna configurazione aggiuntiva del CA in Docker o Podman.
+
+:::
+
 
 ## Creare un progetto
 
-Via l'interfaccia utente di Harbor:
+Attraverso l'UI Harbor:
 
-- Progetti > Nuovo progetto
-- Nome: `<PROGETTO>`, visibilità: Private (recommandé)
-- Opzioni: abilitare l'immutabilità dei tag, l'auto-scan al push, ecc.
+- Projects > New Project
+- Nome: `<PROJET>`, visibilità: Private (consigliato)
+- Opzioni: attivare l'immutabilità dei tag, l'auto-scan on push, ecc.
 
->ℹ️[Bonnes pratiques]
->
->- Un progetto per applicazione o per dominio funzionale.
->- Limitare i ruoli (maintainer, developer, guest).
->- Abilitare l'auto-scan e le politiche di retention.
+:::info[Buone pratiche]
+
+- Un progetto per applicazione o per dominio funzionale.
+- Restringere i ruoli (maintainer, developer, guest).
+- Attivare l'auto-scan e le politiche di retention.
+
+:::
+
 
 ## Spingere un'immagine
 
@@ -85,19 +96,19 @@ Organizzazione consigliata:
 
 - `<PROJET>/<service>:<version>` (es: `payments/api:2.3.4`)
 - Immutabilità dei tag per evitare riscritture
-- Tag semantici: `1.2.3`, `1.2`, `latest` (utilizzare `latest` con cautela)
+- Tag semantici: `1.2.3`, `1.2`, `latest` (usare `latest` con prudenza)
 
-## Scaricare un'immagine
+## Tirare un'immagine
 
 ```bash
 docker pull <HARBOR_URL>/<PROJET>/app-web:1.0.0
 ```
 
-Verificare i risultati della scansione e la firma (se abilitata) prima della promozione in produzione.
+Verificate i risultati dello scan e la firma (se attivata) prima della promozione in produzione.
 
 ## Utilizzare le immagini in Kubernetes
 
-### 1) Creare un segreto di pull
+### 1) Creare un secret di pull
 
 ```bash
 kubectl create secret docker-registry harbor-pull-secret \
@@ -107,11 +118,16 @@ kubectl create secret docker-registry harbor-pull-secret \
   -n <NAMESPACE>
 ```
 
->ℹ️Il parametro --docker-email non è più richiesto nelle versioni recenti di kubectl (e può essere ignorato).
+:::info
 
-### 2) Riferire il segreto ai vostri workload
+Il parametro --docker-email non è più richiesto sulle versioni recenti di kubectl (e può essere ignorato).
 
-- Tramite ServiceAccount:
+:::
+
+
+### 2) Riferire il secret nei vostri workloads
+
+- Tramite il ServiceAccount:
 
 ```yaml
 apiVersion: v1
@@ -150,9 +166,9 @@ spec:
             - containerPort: 8080
 ```
 
-### 3) Testare il pull dal cluster (opzionale)
+### 3) Testare il pull dal cluster (facoltativo)
 
-Verificate rapidamente che il nodo possa scaricare la vostra immagine con il segreto:
+Verificate rapidamente che il nodo possa tirare la vostra immagine con il secret:
 
 ```bash
 kubectl run pull-check --rm -it --image=<HARBOR_URL>/<PROJET>/app-web:1.0.0 \
@@ -160,7 +176,7 @@ kubectl run pull-check --rm -it --image=<HARBOR_URL>/<PROJET>/app-web:1.0.0 \
   -n <NAMESPACE> --command -- sh -c 'echo OK'
 ```
 
-Per una promozione in produzione, privilegiate l'uso di un digest:
+Per una promozione verso la produzione, preferite l'uso di un digest:
 
 ```yaml
 image: <HARBOR_URL>/<PROJET>/app-web@sha256:<DIGEST>
@@ -168,32 +184,37 @@ image: <HARBOR_URL>/<PROJET>/app-web@sha256:<DIGEST>
 
 ## Account robot e permessi
 
-- Projects > `<PROJET>` > Account robot > Nuovo robot
+- Projects > `<PROJET>` > Robot Accounts > New Robot
 - Scopes: limitare alle azioni necessarie (`pull` per runtime, `push` per CI)
 - Scadenza: definire una durata e un processo di rotazione
-- Memorizzare il token come segreto (Kubernetes/CI)
+- Conservare il token in un secret (Kubernetes/CI)
 
->⚠[Privilegio minimo] : Non utilizzare account personali per i pipeline. Preferire un robot per progetto, o addirittura per ambiente.
+:::warning[Minimo privilegio]
+
+Non utilizzate account personali per i vostri pipeline. Preferite un robot per progetto, o anche per ambiente.
+
+:::
+
 
 ## Scansioni delle vulnerabilità
 
-- Abilitare « Scan on push » a livello di progetto
+- Attivare « Scan on push » a livello di progetto
 - Attivare su richiesta dall'UI o dall'API
-- Configurare le policy: bloccare il pull se la gravità >= `High` (in base alla governance)
+- Configurare delle politiche: bloccare il pull se severità >= `High` (secondo la governance)
 
 È possibile esportare i report (JSON) o visualizzare le CVE e i layer interessati.
 
-## Retenzione e immutabilità
+## Retention e immutabilità
 
-- Retenzione: conservare, ad esempio, gli ultimi `N` tag corrispondenti a un pattern (es: `release-*`)
+- Retention: conservare, ad esempio, gli ultimi `N` tag corrispondenti a un pattern (es: `release-*`)
 - Immutabilità: impedire la riscrittura di tag esistenti
 - Garbage Collection: pianificata dall'amministrazione Harbor (rimuove i blob orfani)
 
 Questi meccanismi riducono il costo di archiviazione e rafforzano la tracciabilità.
 
-## Helm Charts (OCI)
+## Chart Helm (OCI)
 
-Helm v3.8+ supporta OCI nativamente.
+Helm v3.8+ supporta nativamente OCI.
 
 ```bash
 # Connexion
@@ -227,10 +248,14 @@ cosign sign <HARBOR_URL>/<PROJET>/app-web:1.0.0
 cosign verify <HARBOR_URL>/<PROJET>/app-web:1.0.0
 ```
 
->ℹ️Sulle versioni precedenti di cosign, potrebbe essere necessario esportare COSIGN_EXPERIMENTAL=1.
+:::info
+
+Sulle versioni precedenti di cosign, può essere necessario esportare COSIGN_EXPERIMENTAL=1.
+
+:::
 
 
-Harbor può visualizzare le attestazioni (firme, SBOM) e far rispettare le politiche di firma.
+Harbor può visualizzare le attestazioni (firme, SBOM) e far rispettare delle politiche di firma.
 
 ## Integrazione CI/CD
 
@@ -286,22 +311,22 @@ jobs:
 ## Risoluzione dei problemi
 
 - `denied: requested access to the resource is denied`
-  - Verificare i permessi dell'account robot sul progetto e/o il nome del repository
+  - Verificare i diritti dell'account robot sul progetto e/o il nome del repo
 - `name unknown` / `manifest unknown`
-  - Progetto inesistente, repository scritto male, tag inesistente
+  - Progetto inesistente, repo con errore di ortografia, tag inesistente
 - `x509: certificate signed by unknown authority`
-  - Aggiornare il repository dei certificati del runner (ca-certificates), verificare l'assenza di un proxy TLS di intercettazione; aggiungere la CA del proxy se necessario e/o sincronizzare l'orologio di sistema
+  - Aggiornare il negozio di certificati del runner (ca-certificates), verificare l'assenza di un proxy TLS intercettante; aggiungere la CA del proxy se necessario e/o sincronizzare l'orologio di sistema
 - 401/403 durante il pull in Kubernetes
-  - Secret `imagePullSecrets` mancante o credenziali scadute
+  - Secret `imagePullSecrets` assente o credenziali scadute
 - `413 Request Entity Too Large`
-  - Dimensione dell'immagine troppo grande rispetto alla configurazione dell'Ingress/Registry; ottimizzare l'immagine o regolare la configurazione (via support Cloud Temple)
+  - Dimensione dell'immagine troppo importante rispetto alla configurazione dell'Ingress/Registry; ottimizzare l'immagine o adeguare la configurazione (tramite supporto Cloud Temple)
 
 ## Buone pratiche
 
-- Progetti privati per impostazione predefinita, separazione dev/preprod/prod
+- Progetti privati di default, separazione dev/preprod/prod
 - Account robot dedicati, rotazione regolare dei token
 - Immutabilità dei tag e promozione tramite digest
-- Politica di scansione: soglia di severità e rimedio documentato
-- Retenzione rigorosa, eliminazione programmata degli artefatti obsoleti
-- Registrazione/audit: esportazione e conservazione dei log di accesso/attività
-- Integrazione SBOM e firme per la catena di fornitura
+- Politica di scan: soglia di severità e rimedio documentato
+- Retention rigorosa, eliminazione programmata degli artefatti obsoleti
+- Logging/audit: esportare e conservare i log di accesso/attività
+- Integrazione SBOM e firme per la supply chain

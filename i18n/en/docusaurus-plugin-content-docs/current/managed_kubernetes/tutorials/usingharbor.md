@@ -2,16 +2,20 @@
 title: Using Harbor
 ---
 
-Harbor is an OCI artifact registry (container images, Helm charts, SBOMs, signatures, etc.) offering fine-grained project management, access control, vulnerability scanning, retention policies, and signature management. This guide explains how to use it with Cloud Temple Managed Kubernetes, from connecting to the registry to integrating it into your Kubernetes deployments and CI/CD pipelines.
+Harbor is an OCI artifact registry (container images, Helm charts, SBOM, signatures, etc.) offering fine-grained project management, access control, vulnerability scanning, retention policies, and signature management. This guide explains how to use it with Cloud Temple Managed Kubernetes, from connecting to the registry to integrating it into your Kubernetes deployments and CI/CD pipelines.
 
->ℹ️
+:::info[Variables]
+
 In this guide, replace the following variables with your values:
 
-- `<IDENTIFIANT>` : your cluster code (e.g., `ctodev`)
-- `<HARBOR_URL>` : public Harbor URL constructed as follows: `harbor.external-secured.<IDENTIFIANT>.mk.ms-cloud-temple.com` (e.g., `harbor.external-secured.ctodev.mk.ms-cloud-temple.com`)
-- `<PROJET>` : your Harbor project name
-- `<NAMESPACE>` : target Kubernetes namespace
-- `<ROBOT_USERNAME>` / `<ROBOT_TOKEN>` : credentials for a Harbor robot account
+- `<IDENTIFIANT>`: your cluster code (e.g. `ctodev`)
+- `<HARBOR_URL>`: public Harbor URL constructed as follows: `harbor.external-secured.<IDENTIFIANT>.mk.ms-cloud-temple.com` (e.g. `harbor.external-secured.ctodev.mk.ms-cloud-temple.com`)
+- `<PROJET>`: name of your Harbor project
+- `<NAMESPACE>`: target Kubernetes namespace
+- `<ROBOT_USERNAME>` / `<ROBOT_TOKEN>`: credentials of a Harbor robot account
+
+:::
+
 
 ## Prerequisites
 
@@ -19,18 +23,18 @@ In this guide, replace the following variables with your values:
 - An existing Harbor project (or permissions to create one)
 - Locally installed tools:
   - Docker or Podman
-  - kubectl (configured on your cluster)
+  - kubectl (configured for your cluster)
   - Helm v3.8+ (OCI support)
-  - Optional: `cosign` for image signatures
+  - Optional: `cosign` for image signing
 - Outbound network access to `<HARBOR_URL>` over HTTPS (443)
-- No additional certificates required: the Harbor TLS certificate is public and trusted
+- No additional certificate required: Harbor's TLS certificate is public and trusted
 
-## Essential Concepts
+## Key concepts
 
 - Project: logical space (public or private) that contains repositories.
 - Repository: collection of tags for a given image (`<PROJET>/app-web:1.0.0`).
 - Robot accounts: technical identities with limited privileges, intended for CI/CD.
-- Vulnerability scans: automatic analysis (e.g., Trivy) on upload and on demand.
+- Vulnerability scans: automatic analysis (e.g. Trivy) on upload and on demand.
 - Policies: tag immutability, retention, security rules.
 - OCI artifacts: images, Helm charts (OCI), SBOM, signatures.
 
@@ -46,13 +50,17 @@ docker login <HARBOR_URL>
 podman login <HARBOR_URL>
 ```
 
-- Username: `<ROBOT_USERNAME>` (e.g., `robot$monprojet+pusher`)
+- Username: `<ROBOT_USERNAME>` (e.g. `robot$monprojet+pusher`)
 - Password: `<ROBOT_TOKEN>`
 
->ℹ️[Certificates]
->The Harbor instance managed by Cloud Temple features a publicly recognized certificate. No additional CA configuration is normally required in Docker or Podman.
+:::info[Certificates]
 
-## Create a project
+The Harbor instance managed by Cloud Temple has a publicly trusted certificate. No additional CA configuration is normally required in Docker or Podman.
+
+:::
+
+
+## Creating a project
 
 Via the Harbor UI:
 
@@ -60,42 +68,45 @@ Via the Harbor UI:
 - Name: `<PROJET>`, visibility: Private (recommended)
 - Options: enable tag immutability, auto-scan on push, etc.
 
->ℹ️[Best practices]
->
->- One project per application or per functional domain.
->- Restrict roles (maintainer, developer, guest).
->- Enable auto-scan and retention policies.
+:::info[Best practices]
 
-## Push an image
+- One project per application or per functional domain.
+- Restrict roles (maintainer, developer, guest).
+- Enable auto-scan and retention policies.
+
+:::
+
+
+## Pushing an image
 
 Example with Docker:
 
 ```bash
-# Build locally
+# Construire localement
 docker build -t app-web:1.0.0 .
 
-# Tag for Harbor
+# Tag vers Harbor
 docker tag app-web:1.0.0 <HARBOR_URL>/<PROJET>/app-web:1.0.0
 
-# Push
+# Pousser
 docker push <HARBOR_URL>/<PROJET>/app-web:1.0.0
 ```
 
 Recommended organization:
 
-- `<PROJET>/<service>:<version>` (e.g., `payments/api:2.3.4`)
-- Tag immutability to avoid overwrites
+- `<PROJET>/<service>:<version>` (e.g. `payments/api:2.3.4`)
+- Tag immutability to prevent overwrites
 - Semantic tags: `1.2.3`, `1.2`, `latest` (use `latest` with caution)
 
-## Pull an image
+## Pulling an image
 
 ```bash
 docker pull <HARBOR_URL>/<PROJET>/app-web:1.0.0
 ```
 
-Verify scan results and the signature (if enabled) before promotion to production.
+Check scan results and the signature (if enabled) before promoting to production.
 
-## Using Images in Kubernetes
+## Using images in Kubernetes
 
 ### 1) Create a pull secret
 
@@ -107,7 +118,12 @@ kubectl create secret docker-registry harbor-pull-secret \
   -n <NAMESPACE>
 ```
 
->ℹ️The --docker-email parameter is no longer required in recent versions of kubectl (and can be ignored).
+:::info
+
+The --docker-email parameter is no longer required on recent versions of kubectl (and can be ignored).
+
+:::
+
 
 ### 2) Reference the secret in your workloads
 
@@ -150,7 +166,7 @@ spec:
             - containerPort: 8080
 ```
 
-### 3) Test pulling from the cluster (optional)
+### 3) Test the pull from the cluster (optional)
 
 Quickly verify that the node can pull your image using the secret:
 
@@ -160,40 +176,45 @@ kubectl run pull-check --rm -it --image=<HARBOR_URL>/<PROJET>/app-web:1.0.0 \
   -n <NAMESPACE> --command -- sh -c 'echo OK'
 ```
 
-For promotion to production, prefer using a digest:
+For a promotion to production, prefer using a digest:
 
 ```yaml
 image: <HARBOR_URL>/<PROJET>/app-web@sha256:<DIGEST>
 ```
 
-## Robot Accounts and Permissions
+## Robot accounts and permissions
 
 - Projects > `<PROJET>` > Robot Accounts > New Robot
-- Scopes: limit to necessary actions (`pull` for runtime, `push` for CI)
+- Scopes: limit to the necessary actions (`pull` for runtime, `push` for CI)
 - Expiration: set a duration and a rotation process
 - Store the token as a secret (Kubernetes/CI)
 
->⚠[Moindre privilège] : Do not use personal accounts for your pipelines. Prefer one robot per project, or even per environment.
+:::warning[Least privilege]
 
-## Vulnerability Scans
+Do not use personal accounts for your pipelines. Prefer a robot per project, or even per environment.
+
+:::
+
+
+## Vulnerability scanning
 
 - Enable "Scan on push" at the project level
-- Trigger on demand from the UI or API
-- Configure policies: block pull if severity >= `High` (per governance)
+- Trigger on demand from the UI or the API
+- Configure policies: block pull if severity >= `High` (depending on governance)
 
 You can export reports (JSON) or view affected CVEs and layers.
 
-## Retention and Immutability
+## Retention and immutability
 
-- Retention: keep, for example, the last `N` tags matching a pattern (e.g., `release-*`)
-- Immutability: prevent overwriting existing tags
+- Retention: keep, for example, the last `N` tags matching a pattern (e.g. `release-*`)
+- Immutability: prevent overwriting of existing tags
 - Garbage Collection: scheduled by Harbor administration (removes orphaned blobs)
 
-These mechanisms reduce storage costs and enhance traceability.
+These mechanisms reduce storage costs and strengthen traceability.
 
-## Helm Charts (OCI)
+## Helm charts (OCI)
 
-Helm v3.8+ supports OCI natively.
+Helm v3.8+ natively supports OCI.
 
 ```bash
 # Connexion
@@ -227,14 +248,18 @@ cosign sign <HARBOR_URL>/<PROJET>/app-web:1.0.0
 cosign verify <HARBOR_URL>/<PROJET>/app-web:1.0.0
 ```
 
->ℹ️On older versions of cosign, it may be necessary to export COSIGN_EXPERIMENTAL=1.
+:::info
+
+On older versions of cosign, it may be necessary to export COSIGN_EXPERIMENTAL=1.
+
+:::
 
 
 Harbor can display attestations (signatures, SBOM) and enforce signature policies.
 
-## CI/CD Integration
+## CI/CD integration
 
-### GitLab CI Example
+### GitLab CI example
 
 ```yaml
 stages: [build, push]
@@ -255,7 +280,7 @@ build:
     - docker push ${HARBOR_URL}/${HARBOR_PROJECT}/app-web:${CI_COMMIT_SHORT_SHA}
 ```
 
-### GitHub Actions Example
+### GitHub Actions example
 
 ```yaml
 name: Build and Push
@@ -286,22 +311,22 @@ jobs:
 ## Troubleshooting
 
 - `denied: requested access to the resource is denied`
-  - Check the robot account permissions on the project and/or repository name
+  - Check the robot account's permissions on the project and/or the repository name
 - `name unknown` / `manifest unknown`
   - Non-existent project, misspelled repository, non-existent tag
 - `x509: certificate signed by unknown authority`
-  - Update the runner's certificate store (ca-certificates), verify the absence of an intercepting TLS proxy; add the proxy's CA if necessary and/or synchronize the system clock
-- 401/403 when pulling in Kubernetes
+  - Update the runner's certificate store (ca-certificates), check for the absence of a TLS-intercepting proxy; add the proxy's CA if necessary and/or synchronize the system clock
+- 401/403 during pull in Kubernetes
   - Missing `imagePullSecrets` secret or expired credentials
 - `413 Request Entity Too Large`
-  - Image size too large relative to Ingress/Registry configuration; optimize the image or adjust the configuration (via Cloud Temple support)
+  - Image size too large relative to the Ingress/Registry configuration; optimize the image or adjust the configuration (via Cloud Temple support)
 
-## Best Practices
+## Best practices
 
-- Private projects by default, dev/preprod/prod separation
-- Dedicated service accounts, regular token rotation
+- Private projects by default, separation of dev/preprod/prod
+- Dedicated robot accounts, regular token rotation
 - Tag immutability and promotion by digest
 - Scan policy: severity threshold and documented remediation
-- Strict retention, automated deletion of obsolete artifacts
-- Logging/auditing: export and retain access/activity logs
+- Strict retention, scheduled deletion of obsolete artifacts
+- Logging/audit: export and retain access/activity logs
 - SBOM integration and signatures for the supply chain

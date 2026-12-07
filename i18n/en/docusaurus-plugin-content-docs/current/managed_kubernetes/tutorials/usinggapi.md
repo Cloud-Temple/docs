@@ -6,22 +6,25 @@ import gapischema from '@site/docs/managed_kubernetes/tutorials/images/gapi.png'
 
 ## Introduction
 
-The Gateway API is the new Kubernetes standard for managing incoming traffic. It succeeds the traditional Ingress resource by offering more flexibility, features (advanced routing, load balancing, etc.), and a better separation of responsibilities.
+The Gateway API is the new Kubernetes standard for managing inbound traffic. It succeeds the traditional Ingress resource by offering more flexibility, features (advanced routing, load balancing, etc.) and a better separation of concerns.
 
-In your Cloud Temple Managed Kubernetes cluster, **Cilium** is used as the CNI and natively implements Gateway API support.
+In your Managed Kubernetes Cloud Temple cluster, **Cilium** is used as the CNI and natively implements Gateway API support.
 
->ℹ️[Supported Versions]
->This documentation applies to clusters using **Cilium 1.8.4 or higher**.
->The **Gateway API CRDs version 1.4** are preinstalled on your cluster.
+:::info[Supported versions]
+
+This documentation applies to clusters using **Cilium 1.20 or higher**.
+The **Gateway API CRDs**, version 1.6.1 or higher, are preinstalled on your cluster.
+
+:::
 
 ## Objectives
 
 This tutorial will guide you through:
 
-- Understand the core Gateway API resources (GatewayClass, Gateway, HTTPRoute).
-- Deploy a test application.
-- Expose this application via a Cilium Gateway.
-- Test access.
+- Understanding the basic Gateway API resources (GatewayClass, Gateway, HTTPRoute).
+- Deploying a test application.
+- Exposing this application via a Cilium Gateway.
+- Testing access.
 
 ## Prerequisites
 
@@ -33,22 +36,22 @@ This tutorial will guide you through:
 
 Gateway API breaks down network configuration into three main resources:
 
-1. **GatewayClass** : Defines the controller type (here, `io.cilium/gateway`).
-2. **Gateway** : Instantiates a network entry point (load balancer).
-3. **HTTPRoute** : Defines routing rules (paths, headers) to Kubernetes Services.
+1. **GatewayClass**: Defines the controller type (here, `io.cilium/gateway`).
+2. **Gateway**: Instantiates a network entry point (load balancer).
+3. **HTTPRoute**: Defines routing rules (paths, headers) to Kubernetes Services.
 
 <img src={gapischema} alt="Schema GAPI"/>
 
 ## Step 1: Check the version and GatewayClass
 
-You can verify that your cluster is using a compatible version of Cilium (1.8.4+) using the following commands:
+You can verify that your cluster uses a compatible version of Cilium (1.20 or higher) using the following commands:
 
 ```bash
 cilium status
 cilium config view | grep -w "enable-gateway-api"
 ```
 
-Then, ensure that the Cilium `GatewayClass` is available on your cluster:
+Then make sure the Cilium `GatewayClass` is available on your cluster:
 
 ```bash
 kubectl get gatewayclass
@@ -61,13 +64,17 @@ NAME      CONTROLLER           ACCEPTED   AGE
 cilium    io.cilium/gateway    True       2d
 ```
 
->ℹ️If no GatewayClass is listed, ensure that the Gateway API feature is enabled in your Cilium installation.
+:::info
 
-## Step 2: Deploy a demo application
+If no GatewayClass is listed, make sure the Gateway API feature is enabled in your Cilium installation.
+
+:::
+
+## Step 2: Deploy a demonstration application
 
 We will deploy a simple application that returns information about the pod (echo-server).
 
-Create an `apps.yaml` file:
+Create a file `apps.yaml`:
 
 ```yaml
 apiVersion: apps/v1
@@ -116,7 +123,7 @@ kubectl apply -f apps.yaml
 
 The Gateway will request the creation of a LoadBalancer to receive traffic.
 
-Create a `gateway.yaml` file:
+Create a file `gateway.yaml`:
 
 ```yaml
 apiVersion: gateway.networking.k8s.io/v1
@@ -150,9 +157,9 @@ Wait for the `PROGRAMMED` field to be `True` and for `ADDRESS` to display an IP.
 
 ## Step 4: Create an HTTPRoute
 
-Now that we have an "entry point" (Gateway), we need to route traffic to our service.
+Now that we have an "entry point" (Gateway), we need to direct traffic to our service.
 
-Create a `httproute.yaml` file:
+Create a file `httproute.yaml`:
 
 ```yaml
 apiVersion: gateway.networking.k8s.io/v1
@@ -178,7 +185,7 @@ Apply the configuration:
 kubectl apply -f httproute.yaml
 ```
 
-## Step 5: Test Access
+## Step 5: Test access
 
 Retrieve the IP address of your Gateway:
 
@@ -194,11 +201,11 @@ curl http://10.200.205.2
 
 You should receive a JSON response from the `echo-server` application indicating the details of the pod that responded.
 
-## Advanced Features (Example: Canary Release)
+## Advanced features (Example: Canary Release)
 
-Gateway API greatly facilitates advanced deployment scenarios, such as Canary Release (weighted traffic splitting).
+Gateway API greatly facilitates advanced deployment scenarios, such as Canary Release (weighted traffic distribution).
 
-Suppose we have a v2 of our application. We can split traffic 90% to v1 and 10% to v2 simply by adjusting the weights in `backendRefs` :
+Suppose we have a v2 of our application. We can split traffic 90% to v1 and 10% to v2 simply by adjusting the weights in `backendRefs`:
 
 ```yaml
 apiVersion: gateway.networking.k8s.io/v1
@@ -220,4 +227,4 @@ spec:
 
 ## Conclusion
 
-You have set up a modern service exposure infrastructure using the Cilium Gateway API. This standardized approach, semantically richer than Ingress, is recommended to leverage the advanced capabilities of Kubernetes networking.
+You have set up a modern service exposure infrastructure with Cilium Gateway API. This standardized approach, which is semantically richer than Ingress, is recommended to take advantage of the advanced capabilities of the Kubernetes network.

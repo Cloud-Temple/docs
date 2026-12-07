@@ -21,25 +21,30 @@ This tutorial explains how to use **ArgoCD**, the GitOps continuous deployment t
 The benefits are numerous:
 
 - **Reliable and reproducible deployments.**
-- **Complete traceability** of all changes via Git history.
-- **Rapid recovery** after an incident by reverting to a previous commit.
-- **Enhanced security** by limiting direct access to the cluster.
+- **Full traceability** of all changes via Git history.
+- **Rapid recovery** after an incident by rolling back to a previous commit.
+- **Improved security** by limiting direct access to the cluster.
 
 ## Accessing the ArgoCD Interface
 
-The ArgoCD web interface is exposed on an internal URL of your cluster. To access it, you must be connected to the cluster's internal network (for example, via a bastion host or a VPN).
+The ArgoCD web interface is exposed on an internal URL of your cluster. To access it, you must be connected to the cluster's internal network (for example, via a bastion or a VPN).
 
-The URL to use is as follows, replacing `<votre-identifiant-de-cluster>` :
+The URL to use is the following, replacing `<votre-identifiant-de-cluster>`:
 
 `http://argocd.internal.<votre-identifiant-de-cluster>.mk.ms-cloud-temple.com`
 
-You can obtain the internal IP address of the ArgoCD Ingress using the following command:
+You can obtain the internal IP address of the ArgoCD Ingress with the following command:
 
 ```bash
 kubectl get ingress argocd-server -n argocd
 ```
 
->ℹ️ The password for the `admin` account is provided by the Cloud Temple teams upon delivery of your cluster.
+:::info
+
+The password for the `admin` account is provided to you by the Cloud Temple teams upon delivery of your cluster.
+
+:::
+
 
 ## Deploying an Application with ArgoCD
 
@@ -47,23 +52,23 @@ We will now deploy a test application using the GitOps approach.
 
 ### 1. The Git Repository
 
-ArgoCD requires a Git repository containing the Kubernetes manifests for the application to be deployed. For this tutorial, we will use the ArgoCD example repository: `https://github.com/argoproj/argocd-example-apps`. We will deploy the `guestbook` application found in this repository.
+ArgoCD needs a Git repository containing the Kubernetes manifests of the application to deploy. For this tutorial, we will use the ArgoCD examples repository: `https://github.com/argoproj/argocd-example-apps`. We will deploy the `guestbook` application found in this repository.
 
-### 2. Prepare the Destination Namespace
+### 2. Preparing the Destination Namespace
 
-For the application to be deployed in a namespace managed by Capsule, we must first create this namespace and apply the appropriate tenant label to it.
+For the application to be deployed in a namespace managed by Capsule, we must first create this namespace and apply the appropriate tenant label.
 
-Execute the following commands:
+Run the following commands:
 
 ```bash
 # Crée le namespace
 kubectl create namespace guestbook
 
-# Applique le label pour l'associer au tenant "default" de Capsule (si besoin, car le namespace a surement déjà été associé avec votre tenant lors de sa création)
+# Applique le label pour l'associer au tenant "default" de Capsule (si besoin, car le namespace a sûrement déjà été associé avec votre tenant lors de sa création)
 kubectl label namespace guestbook capsule.clastix.io/tenant=default
 ```
 
-### 3. Create the application in ArgoCD
+### 3. Creating the Application in ArgoCD
 
 Now that the namespace is ready, we can declare the application to ArgoCD.
 
@@ -93,7 +98,7 @@ Now that the namespace is ready, we can declare the application to ArgoCD.
     This manifest instructs ArgoCD to:
     - Create an application named `guestbook`.
     - Monitor the `argocd-example-apps` repository.
-    - Target the `guestbook` directory in this repository.
+    - Focus on the `guestbook` folder in this repository.
     - Deploy the manifests found in the `guestbook` namespace of the local cluster.
     - Maintain synchronization automatically (`automated`).
 
@@ -115,7 +120,7 @@ Now that the namespace is ready, we can declare the application to ArgoCD.
     - Paste the content of your `app-guestbook.yaml` file into the editor.
     - Click on **"CREATE"**.
 
-### 4. Verify Synchronization
+### 4. Verifying Synchronization
 
 As soon as you apply the manifest, ArgoCD detects this new `Application` resource and begins its work.
 
@@ -123,7 +128,7 @@ As soon as you apply the manifest, ArgoCD detects this new `Application` resourc
     - Log in to the ArgoCD interface.
     - You should see a new card for the `guestbook` application.
     - After a few moments, its status should change to `Healthy` and `Synced`.
-    - By clicking on the card, you can view all the Kubernetes resources (Deployment, Service, etc.) that were created.
+    - By clicking on the card, you can view all the Kubernetes resources (Deployment, Service, etc.) that have been created.
 
 <img src={argocdguestbook} />
 
@@ -153,15 +158,15 @@ As soon as you apply the manifest, ArgoCD detects this new `Application` resourc
 
 ### 5. The GitOps Cycle
 
-Now, if you modify a manifest in the Git repository, ArgoCD will detect the change and automatically update the application in the cluster. That's the magic of GitOps!
+Now, if you modify a manifest in the Git repository, ArgoCD will detect the change and automatically update the application in the cluster. This is the magic of GitOps!
 
 ## Cleanup
 
-To delete the application and all associated resources, you can simply delete the ArgoCD `Application` resource.
+To remove the application and all associated resources, you can simply delete the ArgoCD `Application` resource.
 
 1. **Via the web interface:**
     - In the ArgoCD UI, find the `guestbook` application.
-    - Click the three dots (...) to open the menu and select **"Delete"**.
+    - Click on the three dots (...) to open the menu and select **"Delete"**.
     - Check the **"Foreground"** option to ensure that all managed resources (pods, services, etc.) are also deleted in cascade.
 2. **Via `kubectl`:**
     - Delete the `app-guestbook.yaml` file you created:
@@ -170,15 +175,19 @@ To delete the application and all associated resources, you can simply delete th
       kubectl delete -f app-guestbook.yaml
       ```
 
-ArgoCD will now delete all components of the `guestbook` application. Once the deletion sync is complete, the `guestbook` namespace will be empty. You can then delete it using the following command:
+ArgoCD will now delete all components of the `guestbook` application. Once the deletion synchronization is complete, the `guestbook` namespace will be empty. You can then delete it with the following command:
 
 ```bash
 kubectl delete namespace guestbook
 ```
 
->ℹ️[Going further: secrets management]
->This tutorial uses a public repository without sensitive data. For your production applications, it is crucial to never store secrets (passwords, API keys) in plain text in your Git repository. >Solutions like **Sealed Secrets** or **OpenTofu** integrate with ArgoCD to manage your secrets securely.
+:::info[Going further: secrets management]
+
+This tutorial uses a public repository without sensitive data. For your production applications, it is crucial to never store secrets (passwords, API keys) in plain text in your Git repository. Solutions such as **Sealed Secrets** or **External Secrets Operator** integrate with ArgoCD to manage your secrets securely.
+
+:::
+
 
 ## Conclusion
 
-You have deployed your first application with ArgoCD following GitOps principles. This powerful approach allows you to manage your deployments in a declarative, reliable, and secure manner. We encourage you to adopt it for all your applications on Managed Kubernetes.
+You have deployed your first application with ArgoCD following GitOps principles. This powerful approach allows you to manage your deployments in a declarative, reliable, and secure manner. We encourage you to adopt it for all of your applications on Managed Kubernetes.

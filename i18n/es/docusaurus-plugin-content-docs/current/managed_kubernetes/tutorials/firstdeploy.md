@@ -6,14 +6,14 @@ title: Tutorial - Desplegar su primera aplicación
 
 Este tutorial le guía paso a paso para realizar su primer despliegue en un clúster **Managed Kubernetes**. Al final de esta guía, habrá:
 
-- Desplegado una aplicación web sencilla.
-- Expuesto esta aplicación dentro del clúster mediante un Servicio.
-- Hecho que la aplicación sea accesible desde Internet mediante un Ingress.
+- Desplegado una aplicación web simple.
+- Expuesto esta aplicación dentro del clúster mediante un Service.
+- Hecho la aplicación accesible desde Internet mediante un Ingress.
 
 ## Prerrequisitos
 
 - Ha configurado su acceso al clúster como se describe en la [guía de inicio rápido](../quickstart.md).
-- Dispone de un namespace sobre el cual tiene permisos de despliegue. En este tutorial, utilizaremos un namespace llamado `hello-world`.
+- Dispone de un namespace sobre el cual tiene derechos de despliegue. En este tutorial, utilizaremos un namespace llamado `hello-world`.
 
 ## Paso 1: Crear un namespace
 
@@ -25,9 +25,9 @@ kubectl create namespace hello-world
 
 ## Paso 2: Desplegar una aplicación "Hello World"
 
-Desplegaremos una aplicación de demostración que muestra una página web simple.
+Vamos a desplegar una aplicación de demostración que muestra una simple página web.
 
-1. Cree un archivo llamado `deployment.yaml` con el siguiente contenido :
+1. Cree un archivo llamado `deployment.yaml` con el siguiente contenido:
 
     ```yaml
     apiVersion: apps/v1
@@ -54,13 +54,13 @@ Desplegaremos una aplicación de demostración que muestra una página web simpl
             - containerPort: 80
     ```
 
-2. Aplique este manifiesto a su clúster :
+2. Aplique este manifiesto a su clúster:
 
     ```bash
     kubectl apply -f deployment.yaml
     ```
 
-3. Verifique que el despliegue se ha creado y que los pods se están ejecutando :
+3. Verifique que el despliegue se ha creado y que los pods están en ejecución:
 
     ```bash
     kubectl get deployment -n hello-world
@@ -75,11 +75,11 @@ Desplegaremos una aplicación de demostración que muestra una página web simpl
     hello-world-deployment-669dfbd799-plcbg   1/1     Running   0          2m21s
     ```
 
-## Paso 3: Exponer la aplicación en el clúster (Service)
+## Paso 3: Exponer la aplicación dentro del clúster (Service)
 
 Para permitir que los diferentes componentes del clúster se comuniquen con nuestra aplicación, debemos crear un **Service**.
 
-1. Cree un archivo llamado `service.yaml` :
+1. Cree un archivo llamado `service.yaml`:
 
     ```yaml
     apiVersion: v1
@@ -97,7 +97,7 @@ Para permitir que los diferentes componentes del clúster se comuniquen con nues
       type: ClusterIP
     ```
 
-2. Aplique el manifiesto :
+2. Aplique el manifiesto:
 
     ```bash
     kubectl apply -f service.yaml
@@ -107,7 +107,7 @@ Para permitir que los diferentes componentes del clúster se comuniquen con nues
 
 ## Paso 4: Hacer la aplicación accesible desde Internet (Ingress)
 
-Para exponer nuestro servicio en Internet, utilizaremos un recurso **Ingress**. La oferta Managed Kubernetes proporciona varias `ingressClassName` preconfiguradas. Utilizaremos `nginx-external` para una exposición pública.
+Para exponer nuestro servicio en Internet, vamos a utilizar un recurso **Ingress**. La oferta Managed Kubernetes proporciona varios `ingressClassName` preconfigurados. Utilizaremos `nginx-external` para una exposición pública.
 
 1. Cree un archivo `ingress.yaml`. **Recuerde reemplazar `votre-cluster-id`** por el identificador de su clúster (ej: `ctodev`).
 
@@ -140,8 +140,8 @@ Para exponer nuestro servicio en Internet, utilizaremos un recurso **Ingress**. 
 
 ## Paso 5: Verificar el acceso
 
-Una entrada DNS "*" ya dirige todas las URL que terminan en ".external.votre-cluster-id.mk.ms-cloud-temple.com" hacia la IP del ingress "external".
-Las aplicaciones publicadas en este sufijo DNS son, por lo tanto, directamente accesibles.
+Una entrada DNS "*" ya hace que todas las url que terminan en ".external.votre-cluster-id.mk.ms-cloud-temple.com" apunten a la IP del ingress "external".
+Las aplicaciones publicadas en este sufijo DNS son por lo tanto directamente accesibles.
 
 ```bash
 curl http://hello-world.external.votre-cluster-id.mk.ms-cloud-temple.com
@@ -152,7 +152,7 @@ Debería recibir una respuesta del servidor NGINX de demostración.
 ```bash
 StatusCode        : 200
 StatusDescription : OK
-Content           : Server address: 10.247.1.223:80
+Content           : Server address: 10.241.1.223:80
                     Server name: hello-world-deployment-669dfbd799-plcbg
                     Date: 29/Oct/2025:15:40:04 +0000
                     URI: /
@@ -168,20 +168,24 @@ RawContent        : HTTP/1.1 200 OK
                     Server: ng...
 ```
 
->⚠[Para ir más allá: la seguridad en producción]
->Este tutorial le ha mostrado los fundamentos del despliegue. Para un entorno de producción, es crucial aplicar medidas de seguridad adicionales:
->
->- **Utilice imágenes seguras**: Prefiera imágenes provenientes de su registro empresarial seguro como **Harbor** en lugar de imágenes públicas.
->- **Controle los flujos de red**: Implemente `NetworkPolicies` para restringir las comunicaciones únicamente a los flujos necesarios entre sus aplicaciones.
->- **Aplique políticas de gobernanza**: Utilice herramientas como **Kyverno** para imponer reglas de seguridad (por ejemplo: prohibir contenedores "root", exigir `requests` y `limits` de recursos, etc.).
->- **Aplique Pod Disruption Budget**: un PDB asegura que sus aplicaciones permanezcan siempre disponibles.
+:::warning[Para ir más allá: la seguridad en producción]
+
+Este tutorial le ha mostrado las bases del despliegue. Para un entorno de producción, es crucial aplicar medidas de seguridad adicionales:
+
+- **Utilice imágenes seguras**: Prefiera imágenes provenientes de su registro empresarial seguro como **Harbor** en lugar de imágenes públicas.
+- **Controle los flujos de red**: Implemente `NetworkPolicies` para restringir las comunicaciones a los únicos flujos necesarios entre sus aplicaciones.
+- **Aplique políticas de gobernanza**: Utilice herramientas como **Kyverno** para imponer reglas de seguridad (ej: prohibir contenedores "root", exigir `requests` y `limits` de recursos, etc.).
+- **Aplique Pod Disruption Budget**: un PDB asegura que sus aplicaciones permanezcan disponibles durante las operaciones de mantenimiento de los nodos.
+
+:::
+
 
 ## Limpieza
 
-Para eliminar todos los recursos que haya creado durante este tutorial, simplemente puede eliminar el namespace:
+Para eliminar todos los recursos que ha creado durante este tutorial, simplemente puede eliminar el namespace:
 
 ```bash
 kubectl delete namespace hello-world
 ```
 
-¡Felicidades, ha desplegado y expuesto su primera aplicación en Managed Kubernetes!
+Felicidades, ha desplegado y expuesto su primera aplicación en Managed Kubernetes.

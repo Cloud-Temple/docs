@@ -3,149 +3,151 @@ title: Konzepte (Core) von Managed Kubernetes
 sidebar_label: Konzepte (Core)
 ---
 import archi_overview from '@site/docs/managed_kubernetes/images/archi_overview.png'
-import archi_overview_1az from '@site/docs/managed_kubernetes/images/archi_overview_1az.png'
 
-:::info[Managed Service, außerhalb der Konsole]
+:::info[Verwalteter Service, außerhalb der Konsole]
 
-Managed Core Kubernetes wird über die Teams von Cloud Temple gebucht. Der Dienst kann nicht über die Cloud-Temple-Konsole bestellt werden, die dafür weder eine Ansicht noch eine API bietet.
+Managed Core Kubernetes wird über die Teams von Cloud Temple abonniert. Er kann nicht über die Cloud Temple Konsole bestellt werden, die für diesen Service weder eine Ansicht noch eine API bereitstellt.
 
 :::
 
-## Einführung
+## Übersicht
 
-Managed Core Kubernetes ist eine verwaltete Basis für die Container-Orchestrierung, die auf von der CNCF validierten Open-Source-Standards beruht. Jeder Cluster wird in einer dem Kunden dedizierten Umgebung bereitgestellt, auf einer einzigen Verfügbarkeitszone oder auf drei. Die Basis stellt die Grundlagen von Kubernetes bereit (OS, Netzwerk, Load Balancer, verteilter Speicher) und lässt Ihnen die Freiheit, Ihre Plattform mit Ihren eigenen Tools für kontinuierliche Bereitstellung, Observability, Sicherung oder Sicherheit aufzubauen.
+Managed Core Kubernetes ist eine verwaltete Container-Orchestrierungsplattform, basierend auf Open-Source-Standards, die von der CNCF validiert wurden. Jeder Cluster wird in einer dedizierten Umgebung für den Kunden bereitgestellt und auf drei Verfügbarkeitszonen verteilt. Cloud Temple verwaltet die Grundlagen von Kubernetes (OS, Control Plane, Netzwerk, Load Balancer) und lässt Ihnen die Freiheit, Ihre Plattform mit Ihren eigenen Tools für Continuous Deployment, Observability, Backup oder Sicherheit aufzubauen.
 
-Für eine sofort einsatzbereit gelieferte Plattform, in die diese Tools bereits integriert sind, siehe das Angebot [Managed Kubernetes](../managed_kubernetes/concepts.md), das die beiden Angebote auch Komponente für Komponente vergleicht.
+Für eine sofort einsatzbereite Plattform, bei der diese Tools bereits integriert sind, siehe das Angebot [Managed Kubernetes](../managed_kubernetes/concepts.md), das auch die beiden Angebote Komponente für Komponente vergleicht.
 
 ### Zielgruppen und Anwendungsfälle
 
-Managed Core Kubernetes richtet sich an Teams, die Kubernetes und das Cloud-native-Ökosystem beherrschen: Plattform-Teams, Cloud-Architekten, Organisationen mit eigenem technischen Stack und regulierte Unternehmen. Typische Anwendungsfälle:
+Managed Core Kubernetes richtet sich an Teams, die Kubernetes und das Cloud-Native-Ökosystem beherrschen: Plattformteams, Cloud-Architekten, Organisationen mit einem eigenen technischen Stack und regulierte Unternehmen. Typische Anwendungsfälle:
 
 - **Interne Plattformen (IDP)**: Aufbau einer maßgeschneiderten Plattform für Entwickler.
-- **Cloud-native Anwendungen**: Microservices-Architekturen mit einem individuellen Stack.
+- **Cloud-Native-Anwendungen**: Microservices-Architekturen mit einem individuellen Stack.
 - **Mehrere Umgebungen**: Trennung von Entwicklung, Test und Produktion.
-- **Einhaltung regulatorischer Vorgaben**: Bereitstellungen auf einer souveränen und kontrollierten Basis.
+- **Regulatorische Konformität**: Bereitstellungen auf einer souveränen und kontrollierten Basis.
 
 ## Vorteile
 
-| Vorteil                | Beschreibung                                                                                                       |
+| Vorteil               | Beschreibung                                                                                                        |
 |------------------------|--------------------------------------------------------------------------------------------------------------------|
-| Verwaltete Grundlagen  | Die Infrastruktur, das OS und die Komponenten der Basis werden für Sie verwaltet.                                  |
-| Freiheit beim Aufbau   | Sie installieren und konfigurieren Ihren eigenen Stack (Observability, CI/CD, Sicherheit…).                        |
-| Hochverfügbarkeit      | In der Produktion ist der Cluster auf drei Verfügbarkeitszonen verteilt.                                           |
-| Security by Design     | Minimalistisches und unveränderliches OS, ausschließlich per API verwaltet, ohne Shell und ohne SSH-Zugang.        |
-| CNCF-kompatibel        | Die Open-Source-Standards vermeiden technologische Abhängigkeit und gewährleisten die Portabilität Ihrer Anwendungen. |
+| Verwaltete Grundlagen    | Die Infrastruktur, das OS und die Komponenten der Basis werden für Sie verwaltet.                                            |
+| Freiheit bei der Gestaltung | Sie installieren und konfigurieren Ihren eigenen Stack (Observability, CI/CD, Sicherheit…).                                |
+| Hohe Verfügbarkeit    | Der Cluster ist auf drei Verfügbarkeitszonen verteilt.                                                           |
+| Sicherheit by Design     | Minimalistisches und immutables OS, ausschließlich per API verwaltet, ohne Shell oder SSH-Zugang.                                      |
+| CNCF-kompatibel        | Open-Source-Standards vermeiden technologische Abhängigkeiten und garantieren die Portierbarkeit Ihrer Anwendungen. |
 
 ## Funktionen
 
-Die Cluster basieren auf Talos Linux ([https://www.talos.dev/](https://www.talos.dev/)), einem leichtgewichtigen und sicheren, auf Kubernetes ausgerichteten Betriebssystem. Es ist unveränderlich, ohne Shell und ohne SSH-Zugang, und wird ausschließlich deklarativ über eine gRPC-API konfiguriert.
+Die Cluster basieren auf Talos Linux ([https://www.talos.dev/](https://www.talos.dev/)), einem auf Kubernetes spezialisierten Betriebssystem, das leichtgewichtig und sicher ist. Es ist immutable, ohne Shell oder SSH-Zugang, und wird ausschließlich deklarativ über eine gRPC-API konfiguriert.
 
-| Komponente                  | Beschreibung                                                                                                  |
+| Komponente                   | Beschreibung                                                                                                   |
 |-----------------------------|---------------------------------------------------------------------------------------------------------------|
-| CNI Cilium                  | Container-Netzwerk und Netzwerkrichtlinien.                                                                   |
-| MetalLB                     | Load Balancer, um Dienste intern oder über öffentliche IPs bereitzustellen.                                   |
-| Verteilter Speicher Rook-Ceph | Persistente Volumes mit den *storage-classes* *ceph-block*, *ceph-bucket* und *ceph-filesystem*, 7.500 IOPS. |
-| Lokaler Speicher TopoLVM (optional) | Schneller Speicher auf den Worker Nodes, für Anwendungen, die ihre Daten selbst replizieren.      |
+| CNI Cilium                  | Container-Vernetzung und Netzwerkrichtlinien.                                                           |
+| MetalLB                     | Load Balancer zum Exponieren von Diensten intern oder über öffentliche IPs.                                   |
+| Verteilte Speicherung Rook-Ceph (optional) | Bei der Lieferung installiert, anschließend von Ihnen betrieben (Lebenszyklus, Wartung, Kapazitätserweiterung). Replizierte persistente Volumes, Block und Datei. |
+| Lokale Speicherung TopoLVM | Bei der Lieferung installiert, anschließend von Ihnen betrieben. Lokale Speicherung auf den Worker Nodes, nicht repliziert, für Anwendungen, die ihre Daten selbst replizieren. Ohne Ceph ist dies die einzige persistente Speicherung im Cluster. |
 
-Die Anwendungskomponenten (Ingress, Observability, Sicherung, Zertifikatsverwaltung, Governance) sind nicht enthalten: Sie wählen und betreiben sie selbst.
+Die anwendungsspezifischen Komponenten (Ingress, Observability, Backup, Zertifikatsverwaltung, Governance) sind nicht enthalten: Sie wählen sie aus und betreiben sie.
 
 ## Architektur
 
-### Produktion (multizonal)
+### Produktion (mehrzonal)
 
 <img src={archi_overview} />
 
 Der Produktionscluster ist auf drei Verfügbarkeitszonen verteilt:
 
 - **Control Plane**: drei Knoten, einer pro Zone;
-- **Speicherknoten**: drei dedizierte Rook-Ceph-Knoten, einer pro Zone, mit über die drei Zonen replizierten Daten;
-- **Worker-Knoten**: mindestens drei, einer pro Zone, je nach Bedarf anpassbar;
-- **Bare Metal Worker-Knoten** (optional): für spezifische Leistungsanforderungen, insbesondere GPUs;
-- **Git Runner**: ein Knoten für die CI/CD-Pipelines;
-- **verwaltete Firewall**: zwei virtuelle Maschinen, die die öffentlichen IPs der Kubernetes-API filtern.
+- **Speicher-Knoten** (falls Ceph gewählt wird): drei dedizierte Rook-Ceph-Knoten, einer pro Zone, mit auf den drei Zonen replizierten Daten;
+- **Worker-Knoten**: mindestens drei, einer pro Zone, anpassbar nach Bedarf;
+- **Worker-Knoten Bare Metal** (optional): physische Server, mit oder ohne GPU, in Gruppen von drei hinzugefügt;
+- **Git Runner**: ein Knoten für CI/CD-Pipelines;
+- **Verwaltete Firewall**: ein Paar Firewalls in hoher Verfügbarkeit (Aktiv-Passiv), ein Mitglied pro Zone, die die öffentlichen IPs der Kubernetes-API filtert. Falls das aktive Mitglied ausfällt, übernimmt das andere seine Adressen, Sessions und sein Routing innerhalb weniger Sekunden. Eine bestehende Firewall des Kunden kann wiederverwendet werden.
 
-### Dev/Test (eine oder zwei Zonen)
+Ein Cluster kann auch mehrere **dedizierte Knotenpools** tragen, jeweils mit eigener Dimensionierung und eigenen Kubernetes-Labels und Taints. Da die Knoten von Cloud Temple provisioniert werden, erfolgt jede Änderung der Pools über einen Antrag.
 
-<img src={archi_overview_1az} />
-
-Der Entwicklungs- und Testcluster wird auf einer einzigen Verfügbarkeitszone bereitgestellt, mit einer Control Plane, mindestens drei Worker-Knoten und einem Git Runner. Der Ceph-Speicher wird auf den Worker-Knoten gemeinsam genutzt.
+Eine **Pre-Production**-Umgebung, die der Produktion entspricht, wird dringend empfohlen, ist aber nicht obligatorisch: Sie ermöglicht die Validierung jedes Updates der Basis (Talos, Kubernetes, Cilium, MetalLB) vor der Produktion.
 
 ### Integrationen
 
 - **Identitätsanbieter**: optionale Integration über OIDC.
-- **IaaS Cloud Temple**: Verbindung der Cluster mit virtualisierten Ressourcen, etwa Datenbanken oder Middleware-Komponenten.
+- **IaaS Cloud Temple**: Interkonnektion der Cluster mit virtualisierten Ressourcen, wie Datenbanken oder Middleware-Komponenten.
 
 ## Regionen und Verfügbarkeitszonen
 
-Managed Core Kubernetes ist in der Region FR1 verfügbar. Ein Produktionscluster ist auf drei Verfügbarkeitszonen verteilt; ein Entwicklungs- und Testcluster wird auf einer einzigen bereitgestellt. Die Daten werden in Frankreich gehostet.
+Managed Core Kubernetes ist in der Region FR1 verfügbar. Jeder Cluster ist auf drei Verfügbarkeitszonen verteilt. Die Daten werden in Frankreich gehostet.
 
-## Technische Spezifikationen
+## Technische Merkmale
 
 ### Knoten eines Produktionsclusters
 
-| **Maschine**        | **Anzahl**  | **vCores** | **RAM** | **Lokaler Speicher**                               |
+| **Maschine**         | **Anzahl**  | **vCores** | **RAM** | **Lokale Speicherung**                                 |
 | ------------------- | ----------- | ---------- | ------- | -------------------------------------------------- |
-| Git Runner          | 1           | 4          | 8 GB    | OS: 256 GB                                         |
-| Control Plane       | 3 (1 pro AZ) | 8         | 12 GB   | OS: 64 GB                                          |
-| Storage Node        | 3 (1 pro AZ) | 12        | 24 GB   | OS: 64 GB + Ceph mindestens 500 GB (~350 GB nutzbar) |
-| Worker Node         | 3 und mehr (mindestens 1 pro AZ) | 12 und mehr | 24 GB und mehr | OS: 64 GB                |
+| Git Runner          | 1           | 4          | 8 Go    | OS: 30 Go                                          |
+| Control Plane       | 3 (1 pro AZ) | 8         | 12 Go   | OS: 128 Go                                         |
+| Storage Node (falls Ceph) | 3 (1 pro AZ) | 12     | 24 Go   | OS: 128 Go + Ceph 500 Go minimum                   |
+| Worker Node         | 3 und mehr (1 pro AZ minimum) | 12 und mehr | 24 Go und mehr | OS: 128 Go + Daten 100 Go (TopoLVM) |
 
-### Knoten eines Entwicklungs- und Testclusters
+### Minimale Konfigurationen
 
-| **Maschine**  | **Anzahl** | **vCores** | **RAM** | **Lokaler Speicher**                             |
-| ------------- | ---------- | ---------- | ------- | ------------------------------------------------ |
-| Git Runner    | 1          | 4          | 8 GB    | OS: 256 GB                                       |
-| Control Plane | 1          | 8          | 12 GB   | OS: 64 GB                                        |
-| Worker Node   | 3 und mehr | 12 und mehr | 24 GB und mehr | OS: 64 GB + Ceph mindestens 300 GB (~150 GB nutzbar) |
+Unterhalb des Standard-Layouts kann ein Cluster bis zu einem dieser beiden Layouts heruntergefahren werden:
 
-In Entwicklung und Test dienen drei Worker Nodes zugleich als Speicherknoten: Dieses Minimum ergibt sich aus der Replikation des Speichers.
+| Rolle | Anzahl | Minimale Größe |
+| --- | --- | --- |
+| Control Plane | 3 | 4 vCPU, 8 Go RAM |
+| Ceph-Knoten (falls Ceph) | 3 | 6 vCPU, 16 Go RAM |
+| Worker Node | 3 | 4 vCPU, 8 Go RAM |
 
-### Grenzen
+Mit Ceph beträgt die Gesamtzahl 9 Knoten, 42 vCPU und 96 Go RAM; ohne Ceph 6 Knoten, 24 vCPU und 48 Go RAM. Die Plattform belegt weniger als 1 vCPU und 2 Go RAM pro Worker Node.
 
-| Parameter                        | Produktion                          | Entwicklung und Test  |
-|----------------------------------|-------------------------------------|-----------------------|
-| Anzahl der Worker Nodes          | mindestens 3 (1 pro Zone), höchstens 100 | mindestens 3, höchstens 250 |
-| Mindestgröße eines Worker Node   | 12 Kerne, 24 GB RAM                 | 12 Kerne, 24 GB RAM   |
-| Pods pro Worker Node             | 110                                 | 110                   |
+### Grenzwerte
 
-## Sicherheit und Compliance
+| Parameter                        | Wert                              |
+|----------------------------------|-------------------------------------|
+| Anzahl der Worker Nodes           | 3 minimum (1 pro Zone), 100 maximum empfohlen |
+| Pods pro Worker Node             | 110 standardmäßig                      |
 
-Managed Core Kubernetes ist nach HDS und ISO 27001 zertifiziert und auf SecNumCloud-qualifizierten und C5-konformen Diensten verfügbar.
+## Sicherheit und Konformität
 
-- **Unveränderliches OS**: ohne Shell und ohne SSH-Zugang, ausschließlich per API verwaltet.
-- **Verschlüsselung**: Daten im Ruhezustand und bei der Übertragung verschlüsselt, physische Verschlüsselung der Verbindungen zwischen Verfügbarkeitszonen.
-- **Nachvollziehbarkeit**: vollständiges Audit-Protokoll.
-- **Datenresidenz**: Frankreich (FR1), in Standard-Kubernetes-Formaten.
+Managed Core Kubernetes ist HDS- und ISO 27001-zertifiziert und auf SecNumCloud-qualifizierten und C5-konformen Diensten verfügbar.
+
+- **Immutable OS**: ohne Shell oder SSH-Zugang, ausschließlich per API verwaltet.
+- **Verschlüsselung**: Daten verschlüsselt im Ruhezustand und in der Übertragung, physische Verschlüsselung der Verbindungen zwischen Verfügbarkeitszonen.
+- **Zugriff**: Sie verfügen über vollen Administratorzugriff (`cluster-admin`) auf all Ihre Umgebungen. Keine Richtlinie wird von Cloud Temple erzwungen; Sie sind für Konfigurationsfehler verantwortlich, die die Stabilität des Clusters beeinträchtigen könnten, beispielsweise ein fehlerhafter Webhook, der die API blockiert.
+- **Verschlüsselung des Datenverkehrs zwischen Knoten**: der Control Plane und etcd sind immer durch TLS geschützt. Der Datenverkehr zwischen Pods auf verschiedenen Knoten kann zusätzlich durch WireGuard verschlüsselt werden, getragen von Cilium. Diese Option ist standardmäßig deaktiviert und wird pro Cluster auf Anfrage bei Cloud Temple aktiviert.
+- **Nachverfolgbarkeit**: vollständiges Audit-Log.
+- **Datenresidenz**: Frankreich (FR1), in Kubernetes-Standardformaten.
 
 ## Versionen und Lebenszyklus
 
-- **Unterstütztes Kubernetes:** N-2, wobei etwa alle vier Monate ein neues Release unterstützt wird.
-- **Updates:**
-  - **Major-Updates** (Kubernetes, Talos OS): dreimal pro Jahr geplant, als Rolling Update, ohne Unterbrechung;
-  - **Minor-Updates und Sicherheitspatches**: automatisch innerhalb von 30 bis 60 Tagen angewendet.
-- **Abkündigung:** Die Version N-3 wird 90 Tage nach Erscheinen der Version N abgekündigt.
+Referenzversionen (November 2026): **Kubernetes** v1.36.6, **Talos** v1.14.6. Die exakt bereitgestellten Versionen sind im technischen Architekturordner (DAT) jedes Clusters aufgeführt.
 
-## Dienstverfügbarkeit
+- **Unterstütztes Kubernetes:** N-2, mit einer neuen unterstützten Release etwa alle vier Monate.
+- **Updates:** Cloud Temple verwaltet das Patching von Talos und die Versions-Upgrades von Kubernetes. Diese Operationen werden in Abstimmung mit Ihnen geplant, um ihre Auswirkungen auf Ihre Operationen zu begrenzen.
+  - **Major** (Kubernetes, Talos OS): dreimal pro Jahr geplant, als Rolling Upgrade;
+  - **Minor und Sicherheits-Patches**: automatisch innerhalb von 30 bis 60 Tagen angewendet.
+- **Ausschreibung:** die Version N-3 wird 90 Tage nach der Veröffentlichung der Version N als veraltet markiert.
 
-Das Verfügbarkeitsziel eines Produktionsclusters (Kubernetes-API) beträgt 99,95 %, gemessen über einen Monat. Entwicklungs- und Testcluster haben kein Verfügbarkeitsziel.
+## Verfügbarkeit des Dienstes
+
+Das Verfügbarkeitsziel eines Produktionsclusters (Kubernetes-API) beträgt 99,95 %, gemessen über einen Monat.
 
 ## Verantwortlichkeiten
 
-Die Aufteilung der Verantwortlichkeiten ist in der [Verantwortlichkeitsmatrix (RACI) Managed Kubernetes](../contractual/kubernetes/raci.md) beschrieben. Für das Core-Angebot gilt:
+Die Aufteilung der Verantwortlichkeiten ist in der [Verantwortungsmatrix (RACI) Managed Kubernetes](../contractual/kubernetes/raci.md) detailliert beschrieben. Für das Core-Angebot:
 
-- **Cloud Temple** ist für die Basis verantwortlich: Infrastruktur, OS, Komponenten der Basis und deren Updates. Der Support der Stufen 1, 2 und 3 ist für diesen Umfang enthalten; die Reaktionszeiten hängen vom Schweregrad des Vorfalls ab (P1 bis P4).
-- **Der Kunde** ist vollständig autonom und verantwortlich für alles, was er auf der Basis bereitstellt: Anwendungen, Operatoren, Tools für Überwachung, Sicherung und Sicherheit.
+- **Cloud Temple** ist für die Basis verantwortlich: Infrastruktur, Talos OS, Kubernetes Control Plane und etcd-Backup, Cilium und MetalLB, sowie deren Updates. Eine Änderung der Konfiguration von Cilium oder MetalLB erfolgt über einen Antrag bei Cloud Temple. Der Support der Stufen 1, 2 und 3 ist für diesen Bereich enthalten; die Reaktionszeiten hängen von der Schwere des Vorfalls ab (P1 bis P4).
+- **Der Kunde** ist vollständig autonom und verantwortlich für das, was er auf der Basis bereitstellt: Anwendungen, Operatoren, Ingress, Überwachungstools, Backup- und Sicherheitstools. Er übernimmt auch den Lebenszyklus von Rook-Ceph und TopoLVM nach deren Installation, einschließlich der Wiederherstellung eines Ceph-OSD nach dem Austausch einer Festplatte durch Cloud Temple.
 
 ## Reversibilität
 
-Die Cluster beruhen auf Open-Source-Standards und Standard-Kubernetes-Formaten, was die Portabilität Ihrer Anwendungen gewährleistet.
+Die Cluster basieren auf Open-Source-Standards und Kubernetes-Standardformaten, was die Portierbarkeit Ihrer Anwendungen garantiert.
 
-| Vorgang                   | Lieferergebnis             | Frist       | Kosten     |
+| Operation                 | Deliverable                   | Frist       | Kosten       |
 |---------------------------|----------------------------|-------------|------------|
-| Export der Anwendungen    | Kubernetes-YAML-Manifeste  | 15 Tage     | Kostenlos  |
-| Unterstützung bei der Migration | Technischer Support  | Auf Anfrage | Auf Angebot |
+| Export der Anwendungen   | Kubernetes-YAML-Manifeste | 15 Tage    | Kostenlos |
+| Migrationsunterstützung | Technischer Support          | Auf Anfrage | Auf Angebot  |
 
-## Preise
+## Preisgestaltung
 
-Der verwaltete Dienst wird monatlich pro Cluster abgerechnet; die zugrunde liegende IaaS-Infrastruktur (Compute, Speicher, Netzwerk) wird zusätzlich je nach Dimensionierung abgerechnet. Die Preise sind auf der Produktseite auf der Cloud Temple-Website veröffentlicht:
+Der verwaltete Service wird monatlich pro Cluster abgerechnet; die zugrunde liegende IaaS-Infrastruktur (Compute, Speicherung, Netzwerk) wird ergänzend nach Dimensionierung abgerechnet. Die Preise sind auf der Produktseite der Cloud Temple Website veröffentlicht:
 [Managed Kubernetes — Preise](https://www.cloud-temple.com/produits/managed-kubernetes/).

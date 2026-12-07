@@ -121,10 +121,10 @@
       "it": "5f7663bd054a82964ede9dfe11dc45e6a2a79624c7b924bafce3f9fd91195fec"
     },
     "console/iam/tutorials/sso_intune.md": {
-      "en": "9b7e3d2022ea301cd572ca7cb090622770c108202728c822b73a25f27f90b476",
-      "de": "9b7e3d2022ea301cd572ca7cb090622770c108202728c822b73a25f27f90b476",
-      "es": "9b7e3d2022ea301cd572ca7cb090622770c108202728c822b73a25f27f90b476",
-      "it": "9b7e3d2022ea301cd572ca7cb090622770c108202728c822b73a25f27f90b476"
+      "en": "2a5fc99951f052a2c71188580b1c2b51df998ab9b958fd09d4bd4d3160ec7878",
+      "de": "2a5fc99951f052a2c71188580b1c2b51df998ab9b958fd09d4bd4d3160ec7878",
+      "es": "2a5fc99951f052a2c71188580b1c2b51df998ab9b958fd09d4bd4d3160ec7878",
+      "it": "2a5fc99951f052a2c71188580b1c2b51df998ab9b958fd09d4bd4d3160ec7878"
     },
     "console/iam/tutorials/sso_jumpcloud.md": {
       "en": "783b771eb72c7c44910ce0cb4dd0b2d7f7d09fc98461c5809b1b641aae57f77d",
@@ -133,10 +133,10 @@
       "it": "783b771eb72c7c44910ce0cb4dd0b2d7f7d09fc98461c5809b1b641aae57f77d"
     },
     "console/iam/tutorials/sso_okta.md": {
-      "en": "02238beed3b16d91e70a218c6efce8c383e11511682313d3f5beea79a8344f12",
-      "de": "02238beed3b16d91e70a218c6efce8c383e11511682313d3f5beea79a8344f12",
-      "es": "02238beed3b16d91e70a218c6efce8c383e11511682313d3f5beea79a8344f12",
-      "it": "02238beed3b16d91e70a218c6efce8c383e11511682313d3f5beea79a8344f12"
+      "en": "b9e1449d21bb7d2e6bab9be31e04de4fb56ae69e3528f20e36e25341f22c8bab",
+      "de": "b9e1449d21bb7d2e6bab9be31e04de4fb56ae69e3528f20e36e25341f22c8bab",
+      "es": "b9e1449d21bb7d2e6bab9be31e04de4fb56ae69e3528f20e36e25341f22c8bab",
+      "it": "b9e1449d21bb7d2e6bab9be31e04de4fb56ae69e3528f20e36e25341f22c8bab"
     },
     "console/metrics/concepts.md": {
       "en": "4bdfac58c1ed25945f96471c3652735cd36e392d4c788d496fecdc01983f678c",
@@ -403,10 +403,10 @@
       "it": "bc4a7561b71c398acc71c6199488c4009c74e0151cba9aa6f98717f122faff2b"
     },
     "iaas_vmware/tutorials/configure_management_vm.md": {
-      "en": "b80506a68354e3ea15d25c90d36c09ec7e01473548c19ec8d2adda04fd477776",
-      "de": "b80506a68354e3ea15d25c90d36c09ec7e01473548c19ec8d2adda04fd477776",
-      "es": "b80506a68354e3ea15d25c90d36c09ec7e01473548c19ec8d2adda04fd477776",
-      "it": "b80506a68354e3ea15d25c90d36c09ec7e01473548c19ec8d2adda04fd477776"
+      "en": "02c884a45494443e1c5d3bb3038903643fe433834f546cea1c63ff54e0f707f4",
+      "de": "02c884a45494443e1c5d3bb3038903643fe433834f546cea1c63ff54e0f707f4",
+      "es": "02c884a45494443e1c5d3bb3038903643fe433834f546cea1c63ff54e0f707f4",
+      "it": "02c884a45494443e1c5d3bb3038903643fe433834f546cea1c63ff54e0f707f4"
     },
     "iaas_vmware/tutorials/deploy_vm_template.md": {
       "en": "afa9e5c4969bece55e6822d56e2a3c1c02641998b756c56830b65fb77946e635",
@@ -493,16 +493,16 @@
       "it": "59e5ee87410a6fbad35f099ede35b2e51362d9716472c3e8e1b661e0d747cee0"
     },
     "managed_core_kubernetes/concepts.md": {
-      "en": "93227987becb3c1d3a11c3aea0bedb959221b959a83313f5f8bff4008be0c43b",
-      "de": "93227987becb3c1d3a11c3aea0bedb959221b959a83313f5f8bff4008be0c43b",
-      "es": "93227987becb3c1d3a11c3aea0bedb959221b959a83313f5f8bff4008be0c43b",
-      "it": "93227987becb3c1d3a11c3aea0bedb959221b959a83313f5f8bff4008be0c43b"
+      "en": "a33df1a009028cc712af1e8492478aa87b13ffedcc5cf372472c711b25be6f61",
+      "de": "a33df1a009028cc712af1e8492478aa87b13ffedcc5cf372472c711b25be6f61",
+      "es": "a33df1a009028cc712af1e8492478aa87b13ffedcc5cf372472c711b25be6f61",
+      "it": "a33df1a009028cc712af1e8492478aa87b13ffedcc5cf372472c711b25be6f61"
     },
     "managed_kubernetes/concepts.md": {
-      "en": "f4312d9c70cef008fb06245f0401bf4beedbbfadda4025196ddd2dbb2a76e957",
-      "de": "f4312d9c70cef008fb06245f0401bf4beedbbfadda4025196ddd2dbb2a76e957",
-      "es": "f4312d9c70cef008fb06245f0401bf4beedbbfadda4025196ddd2dbb2a76e957",
-      "it": "f4312d9c70cef008fb06245f0401bf4beedbbfadda4025196ddd2dbb2a76e957"
+      "en": "98b56caeae27ee0c12e4cebd68b56b530ecb6e5daec77074e3c039ef3b37c21b",
+      "de": "98b56caeae27ee0c12e4cebd68b56b530ecb6e5daec77074e3c039ef3b37c21b",
+      "es": "98b56caeae27ee0c12e4cebd68b56b530ecb6e5daec77074e3c039ef3b37c21b",
+      "it": "98b56caeae27ee0c12e4cebd68b56b530ecb6e5daec77074e3c039ef3b37c21b"
     },
     "managed_kubernetes/faq.md": {
       "en": "755f348608e1e3aa053dc2ef11019194248a2d9f31d9df231d0e17a6f0a53d9f",
@@ -511,76 +511,76 @@
       "it": "755f348608e1e3aa053dc2ef11019194248a2d9f31d9df231d0e17a6f0a53d9f"
     },
     "managed_kubernetes/managed_kubernetes.md": {
-      "en": "1fd43a3f7b76eba3d0878197c6389b24535e818a7e75fcb267f1da7558e02b14",
-      "de": "1fd43a3f7b76eba3d0878197c6389b24535e818a7e75fcb267f1da7558e02b14",
-      "es": "1fd43a3f7b76eba3d0878197c6389b24535e818a7e75fcb267f1da7558e02b14",
-      "it": "1fd43a3f7b76eba3d0878197c6389b24535e818a7e75fcb267f1da7558e02b14"
+      "en": "3a0fb0e4714f7358110135087136f30c45d90e406d0d362c057be04382813f5f",
+      "de": "3a0fb0e4714f7358110135087136f30c45d90e406d0d362c057be04382813f5f",
+      "es": "3a0fb0e4714f7358110135087136f30c45d90e406d0d362c057be04382813f5f",
+      "it": "3a0fb0e4714f7358110135087136f30c45d90e406d0d362c057be04382813f5f"
     },
     "managed_kubernetes/quickstart.md": {
-      "en": "b31f2cfdee235640faa6884589de828def51a6cf4002d27811b46d3143dc5d46",
-      "de": "b31f2cfdee235640faa6884589de828def51a6cf4002d27811b46d3143dc5d46",
-      "es": "b31f2cfdee235640faa6884589de828def51a6cf4002d27811b46d3143dc5d46",
-      "it": "b31f2cfdee235640faa6884589de828def51a6cf4002d27811b46d3143dc5d46"
+      "en": "8c012402c723225777f1b995a6cb78f340ed2a475fd43ef08a252309f41f63a7",
+      "de": "8c012402c723225777f1b995a6cb78f340ed2a475fd43ef08a252309f41f63a7",
+      "es": "8c012402c723225777f1b995a6cb78f340ed2a475fd43ef08a252309f41f63a7",
+      "it": "8c012402c723225777f1b995a6cb78f340ed2a475fd43ef08a252309f41f63a7"
     },
     "managed_kubernetes/tutorials/firstdeploy.md": {
-      "en": "7c04c8460a5c6154c44c8bbef33ac57f3c3eafdc6bc58ced62cf4d29b23fb816",
-      "de": "7c04c8460a5c6154c44c8bbef33ac57f3c3eafdc6bc58ced62cf4d29b23fb816",
-      "es": "7c04c8460a5c6154c44c8bbef33ac57f3c3eafdc6bc58ced62cf4d29b23fb816",
-      "it": "7c04c8460a5c6154c44c8bbef33ac57f3c3eafdc6bc58ced62cf4d29b23fb816"
+      "en": "ef7edab392a9697120973800a53d299dd58e34fdd116bc624003c3b5b8987cee",
+      "de": "ef7edab392a9697120973800a53d299dd58e34fdd116bc624003c3b5b8987cee",
+      "es": "ef7edab392a9697120973800a53d299dd58e34fdd116bc624003c3b5b8987cee",
+      "it": "ef7edab392a9697120973800a53d299dd58e34fdd116bc624003c3b5b8987cee"
     },
     "managed_kubernetes/tutorials/networking.md": {
-      "en": "1cd4cedfb4cd033d0d0758964fb3d3e23f898e496e405343daa41afa8fd21b51",
-      "de": "1cd4cedfb4cd033d0d0758964fb3d3e23f898e496e405343daa41afa8fd21b51",
-      "es": "1cd4cedfb4cd033d0d0758964fb3d3e23f898e496e405343daa41afa8fd21b51",
-      "it": "1cd4cedfb4cd033d0d0758964fb3d3e23f898e496e405343daa41afa8fd21b51"
+      "en": "35eced76b36967d1236ef18e340249b383d746f79e65eb66b1ec21e99d633611",
+      "de": "35eced76b36967d1236ef18e340249b383d746f79e65eb66b1ec21e99d633611",
+      "es": "35eced76b36967d1236ef18e340249b383d746f79e65eb66b1ec21e99d633611",
+      "it": "35eced76b36967d1236ef18e340249b383d746f79e65eb66b1ec21e99d633611"
     },
     "managed_kubernetes/tutorials/usingargocd.md": {
-      "en": "0be3d8b2eb365fa891bb1c59a8480d2d42719ffb85305aea804d326971761ca1",
-      "de": "0be3d8b2eb365fa891bb1c59a8480d2d42719ffb85305aea804d326971761ca1",
-      "es": "0be3d8b2eb365fa891bb1c59a8480d2d42719ffb85305aea804d326971761ca1",
-      "it": "0be3d8b2eb365fa891bb1c59a8480d2d42719ffb85305aea804d326971761ca1"
+      "en": "f063ec07a212907068fad9fcc8445469c0b0ee35068d5351342e3a1b798cc80d",
+      "de": "f063ec07a212907068fad9fcc8445469c0b0ee35068d5351342e3a1b798cc80d",
+      "es": "f063ec07a212907068fad9fcc8445469c0b0ee35068d5351342e3a1b798cc80d",
+      "it": "f063ec07a212907068fad9fcc8445469c0b0ee35068d5351342e3a1b798cc80d"
     },
     "managed_kubernetes/tutorials/usingcapsule.md": {
-      "en": "5acbc1f1c974a376802d4f823933bea63a988f75e3c30f7b7dc1abdecd669e7a",
-      "de": "5acbc1f1c974a376802d4f823933bea63a988f75e3c30f7b7dc1abdecd669e7a",
-      "es": "5acbc1f1c974a376802d4f823933bea63a988f75e3c30f7b7dc1abdecd669e7a",
-      "it": "5acbc1f1c974a376802d4f823933bea63a988f75e3c30f7b7dc1abdecd669e7a"
+      "en": "66987d01b6fd1799cc774d8fd55d7e3c389b5664b2b07cfc42c64a31547ce13e",
+      "de": "66987d01b6fd1799cc774d8fd55d7e3c389b5664b2b07cfc42c64a31547ce13e",
+      "es": "66987d01b6fd1799cc774d8fd55d7e3c389b5664b2b07cfc42c64a31547ce13e",
+      "it": "66987d01b6fd1799cc774d8fd55d7e3c389b5664b2b07cfc42c64a31547ce13e"
     },
     "managed_kubernetes/tutorials/usinggapi.md": {
-      "en": "3871818461cdea95a13b91216b116c257df75d925b5628e3dca0679694f324f7",
-      "de": "3871818461cdea95a13b91216b116c257df75d925b5628e3dca0679694f324f7",
-      "es": "3871818461cdea95a13b91216b116c257df75d925b5628e3dca0679694f324f7",
-      "it": "3871818461cdea95a13b91216b116c257df75d925b5628e3dca0679694f324f7"
+      "en": "8c1a06c160f786099d43521a5715bea7cfd9ef698014c0918fbaf3b442e09fd8",
+      "de": "8c1a06c160f786099d43521a5715bea7cfd9ef698014c0918fbaf3b442e09fd8",
+      "es": "8c1a06c160f786099d43521a5715bea7cfd9ef698014c0918fbaf3b442e09fd8",
+      "it": "8c1a06c160f786099d43521a5715bea7cfd9ef698014c0918fbaf3b442e09fd8"
     },
     "managed_kubernetes/tutorials/usinggpu.md": {
-      "en": "3184b9c31fed4becb066dd9ab61f25b0265f0c86aa398c38ab36a46789b4f97f",
-      "de": "3184b9c31fed4becb066dd9ab61f25b0265f0c86aa398c38ab36a46789b4f97f",
-      "es": "3184b9c31fed4becb066dd9ab61f25b0265f0c86aa398c38ab36a46789b4f97f",
-      "it": "3184b9c31fed4becb066dd9ab61f25b0265f0c86aa398c38ab36a46789b4f97f"
+      "en": "aa2bffafe90b305d932db8bb51521509f6e07f4aecf9560bceb5f31653bf61f0",
+      "de": "aa2bffafe90b305d932db8bb51521509f6e07f4aecf9560bceb5f31653bf61f0",
+      "es": "aa2bffafe90b305d932db8bb51521509f6e07f4aecf9560bceb5f31653bf61f0",
+      "it": "aa2bffafe90b305d932db8bb51521509f6e07f4aecf9560bceb5f31653bf61f0"
     },
     "managed_kubernetes/tutorials/usingharbor.md": {
-      "en": "df13db5c6180160bf53c5ed9372b01668129a4a2b5817bd950798dcee98651dd",
-      "de": "df13db5c6180160bf53c5ed9372b01668129a4a2b5817bd950798dcee98651dd",
-      "es": "df13db5c6180160bf53c5ed9372b01668129a4a2b5817bd950798dcee98651dd",
-      "it": "df13db5c6180160bf53c5ed9372b01668129a4a2b5817bd950798dcee98651dd"
+      "en": "bbf4f1aa409990a9ec05e5ef325edb7814183b477fdfb9ad42030080cc80f44d",
+      "de": "bbf4f1aa409990a9ec05e5ef325edb7814183b477fdfb9ad42030080cc80f44d",
+      "es": "bbf4f1aa409990a9ec05e5ef325edb7814183b477fdfb9ad42030080cc80f44d",
+      "it": "bbf4f1aa409990a9ec05e5ef325edb7814183b477fdfb9ad42030080cc80f44d"
     },
     "managed_kubernetes/tutorials/usingkasten.md": {
-      "en": "edc71404199b6c6d61c129416f8bda9f35b3c40f2262526aeafbc9e6d8f5b4e4",
-      "de": "edc71404199b6c6d61c129416f8bda9f35b3c40f2262526aeafbc9e6d8f5b4e4",
-      "es": "edc71404199b6c6d61c129416f8bda9f35b3c40f2262526aeafbc9e6d8f5b4e4",
-      "it": "edc71404199b6c6d61c129416f8bda9f35b3c40f2262526aeafbc9e6d8f5b4e4"
+      "en": "26ce376fadff5692646cb39463ab8a9919a8cdd45305368bcf35c1eabd2da544",
+      "de": "26ce376fadff5692646cb39463ab8a9919a8cdd45305368bcf35c1eabd2da544",
+      "es": "26ce376fadff5692646cb39463ab8a9919a8cdd45305368bcf35c1eabd2da544",
+      "it": "26ce376fadff5692646cb39463ab8a9919a8cdd45305368bcf35c1eabd2da544"
     },
     "managed_kubernetes/tutorials/usingopencost.md": {
-      "en": "d5da45892228df9547e45dc021445b4fa8374e8bab0a79b70c3077de26cb64f2",
-      "de": "d5da45892228df9547e45dc021445b4fa8374e8bab0a79b70c3077de26cb64f2",
-      "es": "d5da45892228df9547e45dc021445b4fa8374e8bab0a79b70c3077de26cb64f2",
-      "it": "d5da45892228df9547e45dc021445b4fa8374e8bab0a79b70c3077de26cb64f2"
+      "en": "3f61de9bf99428be3609ebbc98bc60b0fa901bd1a522d135352fa7887143fa8b",
+      "de": "3f61de9bf99428be3609ebbc98bc60b0fa901bd1a522d135352fa7887143fa8b",
+      "es": "3f61de9bf99428be3609ebbc98bc60b0fa901bd1a522d135352fa7887143fa8b",
+      "it": "3f61de9bf99428be3609ebbc98bc60b0fa901bd1a522d135352fa7887143fa8b"
     },
     "managed_kubernetes/tutorials/usingstorage.md": {
-      "en": "695d30553cf371dfc570277a42ca4065f52653eb875e00f04a8fb3189e13df2a",
-      "de": "695d30553cf371dfc570277a42ca4065f52653eb875e00f04a8fb3189e13df2a",
-      "es": "695d30553cf371dfc570277a42ca4065f52653eb875e00f04a8fb3189e13df2a",
-      "it": "695d30553cf371dfc570277a42ca4065f52653eb875e00f04a8fb3189e13df2a"
+      "en": "cdf09f0974d802c307a4f60a361e32626cc66bf87113c76eca8f601ce22e0c58",
+      "de": "cdf09f0974d802c307a4f60a361e32626cc66bf87113c76eca8f601ce22e0c58",
+      "es": "cdf09f0974d802c307a4f60a361e32626cc66bf87113c76eca8f601ce22e0c58",
+      "it": "cdf09f0974d802c307a4f60a361e32626cc66bf87113c76eca8f601ce22e0c58"
     },
     "managed_mariadb/concepts.md": {
       "en": "dbc815ab72d8d0f9ed984fb4307482ab19491d34c7c55f2b0304f94651e8c1bc",
@@ -925,10 +925,10 @@
       "it": "367e19123e867ba48763c4bb7fff522bb8fe20d542fb9202188604bcb826af2d"
     },
     "privacy.md": {
-      "en": "03ce6808894a3b12567fc584a7cf355f64dbe8bb4dc78dfc829825517bbd2340",
-      "de": "03ce6808894a3b12567fc584a7cf355f64dbe8bb4dc78dfc829825517bbd2340",
-      "es": "03ce6808894a3b12567fc584a7cf355f64dbe8bb4dc78dfc829825517bbd2340",
-      "it": "03ce6808894a3b12567fc584a7cf355f64dbe8bb4dc78dfc829825517bbd2340"
+      "en": "4327d39cb1b576c5ccbfabfa88377ae87514641b3f4f33cd462d2cca564fbc25",
+      "de": "4327d39cb1b576c5ccbfabfa88377ae87514641b3f4f33cd462d2cca564fbc25",
+      "es": "4327d39cb1b576c5ccbfabfa88377ae87514641b3f4f33cd462d2cca564fbc25",
+      "it": "4327d39cb1b576c5ccbfabfa88377ae87514641b3f4f33cd462d2cca564fbc25"
     },
     "public_cloud/vm_instances/concepts.md": {
       "en": "77773fbeaf89de8e8db500332bff5367832c05633c75db8450f8696f709dd6a4",
@@ -979,10 +979,10 @@
       "it": "e9b43f9903535589d7066c9e0bb8a11d81ea66e15b9d601ccf5c6a76f4f2dbde"
     },
     "storage/oss/concepts.md": {
-      "en": "e2f2cf979a253b3c3e36da6942a244c84c3bf6c75f66e3e24ba1bb302e10f06a",
-      "de": "e2f2cf979a253b3c3e36da6942a244c84c3bf6c75f66e3e24ba1bb302e10f06a",
-      "es": "e2f2cf979a253b3c3e36da6942a244c84c3bf6c75f66e3e24ba1bb302e10f06a",
-      "it": "e2f2cf979a253b3c3e36da6942a244c84c3bf6c75f66e3e24ba1bb302e10f06a"
+      "en": "46a7c242691a9cb4c8ac4443de851c4f831b6c3cf6b9c7283fe9e8c2c6899d43",
+      "de": "46a7c242691a9cb4c8ac4443de851c4f831b6c3cf6b9c7283fe9e8c2c6899d43",
+      "es": "46a7c242691a9cb4c8ac4443de851c4f831b6c3cf6b9c7283fe9e8c2c6899d43",
+      "it": "46a7c242691a9cb4c8ac4443de851c4f831b6c3cf6b9c7283fe9e8c2c6899d43"
     },
     "storage/oss/faq.md": {
       "en": "97294ee0a88bb9c12b9442e61492f22bd88f27ddf1b22d7a96634a2361861f36",
@@ -1207,6 +1207,6 @@
       "it": "3937788bc775c711d2c8610b2d19e4f0fd810d7f68dcb946d223918cd5fefd15"
     }
   },
-  "last_update": "2026-12-04T15:21:19.661024",
+  "last_update": "2026-12-07T10:37:17.315375",
   "version": "2.0"
 }
