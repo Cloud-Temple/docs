@@ -5,6 +5,10 @@ displayed_sidebar: docSidebar
 
 # Historial de la documentación
 
+### 7 de diciembre de 2026 : Cortafuegos del VPC
+
+- **VPC**: Nueva página [Cortafuegos](./network/vpc/firewall.md): principio de filtrado, servicios, grupos y políticas, activación y estados. El tutorial [Filtrar los flujos con el cortafuegos](./network/vpc/tutorials/firewall_configuration.md) lo pone en marcha en la Consola, y las [preguntas frecuentes](./network/vpc/faq.md) explican por qué las máquinas dejan de acceder a Internet tras la activación.
+
 ### 10 de noviembre de 2026 : Nueva presentación y documentación armonizada
 
 - **Presentación**: La documentación adopta la identidad visual del sitio cloud-temple.com: colores, tipografía Montserrat, modo oscuro por defecto, una página de inicio rediseñada y una búsqueda traducida a los cinco idiomas.

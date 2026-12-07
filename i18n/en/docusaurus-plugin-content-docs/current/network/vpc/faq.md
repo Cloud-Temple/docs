@@ -31,7 +31,7 @@ Two points:
 
 ## Can machines in two private networks of the same VPC communicate?
 
-Yes. The VPC routes traffic between its private networks, with no configuration. When the VPC firewall is enabled, only the flows authorized by its rules pass through.
+Yes. The VPC routes traffic between its private networks, with no configuration. When the VPC firewall is enabled, only the flows authorized by its policies pass through.
 
 ## How do my machines access the Internet?
 
@@ -48,7 +48,11 @@ Activate the VPC gateway, then associate a public IP (floating IP) with the mach
 
 ## How do I configure the VPC firewall?
 
-Through the API: you define IP address groups, services and the flow rules between these groups.
+In the VPC's **Firewall** tab in the Console, or through the API: you define IP address groups, services and the policies that allow flows between these groups. See [Firewall](./firewall.md) and the [Filter traffic with the firewall](./tutorials/firewall_configuration.md) tutorial.
+
+## Why can my machines no longer reach the Internet since the firewall was enabled?
+
+Once enabled, the firewall also denies outbound flows. Create a policy whose destination is the **Internet** group, for the services you need: for example **Entire VPC** to **Internet** for `https`. See [Flows to and from the Internet](./firewall.md#flows-to-and-from-the-internet).
 
 ## Does the firewall filter traffic within a private network?
 

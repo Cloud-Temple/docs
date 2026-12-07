@@ -89,14 +89,14 @@ Der Kunde ist für die Erstellung und Konfiguration seines VPC sowie der darin e
 | Aufgabe                                                                                                    | Kunde | Cloud Temple |
 |-------------------------------------------------------------------------------------------------------------|-------|--------------|
 | Sicherstellung der **Netzwerktrennung zwischen Mandanten** auf Plattformebene *(3)*                              |       | **RA**       |
-| Definition, Aktivierung und Pflege der **Firewall-Regeln** des VPC (Gruppen, Dienste, Flussregeln) *(4)*  | **RA** |              |
+| Definition, Aktivierung und Pflege der **Firewall-Regeln** des VPC (Gruppen, Dienste, Policies) *(4)*     | **RA** |              |
 | Einrichtung einer **Datenflussfilterung** ein-/ausgehend (pare-feu applicatif, IDS/IPS) *(5)*            | **RA** |              |
 | Verwaltung der **TLS-Zertifikate** und SSL-Terminierung exponierter Dienste                                    | **RA** |              |
 | Durchführung von **Penetrationstests** auf den im VPC gehosteten Ressourcen *(6)*                          | **RA** | **C**        |
 | Überwachung **anomaler Verhaltensweisen** im Mandantendatenverkehr                                     | **RA** |              |
 
 *(3) Cloud Temple garantiert die strikte Trennung zwischen VPCs verschiedener Mandanten. Kein Datenverkehr kann diese Barriere ohne explizite Aktion des Kunden durchlaufen.*  
-*(4) Die Firewall des VPC filtert die Datenflüsse zwischen den privaten Netzwerken und mit dem Internet, anhand von IP-Adressgruppen und Diensten (siehe die [Konzepte](../../network/vpc/concepts.md)). Sie filtert niemals die Datenflüsse innerhalb desselben privaten Netzwerks: Eine feinere Segmentierung liegt in der Verantwortung des Kunden (Firewall der Maschinen oder dedizierte Sicherheitsausrüstung).*  
+*(4) Die Firewall des VPC filtert die Datenflüsse zwischen den privaten Netzwerken und mit dem Internet, anhand von IP-Adressgruppen und Diensten (siehe [Firewall](../../network/vpc/firewall.md)). Sie filtert niemals die Datenflüsse innerhalb desselben privaten Netzwerks: Eine feinere Segmentierung liegt in der Verantwortung des Kunden (Firewall der Maschinen oder dedizierte Sicherheitsausrüstung).*  
 *(5) Die anwendungsbezogene Filterung des Datenverkehrs innerhalb des VPC liegt in der Verantwortung des Kunden. Cloud Temple führt keine Inhaltsprüfung des Mandantendatenverkehrs durch.*  
 *(6) Penetrationstests sind gemäß den Allgemeinen Geschäftsbedingungen vorab bei Cloud Temple anzumelden.*
 

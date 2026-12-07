@@ -31,7 +31,7 @@ Dos puntos:
 
 ## ¿Pueden comunicarse las máquinas de dos redes privadas de un mismo VPC?
 
-Sí. El VPC enruta el tráfico entre sus redes privadas, sin configuración. Con el cortafuegos del VPC activado, solo pasan los flujos autorizados por sus reglas.
+Sí. El VPC enruta el tráfico entre sus redes privadas, sin configuración. Con el cortafuegos del VPC activado, solo pasan los flujos autorizados por sus políticas.
 
 ## ¿Cómo acceden mis máquinas a Internet?
 
@@ -48,7 +48,11 @@ Active la pasarela del VPC y, a continuación, asocie una IP pública (IP flotan
 
 ## ¿Cómo se configura el cortafuegos del VPC?
 
-Mediante la API: en ella se definen grupos de direcciones IP, servicios y las reglas de flujo entre esos grupos.
+En la pestaña **Firewall** del VPC, en la Consola, o mediante la API: en ambos casos se definen grupos de direcciones IP, servicios y las políticas que autorizan los flujos entre esos grupos. Consulte [Cortafuegos](./firewall.md) y el tutorial [Filtrar los flujos con el cortafuegos](./tutorials/firewall_configuration.md).
+
+## Mis máquinas ya no acceden a Internet desde la activación del cortafuegos: ¿por qué?
+
+Una vez activado, el cortafuegos también rechaza los flujos salientes. Cree una política cuyo destino sea el grupo **Internet**, para los servicios necesarios: por ejemplo, **Entire VPC** hacia **Internet** para `https`. Consulte [Flujos con Internet](./firewall.md#flujos-con-internet).
 
 ## ¿Filtra el cortafuegos los flujos dentro de una red privada?
 

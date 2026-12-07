@@ -57,7 +57,7 @@ Sono proposte due modalità di consumo della rete:
 | **IPAM & DHCP**               | Prenotazione degli indirizzi IP privati per indirizzo MAC, assegnati alle macchine tramite DHCP. |
 | **Accesso a Internet**        | Uscita verso Internet una volta attivato il gateway: tramite l'IP flottante della macchina, se ne ha uno, altrimenti tramite l'indirizzo IP pubblico del VPC. |
 | **IP flottanti**              | Indirizzo IP pubblico associato a un indirizzo IP privato, per esporre una macchina su Internet (traduzione di indirizzo 1:1). |
-| **Firewall**                  | Filtraggio dei flussi tra le reti private e con Internet, tramite gruppi di indirizzi e servizi. Configurabile tramite API. |
+| **Firewall**                  | Filtraggio dei flussi tra le reti private e con Internet, tramite gruppi di indirizzi e servizi. Configurabile nella Console e tramite l'API: vedete [Firewall](./firewall.md). |
 
 ### Modalità di distribuzione
 

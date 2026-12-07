@@ -49,10 +49,10 @@
       "it": "b737063da4fc7f7cf539d14c21fdd7259e1cc1ec1c9fdee4545c623232f2a46b"
     },
     "changelog.md": {
-      "en": "5cab389e2aff95d2db4242b6763e071348ece7cf03c535f50d675becb3c9dab2",
-      "de": "5cab389e2aff95d2db4242b6763e071348ece7cf03c535f50d675becb3c9dab2",
-      "es": "5cab389e2aff95d2db4242b6763e071348ece7cf03c535f50d675becb3c9dab2",
-      "it": "5cab389e2aff95d2db4242b6763e071348ece7cf03c535f50d675becb3c9dab2"
+      "en": "295c595dbd0df65f3aaa532c35569fb54824c737039f4fe74ce65e4683f813d0",
+      "de": "295c595dbd0df65f3aaa532c35569fb54824c737039f4fe74ce65e4683f813d0",
+      "es": "295c595dbd0df65f3aaa532c35569fb54824c737039f4fe74ce65e4683f813d0",
+      "it": "295c595dbd0df65f3aaa532c35569fb54824c737039f4fe74ce65e4683f813d0"
     },
     "changelog_produits.md": {
       "en": "499694b90166c1ea83c414232c69f283cde92cf4412555f109d1f4720f7df44d",
@@ -211,10 +211,10 @@
       "it": "2aa726e267e97355ca8116c22474ec7a33cc8094469067129bfaebf8fea39f46"
     },
     "contractual/network/raci_vpc.md": {
-      "en": "42a16d1f482971e4824d79b14f1f1dc391039c293e3c66aeb1dd6336ef005b5c",
-      "de": "42a16d1f482971e4824d79b14f1f1dc391039c293e3c66aeb1dd6336ef005b5c",
-      "es": "42a16d1f482971e4824d79b14f1f1dc391039c293e3c66aeb1dd6336ef005b5c",
-      "it": "42a16d1f482971e4824d79b14f1f1dc391039c293e3c66aeb1dd6336ef005b5c"
+      "en": "363217bc5122df9fdbe8cd200365d1ac79f0c98150616093e81970a7381adb3c",
+      "de": "363217bc5122df9fdbe8cd200365d1ac79f0c98150616093e81970a7381adb3c",
+      "es": "363217bc5122df9fdbe8cd200365d1ac79f0c98150616093e81970a7381adb3c",
+      "it": "363217bc5122df9fdbe8cd200365d1ac79f0c98150616093e81970a7381adb3c"
     },
     "contractual/paas/mco_mcs.md": {
       "en": "aba52aa346d13e3002447e4b3eeb01537c493f4224cacfff5fc0a1e5ff5d007a",
@@ -853,16 +853,16 @@
       "it": "2741f0170e09f40a993a32735b5762abbbc2140f2117713973264daab4db0ce4"
     },
     "network/vpc/concepts.md": {
-      "en": "cc11cd006652d83bc23f736c1027e3b04736a49d919ea040c7b7d8f1e16520bb",
-      "de": "cc11cd006652d83bc23f736c1027e3b04736a49d919ea040c7b7d8f1e16520bb",
-      "es": "cc11cd006652d83bc23f736c1027e3b04736a49d919ea040c7b7d8f1e16520bb",
-      "it": "cc11cd006652d83bc23f736c1027e3b04736a49d919ea040c7b7d8f1e16520bb"
+      "en": "8e411434957ba9f2b7b685446d6ce2624cf4121811befd2bc5b7d7f64e72772b",
+      "de": "8e411434957ba9f2b7b685446d6ce2624cf4121811befd2bc5b7d7f64e72772b",
+      "es": "8e411434957ba9f2b7b685446d6ce2624cf4121811befd2bc5b7d7f64e72772b",
+      "it": "8e411434957ba9f2b7b685446d6ce2624cf4121811befd2bc5b7d7f64e72772b"
     },
     "network/vpc/faq.md": {
-      "en": "a22c8f78ba7f5d4003bfd0b23f8cd72af13d997ef893d6b8c931516ff60a2a22",
-      "de": "a22c8f78ba7f5d4003bfd0b23f8cd72af13d997ef893d6b8c931516ff60a2a22",
-      "es": "a22c8f78ba7f5d4003bfd0b23f8cd72af13d997ef893d6b8c931516ff60a2a22",
-      "it": "a22c8f78ba7f5d4003bfd0b23f8cd72af13d997ef893d6b8c931516ff60a2a22"
+      "en": "6cac1c89ffc784e496a0db4eb3be5f59b6d3ba6f2b6293d80aa8207662bbaa36",
+      "de": "6cac1c89ffc784e496a0db4eb3be5f59b6d3ba6f2b6293d80aa8207662bbaa36",
+      "es": "6cac1c89ffc784e496a0db4eb3be5f59b6d3ba6f2b6293d80aa8207662bbaa36",
+      "it": "6cac1c89ffc784e496a0db4eb3be5f59b6d3ba6f2b6293d80aa8207662bbaa36"
     },
     "network/vpc/quickstart.md": {
       "en": "271d819ab27c7c45e4d1c040eea5bc58f8bfa60ca2e81c8fa0c8717cc7bb4c0b",
@@ -1205,8 +1205,20 @@
       "de": "3937788bc775c711d2c8610b2d19e4f0fd810d7f68dcb946d223918cd5fefd15",
       "es": "3937788bc775c711d2c8610b2d19e4f0fd810d7f68dcb946d223918cd5fefd15",
       "it": "3937788bc775c711d2c8610b2d19e4f0fd810d7f68dcb946d223918cd5fefd15"
+    },
+    "network/vpc/firewall.md": {
+      "en": "50a0aaa8d22061b9b739cfd48cf65d5485d91fa5a0da77f7e68abf34101e9bfd",
+      "de": "50a0aaa8d22061b9b739cfd48cf65d5485d91fa5a0da77f7e68abf34101e9bfd",
+      "es": "50a0aaa8d22061b9b739cfd48cf65d5485d91fa5a0da77f7e68abf34101e9bfd",
+      "it": "50a0aaa8d22061b9b739cfd48cf65d5485d91fa5a0da77f7e68abf34101e9bfd"
+    },
+    "network/vpc/tutorials/firewall_configuration.md": {
+      "en": "4e586eb6af83a63ae0d8c608a5e31e94ca9b3a605c0d41649ceddd3147528716",
+      "de": "4e586eb6af83a63ae0d8c608a5e31e94ca9b3a605c0d41649ceddd3147528716",
+      "es": "4e586eb6af83a63ae0d8c608a5e31e94ca9b3a605c0d41649ceddd3147528716",
+      "it": "4e586eb6af83a63ae0d8c608a5e31e94ca9b3a605c0d41649ceddd3147528716"
     }
   },
-  "last_update": "2026-12-07T14:40:45.014549",
+  "last_update": "2026-12-07T18:27:30.203634",
   "version": "2.0"
 }
