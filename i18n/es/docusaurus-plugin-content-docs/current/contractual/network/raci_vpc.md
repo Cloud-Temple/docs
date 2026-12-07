@@ -96,7 +96,7 @@ El cliente es responsable de la creación y configuración de su VPC, así como 
 | Supervisar los **comportamientos anómalos** en los flujos de red del inquilino                                     | **RA**  |              |
 
 *(3) Cloud Temple garantiza el aislamiento estricto entre VPC pertenecientes a inquilinos diferentes. Ningún flujo puede atravesar esta barrera sin una acción explícita del cliente.*  
-*(4) El cortafuegos del VPC filtra los flujos entre las redes privadas y con Internet, a partir de grupos de direcciones IP y de servicios (consulte los [conceptos](../../network/vpc/concepts.md)). Está desactivado por defecto y nunca filtra los flujos dentro de una misma red privada: una segmentación más fina es responsabilidad del cliente (cortafuegos de las máquinas o equipo de seguridad dedicado).*  
+*(4) El cortafuegos del VPC filtra los flujos entre las redes privadas y con Internet, a partir de grupos de direcciones IP y de servicios (consulte los [conceptos](../../network/vpc/concepts.md)). Nunca filtra los flujos dentro de una misma red privada: una segmentación más fina es responsabilidad del cliente (cortafuegos de las máquinas o equipo de seguridad dedicado).*  
 *(5) El filtrado de flujos a nivel de aplicación dentro del VPC es responsabilidad del cliente. Cloud Temple no realiza inspección de contenido de los flujos del inquilino.*  
 *(6) Las pruebas de intrusión deben declararse previamente a Cloud Temple, de conformidad con las condiciones generales de uso.*
 

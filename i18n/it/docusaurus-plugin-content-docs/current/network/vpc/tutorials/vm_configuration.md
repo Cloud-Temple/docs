@@ -56,10 +56,6 @@ Questo metodo è utile per prenotare un indirizzo IP prima della creazione della
 
 Se desiderate rendere la vostra VM accessibile da Internet. Il gateway del VPC deve essere attivato (vedete la [guida introduttiva](../quickstart.md)). Un IP pubblico si associa a un solo IP statico alla volta.
 
-:::warning[Esposizione su Internet]
-Finché il firewall del VPC è disattivato (stato predefinito), la VM è raggiungibile da Internet su tutte le sue porte non appena l'associazione è effettiva.
-:::
-
 1. Dalla vista dettagliata del vostro VPC, accedete alla scheda **Public IPs**.  
 <img src={vpcDetailIpsPub} />
 

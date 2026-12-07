@@ -56,10 +56,6 @@ Este método es útil para reservar una IP antes de crear la VM o para modificar
 
 Si desea que su VM sea accesible desde Internet. La pasarela del VPC debe estar activada (consulte la [guía de inicio](../quickstart.md)). Una IP pública se asocia a una sola IP estática a la vez.
 
-:::warning[Exposición a Internet]
-Mientras el cortafuegos del VPC esté desactivado (estado por defecto), la VM es accesible desde Internet en todos sus puertos en cuanto la asociación sea efectiva.
-:::
-
 1. Desde la vista detallada de su VPC, acceda a la pestaña **Public IPs**.  
 <img src={vpcDetailIpsPub} />
 

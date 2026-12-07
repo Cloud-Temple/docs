@@ -96,7 +96,7 @@ Le client est responsable de la création et de la configuration de son VPC ains
 | Surveiller les **comportements anormaux** sur les flux réseau du tenant                                     | **RA** |              |
 
 *(3) Cloud Temple garantit l'isolation stricte entre VPC appartenant à des tenants différents. Aucun flux ne peut traverser cette barrière sans action explicite du client.*  
-*(4) Le pare-feu du VPC filtre les flux entre les réseaux privés et avec Internet, à partir de groupes d'adresses IP et de services (voir les [concepts](../../network/vpc/concepts.md)). Il est désactivé par défaut et ne filtre jamais les flux à l'intérieur d'un même réseau privé : une segmentation plus fine relève du client (pare-feu des machines ou équipement de sécurité dédié).*  
+*(4) Le pare-feu du VPC filtre les flux entre les réseaux privés et avec Internet, à partir de groupes d'adresses IP et de services (voir les [concepts](../../network/vpc/concepts.md)). Il ne filtre jamais les flux à l'intérieur d'un même réseau privé : une segmentation plus fine relève du client (pare-feu des machines ou équipement de sécurité dédié).*  
 *(5) Le filtrage applicatif des flux au sein du VPC est sous la responsabilité du client. Cloud Temple ne réalise pas d'inspection de contenu des flux du tenant.*  
 *(6) Les tests d'intrusion doivent faire l'objet d'une déclaration préalable auprès de Cloud Temple, conformément aux conditions générales d'utilisation.*
 

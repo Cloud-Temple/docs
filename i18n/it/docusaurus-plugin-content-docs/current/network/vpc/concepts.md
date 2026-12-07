@@ -57,7 +57,7 @@ Sono proposte due modalità di consumo della rete:
 | **IPAM & DHCP**               | Prenotazione degli indirizzi IP privati per indirizzo MAC, assegnati alle macchine tramite DHCP. |
 | **Accesso a Internet**        | Uscita verso Internet tramite l'indirizzo IP pubblico del VPC, una volta attivato il gateway. |
 | **IP flottanti**              | Indirizzo IP pubblico associato a un indirizzo IP privato, per esporre una macchina su Internet (traduzione di indirizzo 1:1). |
-| **Firewall**                  | Filtraggio dei flussi tra le reti private e con Internet, tramite gruppi di indirizzi e servizi. Disattivato per impostazione predefinita, configurabile tramite API. |
+| **Firewall**                  | Filtraggio dei flussi tra le reti private e con Internet, tramite gruppi di indirizzi e servizi. Configurabile tramite API. |
 
 ### Modalità di distribuzione
 
@@ -110,10 +110,6 @@ Il VPC garantisce un isolamento rigoroso:
 * ogni VPC è un'entità di rete indipendente, isolata logicamente dagli altri tenant;
 * con il tipo Dedicated, le istanze del VPC sono distribuite sulle vostre proprie risorse IaaS OpenSource;
 * tutte le operazioni di configurazione sono tracciabili tramite la console.
-
-:::warning[Firewall disattivato per impostazione predefinita]
-Finché il firewall del VPC non è attivato, una macchina associata a un IP flottante è raggiungibile da Internet su tutte le sue porte. Il filtraggio di questi flussi è di competenza del cliente.
-:::
 
 ## Disponibilità del servizio
 

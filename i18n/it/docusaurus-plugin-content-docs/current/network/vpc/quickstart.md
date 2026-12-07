@@ -11,7 +11,6 @@ import vpcActivateGatewayButton from '@site/docs/network/vpc/images/vpc_activate
 import vpcActivateGatewayModal from '@site/docs/network/vpc/images/vpc_activate_gatewat_modale.png'
 import vpcOrders from '@site/docs/network/vpc/images/vpc_orders.png'
 import vpcStaticIps from '@site/docs/network/vpc/images/vpc_static_ips.png'
-import vpcNewStaticIps from '@site/docs/network/vpc/images/vpc_new_static_ips.png'
 import vpcNewStaticIpsModale from '@site/docs/network/vpc/images/vpc_new_static_ips_modale.png'
 import vpcStaticIpsAssociate from '@site/docs/network/vpc/images/vpc_static_ips_associate_png.png'
 
@@ -84,8 +83,6 @@ Per consentire l'accesso a Internet e l'esposizione di servizi:
 > **Nota**: L'elenco **Public IPs** alla radice del menu VPC mostra tutte le IP pubbliche (associate o meno). La scheda **Public IPs** nei dettagli di un VPC consente di gestire quelle associate a questo VPC (richiede la gateway attiva).
 
 1. Fate clic sul pulsante per ordinare nuove IP, oppure fate clic sull'azione "Associate" per associare uno degli indirizzi IP dell'elenco che non lo è ancora.
-<img src={vpcNewStaticIps} />
-
 <img src={vpcStaticIpsAssociate} />
 <img src={vpcNewStaticIpsModale} />
 

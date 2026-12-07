@@ -96,7 +96,7 @@ The client is responsible for creating and configuring their VPC as well as the 
 | Monitor **anomalous behavior** on tenant network traffic                                                   | **RA** |              |
 
 *(3) Cloud Temple guarantees strict isolation between VPCs belonging to different tenants. No traffic can cross this barrier without explicit action from the client.*  
-*(4) The VPC firewall filters traffic between private networks and to and from the Internet, based on groups of IP addresses and services (see the [concepts](../../network/vpc/concepts.md)). It is disabled by default and never filters traffic within a single private network: finer segmentation is the client's responsibility (machine firewalls or dedicated security equipment).*  
+*(4) The VPC firewall filters traffic between private networks and to and from the Internet, based on groups of IP addresses and services (see the [concepts](../../network/vpc/concepts.md)). It never filters traffic within a single private network: finer segmentation is the client's responsibility (machine firewalls or dedicated security equipment).*  
 *(5) Application-level traffic filtering within the VPC is the client's responsibility. Cloud Temple does not perform content inspection of tenant traffic.*  
 *(6) Penetration tests must be declared in advance to Cloud Temple, in accordance with the terms of service.*
 

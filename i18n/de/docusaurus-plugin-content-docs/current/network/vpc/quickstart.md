@@ -11,7 +11,6 @@ import vpcActivateGatewayButton from '@site/docs/network/vpc/images/vpc_activate
 import vpcActivateGatewayModal from '@site/docs/network/vpc/images/vpc_activate_gatewat_modale.png'
 import vpcOrders from '@site/docs/network/vpc/images/vpc_orders.png'
 import vpcStaticIps from '@site/docs/network/vpc/images/vpc_static_ips.png'
-import vpcNewStaticIps from '@site/docs/network/vpc/images/vpc_new_static_ips.png'
 import vpcNewStaticIpsModale from '@site/docs/network/vpc/images/vpc_new_static_ips_modale.png'
 import vpcStaticIpsAssociate from '@site/docs/network/vpc/images/vpc_static_ips_associate_png.png'
 
@@ -84,8 +83,6 @@ Um den Internetzugang und die Veröffentlichung von Diensten zu ermöglichen:
 > **Hinweis** : Die Liste **Public IPs** an der Wurzel des VPC-Menüs zeigt alle öffentlichen IPs an (mit oder ohne Zuordnung). Der Tab **Public IPs** in den Details eines VPC dient zur Verwaltung der diesem VPC zugeordneten IPs (erfordert ein aktives Gateway).
 
 1. Klicken Sie auf die Schaltfläche, um neue IPs zu bestellen, oder klicken Sie auf die Aktion "Associate", um eine der Adressen aus der Liste zuzuordnen, die noch nicht zugeordnet ist.
-<img src={vpcNewStaticIps} />
-
 <img src={vpcStaticIpsAssociate} />
 <img src={vpcNewStaticIpsModale} />
 

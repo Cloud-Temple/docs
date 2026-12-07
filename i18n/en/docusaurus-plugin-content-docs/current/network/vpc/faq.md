@@ -2,6 +2,53 @@
 title: Frequently asked questions
 ---
 
-import { EmptySection } from '@site/src/components/EmptySection';
+## What is the difference between the Dedicated and Mutualized types?
 
-<EmptySection kind="faq" />
+The type designates the infrastructure that hosts the VPC instances (routers, gateway). With the **Dedicated** type, they are deployed on your IaaS OpenSource infrastructure: this type requires a subscription to the IaaS OpenSource offering and at least one OpenIaaS availability zone. With the **Mutualized** type, they are hosted on Cloud Temple's shared infrastructure. In both cases, a VPC belongs to a single tenant. See [Deployment modes](./concepts.md#deployment-modes).
+
+## How many VPCs and private networks can I create?
+
+8 VPCs per tenant and 16 private networks per VPC. See [Limits](./concepts.md#limits).
+
+## Which address ranges can I use for a private network?
+
+A private IPv4 range, within the RFC 1918 ranges (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`), with a size of `/24` or larger. The private networks of a VPC must not overlap.
+
+## Why do my machines' addresses start at .10?
+
+In each private network, the addresses assignable to machines start at the network address + 10 (`192.168.1.10` for `192.168.1.0/24`). The preceding addresses are reserved for the VPC: the gateway uses the first one (`192.168.1.1`).
+
+## Which machines can I connect to a VPC private network?
+
+IaaS OpenSource, IaaS VMware and VM Instances virtual machines. For an IaaS OpenSource or IaaS VMware virtual machine, see the [Network Configuration of the VM](./tutorials/vm_configuration.md) tutorial.
+
+## My machine does not get its reserved IP address: what should I check?
+
+Two points:
+
+- the network interface of the machine's operating system must be set to **DHCP**: the VPC's DHCP service assigns it the reserved address;
+- the reserved IP address must be associated with the MAC address of this network interface.
+
+## Can machines in two private networks of the same VPC communicate?
+
+Yes. The VPC routes traffic between its private networks, with no configuration. When the VPC firewall is enabled, only the flows authorized by its rules pass through.
+
+## How do my machines access the Internet?
+
+Through the VPC's public IP address, once the gateway is activated. Activating the gateway is described in the [getting started guide](./quickstart.md).
+
+## How do I expose a machine on the Internet?
+
+Activate the VPC gateway, then associate a public IP (floating IP) with the machine's private IP address: address translation is automatic. A public IP is associated with only one private IP address at a time. See the [Network Configuration of the VM](./tutorials/vm_configuration.md) tutorial.
+
+## How do I configure the VPC firewall?
+
+Through the API: you define IP address groups, services and the flow rules between these groups.
+
+## Does the firewall filter traffic within a private network?
+
+No. The VPC firewall filters traffic between private networks and to and from the Internet, never traffic between machines in the same private network. Finer segmentation is the client's responsibility (machine firewalls or dedicated security equipment). See the [VPC responsibility matrix (RACI)](../../contractual/network/raci_vpc.md).
+
+## Does the VPC offer peering between VPCs, a VPN, IPv6 or static routes?
+
+Not at present. Follow the product's progress on the [Roadmap](https://github.com/orgs/Cloud-Temple/projects/2/views/1?filterQuery=secondary-product%3AVPC).

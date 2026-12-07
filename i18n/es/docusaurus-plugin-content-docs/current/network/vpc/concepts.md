@@ -57,7 +57,7 @@ Se proponen dos modos de consumo de red:
 | **IPAM & DHCP**               | Reserva de las direcciones IP privadas por dirección MAC, asignadas a las máquinas por DHCP. |
 | **Acceso a Internet**         | Salida hacia Internet por la dirección IP pública del VPC, una vez activada la pasarela. |
 | **IP flotantes**              | Dirección IP pública asociada a una dirección IP privada, para exponer una máquina en Internet (traducción de direcciones 1:1). |
-| **Cortafuegos**               | Filtrado de los flujos entre las redes privadas y con Internet, por grupos de direcciones y servicios. Desactivado por defecto, configurable mediante API. |
+| **Cortafuegos**               | Filtrado de los flujos entre las redes privadas y con Internet, por grupos de direcciones y servicios. Configurable mediante API. |
 
 ### Modos de despliegue
 
@@ -110,10 +110,6 @@ El VPC garantiza un aislamiento estricto:
 * cada VPC es una entidad de red independiente, aislada lógicamente de los demás tenants;
 * con el tipo Dedicated, las instancias del VPC se despliegan en sus propios recursos IaaS OpenSource;
 * todas las operaciones de configuración son trazables mediante la consola.
-
-:::warning[Cortafuegos desactivado por defecto]
-Mientras el cortafuegos del VPC no esté activado, una máquina asociada a una IP flotante es accesible desde Internet en todos sus puertos. El filtrado de estos flujos es responsabilidad del cliente.
-:::
 
 ## Disponibilidad del servicio
 

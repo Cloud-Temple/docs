@@ -57,7 +57,7 @@ Es werden zwei Netzwerk-Nutzungsmodelle angeboten:
 | **IPAM & DHCP**               | Reservierung der privaten IP-Adressen pro MAC-Adresse, die den Maschinen per DHCP zugewiesen werden. |
 | **Internetzugang**            | Ausgang ins Internet über die öffentliche IP-Adresse des VPC, sobald das Gateway aktiviert ist. |
 | **Floating IPs**              | Öffentliche IP-Adresse, die einer privaten IP-Adresse zugeordnet ist, um eine Maschine im Internet zu exponieren (1:1-Adressübersetzung). |
-| **Firewall**                  | Filterung der Flüsse zwischen den privaten Netzwerken sowie mit dem Internet, anhand von Adressgruppen und Diensten. Standardmäßig deaktiviert, per API konfigurierbar. |
+| **Firewall**                  | Filterung der Flüsse zwischen den privaten Netzwerken sowie mit dem Internet, anhand von Adressgruppen und Diensten. Per API konfigurierbar. |
 
 ### Bereitstellungsmodi
 
@@ -110,10 +110,6 @@ Der VPC gewährleistet eine strikte Isolierung:
 * jeder VPC ist eine unabhängige Netzwerkeinheit, logisch von den anderen Tenants isoliert;
 * mit dem Typ Dedicated werden die Instanzen des VPC auf Ihren eigenen IaaS OpenSource-Ressourcen bereitgestellt;
 * alle Konfigurationsvorgänge sind über die Konsole nachvollziehbar.
-
-:::warning[Firewall standardmäßig deaktiviert]
-Solange die Firewall des VPC nicht aktiviert ist, ist eine Maschine, die einer Floating IP zugeordnet ist, aus dem Internet auf allen ihren Ports erreichbar. Die Filterung dieser Flüsse liegt in der Verantwortung des Kunden.
-:::
 
 ## Dienstverfügbarkeit
 

@@ -57,7 +57,7 @@ Deux modes de consommation réseau sont proposés :
 | **IPAM & DHCP**               | Réservation des adresses IP privées par adresse MAC, attribuées aux machines par DHCP. |
 | **Accès Internet**            | Sortie vers Internet par l'adresse IP publique du VPC, une fois la passerelle activée. |
 | **IP flottantes**             | Adresse IP publique associée à une adresse IP privée, pour exposer une machine sur Internet (traduction d'adresse 1:1). |
-| **Pare-feu**                  | Filtrage des flux entre les réseaux privés et avec Internet, par groupes d'adresses et services. Désactivé par défaut, configurable par API. |
+| **Pare-feu**                  | Filtrage des flux entre les réseaux privés et avec Internet, par groupes d'adresses et services. Configurable par API. |
 
 ### Modes de déploiement
 
@@ -110,10 +110,6 @@ Le VPC garantit une isolation stricte :
 * chaque VPC est une entité réseau indépendante, logiquement isolée des autres tenants ;
 * avec le type Dédié, les instances du VPC sont déployées sur vos propres ressources IaaS OpenSource ;
 * toutes les opérations de configuration sont traçables via la Console.
-
-:::warning[Pare-feu désactivé par défaut]
-Tant que le pare-feu du VPC n'est pas activé, une machine associée à une IP flottante est joignable depuis Internet sur tous ses ports. Le filtrage de ces flux relève du client.
-:::
 
 ## Disponibilité du service
 

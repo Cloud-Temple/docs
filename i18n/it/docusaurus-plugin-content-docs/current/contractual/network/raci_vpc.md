@@ -96,7 +96,7 @@ Il cliente è responsabile della creazione e della configurazione del proprio VP
 | Monitorare i **comportamenti anomali** sui flussi di rete del tenant                                     | **RA** |              |
 
 *(3) Cloud Temple garantisce l'isolamento rigoroso tra VPC appartenenti a tenant diversi. Nessun flusso può attraversare questa barriera senza un'azione esplicita del cliente.*  
-*(4) Il firewall del VPC filtra i flussi tra le reti private e con Internet, a partire da gruppi di indirizzi IP e di servizi (vedete i [concetti](../../network/vpc/concepts.md)). È disattivato per impostazione predefinita e non filtra mai i flussi all'interno di una stessa rete privata: una segmentazione più fine è di responsabilità del cliente (firewall delle macchine o apparecchiatura di sicurezza dedicata).*  
+*(4) Il firewall del VPC filtra i flussi tra le reti private e con Internet, a partire da gruppi di indirizzi IP e di servizi (vedete i [concetti](../../network/vpc/concepts.md)). Non filtra mai i flussi all'interno di una stessa rete privata: una segmentazione più fine è di responsabilità del cliente (firewall delle macchine o apparecchiatura di sicurezza dedicata).*  
 *(5) Il filtraggio applicativo dei flussi all'interno del VPC è di responsabilità del cliente. Cloud Temple non effettua ispezione del contenuto dei flussi del tenant.*  
 *(6) I test di intrusione devono essere oggetto di una dichiarazione preventiva a Cloud Temple, conformemente alle condizioni generali di utilizzo.*
 

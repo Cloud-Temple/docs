@@ -57,7 +57,7 @@ Two network consumption modes are offered:
 | **IPAM & DHCP**               | Reservation of private IP addresses by MAC address, assigned to machines via DHCP. |
 | **Internet access**           | Outbound access to the Internet through the VPC's public IP address, once the gateway is activated. |
 | **Floating IPs**              | Public IP address associated with a private IP address, to expose a machine on the Internet (1:1 address translation). |
-| **Firewall**                  | Filtering of flows between private networks and to and from the Internet, by address groups and services. Disabled by default, configurable via API. |
+| **Firewall**                  | Filtering of flows between private networks and to and from the Internet, by address groups and services. Configurable via API. |
 
 ### Deployment modes
 
@@ -110,10 +110,6 @@ The VPC guarantees strict isolation:
 * each VPC is an independent network entity, logically isolated from other tenants;
 * with the Dedicated type, the VPC instances are deployed on your own IaaS OpenSource resources;
 * all configuration operations are traceable via the Console.
-
-:::warning[Firewall disabled by default]
-As long as the VPC firewall is not enabled, a machine associated with a floating IP is reachable from the Internet on all its ports. Filtering these flows is the customer's responsibility.
-:::
 
 ## Service availability
 

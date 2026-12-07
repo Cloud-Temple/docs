@@ -2,6 +2,53 @@
 title: Preguntas frecuentes
 ---
 
-import { EmptySection } from '@site/src/components/EmptySection';
+## ¿Cuál es la diferencia entre los tipos Dedicated y Mutualized?
 
-<EmptySection kind="faq" />
+El tipo designa la infraestructura que aloja las instancias del VPC (routers, pasarela). Con el tipo **Dedicated**, se despliegan en su infraestructura IaaS OpenSource: este tipo requiere una suscripción a la oferta IaaS OpenSource y al menos una zona de disponibilidad OpenIaaS. Con el tipo **Mutualized**, se alojan en la infraestructura compartida de Cloud Temple. En ambos casos, un VPC pertenece a un solo tenant. Consulte [Modos de despliegue](./concepts.md#modos-de-despliegue).
+
+## ¿Cuántos VPC y redes privadas puedo crear?
+
+8 VPC por tenant y 16 redes privadas por VPC. Consulte [Límites](./concepts.md#límites).
+
+## ¿Qué rangos de direcciones puedo usar para una red privada?
+
+Un rango IPv4 privado, dentro de los rangos RFC 1918 (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`), de tamaño `/24` o mayor. Las redes privadas de un mismo VPC no deben solaparse.
+
+## ¿Por qué las direcciones de mis máquinas empiezan en .10?
+
+En cada red privada, las direcciones asignables a las máquinas comienzan en la dirección de red + 10 (`192.168.1.10` para `192.168.1.0/24`). Las direcciones anteriores están reservadas al VPC: la pasarela utiliza la primera (`192.168.1.1`).
+
+## ¿Qué máquinas puedo conectar a una red privada del VPC?
+
+Las máquinas virtuales IaaS OpenSource, IaaS VMware y VM Instances. Para una máquina virtual IaaS OpenSource o IaaS VMware, consulte el tutorial [Configuración de Red de la VM](./tutorials/vm_configuration.md).
+
+## Mi máquina no obtiene la dirección IP reservada: ¿qué debo comprobar?
+
+Dos puntos:
+
+- la interfaz de red del sistema operativo de la máquina debe estar configurada en **DHCP**: el servicio DHCP del VPC le asigna la dirección reservada;
+- la dirección IP reservada debe estar asociada a la dirección MAC de esa interfaz de red.
+
+## ¿Pueden comunicarse las máquinas de dos redes privadas de un mismo VPC?
+
+Sí. El VPC enruta el tráfico entre sus redes privadas, sin configuración. Con el cortafuegos del VPC activado, solo pasan los flujos autorizados por sus reglas.
+
+## ¿Cómo acceden mis máquinas a Internet?
+
+Por la dirección IP pública del VPC, una vez activada la pasarela. La activación de la pasarela se describe en la [guía de inicio](./quickstart.md).
+
+## ¿Cómo expongo una máquina en Internet?
+
+Active la pasarela del VPC y, a continuación, asocie una IP pública (IP flotante) a la dirección IP privada de la máquina: la traducción de direcciones es automática. Una IP pública se asocia a una sola dirección IP privada a la vez. Consulte el tutorial [Configuración de Red de la VM](./tutorials/vm_configuration.md).
+
+## ¿Cómo se configura el cortafuegos del VPC?
+
+Mediante la API: en ella se definen grupos de direcciones IP, servicios y las reglas de flujo entre esos grupos.
+
+## ¿Filtra el cortafuegos los flujos dentro de una red privada?
+
+No. El cortafuegos del VPC filtra los flujos entre las redes privadas y con Internet, nunca los flujos entre máquinas de una misma red privada. Una segmentación más fina es responsabilidad del cliente (cortafuegos de las máquinas o equipo de seguridad dedicado). Consulte la [matriz de responsabilidades (RACI) VPC](../../contractual/network/raci_vpc.md).
+
+## ¿Ofrece el VPC peering entre VPC, VPN, IPv6 o rutas estáticas?
+
+Por el momento, no. Siga la evolución del producto en la [Roadmap](https://github.com/orgs/Cloud-Temple/projects/2/views/1?filterQuery=secondary-product%3AVPC).
