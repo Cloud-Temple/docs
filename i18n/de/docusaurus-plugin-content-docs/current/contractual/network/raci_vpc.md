@@ -8,7 +8,7 @@ slug: /contractual/network/raci-vpc
 Hier ist das **RACI**-Modell, das die Aufteilung der Verantwortlichkeiten zwischen dem Kunden und Cloud Temple für die Nutzung des **VPC (Virtual Private Cloud)**-Services definiert.
 
 > **Besonderheit des VPC-Angebots**  
-> Das VPC ist ein Netzwerk-Service, der **vollständig von Cloud Temple verwaltet wird** und eine cloud-native Erfahrung bietet: automatisches Routing, integrierte Hochverfügbarkeit und native IPAM/DHCP-Verwaltung. Cloud Temple garantiert den Betrieb und die Verfügbarkeit der zugrunde liegenden Netzwerkinfrastruktur (VPC-Router, inter-AZ-Backbone, externes Gateway). Der Kunde ist verantwortlich für das Design, die Konfiguration und die Sicherheit seines Netzwerksegments: Subnetze, Adressierung, Filterrichtlinien und Interconnections.
+> Das VPC ist ein Netzwerk-Service, der **vollständig von Cloud Temple verwaltet wird** und eine cloud-native Erfahrung bietet: automatisches Routing, integrierte Hochverfügbarkeit und native IPAM/DHCP-Verwaltung. Cloud Temple garantiert den Betrieb und die Verfügbarkeit der zugrunde liegenden Netzwerkinfrastruktur (VPC-Router, inter-AZ-Backbone, externes Gateway). Der Kunde ist verantwortlich für das Design, die Konfiguration und die Sicherheit seines Netzwerksegments: Subnetze, Adressierung, Internet-Exposition und Firewall-Regeln.
 
 ---
 
@@ -66,9 +66,8 @@ Der Kunde ist für die Erstellung und Konfiguration seines VPC sowie der darin e
 | VPC-Netzwerkarchitektur festlegen (Anzahl der Subnetze, Topologie)                                       | **RA** |              |
 | **Private Networks / VLANs** im VPC erstellen, ändern und löschen                                           | **RA** | **I**        |
 | **IP-Adressplan** der privaten Netzwerke festlegen (CIDR-Bereiche)                                            | **RA** | **I**        |
-| **DHCP-Pools** konfigurieren (dynamische Bereiche, DNS, Gateway)                                              | **RA** | **C**        |
-| **Externe Gateway** aktivieren und konfigurieren (Internetzugang, NAT, DNAT) *(2)*                         | **RA** | **C**        |
-| **Statische Routen** innerhalb des VPC verwalten                                                            | **RA** |              |
+| **Private IP-Adressen** der Maschinen reservieren (Zuordnung zu einer MAC-Adresse, Zuweisung per DHCP)     | **RA** | **I**        |
+| **Externes Gateway** aktivieren (Internetzugang) *(2)*                                                      | **RA** | **C**        |
 
 *(2) Die Aktivierung des externen Gateways ermöglicht den Internetzugriff für das VPC. Der Kunde ist für die Filterregeln und die Steuerung der damit verbundenen Datenflüsse verantwortlich.*
 
@@ -79,8 +78,7 @@ Der Kunde ist für die Erstellung und Konfiguration seines VPC sowie der darin e
 | Aktivität                                                                                                    | Client | Cloud Temple |
 |-------------------------------------------------------------------------------------------------------------|--------|--------------|
 | Zuweisung des **Pools öffentlicher IPs**, der auf der Plattform verfügbar ist                              | **I**  | **RA**       |
-| Anforderung und Zuordnung **öffentlicher IPs (Floating IPs)** an das eigene VPC                             | **RA** | **I**        |
-| Konfiguration der **NAT-/DNAT-Regeln** für die Exposition von Diensten                                      | **RA** |              |
+| Anforderung **öffentlicher IPs (Floating IPs)** und deren Zuordnung zu den privaten IP-Adressen der eigenen Maschinen *(die Adressübersetzung erfolgt automatisch)* | **RA** | **I**        |
 | Verwaltung des Lebenszyklus öffentlicher IPs (Zuordnung, Freigabe, Änderung)                                | **RA** | **I**        |
 | Gewährleistung, dass die über das Internet exponierten Dienste die geltenden Sicherheitsrichtlinien einhalten | **RA** |              |
 
@@ -91,14 +89,14 @@ Der Kunde ist für die Erstellung und Konfiguration seines VPC sowie der darin e
 | Aufgabe                                                                                                    | Kunde | Cloud Temple |
 |-------------------------------------------------------------------------------------------------------------|-------|--------------|
 | Sicherstellung der **Netzwerktrennung zwischen Mandanten** auf Plattformebene *(3)*                              |       | **RA**       |
-| Definition und Konfiguration der **Richtlinien zur Mikrosegmentierung** (security groups) *(4)*                     | **RA** |              |
+| Definition, Aktivierung und Pflege der **Firewall-Regeln** des VPC (Gruppen, Dienste, Flussregeln) *(4)*  | **RA** |              |
 | Einrichtung einer **Datenflussfilterung** ein-/ausgehend (pare-feu applicatif, IDS/IPS) *(5)*            | **RA** |              |
 | Verwaltung der **TLS-Zertifikate** und SSL-Terminierung exponierter Dienste                                    | **RA** |              |
 | Durchführung von **Penetrationstests** auf den im VPC gehosteten Ressourcen *(6)*                          | **RA** | **C**        |
 | Überwachung **anomaler Verhaltensweisen** im Mandantendatenverkehr                                     | **RA** |              |
 
 *(3) Cloud Temple garantiert die strikte Trennung zwischen VPCs verschiedener Mandanten. Kein Datenverkehr kann diese Barriere ohne explizite Aktion des Kunden durchlaufen.*  
-*(4) Der VPC enthält Flussrichtlinien (Nord-Süd- und Ost-West-Filterung, siehe die [Konzepte](../../network/vpc/concepts.md)), aber keine Mikrosegmentierung über Sicherheitsgruppen (security groups): Diese setzt der Kunde über eine dedizierte Sicherheitsausrüstung um.*  
+*(4) Die Firewall des VPC filtert die Datenflüsse zwischen den privaten Netzwerken und mit dem Internet, anhand von IP-Adressgruppen und Diensten (siehe die [Konzepte](../../network/vpc/concepts.md)). Sie filtert niemals die Datenflüsse innerhalb desselben privaten Netzwerks: Eine feinere Segmentierung liegt in der Verantwortung des Kunden (Firewall der Maschinen oder dedizierte Sicherheitsausrüstung).*  
 *(5) Die anwendungsbezogene Filterung des Datenverkehrs innerhalb des VPC liegt in der Verantwortung des Kunden. Cloud Temple führt keine Inhaltsprüfung des Mandantendatenverkehrs durch.*  
 *(6) Penetrationstests sind gemäß den Allgemeinen Geschäftsbedingungen vorab bei Cloud Temple anzumelden.*
 
@@ -107,7 +105,6 @@ Der Kunde ist für die Erstellung und Konfiguration seines VPC sowie der darin e
 | Aktivität                                                                                                    | Client | Cloud Temple |
 |-------------------------------------------------------------------------------------------------------------|--------|--------------|
 | Strategie für die **Interkonnektion** mit On-Premise-Umgebungen oder anderen Clouds festlegen            | **RA** | **C**        |
-| Verwaltung der **BGP / Routes** im Zusammenhang mit Operator-Interkonnektionen                                          | **RA** | **CI**       |
 | Gewährleistung der **Sicherheit der Datenflüsse** über die Interkonnektionen                                         | **RA** |              |
 
 ---

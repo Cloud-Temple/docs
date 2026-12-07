@@ -52,19 +52,19 @@ Es werden zwei Netzwerk-Nutzungsmodelle angeboten:
 | Funktion                      | Beschreibung                                                                |
 |-------------------------------|-----------------------------------------------------------------------------|
 | **Regionale private Netzwerke** | Multi-AZ-Bereitstellung und transparente L2-Ausbreitung.                  |
-| **Private Networks**          | Segmentierte Netzwerke, zwischen Cloud Temple-Angeboten verbindbar.         |
-| **Natives Routing**           | Automatische Kommunikation zwischen den privaten Netzwerken desselben VPC.  |
-| **IPAM & DHCP**               | Reservierung von IP-Adressen, Verwaltung der Pools und dynamische Zuweisung. |
-| **Internetzugang**            | Konfigurierbar über das Gateway (NAT, DNAT, kontrollierter Egress).         |
-| **Floating IPs**              | Flexible Bereitstellung von Diensten im Internet.                           |
-| **Flussrichtlinien**          | Integrierte Sicherheitsfilterung für Nord-Süd- und Ost-West-Flüsse.         |
-| **Observability**             | Protokolle und Leistungsmetriken des Netzwerks.                             |
-| **Inter-VPC-Peering**         | Verbindung von VPCs (kostenpflichtige Option).                              |
+| **Private Networks**          | Segmentierte Netzwerke, an die sich die Maschinen von IaaS OpenSource, IaaS VMware und VM Instances anbinden. |
+| **Natives Routing**           | Routing zwischen den privaten Netzwerken desselben VPC, ohne Konfiguration. Bei aktivierter Firewall passieren nur die zugelassenen Flüsse. |
+| **IPAM & DHCP**               | Reservierung der privaten IP-Adressen pro MAC-Adresse, die den Maschinen per DHCP zugewiesen werden. |
+| **Internetzugang**            | Ausgang ins Internet, sobald das Gateway aktiviert ist: über die Floating IP der Maschine, sofern sie eine hat, andernfalls über die öffentliche IP-Adresse des VPC. |
+| **Floating IPs**              | Öffentliche IP-Adresse, die einer privaten IP-Adresse zugeordnet ist, um eine Maschine im Internet zu exponieren (1:1-Adressübersetzung). |
+| **Firewall**                  | Filterung der Flüsse zwischen den privaten Netzwerken sowie mit dem Internet, anhand von Adressgruppen und Diensten. Per API konfigurierbar. |
 
 ### Bereitstellungsmodi
 
-* **VPC im dedizierten Modus**: Voraussetzung ist ein Abonnement des Angebots IaaS OpenSource. Die VPC-Instanzen (Router, Gateways) werden direkt auf Ihrer dedizierten Infrastruktur bereitgestellt: Die Rechenressourcen, die Ihre Netzwerkdienste tragen, sind physisch isoliert.
-* **VPC im gemeinsam genutzten Modus**: Dieser Modus stützt sich auf das Angebot VM Instances. Er stellt den VPC ohne vorherige dedizierte Infrastruktur bereit, für punktuelle Anforderungen oder Cloud-native-Umgebungen.
+Der Typ des VPC wird bei seiner Erstellung gewählt. Er bezeichnet die Infrastruktur, die die Instanzen des VPC hostet (Router, Gateway): In beiden Fällen gehört ein VPC einem einzigen Tenant.
+
+* **Dedicated**: Die Instanzen des VPC werden auf Ihrer IaaS OpenSource-Infrastruktur bereitgestellt. Dieser Typ erfordert ein Abonnement des Angebots IaaS OpenSource und mindestens eine OpenIaaS-Verfügbarkeitszone.
+* **Mutualized**: Die Instanzen des VPC werden auf der gemeinsam genutzten Infrastruktur von Cloud Temple gehostet. Dieser Typ erfordert keine vorherige Infrastruktur, für punktuelle Anforderungen oder Cloud-native-Umgebungen.
 
 ## Architektur
 
@@ -72,13 +72,9 @@ Der VPC beruht auf einer redundanten und hochverfügbaren Architektur, die sich 
 
 ### Schlüsselkomponenten
 
-* **VPC-Router**: Im Zentrum jedes VPC verwaltet er das dynamische Routing zwischen den verschiedenen Private Networks (Ost-West-Verkehr).
-* **Private Networks (VLANs)**: Netzwerksegmente der Schicht 2, die Ihre Ressourcen (VMs, Server) verbinden. Sie erstrecken sich nativ über mehrere Verfügbarkeitszonen, ohne IP-Neukonfiguration.
-* **Externes Gateway (External Gateway)**: optionaler Ein- und Ausgangspunkt für den Internetverkehr (Nord-Süd). Es integriert NAT- und Flussverwaltungsfunktionen.
-
-### Integrationen
-
-* **Metriken**: Die Leistungs- und Verbrauchsmetriken des VPC (Datenverkehr, Status der Gateways usw.) sind über die API der Konsole im Prometheus-Format exportierbar.
+* **VPC-Router**: Im Zentrum jedes VPC routet er den Verkehr zwischen den verschiedenen Private Networks (Ost-West-Verkehr) und stellt den DHCP-Dienst und die Firewall bereit.
+* **Private Networks (VLANs)**: Netzwerksegmente der Schicht 2, die Ihre virtuellen Maschinen verbinden. Sie erstrecken sich nativ über mehrere Verfügbarkeitszonen, ohne IP-Neukonfiguration.
+* **Externes Gateway (External Gateway)**: optionaler Ein- und Ausgangspunkt für den Internetverkehr (Nord-Süd). Es übernimmt die Adressübersetzung: Ausgang über die Floating IP der Maschine oder, falls keine vorhanden ist, über die öffentliche IP-Adresse des VPC; Exposition der Maschinen per Floating IP.
 
 ## Regionen und Verfügbarkeitszonen
 
@@ -90,14 +86,16 @@ Der VPC ist in der Region FR1 verfügbar. Seine privaten Netzwerke erstrecken si
 |---------------------------|---------------------------------|
 | VPC pro Tenant            | 8                               |
 | Private Netzwerke pro VPC | 16                              |
-| IP-Adressierung           | RFC 1918 / RFC 4193             |
-| Inter-VPC-Peering         | Unterstützt (kostenpflichtige Option) |
+| IP-Adressierung           | Privates IPv4 (RFC 1918)        |
+| Größe eines privaten Netzwerks | Mindestens `/24`           |
 | Inter-AZ-Verkehr          | Inbegriffen                     |
 | Eingehender Verkehr       | Inbegriffen                     |
 
 ### Grenzen
 
 * 8 VPC pro Tenant und 16 private Netzwerke pro VPC.
+* Die privaten Netzwerke verwenden IPv4, in den Bereichen gemäß RFC 1918 (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`), mit einer Größe von `/24` oder größer, ohne Überschneidung innerhalb desselben VPC.
+* In jedem privaten Netzwerk beginnen die den Maschinen zuweisbaren Adressen bei der Netzwerkadresse + 10 (zum Beispiel `192.168.1.10` für `192.168.1.0/24`). Die vorhergehenden Adressen sind reserviert: Das Gateway verwendet die erste (`192.168.1.1`).
 
 ## Sicherheit und Compliance
 
@@ -110,7 +108,7 @@ Der VPC ist nach HDS und ISO 27001 zertifiziert und SecNumCloud-qualifiziert.
 Der VPC gewährleistet eine strikte Isolierung:
 
 * jeder VPC ist eine unabhängige Netzwerkeinheit, logisch von den anderen Tenants isoliert;
-* im dedizierten Modus erfolgt die Bereitstellung auf dedizierten Ressourcen: Keine Netzwerkressource wird zwischen Kunden geteilt;
+* mit dem Typ Dedicated werden die Instanzen des VPC auf Ihren eigenen IaaS OpenSource-Ressourcen bereitgestellt;
 * alle Konfigurationsvorgänge sind über die Konsole nachvollziehbar.
 
 ## Dienstverfügbarkeit
@@ -126,7 +124,7 @@ Die Aufteilung der Verantwortlichkeiten zwischen dem Kunden und Cloud Temple ist
 
 ## Reversibilität
 
-Die Konfiguration des VPC kann nach Ende des Dienstes 30 Tage lang in einen S3-Speicher exportiert werden.
+Die Konfiguration des VPC (private Netzwerke, IP-Adressen, öffentliche IPs, Firewall) ist über die API lesbar: Sie können sie vor Ende des Dienstes exportieren.
 
 ## Kommende Entwicklungen
 

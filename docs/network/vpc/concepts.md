@@ -52,19 +52,19 @@ Deux modes de consommation réseau sont proposés :
 | Fonctionnalité                | Description                                                                 |
 |-------------------------------|-----------------------------------------------------------------------------|
 | **Réseaux privés régionaux**  | Déploiement multi-AZ et propagation L2 transparente.                        |
-| **Private Networks**          | Réseaux segmentés, interconnectables entre offres Cloud Temple.             |
-| **Routage natif**             | Communication automatique entre les réseaux privés d'un même VPC.           |
-| **IPAM & DHCP**               | Réservation d'adresses IP, gestion des pools et attribution dynamique.      |
-| **Accès Internet**            | Configurable via la passerelle (NAT, DNAT, egress contrôlé).               |
-| **IP flottantes**             | Exposition flexible de services sur Internet.                               |
-| **Politiques de flux**        | Filtrage de sécurité intégré pour les flux nord-sud et est-ouest.           |
-| **Observabilité**             | Logs et métriques de performance du réseau.                                 |
-| **Peering inter-VPC**         | Interconnexion de VPC (option payante).                                     |
+| **Private Networks**          | Réseaux segmentés auxquels se connectent les machines IaaS OpenSource, IaaS VMware et VM Instances. |
+| **Routage natif**             | Routage entre les réseaux privés d'un même VPC, sans configuration. Pare-feu activé, seuls les flux autorisés passent. |
+| **IPAM & DHCP**               | Réservation des adresses IP privées par adresse MAC, attribuées aux machines par DHCP. |
+| **Accès Internet**            | Sortie vers Internet une fois la passerelle activée : par l'IP flottante de la machine si elle en a une, sinon par l'adresse IP publique du VPC. |
+| **IP flottantes**             | Adresse IP publique associée à une adresse IP privée, pour exposer une machine sur Internet (traduction d'adresse 1:1). |
+| **Pare-feu**                  | Filtrage des flux entre les réseaux privés et avec Internet, par groupes d'adresses et services. Configurable par API. |
 
 ### Modes de déploiement
 
-* **VPC en mode dédié** : prérequis, une souscription à l'offre IaaS OpenSource. Les instances VPC (routeurs, passerelles) sont déployées directement sur votre infrastructure dédiée : les ressources de calcul qui portent vos services réseau sont physiquement isolées.
-* **VPC en mode mutualisé** : ce mode s'appuie sur l'offre VM Instances. Il apporte le VPC sans infrastructure dédiée préalable, pour les besoins ponctuels ou les environnements cloud-native.
+Le type du VPC se choisit à sa création. Il désigne l'infrastructure qui héberge les instances du VPC (routeurs, passerelle) : dans les deux cas, un VPC appartient à un seul tenant.
+
+* **Dédié** : les instances du VPC sont déployées sur votre infrastructure IaaS OpenSource. Ce type nécessite une souscription à l'offre IaaS OpenSource et au moins une zone de disponibilité OpenIaaS.
+* **Mutualisé** : les instances du VPC sont hébergées sur l'infrastructure mutualisée de Cloud Temple. Ce type ne demande aucune infrastructure préalable, pour les besoins ponctuels ou les environnements cloud-native.
 
 ## Architecture
 
@@ -72,13 +72,9 @@ Le VPC repose sur une architecture redondante et hautement disponible, qui s'app
 
 ### Composants clés
 
-* **Routeur VPC** : au cœur de chaque VPC, il gère le routage dynamique entre les différents Private Networks (trafic est-ouest).
-* **Private Networks (VLANs)** : segments de réseau de niveau 2 qui connectent vos ressources (VM, serveurs). Ils s'étendent nativement sur plusieurs zones de disponibilité sans reconfiguration IP.
-* **Passerelle externe (External Gateway)** : point d'entrée et de sortie optionnel pour le trafic Internet (nord-sud). Elle intègre des fonctionnalités de NAT et de gestion des flux.
-
-### Intégrations
-
-* **Métriques** : les métriques de performance et de consommation du VPC (trafic, état des passerelles, etc.) sont exportables au format Prometheus via l'API de la Console.
+* **Routeur VPC** : au cœur de chaque VPC, il route le trafic entre les différents Private Networks (trafic est-ouest) et porte le service DHCP et le pare-feu.
+* **Private Networks (VLANs)** : segments de réseau de niveau 2 qui connectent vos machines virtuelles. Ils s'étendent nativement sur plusieurs zones de disponibilité sans reconfiguration IP.
+* **Passerelle externe (External Gateway)** : point d'entrée et de sortie optionnel pour le trafic Internet (nord-sud). Elle assure la traduction d'adresses : sortie par l'IP flottante de la machine ou, à défaut, par l'adresse IP publique du VPC ; exposition des machines par IP flottante.
 
 ## Régions et zones de disponibilité
 
@@ -90,14 +86,16 @@ Le VPC est disponible dans la région FR1. Ses réseaux privés s'étendent sur 
 |---------------------------|---------------------------------|
 | VPC par tenant            | 8                               |
 | Réseaux privés par VPC    | 16                              |
-| Adressage IP              | RFC 1918 / RFC 4193             |
-| Peering inter-VPC         | Supporté (option payante)       |
+| Adressage IP              | IPv4 privé (RFC 1918)           |
+| Taille d'un réseau privé  | `/24` au minimum                |
 | Trafic inter-AZ           | Inclus                          |
 | Trafic entrant            | Inclus                          |
 
 ### Limites
 
 * 8 VPC par tenant et 16 réseaux privés par VPC.
+* Les réseaux privés sont en IPv4, dans les plages RFC 1918 (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`), de taille `/24` ou plus grande, sans chevauchement au sein d'un même VPC.
+* Dans chaque réseau privé, les adresses attribuables aux machines commencent à l'adresse réseau + 10 (par exemple `192.168.1.10` pour `192.168.1.0/24`). Les adresses précédentes sont réservées : la passerelle utilise la première (`192.168.1.1`).
 
 ## Sécurité et conformité
 
@@ -110,7 +108,7 @@ Le VPC est certifié HDS et ISO 27001, et qualifié SecNumCloud.
 Le VPC garantit une isolation stricte :
 
 * chaque VPC est une entité réseau indépendante, logiquement isolée des autres tenants ;
-* en mode dédié, le déploiement se fait sur des ressources dédiées : aucune ressource réseau n'est partagée entre clients ;
+* avec le type Dédié, les instances du VPC sont déployées sur vos propres ressources IaaS OpenSource ;
 * toutes les opérations de configuration sont traçables via la Console.
 
 ## Disponibilité du service
@@ -126,7 +124,7 @@ La répartition des responsabilités entre le client et Cloud Temple est détail
 
 ## Réversibilité
 
-La configuration du VPC peut être exportée vers un stockage S3 pendant 30 jours après la fin du service.
+La configuration du VPC (réseaux privés, adresses IP, IP publiques, pare-feu) se lit par l'API : vous pouvez l'exporter avant la fin du service.
 
 ## Prochaines évolutions
 
