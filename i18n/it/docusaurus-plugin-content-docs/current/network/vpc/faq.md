@@ -35,7 +35,12 @@ Sì. Il VPC instrada il traffico tra le sue reti private, senza configurazione. 
 
 ## Come accedono a Internet le mie macchine?
 
-Tramite l'indirizzo IP pubblico del VPC, una volta attivato il gateway. L'attivazione del gateway è descritta nella [guida introduttiva](./quickstart.md).
+Tramite il gateway del VPC, una volta attivato: l'attivazione è descritta nella [guida introduttiva](./quickstart.md). L'indirizzo visto dal servizio remoto dipende dalla macchina:
+
+- senza IP flottante, è l'indirizzo IP pubblico del VPC;
+- con un IP flottante associato al suo indirizzo IP privato, è quell'IP flottante.
+
+È questo l'indirizzo che un partner che filtra le connessioni in ingresso deve autorizzare.
 
 ## Come esporre una macchina su Internet?
 

@@ -55,7 +55,7 @@ Deux modes de consommation réseau sont proposés :
 | **Private Networks**          | Réseaux segmentés auxquels se connectent les machines IaaS OpenSource, IaaS VMware et VM Instances. |
 | **Routage natif**             | Routage entre les réseaux privés d'un même VPC, sans configuration. Pare-feu activé, seuls les flux autorisés passent. |
 | **IPAM & DHCP**               | Réservation des adresses IP privées par adresse MAC, attribuées aux machines par DHCP. |
-| **Accès Internet**            | Sortie vers Internet par l'adresse IP publique du VPC, une fois la passerelle activée. |
+| **Accès Internet**            | Sortie vers Internet une fois la passerelle activée : par l'IP flottante de la machine si elle en a une, sinon par l'adresse IP publique du VPC. |
 | **IP flottantes**             | Adresse IP publique associée à une adresse IP privée, pour exposer une machine sur Internet (traduction d'adresse 1:1). |
 | **Pare-feu**                  | Filtrage des flux entre les réseaux privés et avec Internet, par groupes d'adresses et services. Configurable par API. |
 
@@ -74,7 +74,7 @@ Le VPC repose sur une architecture redondante et hautement disponible, qui s'app
 
 * **Routeur VPC** : au cœur de chaque VPC, il route le trafic entre les différents Private Networks (trafic est-ouest) et porte le service DHCP et le pare-feu.
 * **Private Networks (VLANs)** : segments de réseau de niveau 2 qui connectent vos machines virtuelles. Ils s'étendent nativement sur plusieurs zones de disponibilité sans reconfiguration IP.
-* **Passerelle externe (External Gateway)** : point d'entrée et de sortie optionnel pour le trafic Internet (nord-sud). Elle assure la traduction d'adresses : sortie par l'adresse IP publique du VPC, exposition des machines par IP flottante.
+* **Passerelle externe (External Gateway)** : point d'entrée et de sortie optionnel pour le trafic Internet (nord-sud). Elle assure la traduction d'adresses : sortie par l'IP flottante de la machine ou, à défaut, par l'adresse IP publique du VPC ; exposition des machines par IP flottante.
 
 ## Régions et zones de disponibilité
 

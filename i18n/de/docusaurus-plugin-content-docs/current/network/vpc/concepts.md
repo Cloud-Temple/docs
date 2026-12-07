@@ -55,7 +55,7 @@ Es werden zwei Netzwerk-Nutzungsmodelle angeboten:
 | **Private Networks**          | Segmentierte Netzwerke, an die sich die Maschinen von IaaS OpenSource, IaaS VMware und VM Instances anbinden. |
 | **Natives Routing**           | Routing zwischen den privaten Netzwerken desselben VPC, ohne Konfiguration. Bei aktivierter Firewall passieren nur die zugelassenen Flüsse. |
 | **IPAM & DHCP**               | Reservierung der privaten IP-Adressen pro MAC-Adresse, die den Maschinen per DHCP zugewiesen werden. |
-| **Internetzugang**            | Ausgang ins Internet über die öffentliche IP-Adresse des VPC, sobald das Gateway aktiviert ist. |
+| **Internetzugang**            | Ausgang ins Internet, sobald das Gateway aktiviert ist: über die Floating IP der Maschine, sofern sie eine hat, andernfalls über die öffentliche IP-Adresse des VPC. |
 | **Floating IPs**              | Öffentliche IP-Adresse, die einer privaten IP-Adresse zugeordnet ist, um eine Maschine im Internet zu exponieren (1:1-Adressübersetzung). |
 | **Firewall**                  | Filterung der Flüsse zwischen den privaten Netzwerken sowie mit dem Internet, anhand von Adressgruppen und Diensten. Per API konfigurierbar. |
 
@@ -74,7 +74,7 @@ Der VPC beruht auf einer redundanten und hochverfügbaren Architektur, die sich 
 
 * **VPC-Router**: Im Zentrum jedes VPC routet er den Verkehr zwischen den verschiedenen Private Networks (Ost-West-Verkehr) und stellt den DHCP-Dienst und die Firewall bereit.
 * **Private Networks (VLANs)**: Netzwerksegmente der Schicht 2, die Ihre virtuellen Maschinen verbinden. Sie erstrecken sich nativ über mehrere Verfügbarkeitszonen, ohne IP-Neukonfiguration.
-* **Externes Gateway (External Gateway)**: optionaler Ein- und Ausgangspunkt für den Internetverkehr (Nord-Süd). Es übernimmt die Adressübersetzung: Ausgang über die öffentliche IP-Adresse des VPC, Exposition der Maschinen per Floating IP.
+* **Externes Gateway (External Gateway)**: optionaler Ein- und Ausgangspunkt für den Internetverkehr (Nord-Süd). Es übernimmt die Adressübersetzung: Ausgang über die Floating IP der Maschine oder, falls keine vorhanden ist, über die öffentliche IP-Adresse des VPC; Exposition der Maschinen per Floating IP.
 
 ## Regionen und Verfügbarkeitszonen
 

@@ -35,7 +35,12 @@ Oui. Le VPC route le trafic entre ses réseaux privés, sans configuration. Lors
 
 ## Comment mes machines accèdent-elles à Internet ?
 
-Par l'adresse IP publique du VPC, une fois la passerelle activée. L'activation de la passerelle est décrite dans le [guide de démarrage](./quickstart.md).
+Par la passerelle du VPC, une fois activée : son activation est décrite dans le [guide de démarrage](./quickstart.md). L'adresse vue par le service distant dépend de la machine :
+
+- sans IP flottante, c'est l'adresse IP publique du VPC ;
+- avec une IP flottante associée à son adresse IP privée, c'est cette IP flottante.
+
+C'est cette adresse qu'un partenaire qui filtre les connexions entrantes doit autoriser.
 
 ## Comment exposer une machine sur Internet ?
 

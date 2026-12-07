@@ -55,7 +55,7 @@ Se proponen dos modos de consumo de red:
 | **Private Networks**          | Redes segmentadas a las que se conectan las máquinas IaaS OpenSource, IaaS VMware y VM Instances. |
 | **Enrutamiento nativo**       | Enrutamiento entre las redes privadas de un mismo VPC, sin configuración. Con el cortafuegos activado, solo pasan los flujos autorizados. |
 | **IPAM & DHCP**               | Reserva de las direcciones IP privadas por dirección MAC, asignadas a las máquinas por DHCP. |
-| **Acceso a Internet**         | Salida hacia Internet por la dirección IP pública del VPC, una vez activada la pasarela. |
+| **Acceso a Internet**         | Salida hacia Internet una vez activada la pasarela: por la IP flotante de la máquina si tiene una; si no, por la dirección IP pública del VPC. |
 | **IP flotantes**              | Dirección IP pública asociada a una dirección IP privada, para exponer una máquina en Internet (traducción de direcciones 1:1). |
 | **Cortafuegos**               | Filtrado de los flujos entre las redes privadas y con Internet, por grupos de direcciones y servicios. Configurable mediante API. |
 
@@ -74,7 +74,7 @@ El VPC se basa en una arquitectura redundante y de alta disponibilidad, que se a
 
 * **Router VPC**: en el núcleo de cada VPC, enruta el tráfico entre los distintos Private Networks (tráfico este-oeste) y aloja el servicio DHCP y el cortafuegos.
 * **Private Networks (VLANs)**: segmentos de red de nivel 2 que conectan sus máquinas virtuales. Se extienden de forma nativa sobre varias zonas de disponibilidad sin reconfiguración IP.
-* **Pasarela externa (External Gateway)**: punto de entrada y salida opcional para el tráfico de Internet (norte-sur). Asegura la traducción de direcciones: salida por la dirección IP pública del VPC, exposición de las máquinas por IP flotante.
+* **Pasarela externa (External Gateway)**: punto de entrada y salida opcional para el tráfico de Internet (norte-sur). Asegura la traducción de direcciones: salida por la IP flotante de la máquina o, en su defecto, por la dirección IP pública del VPC; exposición de las máquinas por IP flotante.
 
 ## Regiones y zonas de disponibilidad
 

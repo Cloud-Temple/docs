@@ -55,7 +55,7 @@ Two network consumption modes are offered:
 | **Private Networks**          | Segmented networks to which IaaS OpenSource, IaaS VMware and VM Instances machines connect. |
 | **Native routing**            | Routing between the private networks of the same VPC, with no configuration. With the firewall enabled, only authorized flows pass through. |
 | **IPAM & DHCP**               | Reservation of private IP addresses by MAC address, assigned to machines via DHCP. |
-| **Internet access**           | Outbound access to the Internet through the VPC's public IP address, once the gateway is activated. |
+| **Internet access**           | Outbound access to the Internet once the gateway is activated: through the machine's floating IP if it has one, otherwise through the VPC's public IP address. |
 | **Floating IPs**              | Public IP address associated with a private IP address, to expose a machine on the Internet (1:1 address translation). |
 | **Firewall**                  | Filtering of flows between private networks and to and from the Internet, by address groups and services. Configurable via API. |
 
@@ -74,7 +74,7 @@ The VPC relies on a redundant, highly available architecture built on Cloud Temp
 
 * **VPC Router**: at the core of each VPC, it routes traffic between the various Private Networks (east-west traffic) and hosts the DHCP service and the firewall.
 * **Private Networks (VLANs)**: layer 2 network segments that connect your virtual machines. They natively span several availability zones without IP reconfiguration.
-* **External Gateway**: optional entry and exit point for Internet traffic (north-south). It performs address translation: outbound traffic through the VPC's public IP address, exposure of machines through floating IPs.
+* **External Gateway**: optional entry and exit point for Internet traffic (north-south). It performs address translation: outbound traffic through the machine's floating IP or, failing that, through the VPC's public IP address; exposure of machines through floating IPs.
 
 ## Regions and availability zones
 

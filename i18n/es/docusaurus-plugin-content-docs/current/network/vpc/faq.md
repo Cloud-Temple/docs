@@ -35,7 +35,12 @@ Sí. El VPC enruta el tráfico entre sus redes privadas, sin configuración. Con
 
 ## ¿Cómo acceden mis máquinas a Internet?
 
-Por la dirección IP pública del VPC, una vez activada la pasarela. La activación de la pasarela se describe en la [guía de inicio](./quickstart.md).
+Por la pasarela del VPC, una vez activada: su activación se describe en la [guía de inicio](./quickstart.md). La dirección que ve el servicio remoto depende de la máquina:
+
+- sin IP flotante, es la dirección IP pública del VPC;
+- con una IP flotante asociada a su dirección IP privada, es esa IP flotante.
+
+Esta es la dirección que debe autorizar un socio que filtre las conexiones entrantes.
 
 ## ¿Cómo expongo una máquina en Internet?
 

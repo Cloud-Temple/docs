@@ -35,7 +35,12 @@ Ja. Der VPC routet den Verkehr zwischen seinen privaten Netzwerken, ohne Konfigu
 
 ## Wie greifen meine Maschinen auf das Internet zu?
 
-Über die öffentliche IP-Adresse des VPC, sobald das Gateway aktiviert ist. Die Aktivierung des Gateways ist unter [Erste Schritte mit VPC](./quickstart.md) beschrieben.
+Über das Gateway des VPC, sobald es aktiviert ist: Die Aktivierung ist unter [Erste Schritte mit VPC](./quickstart.md) beschrieben. Welche Adresse der entfernte Dienst sieht, hängt von der Maschine ab:
+
+- ohne Floating IP ist es die öffentliche IP-Adresse des VPC;
+- mit einer Floating IP, die ihrer privaten IP-Adresse zugeordnet ist, ist es diese Floating IP.
+
+Diese Adresse muss ein Partner freigeben, der eingehende Verbindungen filtert.
 
 ## Wie mache ich eine Maschine aus dem Internet erreichbar?
 

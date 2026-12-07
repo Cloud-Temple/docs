@@ -35,7 +35,12 @@ Yes. The VPC routes traffic between its private networks, with no configuration.
 
 ## How do my machines access the Internet?
 
-Through the VPC's public IP address, once the gateway is activated. Activating the gateway is described in the [getting started guide](./quickstart.md).
+Through the VPC gateway, once activated: activation is described in the [getting started guide](./quickstart.md). The address seen by the remote service depends on the machine:
+
+- without a floating IP, it is the VPC's public IP address;
+- with a floating IP associated with its private IP address, it is that floating IP.
+
+This is the address that a partner filtering incoming connections must allow.
 
 ## How do I expose a machine on the Internet?
 

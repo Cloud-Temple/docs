@@ -55,7 +55,7 @@ Sono proposte due modalità di consumo della rete:
 | **Private Networks**          | Reti segmentate a cui si collegano le macchine IaaS OpenSource, IaaS VMware e VM Instances. |
 | **Routing nativo**            | Routing tra le reti private di uno stesso VPC, senza configurazione. Con il firewall attivato, passano solo i flussi autorizzati. |
 | **IPAM & DHCP**               | Prenotazione degli indirizzi IP privati per indirizzo MAC, assegnati alle macchine tramite DHCP. |
-| **Accesso a Internet**        | Uscita verso Internet tramite l'indirizzo IP pubblico del VPC, una volta attivato il gateway. |
+| **Accesso a Internet**        | Uscita verso Internet una volta attivato il gateway: tramite l'IP flottante della macchina, se ne ha uno, altrimenti tramite l'indirizzo IP pubblico del VPC. |
 | **IP flottanti**              | Indirizzo IP pubblico associato a un indirizzo IP privato, per esporre una macchina su Internet (traduzione di indirizzo 1:1). |
 | **Firewall**                  | Filtraggio dei flussi tra le reti private e con Internet, tramite gruppi di indirizzi e servizi. Configurabile tramite API. |
 
@@ -74,7 +74,7 @@ Il VPC si basa su un'architettura ridondante e ad alta disponibilità, che poggi
 
 * **Router VPC**: al centro di ogni VPC, instrada il traffico tra le diverse Private Networks (traffico est-ovest) e ospita il servizio DHCP e il firewall.
 * **Private Networks (VLAN)**: segmenti di rete di livello 2 che collegano le vostre macchine virtuali. Si estendono nativamente su più zone di disponibilità senza riconfigurazione IP.
-* **Gateway esterno (External Gateway)**: punto di ingresso e di uscita opzionale per il traffico Internet (nord-sud). Assicura la traduzione degli indirizzi: uscita tramite l'indirizzo IP pubblico del VPC, esposizione delle macchine tramite IP flottante.
+* **Gateway esterno (External Gateway)**: punto di ingresso e di uscita opzionale per il traffico Internet (nord-sud). Assicura la traduzione degli indirizzi: uscita tramite l'IP flottante della macchina o, in mancanza, tramite l'indirizzo IP pubblico del VPC; esposizione delle macchine tramite IP flottante.
 
 ## Regioni e zone di disponibilità
 
