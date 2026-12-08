@@ -15,7 +15,11 @@ Capsule est un contrôleur Kubernetes qui introduit le concept de **Tenant** pou
 
 À la livraison de votre cluster, les équipes Cloud Temple ont créé un premier Tenant pour vous et vous en ont désigné comme **propriétaire (Tenant Owner)**.
 
-> ℹ️Par défaut, votre premier Tenant s'appelle `default` et le compte de service propriétaire est `defaultapp`.
+:::info
+
+Par défaut, votre premier Tenant s'appelle `default` et le compte de service propriétaire est `defaultapp`.
+
+:::
 
 Pour en savoir plus sur le projet, vous pouvez consulter le [site web officiel de Capsule](https://projectcapsule.dev/).
 
@@ -23,7 +27,7 @@ Pour en savoir plus sur le projet, vous pouvez consulter le [site web officiel d
 
 En tant que `Tenant Owner`, vous n'avez pas les permissions pour lister la ressource `Tenant` directement. Le nom de votre Tenant vous est communiqué par les équipes Cloud Temple lors de la livraison du service.
 
-Si vous avez oublié le nom de votre Tenant, vous pouvez le retrouver en inspectant les labels des Namespaces auxquels vous avez accès. La commande suivante liste tous les namespaces qui sont accrochés a un tenant Capsule et affiche leurs labels :
+Si vous avez oublié le nom de votre Tenant, vous pouvez le retrouver en inspectant les labels des Namespaces auxquels vous avez accès. La commande suivante liste tous les namespaces qui sont rattachés à un tenant Capsule et affiche leurs labels :
 
 ```bash
 kubectl get ns -l capsule.clastix.io/tenant --show-labels
@@ -67,9 +71,13 @@ mon-projet-dev   Active   1m    capsule.clastix.io/tenant=votre-tenant
 
 L'un des plus grands avantages de Capsule est que toutes les politiques de sécurité, les quotas de ressources (`ResourceQuota`) et les plages de ressources (`LimitRange`) définis au niveau du Tenant par les administrateurs sont **automatiquement hérités** par tous les Namespaces que vous créez.
 
-Cela garantit que vos projets respectent les limites de consommation (CPU, mémoire, stockage) et les règles de sécurité (comme les politiques réseau par défaut ou les contraintes de sécurité définies par **Kyverno**) définies pour votre environnement, sans que vous ayez à les reconfigurer pour chaque Namespace.
+Cela garantit que vos projets respectent les limites de consommation (CPU, mémoire, stockage) et les règles de sécurité (comme les politiques réseau par défaut) définies pour votre environnement, sans que vous ayez à les reconfigurer pour chaque Namespace.
 
-> ℹ️ Des quotas spécifiques ont été positionnés sur votre Tenant Capsule pour limiter l'utilisation du stockage persistant (Ceph-Block, Ceph-Block-norepl et Ceph-FileSystem) à l'espace total disponible dans le cluster. Si vous avez besoin de modifier ces quotas pour un projet spécifique, veuillez formuler une demande auprès du support Cloud Temple.
+:::info
+
+Des quotas spécifiques ont été positionnés sur votre Tenant Capsule pour limiter l'utilisation du stockage persistant (`ceph-block` et `ceph-filesystem`) à l'espace total disponible dans le cluster. Si vous avez besoin de modifier ces quotas pour un projet spécifique, veuillez formuler une demande auprès du support Cloud Temple.
+
+:::
 
 ## Conclusion
 

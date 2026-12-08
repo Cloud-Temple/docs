@@ -1,39 +1,40 @@
 ---
 title: Storage Management
 ---
-
 ## Objectives
 
-In this tutorial, you will learn how to manage persistent storage in your **Managed Kubernetes** cluster. Kubernetes uses the `StorageClass` concept to define the different types of available storage.
+In this tutorial, you will learn how to manage persistent storage in your **Managed Kubernetes** cluster. Kubernetes uses the `StorageClass` concept to define the different types of storage available.
 
 By the end of this guide, you will be able to:
 
-- Understand the different `StorageClasses` available.
+- Understand the different `StorageClasses` offered.
 - Create a `PersistentVolumeClaim` (PVC) to request storage.
 - Mount this storage in your Pods.
 
 ## Available StorageClasses
 
-Cloud Temple offers several storage classes (StorageClasses) to meet your various performance and use case requirements:
+Cloud Temple offers several storage classes (StorageClasses) to meet your various needs in terms of performance and use cases:
 
 1. **`ceph-block` (default)**
 
-   - **Access Mode** : Block (`ReadWriteOnce`).
-   - **Replication Factor** : X3 (high availability).
-   - **Use Case** : This is the default class, ideal for databases and applications requiring exclusive and high-performance disk access, with strong resilience.
+   - **Access type**: Block (`ReadWriteOnce`).
+   - **Replication factor**: X3 (high availability).
+   - **Use case**: This is the default class, ideal for databases and applications requiring exclusive and high-performance disk access, with strong resilience.
 2. **`ceph-filesystem`**
 
-   - **Access Mode** : Filesystem (`ReadWriteMany`).
-   - **Use Case** : Useful when multiple Pods (distributed across different nodes) need to read and write simultaneously to the same volume (e.g., file sharing, CMS, static assets).
-3. **`ceph-block-norepl`**
+   - **Access type**: Filesystem (`ReadWriteMany`).
+   - **Use case**: Useful when multiple Pods (spread across different nodes) need to read and write simultaneously on the same volume (e.g., file sharing, CMS, static assets).
+3. **`topolvm-ssd`**
 
-   - **Access Mode** : Block (`ReadWriteOnce`).
-   - **Replication Factor** : X1 (no additional replication).
-   - **Use Case** : Intended for data where replication is already handled at the application level or that does not require high storage-level resilience (caches, ephemeral data).
-4. **`topolvm-ssd` (optional)**
+   - **Access type**: Local (`ReadWriteOnce`).
+   - **Replication factor**: none, data remains on the worker's local disk.
+   - **Use case**: This is the class to use for non-replicated storage. It offers low latency and is suitable for applications that replicate their own data (Kafka, MongoDB, PostgreSQL in cluster…) or for ephemeral data. This storage is bound to the node: if the node is deleted, the data is deleted as well.
 
-   - **Access Mode** : Local (`ReadWriteOnce`).
-   - **Use Case** : Node-local storage offering very high performance (low latency). Note that this storage is tied to the physical node. If the node is deleted, the data is deleted as well.
+:::warning[Sauvegarde des volumes TopoLVM]
+
+TopoLVM does not manage snapshots. A namespace backed up by Kasten that contains a `topolvm-ssd` volume will have its entire backup fail, including Ceph volumes. These volumes can only be backed up in blueprint mode, set up upon request after a study (see [Sauvegarde et continuité](../concepts.md#backup-and-continuity)).
+
+:::
 
 ---
 
@@ -59,7 +60,7 @@ spec:
   storageClassName: ceph-block
 ```
 
-### Example 2: Shared Volume `ceph-filesystem`
+### Example 2: Shared `ceph-filesystem` Volume
 
 For a volume that can be mounted by multiple Pods simultaneously, use `ceph-filesystem` with the `ReadWriteMany` access mode.
 
@@ -77,23 +78,7 @@ spec:
   storageClassName: ceph-filesystem
 ```
 
-### Example 3: Volume `ceph-block-norepl`
-
-```yaml
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: pvc-ceph-block-norepl
-spec:
-  accessModes:
-    - ReadWriteOnce
-  resources:
-    requests:
-      storage: 10Gi
-  storageClassName: ceph-block-norepl
-```
-
-### Example 4: Local volume with `topolvm`
+### Example 3: Non-replicated local volume with `topolvm-ssd`
 
 ```yaml
 apiVersion: v1
@@ -109,7 +94,7 @@ spec:
   storageClassName: topolvm-ssd
 ```
 
-Apply your chosen manifest using the following command:
+Apply your chosen manifest with the following command:
 
 ```bash
 kubectl apply -f mon-pvc.yaml
@@ -125,7 +110,7 @@ The status will change to `Bound` once the volume is allocated.
 
 ---
 
-## Step 2: Using Storage in a Pod
+## Step 2: Use the Storage in a Pod
 
 Once the PVC is created, you can mount it in a Pod by adding it to the `volumes` and `volumeMounts` sections.
 
@@ -165,11 +150,11 @@ kubectl get pods
 
 ## Cleanup
 
-To free up storage resources, first delete the Pod, then the PVC:
+To free up storage resources, delete the Pod first, then the PVC:
 
 ```bash
 kubectl delete pod app-storage-demo
 kubectl delete pvc pvc-ceph-block
 ```
 
-> **Warning** : Deleting the PVC will by default delete the underlying volume and the data it contains (according to the `ReclaimPolicy` of the StorageClass, which is usually `Delete`).
+> **Warning**: Deleting the PVC will by default delete the underlying volume and the data it contains (according to the `ReclaimPolicy` of the StorageClass, which is generally `Delete`).

@@ -12,20 +12,20 @@ This tutorial guides you step by step through your first deployment on a **Manag
 
 ## Prerequisites
 
-- You have configured your cluster access as described in the [quickstart guide](../quickstart.md).
-- You have a namespace with deployment permissions. In this tutorial, we will use a namespace named `hello-world`.
+- You have configured your cluster access as described in the [quick start guide](../quickstart.md).
+- You have a namespace on which you have deployment rights. In this tutorial, we will use a namespace named `hello-world`.
 
 ## Step 1: Create a namespace
 
-If you haven't already, create a namespace to isolate your application.
+If not already done, create a namespace to isolate your application.
 
 ```bash
 kubectl create namespace hello-world
 ```
 
-## Step 2: Deploy a "Hello World" Application
+## Step 2: Deploy a "Hello World" application
 
-We will deploy a demo application that displays a simple web page.
+We are going to deploy a demonstration application that displays a simple web page.
 
 1. Create a file named `deployment.yaml` with the following content:
 
@@ -60,7 +60,7 @@ We will deploy a demo application that displays a simple web page.
     kubectl apply -f deployment.yaml
     ```
 
-3. Verify that the deployment was created and that the pods are running:
+3. Verify that the deployment has been created and that the pods are running:
 
     ```bash
     kubectl get deployment -n hello-world
@@ -75,11 +75,11 @@ We will deploy a demo application that displays a simple web page.
     hello-world-deployment-669dfbd799-plcbg   1/1     Running   0          2m21s
     ```
 
-## Step 3: Expose the application in the cluster (Service)
+## Step 3: Expose the application within the cluster (Service)
 
-To allow the various components of the cluster to communicate with our application, we need to create a **Service**.
+To allow the different components of the cluster to communicate with our application, we need to create a **Service**.
 
-1. Create a file named `service.yaml` :
+1. Create a file named `service.yaml`:
 
     ```yaml
     apiVersion: v1
@@ -97,7 +97,7 @@ To allow the various components of the cluster to communicate with our applicati
       type: ClusterIP
     ```
 
-2. Apply the manifest :
+2. Apply the manifest:
 
     ```bash
     kubectl apply -f service.yaml
@@ -107,9 +107,9 @@ To allow the various components of the cluster to communicate with our applicati
 
 ## Step 4: Make the application accessible from the Internet (Ingress)
 
-To expose our service on the Internet, we will use an **Ingress** resource. The Managed Kubernetes offering provides several preconfigured `ingressClassName`s. We will use `nginx-external` for public exposure.
+To expose our service on the Internet, we will use an **Ingress** resource. The Managed Kubernetes offering provides several preconfigured `ingressClassName` values. We will use `nginx-external` for public exposure.
 
-1. Create an `ingress.yaml` file. **Remember to replace `votre-cluster-id`** with your cluster ID (ex: `ctodev`).
+1. Create a file `ingress.yaml`. **Remember to replace `votre-cluster-id`** with your cluster identifier (e.g. `ctodev`).
 
     ```yaml
     apiVersion: networking.k8s.io/v1
@@ -138,10 +138,10 @@ To expose our service on the Internet, we will use an **Ingress** resource. The 
     kubectl apply -f ingress.yaml
     ```
 
-## Step 5: Verify Access
+## Step 5: Verify access
 
-A "*" DNS entry already points all URLs ending with ".external.votre-cluster-id.mk.ms-cloud-temple.com" to the "external" ingress IP.
-Applications published under this DNS suffix are therefore directly accessible.
+A DNS "*" entry already points all URLs ending with ".external.votre-cluster-id.mk.ms-cloud-temple.com" to the IP of the "external" ingress.
+Applications published on this DNS suffix are therefore directly accessible.
 
 ```bash
 curl http://hello-world.external.votre-cluster-id.mk.ms-cloud-temple.com
@@ -152,7 +152,7 @@ You should receive a response from the demo NGINX server.
 ```bash
 StatusCode        : 200
 StatusDescription : OK
-Content           : Server address: 10.247.1.223:80
+Content           : Server address: 10.241.1.223:80
                     Server name: hello-world-deployment-669dfbd799-plcbg
                     Date: 29/Oct/2025:15:40:04 +0000
                     URI: /
@@ -168,13 +168,17 @@ RawContent        : HTTP/1.1 200 OK
                     Server: ng...
 ```
 
->⚠[Going further: Production Security]
->This tutorial has shown you the basics of deployment. For a production environment, it is crucial to apply additional security measures:
->
->- **Use secure images**: Prefer images from your secure enterprise registry like **Harbor** rather than public images.
->- **Control network traffic**: Implement `NetworkPolicies` to restrict communications to only the necessary flows between your applications.
->- **Apply governance policies**: Use tools like **Kyverno** to enforce security rules (e.g., forbid "root" containers, require resource `requests` and `limits`, etc.).
->- **Apply Pod Disruption Budgets**: A PDB ensures that your applications remain always available.
+:::warning[Going further: production security]
+
+This tutorial has shown you the basics of deployment. For a production environment, it is crucial to apply additional security measures:
+
+- **Use secure images**: Prefer images from your secure enterprise registry such as **Harbor** rather than public images.
+- **Control network flows**: Implement `NetworkPolicies` to restrict communications to only the necessary flows between your applications.
+- **Apply governance policies**: Use tools like **Kyverno** to enforce security rules (e.g. forbid "root" containers, require resource `requests` and `limits`, etc.).
+- **Apply Pod Disruption Budgets**: a PDB ensures that your applications remain available during node maintenance operations.
+
+:::
+
 
 ## Cleanup
 
