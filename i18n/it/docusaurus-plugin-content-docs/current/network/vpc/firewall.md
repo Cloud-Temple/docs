@@ -5,80 +5,85 @@ import vpcFirewallMap from '@site/docs/network/vpc/images/vpc_firewall_map.png'
 
 ## Presentazione
 
-Il firewall del VPC filtra i flussi che attraversano il router del VPC: tra le sue reti private, e tra il VPC e Internet. Una volta attivato, rifiuta qualsiasi flusso che nessuna policy autorizza. Si configura per VPC, nella Console Cloud Temple o tramite l'API.
+Il firewall del VPC controlla gli scambi tra le vostre reti private, e tra le vostre macchine e Internet. Descrivete i flussi di cui le vostre applicazioni hanno bisogno: una volta attivato il firewall, tutto il resto viene bloccato.
+
+Si configura per ogni VPC, nella scheda **Firewall** della Console o tramite l'API, con i diritti `vpc_firewall_read` per la consultazione e `vpc_firewall_write` per le modifiche.
+
+Per una configurazione passo dopo passo, seguite il tutorial [Filtrare i flussi con il firewall](./tutorials/firewall_configuration.md).
 
 ## Principio di funzionamento
 
-* **Tutto è rifiutato, tranne ciò che una policy autorizza.** Una policy autorizza l'apertura di connessioni dalle sue sorgenti verso le sue destinazioni, per i suoi servizi. Le risposte a una connessione autorizzata passano senza regole aggiuntive.
-* **Il firewall filtra il traffico instradato.** Il traffico tra due macchine di una stessa rete privata non passa dal router: non viene mai filtrato. Per separare due macchine, collocatele su reti private distinte.
-* **I servizi del router restano raggiungibili.** DHCP, DNS, NTP e il ping del gateway rispondono alle macchine qualunque sia lo stato del firewall.
+* **Tutto è bloccato, tranne ciò che autorizzate.** Un'autorizzazione, chiamata policy, permette a delle macchine di aprire connessioni verso altre macchine, per determinati servizi. Le risposte passano automaticamente.
+* **Le macchine di una stessa rete privata comunicano sempre tra loro.** Il firewall controlla gli scambi tra reti private e con Internet. Per separare due macchine, collocatele su reti private distinte.
+* **I servizi di base del VPC restano disponibili**, qualunque sia lo stato del firewall: assegnazione degli indirizzi (DHCP), risoluzione dei nomi (DNS), sincronizzazione dell'ora (NTP) e ping del gateway.
 
-## Oggetti del firewall
+## Servizi, gruppi e policy
 
-| Oggetto       | Ambito | Ruolo |
-|---------------|--------|------|
-| **Servizio**  | Tenant | Un protocollo e, per TCP e UDP, delle porte. Un servizio si riutilizza in tutti i VPC del tenant. |
-| **Gruppo**    | VPC    | Un insieme di indirizzi IP statici del VPC, che possono appartenere a più reti private. |
-| **Policy**    | VPC    | Un'autorizzazione: da gruppi sorgente verso gruppi destinazione, per uno o più servizi. |
+| Oggetto       | Risponde alla domanda | Esempio |
+|---------------|-----------------------|---------|
+| **Servizio**  | Quale traffico?       | `https`: TCP, porta 443 |
+| **Gruppo**    | Quali macchine?       | `web-frontend`: i server web |
+| **Policy**    | Chi può raggiungere chi, e per quale traffico? | `web-frontend` verso `app-backend`, per `app-api` |
 
 ### Servizi
 
-* Il protocollo è una parola chiave IANA in minuscolo (`tcp`, `udp`, `icmp`, `gre`, `esp`…) oppure `tcp_udp`, che copre TCP e UDP. La parola chiave non corrisponde sempre al nome comune: OSPF si scrive `ospfigp`. La Console propone l'elenco dei protocolli accettati.
-* Le porte si indicano solo per `tcp`, `udp` e `tcp_udp`: una porta (`443`), un intervallo (`8000-8100`) o un elenco di entrambi (`443,8000-8100`), di 16 elementi al massimo, senza sovrapposizioni. Senza porta, il servizio copre tutte le porte del protocollo.
-* Un servizio si modifica in qualsiasi momento: la modifica si applica a tutti i VPC le cui policy lo utilizzano. Un servizio utilizzato da una policy non può essere eliminato.
+Un servizio designa un protocollo (TCP, UDP, ICMP…) e, per TCP e UDP, una porta, un intervallo di porte o tutte le porte.
 
-I servizi si gestiscono nella scheda **Firewall** dell'elenco dei VPC, poiché sono comuni a tutti i VPC del tenant. Anche la procedura guidata di creazione di una policy consente di crearne uno.
+I servizi sono comuni a tutti i VPC del tenant: un servizio si crea una volta e si riutilizza ovunque. Ogni sua modifica si applica a tutte le policy che lo utilizzano. I servizi si gestiscono nella scheda **Firewall** dell'elenco dei VPC, oppure direttamente dalla procedura guidata di creazione di una policy.
 
 ### Gruppi
 
-* Un membro di un gruppo è un indirizzo IP statico di una rete privata del VPC: una macchina ne fa parte tramite l'indirizzo IP riservato per la sua interfaccia di rete.
-* Un gruppo utilizzato da una policy non può essere eliminato. Rimuovere un membro è sempre possibile: può soltanto ridurre i flussi autorizzati.
+Un gruppo riunisce macchine che svolgono lo stesso ruolo, tramite l'indirizzo IP statico riservato per la loro interfaccia di rete. Un gruppo può comprendere macchine di più reti private, e una macchina può appartenere a più gruppi.
 
-Ogni VPC dispone di due gruppi forniti dalla piattaforma, che non si modificano e non si eliminano:
+Ogni VPC dispone inoltre di due gruppi forniti dalla piattaforma:
 
 | Gruppo | Designa |
 |---|---|
 | **Internet** | Tutto ciò che si trova all'esterno del VPC. |
-| **Entire VPC** | Tutti gli indirizzi IP statici del VPC, compresi quelli creati dopo la policy. |
+| **Entire VPC** | Tutte le macchine del VPC, comprese quelle aggiunte in seguito. |
 
 ### Policy
 
-Una policy autorizza ciascuno dei suoi servizi, da ciascuna delle sue sorgenti verso ciascuna delle sue destinazioni. Può essere disattivata senza essere eliminata: in tal caso non autorizza più nulla e conserva la sua configurazione.
+Una policy autorizza dei gruppi sorgente ad aprire connessioni verso dei gruppi destinazione, per uno o più servizi. La direzione conta: una policy da `app-backend` verso `database` non permette al database di aprire una connessione verso i server applicativi.
 
-Regole di composizione:
+Alcune esigenze comuni:
 
-* **Internet** e **Entire VPC** occupano da soli il loro lato della policy.
-* **Entire VPC** si associa solo a **Internet** o a sé stesso:
-  * **Entire VPC** verso **Internet**: uscita verso Internet di tutte le macchine del VPC;
-  * **Internet** verso **Entire VPC**: ingresso verso tutte le macchine del VPC che hanno un IP pubblico;
-  * **Entire VPC** verso **Entire VPC**: flussi tra tutte le reti private del VPC.
-* Uno stesso gruppo non può essere contemporaneamente sorgente e destinazione, tranne **Entire VPC**.
-* Una sorgente e una destinazione non possono avere membri su una stessa rete privata: questo traffico non passa dal router, la regola non si applicherebbe mai. Questo controllo si applica anche all'aggiunta di un membro a un gruppo già utilizzato da una policy.
+| Esigenza | Sorgente | Destinazione |
+|---|---|---|
+| Dare accesso a Internet a tutte le macchine | **Entire VPC** | **Internet** |
+| Pubblicare un sito su Internet | **Internet** | Il gruppo dei server web |
+| Aprire un flusso tra due livelli di un'applicazione | Il gruppo chiamante | Il gruppo chiamato |
+| Lasciar comunicare tutte le reti private del VPC | **Entire VPC** | **Entire VPC** |
+
+Alcune combinazioni non sono possibili:
+
+* **Internet** e **Entire VPC** occupano da soli il loro lato della policy, e **Entire VPC** si associa solo a **Internet** o a sé stesso.
+* Una sorgente e una destinazione non possono avere macchine su una stessa rete privata: queste macchine comunicano già senza passare dal firewall.
+
+Una policy può essere disattivata senza essere eliminata: non autorizza più nulla e si riattiva così com'è. Disattivare o eliminare una policy blocca le nuove connessioni; una connessione già aperta continua finché trasporta traffico.
 
 ## Flussi con Internet
 
-* **In entrata**: una policy la cui sorgente è **Internet** raggiunge solo i membri di destinazione che hanno un IP pubblico (IP flottante). Gli altri non sono raggiungibili da Internet: la Console lo segnala alla creazione della policy, e i gruppi interessati riportano la dicitura **Open to the internet**.
-* **In uscita**: una volta attivato il firewall, anche l'uscita verso Internet richiede una policy, la cui destinazione è **Internet**. Per esempio, **Entire VPC** verso **Internet** per `https` permette a tutte le macchine di scaricare i loro aggiornamenti.
+I flussi con Internet passano dal gateway del VPC, che deve essere attivato.
+
+* **In entrata**: solo le macchine che hanno un IP pubblico (IP flottante) sono raggiungibili da Internet. La Console segnala le policy da **Internet** verso macchine senza IP pubblico, e i gruppi raggiungibili da Internet riportano la dicitura **Open to the internet**.
+* **In uscita**: una volta attivato il firewall, anche l'accesso a Internet richiede una policy, verso **Internet**. Per esempio, **Entire VPC** verso **Internet** per `https` permette a tutte le macchine di scaricare i loro aggiornamenti.
 
 L'indirizzo IP visto da un servizio remoto è descritto nelle [domande frequenti](./faq.md#come-accedono-a-internet-le-mie-macchine).
 
 ## Attivazione
 
-Il firewall si attiva e si disattiva per VPC. Le policy possono essere preparate prima dell'attivazione: finché il firewall è disattivato, non filtrano nulla, e la vista **Map** della Console mostra i flussi che saranno autorizzati una volta attivato il firewall.
+Preparate le vostre policy prima di attivare il firewall: finché è disattivato, non viene bloccato nulla, e la vista **Map** della Console mostra i flussi che le vostre policy autorizzeranno.
 
 <img src={vpcFirewallMap} />
 
-Prima di confermare l'attivazione, la Console indica le macchine che resterebbero isolate nella loro rete privata, gli IP pubblici che diventerebbero irraggiungibili da Internet e le policy senza effetto.
+Prima di confermare l'attivazione, la Console ne presenta il bilancio: le macchine che resterebbero isolate nella loro rete privata, gli IP pubblici che diventerebbero irraggiungibili da Internet e le policy senza effetto.
 
 :::warning[Preparare le policy prima dell'attivazione]
-Attivato senza policy, il firewall rifiuta tutti i flussi instradati, compresa l'uscita verso Internet. Create prima le policy necessarie alle vostre applicazioni.
+Attivato senza policy, il firewall blocca tutti gli scambi tra reti private e con Internet, compreso l'accesso a Internet. Create prima le policy necessarie alle vostre applicazioni.
 :::
 
-L'attivazione e la disattivazione si applicano a tutte le istanze del VPC:
-
-* durante l'attivazione, il VPC filtra già come se fosse attivato;
-* durante la disattivazione, il filtraggio può ancora applicarsi;
-* se l'operazione non va a buon fine su tutte le istanze, il VPC resta in questo stato intermedio: rilanciate l'operazione per completarla, oppure l'operazione inversa per rinunciarvi.
+Il filtraggio si applica fin dall'inizio dell'attivazione, e può proseguire fino al termine della disattivazione. Se l'una o l'altra non va a buon fine, rilanciatela per completarla, oppure avviate l'operazione inversa per rinunciarvi.
 
 ## Stati
 
@@ -89,43 +94,24 @@ L'attivazione e la disattivazione si applicano a tutte le istanze del VPC:
 | **Enabled** | La policy si applica. |
 | **Paused** | La policy è attivata, ma il firewall del VPC è disattivato: si applicherà alla sua attivazione. |
 | **Disabled** | La policy non autorizza nulla. |
-| **Ineffective** | Mostrato accanto allo stato: la policy non produce alcuna regola, per esempio perché uno dei suoi gruppi è vuoto. Il motivo si visualizza al passaggio del mouse. |
+| **Ineffective** | Mostrato accanto allo stato: la policy in pratica non autorizza alcun flusso, per esempio perché uno dei suoi gruppi è vuoto. Il motivo si visualizza al passaggio del mouse. |
 
 ### Stato di una macchina
 
-Quando il firewall è attivato, una colonna **Firewall** indica se ogni indirizzo IP statico è **Allowed** o **Blocked**: nelle schede di rete delle macchine virtuali e nell'elenco degli indirizzi IP di una rete privata. Una macchina bloccata è isolata nella sua rete privata. Il dettaglio dello stato fornisce la causa di un blocco e i flussi possibili con Internet e con le altre reti private, e propone un'azione per porvi rimedio, come l'aggiunta a un gruppo.
+Quando il firewall è attivato, la colonna **Firewall** indica se ogni macchina è **Allowed** o **Blocked**, nell'elenco degli indirizzi IP di una rete privata e nelle schede di rete delle macchine virtuali. Una macchina bloccata può comunicare solo con le macchine della propria rete privata.
 
-L'API fornisce questo stato per ogni indirizzo IP statico, con la prima causa di un rifiuto:
+Il dettaglio dello stato mostra i flussi possibili con Internet e con le altre reti private. Per una macchina bloccata, indica la causa e propone un'azione per porvi rimedio, come l'aggiunta a un gruppo. Una macchina è bloccata quando:
 
-| Causa | Significato |
-|---|---|
-| `not_a_group_member` | L'indirizzo non appartiene ad alcun gruppo. Poiché ogni indirizzo è membro di **Entire VPC**, questa causa segnala un'anomalia: contattate il supporto. |
-| `groups_have_no_policy` | Nessuna policy utilizza i gruppi di questo indirizzo. |
-| `policies_disabled` | Tutte le policy che utilizzano i suoi gruppi sono disattivate. |
-| `floating_ip_missing` | L'indirizzo è la destinazione di una policy la cui sorgente è **Internet**, ma non ha un IP pubblico. |
-| `policies_have_no_effect` | Le policy che utilizzano i suoi gruppi non producono alcuna regola, per esempio perché il gruppo dall'altro lato è vuoto. |
+* nessuna policy utilizza i suoi gruppi;
+* le policy che utilizzano i suoi gruppi sono tutte disattivate;
+* è interessata solo da flussi provenienti da Internet, senza avere un IP pubblico;
+* le policy che utilizzano i suoi gruppi non hanno effetto, per esempio perché il gruppo dall'altro lato è vuoto.
 
 Questo stato descrive ciò che prevede la configurazione, non il traffico effettivamente osservato.
 
-## Da sapere
-
-* **Le connessioni stabilite sopravvivono alla revoca.** Eliminare o disattivare una policy rifiuta le nuove connessioni, ma una connessione già aperta continua finché trasporta traffico.
-* **Modifiche concorrenti tramite l'API.** La modifica di una policy non è protetta contro le scritture concorrenti: prevale l'ultima. Rileggete la policy subito prima di modificarla.
-
 ## Configurare il firewall tramite l'API
 
-Le operazioni del firewall sono descritte nel [portale API](../../console/api.md#accesso-al-portale-api) della Console. Richiedono i diritti `vpc_firewall_read` per la lettura e `vpc_firewall_write` per le modifiche, attivazione compresa. I percorsi seguenti fanno parte del modulo `vpc`: `https://shiva.cloud-temple.com/api/vpc/v1/firewall/services`, per esempio.
-
-| Risorsa | Percorso |
-|---|---|
-| Servizi del tenant | `/v1/firewall/services` |
-| Protocolli accettati | `/v1/firewall/protocols` |
-| Gruppi e membri | `/v1/vpc/{vpcId}/firewall/groups` |
-| Policy | `/v1/vpc/{vpcId}/firewall/policies` |
-| Attivazione | `/v1/vpc/{vpcId}/firewall/secure_mode` |
-| Stato degli indirizzi IP | `/v1/vpc/{vpcId}/firewall/static_ips` |
-
-Nell'API, i gruppi forniti dalla piattaforma si chiamano `INTERNET` e `VPC`. Le modifiche sono asincrone: restituiscono un'[attività](../../console/api.md#le-attività), il cui stato finale indica il risultato o la causa di un rifiuto.
+Le operazioni della Console sono disponibili tramite l'API, descritta nel [portale API](../../console/api.md#accesso-al-portale-api) della Console.
 
 ## Responsabilità
 

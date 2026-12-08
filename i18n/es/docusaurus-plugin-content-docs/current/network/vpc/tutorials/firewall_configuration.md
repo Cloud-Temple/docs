@@ -17,9 +17,9 @@ El funcionamiento del cortafuegos se describe en [Cortafuegos](../firewall.md).
 
 ## Requisitos previos
 
-* Un VPC con la pasarela activada, con una IP pública asociada a cada servidor web: consulte [Configuración de Red de la VM](./vm_configuration.md).
+* Un VPC. Su pasarela no es necesaria para activar el cortafuegos: solo sirve para los flujos con Internet. Este tutorial la utiliza para exponer los servidores web, cada uno con una IP pública: consulte [Configuración de Red de la VM](./vm_configuration.md).
 * Una dirección IP estática reservada para la interfaz de red de cada máquina.
-* Cada nivel en su propia red privada: el tráfico dentro de una red privada nunca se filtra.
+* Cada nivel en su propia red privada: las máquinas de una misma red privada siempre se comunican entre sí.
 * Los permisos `vpc_firewall_read` y `vpc_firewall_write`.
 
 ## Flujos que se deben autorizar
@@ -31,7 +31,7 @@ El funcionamiento del cortafuegos se describe en [Cortafuegos](../firewall.md).
 | `app-backend`    | `database`       | `postgresql` (tcp/5432)             | Acceso a la base de datos            |
 | **Entire VPC**   | **Internet**     | `https` (tcp/443)                   | Actualizaciones de las máquinas      |
 
-Una vez activado el cortafuegos, se rechaza cualquier otro flujo enrutado: los servidores web, por ejemplo, no alcanzan la base de datos.
+Una vez activado el cortafuegos, cualquier otro flujo queda bloqueado: los servidores web, por ejemplo, no alcanzan la base de datos.
 
 Los pasos siguientes detallan el flujo `app-backend` hacia `database`; los demás flujos se crean de la misma manera.
 
@@ -47,7 +47,7 @@ Un servicio describe un protocolo y sus puertos. Es común a todos los VPC del t
 <img src={vpcFirewallNewService} />
 
 :::tip
-Un servicio también puede crearse sin salir del asistente de creación de una política, en el paso **Services**.
+La creación de un servicio está disponible directamente desde el asistente de creación de una política, en el paso **Services**.
 :::
 
 ## Paso 2: Crear el grupo
@@ -76,7 +76,7 @@ Cree de la misma manera los grupos `web-frontend` y `app-backend`. Los grupos **
 
 La política autoriza a `app-backend` a abrir conexiones hacia `database`, no a la inversa. Las respuestas de la base de datos pasan sin otra política.
 
-Un origen y un destino no pueden tener miembros en una misma red privada: ese tráfico no pasa por el router, y la política se rechaza.
+No se acepta una política cuyo origen y destino tengan máquinas en una misma red privada: esas máquinas ya se comunican sin pasar por el cortafuegos.
 
 Cree a continuación las políticas de los demás flujos de la tabla. La vista **Policies** las lista con sus servicios y su estado: mientras el cortafuegos está desactivado, una política activada aparece como **Paused**.
 
@@ -84,11 +84,7 @@ Cree a continuación las políticas de los demás flujos de la tabla. La vista *
 
 ## Paso 4: Comprobar con el mapa
 
-Antes de la activación, la vista **Map** muestra los flujos que se autorizarán. Cada grupo figura en ella con sus redes privadas, y cada flecha representa una política, en su sentido:
-
-* una flecha continua es un flujo autorizado;
-* una flecha naranja a trazos es una política sin efecto: no produce ninguna regla;
-* una flecha de puntos es un flujo inactivo: política desactivada, o flujo con Internet sin pasarela.
+Antes de la activación, la vista **Map** muestra los flujos que se autorizarán: cada grupo figura en ella con sus redes privadas, y cada flecha representa una política.
 
 <img src={vpcFirewallMap} />
 
@@ -104,7 +100,7 @@ El recuadro **In no group** reúne las máquinas que no pertenecen a ningún gru
    <img src={vpcFirewallActivateModal} />
 3. Si este balance corresponde a su intención, confirme con **Enable firewall**. Si no, cancele y complete las políticas.
 
-La activación se aplica a todas las instancias del VPC. Una vez terminada, el cortafuegos del VPC aparece como **Enabled** y las políticas **Paused** pasan al estado **Enabled**.
+Una vez terminada la activación, el cortafuegos del VPC aparece como **Enabled** y las políticas **Paused** pasan al estado **Enabled**.
 
 ## Paso 6: Comprobar el estado de una máquina
 
@@ -119,7 +115,5 @@ El menú **⋮** de una política propone **Edit**, **Disable** y **Delete**. Un
 <img src={vpcFirewallPolicyActions} />
 
 :::info
-Desactivar o eliminar una política rechaza las nuevas conexiones. Una conexión ya establecida continúa mientras transporte tráfico.
+Desactivar o eliminar una política bloquea las nuevas conexiones. Una conexión ya abierta continúa mientras transporte tráfico.
 :::
-
-Para automatizar esta configuración, consulte [Configurar el cortafuegos mediante la API](../firewall.md#configurar-el-cortafuegos-mediante-la-api).

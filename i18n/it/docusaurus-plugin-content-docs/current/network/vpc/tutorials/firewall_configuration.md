@@ -17,9 +17,9 @@ Il funzionamento del firewall è descritto in [Firewall](../firewall.md).
 
 ## Prerequisiti
 
-* Un VPC con il gateway attivato, con un IP pubblico associato a ogni server web: vedete [Configurazione della rete della VM](./vm_configuration.md).
+* Un VPC. Il suo gateway non è necessario per attivare il firewall: serve solo per i flussi con Internet. Questo tutorial lo utilizza per esporre i server web, ciascuno con un IP pubblico: vedete [Configurazione della rete della VM](./vm_configuration.md).
 * Un indirizzo IP statico riservato per l'interfaccia di rete di ogni macchina.
-* Ogni livello sulla propria rete privata: il traffico all'interno di una rete privata non viene mai filtrato.
+* Ogni livello sulla propria rete privata: le macchine di una stessa rete privata comunicano sempre tra loro.
 * I diritti `vpc_firewall_read` e `vpc_firewall_write`.
 
 ## Flussi da autorizzare
@@ -31,7 +31,7 @@ Il funzionamento del firewall è descritto in [Firewall](../firewall.md).
 | `app-backend`    | `database`       | `postgresql` (tcp/5432)             | Accesso al database                |
 | **Entire VPC**   | **Internet**     | `https` (tcp/443)                   | Aggiornamenti delle macchine       |
 
-Una volta attivato il firewall, qualsiasi altro flusso instradato viene rifiutato: i server web, per esempio, non raggiungono il database.
+Una volta attivato il firewall, qualsiasi altro flusso viene bloccato: i server web, per esempio, non raggiungono il database.
 
 I passi seguenti descrivono in dettaglio il flusso da `app-backend` verso `database`; gli altri flussi si creano allo stesso modo.
 
@@ -47,7 +47,7 @@ Un servizio descrive un protocollo e le sue porte. È comune a tutti i VPC del t
 <img src={vpcFirewallNewService} />
 
 :::tip
-Un servizio si può creare anche senza uscire dalla procedura guidata di creazione di una policy, alla fase **Services**.
+La creazione di un servizio è disponibile direttamente dalla procedura guidata di creazione di una policy, alla fase **Services**.
 :::
 
 ## Passo 2: Creare il gruppo
@@ -76,7 +76,7 @@ Create allo stesso modo i gruppi `web-frontend` e `app-backend`. I gruppi **Inte
 
 La policy autorizza `app-backend` ad aprire connessioni verso `database`, non il contrario. Le risposte del database passano senza altre policy.
 
-Una sorgente e una destinazione non possono avere membri su una stessa rete privata: questo traffico non passa dal router, la policy viene rifiutata.
+Una policy la cui sorgente e la cui destinazione hanno macchine su una stessa rete privata non viene accettata: queste macchine comunicano già senza passare dal firewall.
 
 Create poi le policy degli altri flussi della tabella. La vista **Policies** le elenca con i loro servizi e il loro stato: finché il firewall è disattivato, una policy attivata è **Paused**.
 
@@ -84,11 +84,7 @@ Create poi le policy degli altri flussi della tabella. La vista **Policies** le 
 
 ## Passo 4: Verificare con la mappa
 
-Prima dell'attivazione, la vista **Map** mostra i flussi che saranno autorizzati. Ogni gruppo vi figura con le sue reti private, e ogni freccia rappresenta una policy, nella sua direzione:
-
-* una freccia continua è un flusso autorizzato;
-* una freccia arancione a trattini è una policy senza effetto: non produce alcuna regola;
-* una freccia a puntini è un flusso inattivo: policy disattivata, oppure flusso con Internet senza gateway.
+Prima dell'attivazione, la vista **Map** mostra i flussi che saranno autorizzati: ogni gruppo vi figura con le sue reti private, e ogni freccia rappresenta una policy.
 
 <img src={vpcFirewallMap} />
 
@@ -104,7 +100,7 @@ Il riquadro **In no group** raccoglie le macchine che non appartengono ad alcun 
    <img src={vpcFirewallActivateModal} />
 3. Se questo bilancio corrisponde alla vostra intenzione, confermate con **Enable firewall**. Altrimenti, annullate e completate le policy.
 
-L'attivazione si applica a tutte le istanze del VPC. Una volta completata, il firewall del VPC è **Enabled** e le policy **Paused** passano allo stato **Enabled**.
+Una volta completata l'attivazione, il firewall del VPC è **Enabled** e le policy **Paused** passano allo stato **Enabled**.
 
 ## Passo 6: Verificare lo stato di una macchina
 
@@ -119,7 +115,5 @@ Il menu **⋮** di una policy propone **Edit**, **Disable** e **Delete**. Una po
 <img src={vpcFirewallPolicyActions} />
 
 :::info
-Disattivare o eliminare una policy rifiuta le nuove connessioni. Una connessione già stabilita continua finché trasporta traffico.
+Disattivare o eliminare una policy blocca le nuove connessioni. Una connessione già aperta continua finché trasporta traffico.
 :::
-
-Per automatizzare questa configurazione, vedete [Configurare il firewall tramite l'API](../firewall.md#configurare-il-firewall-tramite-lapi).

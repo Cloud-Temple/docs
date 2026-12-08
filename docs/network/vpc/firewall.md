@@ -5,80 +5,85 @@ import vpcFirewallMap from '@site/docs/network/vpc/images/vpc_firewall_map.png'
 
 ## Présentation
 
-Le pare-feu du VPC filtre les flux qui traversent le routeur du VPC : entre ses réseaux privés, et entre le VPC et Internet. Une fois activé, il refuse tout flux qu'aucune politique n'autorise. Il se configure par VPC, dans la Console Cloud Temple ou par l'API.
+Le pare-feu du VPC contrôle les échanges entre vos réseaux privés, et entre vos machines et Internet. Vous décrivez les flux dont vos applications ont besoin : une fois le pare-feu activé, tout le reste est bloqué.
+
+Il se configure pour chaque VPC, dans l'onglet **Pare-feu** de la Console ou par l'API, avec les droits `vpc_firewall_read` pour la consultation et `vpc_firewall_write` pour les modifications.
+
+Pour une mise en place pas à pas, suivez le tutoriel [Filtrer les flux avec le pare-feu](./tutorials/firewall_configuration.md).
 
 ## Principe de fonctionnement
 
-* **Tout est refusé, sauf ce qu'une politique autorise.** Une politique autorise l'ouverture de connexions de ses sources vers ses destinations, pour ses services. Les réponses à une connexion autorisée passent sans règle supplémentaire.
-* **Le pare-feu filtre le trafic routé.** Le trafic entre deux machines d'un même réseau privé ne passe pas par le routeur : il n'est jamais filtré. Pour séparer deux machines, placez-les sur des réseaux privés distincts.
-* **Les services du routeur restent joignables.** DHCP, DNS, NTP et le ping de la passerelle répondent aux machines quel que soit l'état du pare-feu.
+* **Tout est bloqué, sauf ce que vous autorisez.** Une autorisation, appelée politique, permet à des machines d'ouvrir des connexions vers d'autres machines, pour des services donnés. Les réponses passent automatiquement.
+* **Les machines d'un même réseau privé communiquent toujours entre elles.** Le pare-feu contrôle les échanges entre réseaux privés et avec Internet. Pour séparer deux machines, placez-les sur des réseaux privés distincts.
+* **Les services de base du VPC restent disponibles**, quel que soit l'état du pare-feu : attribution des adresses (DHCP), résolution de noms (DNS), mise à l'heure (NTP) et ping de la passerelle.
 
-## Objets du pare-feu
+## Services, groupes et politiques
 
-| Objet         | Portée | Rôle |
-|---------------|--------|------|
-| **Service**   | Tenant | Un protocole et, pour TCP et UDP, des ports. Un service se réutilise dans tous les VPC du tenant. |
-| **Groupe**    | VPC    | Un ensemble d'adresses IP statiques du VPC, qui peuvent appartenir à plusieurs réseaux privés. |
-| **Politique** | VPC    | Une autorisation : des groupes sources vers des groupes destinations, pour un ou plusieurs services. |
+| Objet         | Répond à la question | Exemple |
+|---------------|----------------------|---------|
+| **Service**   | Quel trafic ?        | `https` : TCP, port 443 |
+| **Groupe**    | Quelles machines ?   | `web-frontend` : les serveurs web |
+| **Politique** | Qui peut joindre qui, et pour quel trafic ? | `web-frontend` vers `app-backend`, pour `app-api` |
 
 ### Services
 
-* Le protocole est un mot-clé IANA en minuscules (`tcp`, `udp`, `icmp`, `gre`, `esp`…) ou `tcp_udp`, qui couvre TCP et UDP. Le mot-clé ne correspond pas toujours au nom courant : OSPF s'écrit `ospfigp`. La Console propose la liste des protocoles acceptés.
-* Les ports ne s'indiquent que pour `tcp`, `udp` et `tcp_udp` : un port (`443`), une plage (`8000-8100`) ou une liste des deux (`443,8000-8100`), de 16 éléments au plus, sans chevauchement. Sans port, le service couvre tous les ports du protocole.
-* Un service se modifie à tout moment : la modification s'applique à tous les VPC dont les politiques l'utilisent. Un service utilisé par une politique ne peut pas être supprimé.
+Un service désigne un protocole (TCP, UDP, ICMP…) et, pour TCP et UDP, un port, une plage de ports ou tous les ports.
 
-Les services se gèrent dans l'onglet **Pare-feu** de la liste des VPC, puisqu'ils sont communs à tous les VPC du tenant. L'assistant de création d'une politique permet aussi d'en créer un.
+Les services sont communs à tous les VPC du tenant : un service se crée une fois et se réutilise partout. Sa modification s'applique à toutes les politiques qui l'utilisent. Les services se gèrent dans l'onglet **Pare-feu** de la liste des VPC, ou directement depuis l'assistant de création d'une politique.
 
 ### Groupes
 
-* Un membre de groupe est une adresse IP statique d'un réseau privé du VPC : une machine en fait partie par l'adresse IP réservée pour son interface réseau.
-* Un groupe utilisé par une politique ne peut pas être supprimé. Retirer un membre est toujours possible : cela ne peut que réduire les flux autorisés.
+Un groupe rassemble des machines qui jouent le même rôle, par l'adresse IP statique réservée pour leur interface réseau. Un groupe peut réunir des machines de plusieurs réseaux privés, et une machine peut appartenir à plusieurs groupes.
 
-Chaque VPC dispose de deux groupes fournis par la plateforme, qui ne se modifient pas et ne se suppriment pas :
+Chaque VPC dispose aussi de deux groupes fournis par la plateforme :
 
 | Groupe | Désigne |
 |---|---|
 | **Internet** | Tout ce qui est à l'extérieur du VPC. |
-| **Tout le VPC** | Toutes les adresses IP statiques du VPC, y compris celles créées après la politique. |
+| **Tout le VPC** | Toutes les machines du VPC, y compris celles ajoutées plus tard. |
 
 ### Politiques
 
-Une politique autorise chacun de ses services, de chacune de ses sources vers chacune de ses destinations. Elle peut être désactivée sans être supprimée : elle n'autorise alors plus rien et conserve sa configuration.
+Une politique autorise des groupes sources à ouvrir des connexions vers des groupes destinations, pour un ou plusieurs services. Le sens compte : une politique de `app-backend` vers `database` ne permet pas à la base de données d'ouvrir une connexion vers les serveurs d'application.
 
-Règles de composition :
+Quelques besoins courants :
 
-* **Internet** et **Tout le VPC** sont seuls de leur côté de la politique.
-* **Tout le VPC** s'associe uniquement à **Internet** ou à lui-même :
-  * **Tout le VPC** vers **Internet** : sortie vers Internet de toutes les machines du VPC ;
-  * **Internet** vers **Tout le VPC** : entrée vers toutes les machines du VPC qui ont une IP publique ;
-  * **Tout le VPC** vers **Tout le VPC** : flux entre tous les réseaux privés du VPC.
-* Un même groupe ne peut pas être à la fois source et destination, sauf **Tout le VPC**.
-* Une source et une destination ne peuvent pas avoir de membres sur un même réseau privé : ce trafic ne passe pas par le routeur, la règle ne s'appliquerait jamais. Ce contrôle s'applique aussi à l'ajout d'un membre dans un groupe déjà utilisé par une politique.
+| Besoin | Source | Destination |
+|---|---|---|
+| Donner accès à Internet à toutes les machines | **Tout le VPC** | **Internet** |
+| Publier un site sur Internet | **Internet** | Le groupe des serveurs web |
+| Ouvrir un flux entre deux tiers d'une application | Le groupe qui appelle | Le groupe appelé |
+| Laisser communiquer tous les réseaux privés du VPC | **Tout le VPC** | **Tout le VPC** |
+
+Certaines combinaisons ne sont pas possibles :
+
+* **Internet** et **Tout le VPC** s'utilisent seuls de leur côté de la politique, et **Tout le VPC** ne s'associe qu'à **Internet** ou à lui-même.
+* Une source et une destination ne peuvent pas avoir de machines sur un même réseau privé : ces machines communiquent déjà sans passer par le pare-feu.
+
+Une politique se désactive sans être supprimée : elle n'autorise plus rien et se réactive telle quelle. Désactiver ou supprimer une politique bloque les nouvelles connexions ; une connexion déjà ouverte se poursuit tant qu'elle transporte du trafic.
 
 ## Flux avec Internet
 
-* **Entrant** : une politique dont la source est **Internet** n'atteint que les membres de destination qui ont une IP publique (IP flottante). Les autres ne sont pas joignables depuis Internet : la Console le signale à la création de la politique, et les groupes concernés portent la mention **Ouvert à internet**.
-* **Sortant** : une fois le pare-feu activé, la sortie vers Internet demande aussi une politique, dont la destination est **Internet**. Par exemple, **Tout le VPC** vers **Internet** pour `https` permet à toutes les machines de télécharger leurs mises à jour.
+Les flux avec Internet passent par la passerelle du VPC, qui doit être activée.
+
+* **Entrant** : seules les machines qui ont une IP publique (IP flottante) sont joignables depuis Internet. La Console signale une politique depuis **Internet** vers des machines sans IP publique, et les groupes joignables depuis Internet portent la mention **Ouvert à internet**.
+* **Sortant** : une fois le pare-feu activé, l'accès à Internet demande lui aussi une politique, vers **Internet**. Par exemple, **Tout le VPC** vers **Internet** pour `https` permet à toutes les machines de télécharger leurs mises à jour.
 
 L'adresse IP vue par un service distant est décrite dans la [FAQ](./faq.md#comment-mes-machines-accèdent-elles-à-internet-).
 
 ## Activation
 
-Le pare-feu s'active et se désactive par VPC. Les politiques peuvent être préparées avant l'activation : tant que le pare-feu est désactivé, elles ne filtrent rien, et la vue **Carte** de la Console montre les flux qui seront autorisés une fois le pare-feu activé.
+Préparez vos politiques avant d'activer le pare-feu : tant qu'il est désactivé, rien n'est bloqué, et la vue **Carte** de la Console montre les flux qu'elles autoriseront.
 
 <img src={vpcFirewallMap} />
 
-Avant de confirmer l'activation, la Console indique les machines qui seraient isolées dans leur réseau privé, les IP publiques qui deviendraient injoignables depuis Internet et les politiques sans effet.
+Avant de confirmer l'activation, la Console fait le bilan : les machines qui seraient isolées dans leur réseau privé, les IP publiques qui deviendraient injoignables depuis Internet et les politiques sans effet.
 
 :::warning[Préparer les politiques avant d'activer]
-Activé sans politique, le pare-feu refuse tous les flux routés, y compris la sortie vers Internet. Créez d'abord les politiques nécessaires à vos applications.
+Activé sans politique, le pare-feu bloque tous les échanges entre réseaux privés et avec Internet, accès à Internet compris. Créez d'abord les politiques dont vos applications ont besoin.
 :::
 
-L'activation et la désactivation s'appliquent à toutes les instances du VPC :
-
-* pendant l'activation, le VPC filtre déjà comme s'il était activé ;
-* pendant la désactivation, le filtrage peut encore s'appliquer ;
-* si l'opération n'aboutit pas sur toutes les instances, le VPC reste dans cet état intermédiaire : relancez l'opération pour la terminer, ou l'opération inverse pour y renoncer.
+Le filtrage commence dès le début de l'activation, et peut se poursuivre jusqu'à la fin de la désactivation. Si l'une ou l'autre n'aboutit pas, relancez-la pour la terminer, ou lancez l'opération inverse pour y renoncer.
 
 ## Statuts
 
@@ -89,43 +94,24 @@ L'activation et la désactivation s'appliquent à toutes les instances du VPC :
 | **Activée** | La politique s'applique. |
 | **En pause** | La politique est activée, mais le pare-feu du VPC est désactivé : elle s'appliquera à son activation. |
 | **Désactivée** | La politique n'autorise rien. |
-| **Sans effet** | Affiché à côté du statut : la politique ne produit aucune règle, par exemple parce qu'un de ses groupes est vide. Le motif s'affiche au survol. |
+| **Sans effet** | Affiché à côté du statut : la politique n'autorise en pratique aucun flux, par exemple parce qu'un de ses groupes est vide. Le motif s'affiche au survol. |
 
 ### Statut d'une machine
 
-Lorsque le pare-feu est activé, une colonne **Pare-feu** indique si chaque adresse IP statique est **Autorisée** ou **Bloquée** : dans les cartes réseau des machines virtuelles et dans la liste des adresses IP d'un réseau privé. Une machine bloquée est isolée dans son réseau privé. Le détail de l'état donne la cause d'un blocage, les flux possibles avec Internet et avec les autres réseaux privés, et propose une action pour y remédier, comme l'ajout à un groupe.
+Lorsque le pare-feu est activé, la colonne **Pare-feu** indique si chaque machine est **Autorisée** ou **Bloquée**, dans la liste des adresses IP d'un réseau privé et dans les cartes réseau des machines virtuelles. Une machine bloquée ne communique plus qu'avec les machines de son réseau privé.
 
-L'API fournit ce statut pour chaque adresse IP statique, avec la première cause d'un refus :
+Le détail de l'état montre les flux possibles avec Internet et avec les autres réseaux privés. Pour une machine bloquée, il donne la cause et propose une action pour y remédier, comme l'ajout à un groupe. Une machine est bloquée lorsque :
 
-| Cause | Signification |
-|---|---|
-| `not_a_group_member` | L'adresse n'appartient à aucun groupe. Toute adresse étant membre de **Tout le VPC**, cette cause signale une anomalie : contactez le support. |
-| `groups_have_no_policy` | Aucune politique n'utilise les groupes de cette adresse. |
-| `policies_disabled` | Toutes les politiques qui utilisent ses groupes sont désactivées. |
-| `floating_ip_missing` | L'adresse est la destination d'une politique dont la source est **Internet**, mais elle n'a pas d'IP publique. |
-| `policies_have_no_effect` | Les politiques qui utilisent ses groupes ne produisent aucune règle, par exemple parce que le groupe en face est vide. |
+* aucune politique n'utilise ses groupes ;
+* les politiques qui utilisent ses groupes sont toutes désactivées ;
+* elle n'est concernée que par des flux depuis Internet, sans avoir d'IP publique ;
+* les politiques qui utilisent ses groupes n'ont pas d'effet, par exemple parce que le groupe en face est vide.
 
 Ce statut décrit ce que prévoit la configuration, pas le trafic réellement observé.
 
-## Bon à savoir
-
-* **Les connexions établies survivent à la révocation.** Supprimer ou désactiver une politique refuse les nouvelles connexions, mais une connexion déjà ouverte continue tant qu'elle transporte du trafic.
-* **Modifications concurrentes par l'API.** La modification d'une politique n'est pas protégée contre les écritures concurrentes : la dernière l'emporte. Relisez la politique juste avant de la modifier.
-
 ## Configurer le pare-feu par l'API
 
-Les opérations du pare-feu sont décrites dans le [portail API](../../console/api.md#accès-au-portail-api) de la Console. Elles demandent les droits `vpc_firewall_read` pour la lecture et `vpc_firewall_write` pour les modifications, activation comprise. Les chemins ci-dessous font partie du module `vpc` : `https://shiva.cloud-temple.com/api/vpc/v1/firewall/services`, par exemple.
-
-| Ressource | Chemin |
-|---|---|
-| Services du tenant | `/v1/firewall/services` |
-| Protocoles acceptés | `/v1/firewall/protocols` |
-| Groupes et membres | `/v1/vpc/{vpcId}/firewall/groups` |
-| Politiques | `/v1/vpc/{vpcId}/firewall/policies` |
-| Activation | `/v1/vpc/{vpcId}/firewall/secure_mode` |
-| Statut des adresses IP | `/v1/vpc/{vpcId}/firewall/static_ips` |
-
-Dans l'API, les groupes fournis par la plateforme s'appellent `INTERNET` et `VPC`. Les modifications sont asynchrones : elles renvoient une [activité](../../console/api.md#les-activités), dont l'état final indique le résultat ou la cause d'un refus.
+Les opérations de la Console sont disponibles par l'API, décrite dans le [portail API](../../console/api.md#accès-au-portail-api) de la Console.
 
 ## Responsabilités
 

@@ -17,9 +17,9 @@ Die Funktionsweise der Firewall ist unter [Firewall](../firewall.md) beschrieben
 
 ## Voraussetzungen
 
-* Ein VPC mit aktiviertem Gateway und einer öffentlichen IP, die jedem Webserver zugeordnet ist: siehe [Netzwerkkonfiguration der VM](./vm_configuration.md).
+* Ein VPC. Sein Gateway ist für die Aktivierung der Firewall nicht erforderlich: Es dient nur den Datenflüssen mit dem Internet. Dieses Tutorial verwendet es, um die Webserver aus dem Internet erreichbar zu machen, jeweils mit einer öffentlichen IP: siehe [Netzwerkkonfiguration der VM](./vm_configuration.md).
 * Eine statische IP-Adresse, die für die Netzwerkschnittstelle jeder Maschine reserviert ist.
-* Jede Schicht in ihrem eigenen privaten Netzwerk: Der Verkehr innerhalb eines privaten Netzwerks wird nie gefiltert.
+* Jede Schicht in ihrem eigenen privaten Netzwerk: Maschinen im selben privaten Netzwerk kommunizieren immer miteinander.
 * Die Rechte `vpc_firewall_read` und `vpc_firewall_write`.
 
 ## Zuzulassende Datenflüsse
@@ -31,7 +31,7 @@ Die Funktionsweise der Firewall ist unter [Firewall](../firewall.md) beschrieben
 | `app-backend`    | `database`       | `postgresql` (tcp/5432)             | Zugriff auf die Datenbank            |
 | **Entire VPC**   | **Internet**     | `https` (tcp/443)                   | Updates der Maschinen                |
 
-Sobald die Firewall aktiviert ist, wird jeder andere geroutete Datenfluss abgelehnt: Die Webserver erreichen zum Beispiel die Datenbank nicht.
+Sobald die Firewall aktiviert ist, wird jeder andere Datenfluss blockiert: Die Webserver erreichen zum Beispiel die Datenbank nicht.
 
 Die folgenden Schritte beschreiben den Datenfluss von `app-backend` nach `database`; die anderen Datenflüsse werden auf dieselbe Weise erstellt.
 
@@ -47,7 +47,7 @@ Ein Dienst beschreibt ein Protokoll und seine Ports. Er ist allen VPC des Tenant
 <img src={vpcFirewallNewService} />
 
 :::tip
-Ein Dienst lässt sich auch im Schritt **Services** des Assistenten zum Erstellen einer Policy anlegen, ohne den Assistenten zu verlassen.
+Das Anlegen eines Dienstes ist direkt im Assistenten zum Erstellen einer Policy verfügbar, im Schritt **Services**.
 :::
 
 ## Schritt 2: Gruppe erstellen
@@ -76,7 +76,7 @@ Erstellen Sie auf dieselbe Weise die Gruppen `web-frontend` und `app-backend`. D
 
 Die Policy erlaubt `app-backend`, Verbindungen zu `database` aufzubauen, nicht umgekehrt. Die Antworten der Datenbank passieren ohne weitere Policy.
 
-Eine Quelle und ein Ziel dürfen keine Mitglieder im selben privaten Netzwerk haben: Dieser Verkehr läuft nicht über den Router, die Policy wird abgelehnt.
+Eine Policy, deren Quelle und Ziel Maschinen im selben privaten Netzwerk haben, wird nicht angenommen: Diese Maschinen kommunizieren bereits miteinander, ohne die Firewall zu durchlaufen.
 
 Erstellen Sie anschließend die Policies der anderen Datenflüsse aus der Tabelle. Die Ansicht **Policies** listet sie mit ihren Diensten und ihrem Status auf: Solange die Firewall deaktiviert ist, hat eine aktivierte Policy den Status **Paused**.
 
@@ -84,11 +84,7 @@ Erstellen Sie anschließend die Policies der anderen Datenflüsse aus der Tabell
 
 ## Schritt 4: Mit der Karte prüfen
 
-Vor der Aktivierung zeigt die Ansicht **Map** die Datenflüsse, die zugelassen sein werden. Jede Gruppe erscheint dort mit ihren privaten Netzwerken, und jeder Pfeil stellt eine Policy in ihrer Richtung dar:
-
-* ein durchgezogener Pfeil ist ein zugelassener Datenfluss;
-* ein orangefarbener gestrichelter Pfeil ist eine wirkungslose Policy: Sie erzeugt keine Regel;
-* ein gepunkteter Pfeil ist ein inaktiver Datenfluss: deaktivierte Policy oder Datenfluss mit dem Internet ohne Gateway.
+Vor der Aktivierung zeigt die Ansicht **Map** die Datenflüsse, die zugelassen sein werden: Jede Gruppe erscheint dort mit ihren privaten Netzwerken, und jeder Pfeil stellt eine Policy dar.
 
 <img src={vpcFirewallMap} />
 
@@ -104,7 +100,7 @@ Der Rahmen **In no group** fasst die Maschinen zusammen, die zu keiner Gruppe ge
    <img src={vpcFirewallActivateModal} />
 3. Wenn diese Bilanz Ihrer Absicht entspricht, bestätigen Sie mit **Enable firewall**. Andernfalls brechen Sie ab und ergänzen die Policies.
 
-Die Aktivierung gilt für alle Instanzen des VPC. Nach ihrem Abschluss ist die Firewall des VPC **Enabled**, und die Policies mit dem Status **Paused** wechseln in den Status **Enabled**.
+Nach Abschluss der Aktivierung ist die Firewall des VPC **Enabled**, und die Policies mit dem Status **Paused** wechseln in den Status **Enabled**.
 
 ## Schritt 6: Zustand einer Maschine prüfen
 
@@ -119,7 +115,5 @@ Das Menü **⋮** einer Policy bietet **Edit**, **Disable** und **Delete**. Eine
 <img src={vpcFirewallPolicyActions} />
 
 :::info
-Das Deaktivieren oder Löschen einer Policy lehnt neue Verbindungen ab. Eine bereits aufgebaute Verbindung besteht fort, solange sie Verkehr überträgt.
+Das Deaktivieren oder Löschen einer Policy blockiert neue Verbindungen. Eine bereits aufgebaute Verbindung besteht fort, solange sie Verkehr überträgt.
 :::
-
-Um diese Konfiguration zu automatisieren, siehe [Firewall per API konfigurieren](../firewall.md#firewall-per-api-konfigurieren).

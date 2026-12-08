@@ -17,9 +17,9 @@ How the firewall works is described in [Firewall](../firewall.md).
 
 ## Prerequisites
 
-* A VPC whose gateway is activated, with a public IP associated with each web server: see [Network Configuration of the VM](./vm_configuration.md).
+* A VPC. Its gateway is not required to enable the firewall: it is only used for flows with the Internet. This tutorial uses it to expose the web servers, each with a public IP: see [Network Configuration of the VM](./vm_configuration.md).
 * A static IP address reserved for the network interface of each machine.
-* Each tier on its own private network: traffic within a private network is never filtered.
+* Each tier on its own private network: machines on the same private network can always communicate with each other.
 * The `vpc_firewall_read` and `vpc_firewall_write` permissions.
 
 ## Flows to allow
@@ -31,7 +31,7 @@ How the firewall works is described in [Firewall](../firewall.md).
 | `app-backend`    | `database`       | `postgresql` (tcp/5432)             | Database access                    |
 | **Entire VPC**   | **Internet**     | `https` (tcp/443)                   | Machine updates                    |
 
-Once the firewall is enabled, any other routed flow is denied: the web servers, for example, cannot reach the database.
+Once the firewall is enabled, any other flow is blocked: the web servers, for example, cannot reach the database.
 
 The following steps detail the `app-backend` to `database` flow; the other flows are created the same way.
 
@@ -47,7 +47,7 @@ A service describes a protocol and its ports. It is shared by all VPCs of the te
 <img src={vpcFirewallNewService} />
 
 :::tip
-You can also create a service without leaving the policy creation wizard, at the **Services** step.
+Service creation is available directly from the policy creation wizard, at the **Services** step.
 :::
 
 ## Step 2: Create the group
@@ -76,7 +76,7 @@ Create the `web-frontend` and `app-backend` groups the same way. The **Internet*
 
 The policy allows `app-backend` to open connections to `database`, not the reverse. The database's replies pass through without any other policy.
 
-A source and a destination cannot have members on the same private network: this traffic does not go through the router, so the policy is rejected.
+A policy whose source and destination have machines on the same private network is not accepted: these machines already communicate without going through the firewall.
 
 Then create the policies for the other flows in the table. The **Policies** view lists them with their services and their status: as long as the firewall is disabled, an enabled policy is **Paused**.
 
@@ -84,11 +84,7 @@ Then create the policies for the other flows in the table. The **Policies** view
 
 ## Step 4: Check with the map
 
-Before you enable the firewall, the **Map** view shows the flows that will be allowed. Each group appears with its private networks, and each arrow represents a policy, in its direction:
-
-* a solid arrow is an allowed flow;
-* a dashed orange arrow is an ineffective policy: it produces no rule;
-* a dotted arrow is an inactive flow: policy disabled, or flow with the Internet without a gateway.
+Before you enable the firewall, the **Map** view shows the flows that will be allowed: each group appears with its private networks, and each arrow represents a policy.
 
 <img src={vpcFirewallMap} />
 
@@ -104,7 +100,7 @@ The **In no group** frame gathers the machines that belong to no group: only the
    <img src={vpcFirewallActivateModal} />
 3. If this summary matches your intent, confirm with **Enable firewall**. Otherwise, cancel and complete the policies.
 
-Enabling applies to all instances of the VPC. Once it is complete, the VPC firewall is **Enabled** and the **Paused** policies change to **Enabled**.
+Once enabling is complete, the VPC firewall is **Enabled** and the **Paused** policies change to **Enabled**.
 
 ## Step 6: Check the status of a machine
 
@@ -119,7 +115,5 @@ The **⋮** menu of a policy offers **Edit**, **Disable** and **Delete**. A disa
 <img src={vpcFirewallPolicyActions} />
 
 :::info
-Disabling or deleting a policy denies new connections. A connection that is already established continues as long as it carries traffic.
+Disabling or deleting a policy blocks new connections. A connection that is already open continues as long as it carries traffic.
 :::
-
-To automate this configuration, see [Configure the firewall via the API](../firewall.md#configure-the-firewall-via-the-api).

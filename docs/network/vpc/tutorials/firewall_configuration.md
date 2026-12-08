@@ -17,9 +17,9 @@ Le fonctionnement du pare-feu est décrit dans [Pare-feu](../firewall.md).
 
 ## Prérequis
 
-* Un VPC dont la passerelle est activée, avec une IP publique associée à chaque serveur web : voir [Configuration réseau de la VM](./vm_configuration.md).
+* Un VPC. Sa passerelle n'est pas nécessaire pour activer le pare-feu : elle ne sert qu'aux flux avec Internet. Ce tutoriel l'utilise pour exposer les serveurs web, chacun avec une IP publique : voir [Configuration réseau de la VM](./vm_configuration.md).
 * Une adresse IP statique réservée pour l'interface réseau de chaque machine.
-* Chaque tier sur son propre réseau privé : le trafic à l'intérieur d'un réseau privé n'est jamais filtré.
+* Chaque tier sur son propre réseau privé : les machines d'un même réseau privé communiquent toujours entre elles.
 * Les droits `vpc_firewall_read` et `vpc_firewall_write`.
 
 ## Flux à autoriser
@@ -31,7 +31,7 @@ Le fonctionnement du pare-feu est décrit dans [Pare-feu](../firewall.md).
 | `app-backend`    | `database`       | `postgresql` (tcp/5432)             | Accès à la base de données         |
 | **Tout le VPC**  | **Internet**     | `https` (tcp/443)                   | Mises à jour des machines          |
 
-Une fois le pare-feu activé, tout autre flux routé est refusé : les serveurs web, par exemple, n'atteignent pas la base de données.
+Une fois le pare-feu activé, tout autre flux est bloqué : les serveurs web, par exemple, n'atteignent pas la base de données.
 
 Les étapes suivantes détaillent le flux `app-backend` vers `database` ; les autres flux se créent de la même façon.
 
@@ -47,7 +47,7 @@ Un service décrit un protocole et ses ports. Il est commun à tous les VPC du t
 <img src={vpcFirewallNewService} />
 
 :::tip
-Un service peut aussi se créer sans quitter l'assistant de création d'une politique, à l'étape **Services**.
+La création d'un service est disponible directement depuis l'assistant de création d'une politique, à l'étape **Services**.
 :::
 
 ## Étape 2 : Créer le groupe
@@ -76,7 +76,7 @@ Créez de la même façon les groupes `web-frontend` et `app-backend`. Les group
 
 La politique autorise `app-backend` à ouvrir des connexions vers `database`, pas l'inverse. Les réponses de la base de données passent sans autre politique.
 
-Une source et une destination ne peuvent pas avoir de membres sur un même réseau privé : ce trafic ne passe pas par le routeur, la politique est refusée.
+Une politique dont la source et la destination ont des machines sur un même réseau privé n'est pas acceptée : ces machines communiquent déjà sans passer par le pare-feu.
 
 Créez ensuite les politiques des autres flux du tableau. La vue **Politiques** les liste avec leurs services et leur statut : tant que le pare-feu est désactivé, une politique activée est **En pause**.
 
@@ -84,11 +84,7 @@ Créez ensuite les politiques des autres flux du tableau. La vue **Politiques** 
 
 ## Étape 4 : Vérifier avec la carte
 
-Avant l'activation, la vue **Carte** montre les flux qui seront autorisés. Chaque groupe y figure avec ses réseaux privés, et chaque flèche représente une politique, dans son sens :
-
-* une flèche pleine est un flux autorisé ;
-* une flèche orange en tirets est une politique sans effet : elle ne produit aucune règle ;
-* une flèche en pointillés est un flux inactif : politique désactivée, ou flux avec Internet sans passerelle.
+Avant l'activation, la vue **Carte** montre les flux qui seront autorisés : chaque groupe y figure avec ses réseaux privés, et chaque flèche représente une politique.
 
 <img src={vpcFirewallMap} />
 
@@ -104,7 +100,7 @@ Le cadre **Dans aucun groupe** rassemble les machines qui n'appartiennent à auc
    <img src={vpcFirewallActivateModal} />
 3. Si ce bilan correspond à votre intention, confirmez avec **Activer le pare-feu**. Sinon, annulez et complétez les politiques.
 
-L'activation s'applique à toutes les instances du VPC. Une fois terminée, le pare-feu du VPC est **Activé** et les politiques **En pause** passent à l'état **Activée**.
+Une fois l'activation terminée, le pare-feu du VPC est **Activé** et les politiques **En pause** passent à l'état **Activée**.
 
 ## Étape 6 : Vérifier l'état d'une machine
 
@@ -119,7 +115,5 @@ Le menu **⋮** d'une politique propose **Modifier**, **Désactiver** et **Suppr
 <img src={vpcFirewallPolicyActions} />
 
 :::info
-Désactiver ou supprimer une politique refuse les nouvelles connexions. Une connexion déjà établie continue tant qu'elle transporte du trafic.
+Désactiver ou supprimer une politique bloque les nouvelles connexions. Une connexion déjà ouverte continue tant qu'elle transporte du trafic.
 :::
-
-Pour automatiser cette configuration, voir [Configurer le pare-feu par l'API](../firewall.md#configurer-le-pare-feu-par-lapi).
