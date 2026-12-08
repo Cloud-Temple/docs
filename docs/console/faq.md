@@ -22,6 +22,8 @@ Oui. Elles sont fixées par Cloud Temple au niveau de la plateforme, identiques 
 
 Dans la Console, depuis le menu **Logs**, onglet **Archivés**, avec la permission `activity_read`. Par l'API, avec la route `GET /activity/v1/activities/archive` : voir l'[API de la Console](./api.md#les-activités).
 
+Pour conserver une copie de vos journaux, exportez-les avant la fermeture du service. Voir [Réversibilité](./concepts.md#réversibilité).
+
 ## Les activités couvrent-elles les événements d'infrastructure ?
 
 Non. Elles tracent les opérations réalisées sur la Console et son API, pas les événements de l'infrastructure sous-jacente.
