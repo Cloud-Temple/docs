@@ -22,7 +22,7 @@ Der Zugriff auf die Konsole ist der Zugangspunkt zu allen Ihren Cloud Temple-Die
 
 Der Zugriff auf die Cloud-Verwaltungskonsole ist auf vorher autorisierte IP-Adressen beschränkt. Diese Einschränkung ermöglicht es, den Zugriff ausschließlich auf Benutzer aus den festgelegten IP-Bereichen zu gewähren und minimiert somit das Risiko unbefugter Zugriffe.
 
-Sie können diese IP-Einschränkungen in den Einstellungen Ihrer Organisation konfigurieren. Informationen zur Konfiguration der IP-Filterung finden Sie unter [Wie autorisiere ich eine neue IP-Adresse für den Zugriff auf die Konsole? | Cloud Temple Dokumentation](../../console/iam/quickstart#wie-autorisiere-ich-eine-neue-ip-adresse-für-den-zugriff-auf-die-konsole).
+Sie können diese IP-Einschränkungen in den Einstellungen Ihrer Organisation konfigurieren. Informationen zur Konfiguration der IP-Filterung finden Sie unter [Wie autorisiere ich eine neue IP-Adresse für den Zugriff auf die Konsole? | Cloud Temple Dokumentation](../../console/iam/quickstart#wie-erlaube-ich-einer-neuen-ip-adresse-den-zugriff-auf-die-konsole).
 
 Um die Effektivität dieses Mechanismus zu maximieren, beachten Sie Folgendes:
 
@@ -62,7 +62,7 @@ Für lokal von der Konsole verwaltete Konten (ohne Identitätsföderation) ist M
 
 Weitere Informationen:  
 
-- [Was ist MFA und ist sie verpflichtend? | Cloud Temple-Dokumentation](../../console/iam/quickstart?_highlight=*facteur#was-ist-mfa-und-ist-sie-verpflichtend)
+- [Was ist MFA und ist sie verpflichtend? | Cloud Temple-Dokumentation](../../console/iam/quickstart?_highlight=*facteur#was-ist-mfa-und-ist-es-obligatorisch)
 - [Tutorial: Identitätsföderation mit Microsoft EntraID | Cloud Temple-Dokumentation](../../console/iam/tutorials/sso_azuread)
 - [Tutorial: Identitätsföderation mit Microsoft ADFS | Cloud Temple-Dokumentation](../../console/iam/tutorials/sso_adfs)
 
