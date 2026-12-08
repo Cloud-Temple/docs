@@ -34,9 +34,8 @@ Esto ocurre, en particular, durante la creación de una VM, el aumento de sus
 recursos o la adición de almacenamiento.
 
 Puede consultar sus límites y su utilización en la **Consola
-Cloud Temple**. Una cuota autoriza un consumo máximo; no constituye
-una reserva de capacidad física. Para una instancia no reservada, la
-creación o el reinicio sigue sujeto a la capacidad disponible.
+Cloud Temple**. Una cuota fija un límite de consumo. La creación o el
+reinicio de una instancia sigue sujeto a la capacidad disponible.
 
 ## ¿Cómo aumentar sus cuotas?
 
@@ -56,12 +55,10 @@ facturación del compute es por hora, **siendo debida toda hora iniciada**.
 
 | Recurso | VM encendida | VM apagada |
 |---|---|---|
-| **vCPU y RAM configuradas** | Facturadas por hora. | Facturación suspendida. |
+| **vCPU y RAM configurados** | Facturados por hora. | Facturación suspendida. |
 | **Disco de sistema y discos adicionales** | Facturados por Go asignado. | Siempre facturados mientras se conserven. |
 | **Almacenamiento de copia de seguridad** | Facturado según el almacenamiento consumido. | Sigue siendo facturado si las copias de seguridad se conservan. |
 | **Red, tenant y soporte** | Según los servicios y suscripciones contratadas. | Según los servicios y suscripciones contratadas. |
-
-Las **instancias reservadas** se rigen por las condiciones de su reserva.
 
 ## ¿Qué sigue siendo facturado cuando la VM está apagada?
 
@@ -77,20 +74,20 @@ de liberación o reserva de los recursos físicos.
 
 ## ¿Está garantizada la capacidad al reiniciar o al crear?
 
-Para una instancia **no reservada**, el reinicio después de un apagado y la creación
-de una nueva VM están sujetos a la capacidad disponible. No hay
+El reinicio después de un apagado y la creación de una nueva VM están sujetos a
+la capacidad disponible. No hay
 compromiso de recuperar un tamaño dado, incluso si ese tamaño había sido
 utilizado en una campaña anterior. Destruir y luego recrear la VM no
 constituye una reserva de capacidad.
 
-Para obtener un compromiso de capacidad, es necesario suscribirse a una **instancia
+Para obtener un compromiso de capacidad, es necesario suscribir una **instancia
 reservada**, dentro del alcance y según las condiciones de la reserva.
 La tarifa horaria y el carácter dedicado de las vCPU Performance no
 constituyen, por sí solos, una reserva.
 
-## ¿Es necesario suscribirse a una activación de zona de disponibilidad para VMI?
+## ¿Es necesario suscribir una activación de zona de disponibilidad para VMI?
 
-No. La suscripción a una activación AZ facturada corresponde a la oferta **IaaS**;
+No. La suscripción de una activación AZ facturada corresponde a la oferta **IaaS**;
 no es necesaria para utilizar **VM Instances**. Sin embargo, elige
 la AZ de alojamiento durante el despliegue de la VM.
 
@@ -106,7 +103,7 @@ aunque administre él mismo el SO y las aplicaciones.
 El **Soporte Basic** está destinado a los clientes acompañados por un **partner
 formado**. No constituye una alternativa al Soporte Standard para un
 cliente directo. El alcance del partner y las condiciones del soporte son
-a definir en la suscripción.
+a definir en la suscripción. Ver los [niveles de soporte](https://www.cloud-temple.com/produits/niveaux-de-support/) para los horarios y los plazos de atención.
 
 ## ¿Se puede administrar una instancia en SSH sin Bastion?
 
@@ -116,7 +113,7 @@ el flujo. El cliente es responsable del filtrado, en particular de la restricci�
 a las IP de origen autorizadas, y de la configuración del acceso SSH.
 
 El Bastion no es un requisito previo sistemático de VM Instances. Proporciona
-una otra vía de administración desde la consola, sin exposición directa
+otra vía de administración desde la consola, sin exposición directa
 de la VM a Internet. Ver los [conceptos de red](./concepts#red) y los
 [conceptos Bastion](../../bastion/concepts).
 
@@ -181,13 +178,13 @@ Ver la [guía de inicio](./quickstart).
 
 Sí, una migración puede ser estudiada mediante restauración **Veeam en modo Bare Metal Recovery**. Este procedimiento permite, en particular, tratar un SO que no está propuesto en el catálogo estándar.
 
-Para una VM restaurada desde un entorno de cliente, el soporte se refiere a la infraestructura VM. El buen funcionamiento del SO invitado, de las aplicaciones y de los agentes necesarios no está garantizado si estos no están instalados o configurados correctamente. El soporte del SO invitado es entonces limitado.
+Para una VM restaurada desde un entorno de cliente, el soporte se refiere a la infraestructura VM. El buen funcionamiento del SO invitado, de las aplicaciones y de los agentes necesarios no está garantizado si estos no están instalados o configurados correctamente. El soporte del SO invitado está entonces limitado.
 
 ## ¿Se puede importar un disco VHD o VMDK en VM Instances?
 
 Sí. Puede importar un disco de datos **VHD** o **VMDK** desde el servicio de Almacenamiento de Objetos de su tenant y seguir la progresión de la importación en la Consola. Esta operación añade un disco de datos a una VM Instance. La migración de una VM completa, incluido su sistema operativo, requiere un procedimiento de migración distinto. Una exportación VMDK de una instancia Amazon EC2 no es, por tanto, suficiente para recrear esta instancia en VM Instances.
 
-## ¿Está incluido gratuitamente el disco de sistema?
+## ¿El disco de sistema está incluido gratuitamente?
 
 No. Un disco de sistema se crea automáticamente con cada VM para alojar el SO, pero se trata de un recurso de almacenamiento facturado por **Go** según el [catálogo tarifario oficial Cloud Temple](https://www.cloud-temple.com/nos-tarifs-publics/). Los recursos vCPU, RAM y almacenamiento se facturan por separado. Los volúmenes adicionales y las copias de seguridad activadas también se facturan según el catálogo aplicable.
 
@@ -203,7 +200,7 @@ La frecuencia es fija. Cuando la copia de seguridad automática está activada, 
 
 En **Development (DEV)** y **General Purpose (GP)**, la retención se expresa en número de puntos de restauración. Con una política de 30 puntos, si se realizan 30 copias de seguridad el mismo día, los 30 puntos conservados corresponden a ese único día. En **Enterprise**, la retención se expresa en días.
 
-## ¿Son inmutables las copias de seguridad de VM Instances?
+## ¿Las copias de seguridad de VM Instances son inmutables?
 
 La inmutabilidad mediante S3 Object Lock no está disponible para las copias de seguridad de VM Instances.
 
@@ -215,7 +212,7 @@ La restauración archivo por archivo no está disponible para las copias de segu
 
 Las copias de seguridad se almacenan en buckets dedicados del servicio S3 de Cloud Temple. Los clientes no tienen acceso directo a estos buckets.
 
-## ¿Está incluida la replicación automática de una VM entre zonas de disponibilidad?
+## ¿La replicación automática de una VM entre zonas de disponibilidad está incluida?
 
 No. La replicación de VM no está incluida por defecto en VM Instances.
 

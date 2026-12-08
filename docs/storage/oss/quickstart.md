@@ -107,7 +107,9 @@ Le Stockage Objet Cloud Temple est un service de stockage d'objets hautement sé
     Dans l'onglet '__Paramètres__' vous pouvez voir le détail des informations de votre bucket S3 :
     <img src={S3Params} />
 
-    **Note importante** : La notion de '__Protection de suppression__' correspond à la durée de protection de la donnée, et non à une suppression programmée. Les données restent accessibles pendant toute la période de configurée. Pour provoquer une suppression automatique des données à l'issue de la période de rétention, il est nécessaire de définir une politique de cycle de vie (lifecycle).
+    La **Protection de suppression** configure une durée de rétention au niveau du bucket. Ce réglage est distinct du verrouillage S3 Object Lock et ne programme aucune suppression automatique.
+
+    Le versioning conserve les versions antérieures des objets. Pour les faire expirer automatiquement, configurez une règle de cycle de vie avec `NoncurrentVersionExpiration`. Le délai de cette règle commence lorsque la version devient non courante. Une règle `Expiration` porte sur les objets courants.
 
     **Exemple de politique de cycle de vie** (`lifecycle.json`):
 
@@ -120,13 +122,13 @@ Le Stockage Objet Cloud Temple est un service de stockage d'objets hautement sé
       "Rules": [
         {
           "ID": "DeleteOldObjects",
-          "Prefix": "",  // "" = tout le bucket, sinon mettre un préfixe spécifique
+          "Prefix": "",
           "Status": "Enabled",
           "Expiration": {
-            "Days": 30  // supprime après 30 jours
+            "Days": 30
           },
           "NoncurrentVersionExpiration": {
-            "NoncurrentDays": 7  // supprime les anciennes versions 7 jours après création d'une nouvelle
+            "NoncurrentDays": 7
           }
         }
       ]
@@ -292,6 +294,8 @@ Le Stockage Objet Cloud Temple est un service de stockage d'objets hautement sé
     Les associations de compte aux buckets et la configuration des restrictions d'accès sont réalisées dans l'onglet '__Politiques__' du bucket.
     <img src={S3AccountAssign} />
     Cette interface vous permet de donner l'accès du compte de stockage au bucket selon quatre rôles prédéfinis (read_only, read_write, write_only, maintainer).
+
+    Le rôle `write_only` autorise l'écriture d'objets (`s3:PutObject`), la suppression d'objets (`s3:DeleteObject`) et la suppression de versions (`s3:DeleteObjectVersion`), sous réserve des protections et politiques applicables au bucket et à l'objet.
   </TabItem>
   <TabItem value="AWS CLI" label="AWS CLI">
     La gestion fine des politiques d'accès via le client AWS (`put-bucket-policy`) est une opération avancée. Pour la majorité des cas d'usage, nous recommandons de passer par la console Cloud Temple pour une configuration simplifiée et sécurisée.
