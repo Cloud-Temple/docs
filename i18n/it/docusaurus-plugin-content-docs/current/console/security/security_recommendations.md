@@ -62,7 +62,7 @@ Per gli account gestiti localmente dalla Console (senza federazione), l'MFA è a
 
 Per ulteriori informazioni:  
 
-- [Cos'è l'MFA ed è obbligatorio? | Documentazione Cloud Temple](../../console/iam/quickstart?_highlight=*facteur#cosè-lmfa-ed-è-obbligatorio)
+- [Cos'è l'MFA ed è obbligatorio? | Documentazione Cloud Temple](../../console/iam/quickstart?_highlight=*facteur#cosè-il-mfa-ed-è-obbligatorio)
 - [Tutorial: Federazione dell'identità con Microsoft EntraID | Documentazione Cloud Temple](../../console/iam/tutorials/sso_azuread)
 - [Tutorial: Federazione dell'identità con Microsoft ADFS | Documentazione Cloud Temple](../../console/iam/tutorials/sso_adfs)
 

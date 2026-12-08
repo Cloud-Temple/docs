@@ -2,6 +2,58 @@
 title: Domande frequenti
 ---
 
-import { EmptySection } from '@site/src/components/EmptySection';
+## Qual è la differenza tra i tipi Dedicated e Mutualized?
 
-<EmptySection kind="faq" />
+Il tipo designa l'infrastruttura che ospita le istanze del VPC (router, gateway). Con il tipo **Dedicated**, sono distribuite sulla vostra infrastruttura IaaS OpenSource: questo tipo richiede una sottoscrizione all'offerta IaaS OpenSource e almeno una zona di disponibilità OpenIaaS. Con il tipo **Mutualized**, sono ospitate sull'infrastruttura condivisa di Cloud Temple. In entrambi i casi, un VPC appartiene a un solo tenant. Vedete [Modalità di distribuzione](./concepts.md#modalità-di-distribuzione).
+
+## Quanti VPC e reti private posso creare?
+
+8 VPC per tenant e 16 reti private per VPC. Vedete [Limiti](./concepts.md#limiti).
+
+## Quali intervalli di indirizzi posso usare per una rete privata?
+
+Un intervallo IPv4 privato, negli intervalli RFC 1918 (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`), di dimensione `/24` o più grande. Le reti private di uno stesso VPC non devono sovrapporsi.
+
+## Perché gli indirizzi delle mie macchine iniziano da .10?
+
+In ogni rete privata, gli indirizzi assegnabili alle macchine iniziano dall'indirizzo di rete + 10 (`192.168.1.10` per `192.168.1.0/24`). Gli indirizzi precedenti sono riservati al VPC: il gateway utilizza il primo (`192.168.1.1`).
+
+## Quali macchine posso collegare a una rete privata del VPC?
+
+Le macchine virtuali IaaS OpenSource, IaaS VMware e VM Instances. Per una macchina virtuale IaaS OpenSource o IaaS VMware, vedete il tutorial [Configurazione della rete della VM](./tutorials/vm_configuration.md).
+
+## La mia macchina non ottiene l'indirizzo IP riservato: cosa verificare?
+
+Due punti:
+
+- l'interfaccia di rete del sistema operativo della macchina deve essere configurata in **DHCP**: è il servizio DHCP del VPC ad assegnarle l'indirizzo riservato;
+- l'indirizzo IP riservato deve essere associato all'indirizzo MAC di questa interfaccia di rete.
+
+## Le macchine di due reti private di uno stesso VPC possono comunicare?
+
+Sì. Il VPC instrada il traffico tra le sue reti private, senza configurazione. Con il firewall del VPC attivato, passano solo i flussi autorizzati dalle sue regole.
+
+## Come accedono a Internet le mie macchine?
+
+Tramite il gateway del VPC, una volta attivato: l'attivazione è descritta nella [guida introduttiva](./quickstart.md). L'indirizzo visto dal servizio remoto dipende dalla macchina:
+
+- senza IP flottante, è l'indirizzo IP pubblico del VPC;
+- con un IP flottante associato al suo indirizzo IP privato, è quell'IP flottante.
+
+È questo l'indirizzo che un partner che filtra le connessioni in ingresso deve autorizzare.
+
+## Come esporre una macchina su Internet?
+
+Attivate il gateway del VPC, quindi associate un IP pubblico (IP flottante) all'indirizzo IP privato della macchina: la traduzione dell'indirizzo è automatica. Un IP pubblico si associa a un solo indirizzo IP privato alla volta. Vedete il tutorial [Configurazione della rete della VM](./tutorials/vm_configuration.md).
+
+## Come si configura il firewall del VPC?
+
+Tramite l'API: vi si definiscono gruppi di indirizzi IP, servizi e le regole di flusso tra questi gruppi.
+
+## Il firewall filtra i flussi all'interno di una rete privata?
+
+No. Il firewall del VPC filtra i flussi tra le reti private e con Internet, mai i flussi tra macchine di una stessa rete privata. Una segmentazione più fine è di responsabilità del cliente (firewall delle macchine o apparecchiatura di sicurezza dedicata). Vedete la [matrice delle responsabilità (RACI) VPC](../../contractual/network/raci_vpc.md).
+
+## Il VPC offre il peering tra VPC, una VPN, l'IPv6 o rotte statiche?
+
+Al momento no. Seguite l'evoluzione del prodotto sulla [Roadmap](https://github.com/orgs/Cloud-Temple/projects/2/views/1?filterQuery=secondary-product%3AVPC).

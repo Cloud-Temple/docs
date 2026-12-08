@@ -26,8 +26,8 @@ Sie können die private IP-Adresse Ihrer VM auf zwei Arten festlegen.
 Diese Methode ermöglicht die Konfiguration von Netzwerk und IP in einem einzigen Schritt bei der Erstellung der Schnittstelle.
 
 1. Öffnen Sie die Detailansicht Ihrer virtuellen Maschine.
-2. Gehen Sie zum Tab **Netzwerkadapter**.
-3. Klicken Sie auf die Schaltfläche **Neuen Netzwerkadapter hinzufügen**, um eine Schnittstelle hinzuzufügen.
+2. Gehen Sie zum Tab **Network adapters**.
+3. Klicken Sie auf die Schaltfläche **New network adapter**, um eine Schnittstelle hinzuzufügen.
 <img src={vpcCreateNetworkAdaptersVm} />
 
 4. Wählen Sie in der Modalauswahl Ihr VPC-Netzwerk aus.
@@ -44,20 +44,22 @@ Diese Methode ermöglicht die Konfiguration von Netzwerk und IP in einem einzige
 
 Diese Methode eignet sich, um eine IP-Adresse vor der Erstellung der VM zu reservieren oder eine bestehende Zuordnung zu ändern.
 
-1. Öffnen Sie die Detailansicht Ihres VPC, Tab **Private Netzwerke**.
+1. Öffnen Sie die Detailansicht Ihres VPC, Tab **Private networks**.
 2. Klappen Sie den IP-Adresspool des betreffenden Netzwerks auf.
-3. Klicken Sie für eine verfügbare IP-Adresse auf die Aktion „Einer MAC-Adresse zuordnen“.
+3. Klicken Sie für eine verfügbare IP-Adresse auf die Aktion „Associate with a MAC address“.
 4. Ordnen Sie im Modalfenster eine der statischen IP-Adressen der MAC-Adresse einer VM zu.
 <img src={vpcMacAddressAssociateModale} />
 
+> **Hinweis**: Die zuweisbaren IPs beginnen bei der Netzwerkadresse + 10 (zum Beispiel `192.168.1.10` für `192.168.1.0/24`). Die vorhergehenden Adressen sind dem VPC vorbehalten.
+
 ## 2. Zuordnung einer öffentlichen IP-Adresse (optional)
 
-Wenn Sie Ihre VM aus dem Internet erreichbar machen möchten.
+Wenn Sie Ihre VM aus dem Internet erreichbar machen möchten. Das Gateway des VPC muss aktiviert sein (siehe [Erste Schritte mit VPC](../quickstart.md)). Eine öffentliche IP lässt sich jeweils nur einer einzigen statischen IP zuordnen.
 
-1. Öffnen Sie in der Detailansicht Ihres VPC den Tab **Öffentliche IPs**.  
+1. Öffnen Sie in der Detailansicht Ihres VPC den Tab **Public IPs**.  
 <img src={vpcDetailIpsPub} />
 
-2. Klicken Sie auf die Schaltfläche **Öffentliche IP zuordnen**.
+2. Klicken Sie auf die Schaltfläche **Associate a public IP**.
 
 3. Wählen Sie im Modalfenster das private Zielnetzwerk und die statische Ziel-IP aus und bestätigen Sie anschließend die Zuordnung.  
 <img src={vpcIpPubAssociate} />

@@ -73,6 +73,8 @@ Tout ce que vous faites dans la Console est aussi possible par son [API](./api.m
 
 Chaque opération réalisée depuis la Console ou par l'API génère une **activité** : les écritures (création, modification, suppression) comme les lectures. L'ensemble des activités forme le journal de la Console. Vous le consultez dans le menu **Logs** avec la permission `activity_read`, ou par l'[API](./api.md#les-activités).
 
+Le journal enregistre notamment la suppression d'un utilisateur et les modifications de ses permissions, y compris le retrait d'une permission.
+
 Pour une écriture, l'activité sert aussi à suivre l'avancement de l'opération : l'API renvoie son identifiant dès que la requête est acceptée.
 
 #### Récents et Archivés
@@ -149,7 +151,9 @@ La Console est certifiée HDS et ISO 27001, et incluse dans les services qualifi
 La Console et l'API ne stockent pas vos données applicatives : elles conservent les métadonnées de configuration et les journaux.
 
 - **Configurations Terraform** : vos fichiers de configuration et votre fichier d'état (*state*) vous appartiennent.
-- **Journaux d'activité** : exportables par l'API de la Console.
+- **Journaux d'activité** : exportables au format CSV depuis le menu **Logs** de la Console ou récupérables par l'[API](./api.md#les-activités).
+
+**Avant la fermeture du service**, exportez vous-même vos journaux d'activité si vous souhaitez en conserver une copie. Dans le menu **Logs**, cliquez sur **Exporter CSV** dans chaque onglet dont vous souhaitez conserver les données (**Récents**, **Archivés**). Les journaux du périmètre concerné sont supprimés à la fermeture du service et ne sont plus récupérables ensuite.
 
 ## Tarification
 

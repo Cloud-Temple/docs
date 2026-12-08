@@ -19,6 +19,8 @@ Voir [Choisir ou créer un environnement](../onboarding.md#étape-3-choisir-ou-c
 
 *__Nota :__ Les ressources d'un tenant lui sont propres et ne sont pas partagées avec les autres tenants.*
 
+La suppression d'un tenant retire automatiquement les permissions attribuées sur ce tenant et supprime les jetons d'accès personnels (PAT) qui lui sont associés. Les comptes utilisateurs et leurs permissions sur les autres tenants sont conservés.
+
 <a id="comptes-daccès-à-la-console"></a>
 <a id="création-dun-compte-utilisateur-dans-votre-organisation"></a>
 
@@ -38,6 +40,8 @@ Par défaut, un utilisateur n'a aucun droit. Depuis la page des utilisateurs, ou
 
 Voir l'[affectation des permissions dans un tenant](concepts.md#affectation-des-permissions-dans-un-tenant).
 
+Les permissions attribuées à un utilisateur n'ont pas de date d'expiration configurable. Les [PAT](../api.md#créer-une-clé-api) ont une date d'expiration obligatoire et une validité maximale de 12 mois.
+
 ## Pourquoi je ne peux pas ajouter une permission ?
 
 Pour ajouter une permission, vous avez besoin de posséder la permission __'iam_write'__ ainsi que la __permission que vous souhaitez ajouter__.
@@ -55,6 +59,8 @@ Allez sur la page __'Utilisateurs'__ et cliquez sur le bouton __'Exporter CSV'__
 ## Comment supprimer un utilisateur ?
 
 Dans le menu __'Administration'__ sur le bandeau vert à gauche de l'écran, dans le sous menu __'Utilisateurs'__, cliquez sur l'icône __'Actions'__ de l'utilisateur cible et choisissez __'Supprimer'__.
+
+La suppression du compte retire automatiquement ses permissions dans tous les tenants de l'organisation et supprime ses jetons d'accès personnels (PAT) associés.
 
 *__Nota__ :*
 
