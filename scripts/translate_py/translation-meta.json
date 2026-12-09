@@ -931,16 +931,16 @@
       "it": "4327d39cb1b576c5ccbfabfa88377ae87514641b3f4f33cd462d2cca564fbc25"
     },
     "public_cloud/vm_instances/concepts.md": {
-      "en": "77773fbeaf89de8e8db500332bff5367832c05633c75db8450f8696f709dd6a4",
-      "de": "77773fbeaf89de8e8db500332bff5367832c05633c75db8450f8696f709dd6a4",
-      "es": "77773fbeaf89de8e8db500332bff5367832c05633c75db8450f8696f709dd6a4",
-      "it": "77773fbeaf89de8e8db500332bff5367832c05633c75db8450f8696f709dd6a4"
+      "en": "62d1e8e99a817665ce66789c21d1d227799340c3d60c587caa9cfa211d69ccbb",
+      "de": "62d1e8e99a817665ce66789c21d1d227799340c3d60c587caa9cfa211d69ccbb",
+      "es": "62d1e8e99a817665ce66789c21d1d227799340c3d60c587caa9cfa211d69ccbb",
+      "it": "62d1e8e99a817665ce66789c21d1d227799340c3d60c587caa9cfa211d69ccbb"
     },
     "public_cloud/vm_instances/faq.md": {
-      "es": "e7b7115c11e9f8b6e1e461bcaf5bf9bbdda2560049193d4d669761c049b4ba8f",
-      "de": "e7b7115c11e9f8b6e1e461bcaf5bf9bbdda2560049193d4d669761c049b4ba8f",
-      "en": "e7b7115c11e9f8b6e1e461bcaf5bf9bbdda2560049193d4d669761c049b4ba8f",
-      "it": "e7b7115c11e9f8b6e1e461bcaf5bf9bbdda2560049193d4d669761c049b4ba8f"
+      "es": "3f883396a7458cba5465e4217d58bb4111bf609eb48cd073d3d53bc42ca4f68e",
+      "de": "3f883396a7458cba5465e4217d58bb4111bf609eb48cd073d3d53bc42ca4f68e",
+      "en": "3f883396a7458cba5465e4217d58bb4111bf609eb48cd073d3d53bc42ca4f68e",
+      "it": "3f883396a7458cba5465e4217d58bb4111bf609eb48cd073d3d53bc42ca4f68e"
     },
     "public_cloud/vm_instances/quickstart.md": {
       "en": "76d76e0d826f00a5e9d4ed8b3c2a2f7d2f3d7bcad086da66beadb5a80a183a36",
@@ -997,10 +997,10 @@
       "it": "09dccb1d563c90c73cdc6ded5e9880de5a5d6befdbda9f17038539791d57e06c"
     },
     "storage/oss/quickstart.md": {
-      "en": "3dc1cae53aef36d56d245eb8f1d86d0ce43173b77a9cc631d3b2a3edd8b3f75b",
-      "de": "3dc1cae53aef36d56d245eb8f1d86d0ce43173b77a9cc631d3b2a3edd8b3f75b",
-      "es": "3dc1cae53aef36d56d245eb8f1d86d0ce43173b77a9cc631d3b2a3edd8b3f75b",
-      "it": "3dc1cae53aef36d56d245eb8f1d86d0ce43173b77a9cc631d3b2a3edd8b3f75b"
+      "en": "9e098030ec2b6c1120bbd28b2244aed802b312d628dbc3604dd489b27481e1a2",
+      "de": "9e098030ec2b6c1120bbd28b2244aed802b312d628dbc3604dd489b27481e1a2",
+      "es": "9e098030ec2b6c1120bbd28b2244aed802b312d628dbc3604dd489b27481e1a2",
+      "it": "9e098030ec2b6c1120bbd28b2244aed802b312d628dbc3604dd489b27481e1a2"
     },
     "storage/oss/tutorials.md": {
       "en": "5c574f4c09097c517bbec3c6f41832b5d9470b6331e12f98ee7de78907e1a32e",
@@ -1207,6 +1207,6 @@
       "it": "3937788bc775c711d2c8610b2d19e4f0fd810d7f68dcb946d223918cd5fefd15"
     }
   },
-  "last_update": "2026-12-08T11:42:34.981019",
+  "last_update": "2026-12-08T13:31:25.396090",
   "version": "2.0"
 }

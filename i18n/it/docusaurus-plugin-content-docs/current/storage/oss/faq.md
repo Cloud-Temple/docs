@@ -65,7 +65,7 @@ Due soluzioni:
 - revocare l'accesso dell'account a un bucket di cui non ha più bisogno, dalla scheda '__Policies__' di quel bucket;
 - utilizzare un altro account di archiviazione per i bucket aggiuntivi.
 
-Vedere [Gestione delle politiche di accesso](./quickstart.md#gestione-delle-politiche-di-accesso).
+Vedere [Gestione delle politiche di accesso](./quickstart.md#gestione-delle-policy-di-accesso).
 
 ## Perché una richiesta da un browser viene rifiutata con `InvalidCorsRequest`?
 

@@ -65,7 +65,7 @@ Zwei Lösungen:
 - den Zugriff des Kontos auf einen nicht mehr benötigten Bucket über die Registerkarte '__Policies__' dieses Buckets widerrufen;
 - ein weiteres Speicherkonto für die zusätzlichen Buckets verwenden.
 
-Siehe [Access Policy Management](./quickstart.md#access-policy-management).
+Siehe [Access Policy Management](./quickstart.md#verwaltung-der-zugriffspolitiken).
 
 ## Warum wird eine Anfrage aus einem Browser mit `InvalidCorsRequest` abgelehnt?
 

@@ -161,7 +161,7 @@ Hier sind einige bewährte Verfahren für die Verwendung der VM-Verschlüsselung
 
 Um die Angriffsfläche Ihrer virtuellen Maschinen zu begrenzen, wird dringend empfohlen, die exponierten Dienste auf das strikt Notwendige zu beschränken. Stellen Sie insbesondere sicher, dass Ihre Ressourcen so konfiguriert sind, dass die **Verwaltungs- und Konsolenschnittstellen der bereitgestellten Systeme und Anwendungen nicht öffentlich zugänglich gemacht werden**.
 
-Wenn Sie den Objektspeicher-Dienst von Cloud Temple nutzen, wird ebenfalls empfohlen, Ihre **Buckets nicht mit öffentlichem Zugriff zu konfigurieren**, es sei denn, dies ist strikt erforderlich (siehe [Einschränkung des Zugriffs auf Ihre S3-Buckets | Cloud Temple-Dokumentation](../../storage/oss/quickstart#access-policy-management)).
+Wenn Sie den Objektspeicher-Dienst von Cloud Temple nutzen, wird ebenfalls empfohlen, Ihre **Buckets nicht mit öffentlichem Zugriff zu konfigurieren**, es sei denn, dies ist strikt erforderlich (siehe [Einschränkung des Zugriffs auf Ihre S3-Buckets | Cloud Temple-Dokumentation](../../storage/oss/quickstart#verwaltung-der-zugriffspolitiken)).
 
 ### Härten virtueller Maschinen (IaaS-Dienste)
 
