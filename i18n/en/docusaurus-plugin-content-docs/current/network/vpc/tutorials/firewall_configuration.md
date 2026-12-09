@@ -44,7 +44,7 @@ A service describes a protocol and its ports. It is shared by all VPCs of the te
 3. Enter the name (`postgresql`), the protocol (`tcp`) and the port (`5432`). Separate multiple ports with commas and write a range as `8000-8100`; **All ports** covers all ports of the protocol.
 4. Click **Create**.
 
-<img src={vpcFirewallNewService} />
+<img src={vpcFirewallNewService} alt="Creating a service in the Console" />
 
 :::tip
 Service creation is available directly from the policy creation wizard, at the **Services** step.
@@ -59,7 +59,7 @@ A group gathers the static IP addresses of the machines that play the same role.
 3. Enter the name (`database`) and select the static IP addresses of the database servers. Each address is shown with its private network.
 4. Confirm the creation.
 
-<img src={vpcFirewallNewGroup} />
+<img src={vpcFirewallNewGroup} alt="Creating a group in the Console" />
 
 Create the `web-frontend` and `app-backend` groups the same way. The **Internet** and **Entire VPC** groups are provided by the platform.
 
@@ -67,11 +67,11 @@ Create the `web-frontend` and `app-backend` groups the same way. The **Internet*
 
 1. In the **Policies** view, click **New policy**.
 2. **Sources** step: choose the `app-backend` group. **Add a group** adds another source; **New group** creates a group without leaving the wizard.
-   <img src={vpcFirewallNewPolicySources} />
+   <img src={vpcFirewallNewPolicySources} alt="Policy creation wizard, Sources step" />
 3. **Destinations** step: choose the `database` group.
 4. **Services** step: choose the `postgresql` service.
 5. **Summary** step: check the direction of the flow. The **Enable the policy as soon as it is created** option is checked by default; uncheck it to prepare the policy without applying it.
-   <img src={vpcFirewallNewPolicySummary} />
+   <img src={vpcFirewallNewPolicySummary} alt="Policy creation wizard, Summary step" />
 6. Click **Create the policy**.
 
 The policy allows `app-backend` to open connections to `database`, not the reverse. The database's replies pass through without any other policy.
@@ -80,13 +80,13 @@ A policy whose source and destination have machines on the same private network 
 
 Then create the policies for the other flows in the table. The **Policies** view lists them with their services and their status: as long as the firewall is disabled, an enabled policy is **Paused**.
 
-<img src={vpcFirewallPolicies} />
+<img src={vpcFirewallPolicies} alt="List of firewall policies" />
 
 ## Step 4: Check with the map
 
 Before you enable the firewall, the **Map** view shows the flows that will be allowed: each group appears with its private networks, and each arrow represents a policy.
 
-<img src={vpcFirewallMap} />
+<img src={vpcFirewallMap} alt="Firewall Map view: the groups and the flows between them" />
 
 The **In no group** frame gathers the machines that belong to no group: only the **Entire VPC** policies apply to them.
 
@@ -97,7 +97,7 @@ The **In no group** frame gathers the machines that belong to no group: only the
    * the machines isolated in their private network, to which no policy opens a flow;
    * the public IPs unreachable from the Internet, for lack of a policy that allows inbound traffic to them;
    * the ineffective policies.
-   <img src={vpcFirewallActivateModal} />
+   <img src={vpcFirewallActivateModal} alt="Firewall activation confirmation dialog" />
 3. If this summary matches your intent, confirm with **Enable firewall**. Otherwise, cancel and complete the policies.
 
 Once enabling is complete, the VPC firewall is **Enabled** and the **Paused** policies change to **Enabled**.
@@ -106,13 +106,13 @@ Once enabling is complete, the VPC firewall is **Enabled** and the **Paused** po
 
 In the VPC's **Private networks** tab, expand a network: the **Firewall** column shows whether each static IP address is **Allowed** or **Blocked**. Click the status to display its details: the cause of a block, the possible flows with the Internet and with the other private networks, the groups of the address, and the actions to fix it, such as **Add to a group** or **Write a policy**.
 
-<img src={vpcFirewallIpStatus} />
+<img src={vpcFirewallIpStatus} alt="Firewall status of a static IP address" />
 
 ## Step 7: Edit or disable a policy
 
 The **⋮** menu of a policy offers **Edit**, **Disable** and **Delete**. A disabled policy no longer allows anything but keeps its configuration: the same menu then offers **Enable**.
 
-<img src={vpcFirewallPolicyActions} />
+<img src={vpcFirewallPolicyActions} alt="Actions menu of a policy" />
 
 :::info
 Disabling or deleting a policy blocks new connections. A connection that is already open continues as long as it carries traffic.

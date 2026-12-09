@@ -44,7 +44,7 @@ Ein Dienst beschreibt ein Protokoll und seine Ports. Er ist allen VPC des Tenant
 3. Geben Sie den Namen (`postgresql`), das Protokoll (`tcp`) und den Port (`5432`) ein. Mehrere Ports werden durch Kommas getrennt, ein Bereich wird `8000-8100` geschrieben; **All ports** deckt alle Ports des Protokolls ab.
 4. Klicken Sie auf **Create**.
 
-<img src={vpcFirewallNewService} />
+<img src={vpcFirewallNewService} alt="Erstellen eines Dienstes in der Konsole" />
 
 :::tip
 Das Anlegen eines Dienstes ist direkt im Assistenten zum Erstellen einer Policy verfügbar, im Schritt **Services**.
@@ -59,7 +59,7 @@ Eine Gruppe fasst die statischen IP-Adressen der Maschinen zusammen, die dieselb
 3. Geben Sie den Namen (`database`) ein und wählen Sie die statischen IP-Adressen der Datenbankserver aus. Jede Adresse wird mit ihrem privaten Netzwerk angezeigt.
 4. Bestätigen Sie die Erstellung.
 
-<img src={vpcFirewallNewGroup} />
+<img src={vpcFirewallNewGroup} alt="Erstellen einer Gruppe in der Konsole" />
 
 Erstellen Sie auf dieselbe Weise die Gruppen `web-frontend` und `app-backend`. Die Gruppen **Internet** und **Entire VPC** werden von der Plattform bereitgestellt.
 
@@ -67,11 +67,11 @@ Erstellen Sie auf dieselbe Weise die Gruppen `web-frontend` und `app-backend`. D
 
 1. Klicken Sie in der Ansicht **Policies** auf **New policy**.
 2. Schritt **Sources**: Wählen Sie die Gruppe `app-backend`. **Add a group** fügt eine weitere Quelle hinzu; **New group** erstellt eine Gruppe, ohne den Assistenten zu verlassen.
-   <img src={vpcFirewallNewPolicySources} />
+   <img src={vpcFirewallNewPolicySources} alt="Assistent zum Erstellen einer Policy, Schritt Sources" />
 3. Schritt **Destinations**: Wählen Sie die Gruppe `database`.
 4. Schritt **Services**: Wählen Sie den Dienst `postgresql`.
 5. Schritt **Summary**: Prüfen Sie die Richtung des Datenflusses. Die Option **Enable the policy as soon as it is created** ist standardmäßig angehakt; entfernen Sie das Häkchen, um die Policy vorzubereiten, ohne sie anzuwenden.
-   <img src={vpcFirewallNewPolicySummary} />
+   <img src={vpcFirewallNewPolicySummary} alt="Assistent zum Erstellen einer Policy, Schritt Summary" />
 6. Klicken Sie auf **Create the policy**.
 
 Die Policy erlaubt `app-backend`, Verbindungen zu `database` aufzubauen, nicht umgekehrt. Die Antworten der Datenbank passieren ohne weitere Policy.
@@ -80,13 +80,13 @@ Eine Policy, deren Quelle und Ziel Maschinen im selben privaten Netzwerk haben, 
 
 Erstellen Sie anschließend die Policies der anderen Datenflüsse aus der Tabelle. Die Ansicht **Policies** listet sie mit ihren Diensten und ihrem Status auf: Solange die Firewall deaktiviert ist, hat eine aktivierte Policy den Status **Paused**.
 
-<img src={vpcFirewallPolicies} />
+<img src={vpcFirewallPolicies} alt="Liste der Firewall-Policies" />
 
 ## Schritt 4: Mit der Karte prüfen
 
 Vor der Aktivierung zeigt die Ansicht **Map** die Datenflüsse, die zugelassen sein werden: Jede Gruppe erscheint dort mit ihren privaten Netzwerken, und jeder Pfeil stellt eine Policy dar.
 
-<img src={vpcFirewallMap} />
+<img src={vpcFirewallMap} alt="Ansicht Map der Firewall: die Gruppen und die Datenflüsse zwischen ihnen" />
 
 Der Rahmen **In no group** fasst die Maschinen zusammen, die zu keiner Gruppe gehören: Nur die Policies mit **Entire VPC** betreffen sie.
 
@@ -97,7 +97,7 @@ Der Rahmen **In no group** fasst die Maschinen zusammen, die zu keiner Gruppe ge
    * die in ihrem privaten Netzwerk isolierten Maschinen, für die keine Policy einen Datenfluss öffnet;
    * die aus dem Internet nicht erreichbaren öffentlichen IPs, da keine Policy den Eingang zu ihnen zulässt;
    * die wirkungslosen Policies.
-   <img src={vpcFirewallActivateModal} />
+   <img src={vpcFirewallActivateModal} alt="Bestätigungsdialog für die Aktivierung der Firewall" />
 3. Wenn diese Bilanz Ihrer Absicht entspricht, bestätigen Sie mit **Enable firewall**. Andernfalls brechen Sie ab und ergänzen die Policies.
 
 Nach Abschluss der Aktivierung ist die Firewall des VPC **Enabled**, und die Policies mit dem Status **Paused** wechseln in den Status **Enabled**.
@@ -106,13 +106,13 @@ Nach Abschluss der Aktivierung ist die Firewall des VPC **Enabled**, und die Pol
 
 Klappen Sie im Tab **Private networks** des VPC ein Netzwerk auf: Die Spalte **Firewall** zeigt an, ob jede statische IP-Adresse **Allowed** oder **Blocked** ist. Klicken Sie auf den Zustand, um die Details anzuzeigen: die Ursache einer Blockierung, die möglichen Datenflüsse mit dem Internet und mit den anderen privaten Netzwerken, die Gruppen der Adresse und die Aktionen zur Abhilfe, etwa **Add to a group** oder **Write a policy**.
 
-<img src={vpcFirewallIpStatus} />
+<img src={vpcFirewallIpStatus} alt="Firewall-Status einer statischen IP-Adresse" />
 
 ## Schritt 7: Policy bearbeiten oder deaktivieren
 
 Das Menü **⋮** einer Policy bietet **Edit**, **Disable** und **Delete**. Eine deaktivierte Policy lässt nichts mehr zu, behält aber ihre Konfiguration: Dasselbe Menü bietet dann **Enable**.
 
-<img src={vpcFirewallPolicyActions} />
+<img src={vpcFirewallPolicyActions} alt="Aktionsmenü einer Policy" />
 
 :::info
 Das Deaktivieren oder Löschen einer Policy blockiert neue Verbindungen. Eine bereits aufgebaute Verbindung besteht fort, solange sie Verkehr überträgt.

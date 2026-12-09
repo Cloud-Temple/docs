@@ -15,7 +15,7 @@ Per una configurazione passo dopo passo, seguite il tutorial [Filtrare i flussi 
 
 * **Tutto è bloccato, tranne ciò che autorizzate.** Un'autorizzazione, chiamata policy, permette a delle macchine di aprire connessioni verso altre macchine, per determinati servizi. Le risposte passano automaticamente.
 * **Le macchine di una stessa rete privata comunicano sempre tra loro.** Il firewall controlla gli scambi tra reti private e con Internet. Per separare due macchine, collocatele su reti private distinte.
-* **I servizi di base del VPC restano disponibili**, qualunque sia lo stato del firewall: assegnazione degli indirizzi (DHCP), risoluzione dei nomi (DNS), sincronizzazione dell'ora (NTP) e ping del gateway.
+* **I servizi del gateway restano disponibili**, qualunque sia lo stato del firewall: assegnazione degli indirizzi (DHCP), risoluzione dei nomi (DNS) tramite il gateway e ping del gateway. Una volta attivato il firewall, una macchina che utilizza un server DNS o un server dell'ora (NTP) esterno ha bisogno di una policy verso **Internet** per quel servizio: per esempio DNS (TCP e UDP, porta 53) o NTP (UDP, porta 123).
 
 ## Servizi, gruppi e policy
 
@@ -75,12 +75,17 @@ L'indirizzo IP visto da un servizio remoto è descritto nelle [domande frequenti
 
 Preparate le vostre policy prima di attivare il firewall: finché è disattivato, non viene bloccato nulla, e la vista **Map** della Console mostra i flussi che le vostre policy autorizzeranno.
 
-<img src={vpcFirewallMap} />
+<img src={vpcFirewallMap} alt="Vista Map del firewall: i gruppi e i flussi tra di essi" />
 
 Prima di confermare l'attivazione, la Console ne presenta il bilancio: le macchine che resterebbero isolate nella loro rete privata, gli IP pubblici che diventerebbero irraggiungibili da Internet e le policy senza effetto.
 
 :::warning[Preparare le policy prima dell'attivazione]
-Attivato senza policy, il firewall blocca tutti gli scambi tra reti private e con Internet, compreso l'accesso a Internet. Create prima le policy necessarie alle vostre applicazioni.
+Attivato senza policy, il firewall blocca tutti gli scambi tra reti private e con Internet, compreso l'accesso a Internet. Prima di attivarlo, create le policy necessarie alle vostre macchine, in particolare per:
+
+* gli accessi di amministrazione (SSH, RDP);
+* la risoluzione dei nomi e la sincronizzazione dell'ora, se le vostre macchine utilizzano server esterni;
+* gli aggiornamenti e il monitoraggio;
+* i flussi delle vostre applicazioni.
 :::
 
 Il filtraggio si applica fin dall'inizio dell'attivazione, e può proseguire fino al termine della disattivazione. Se l'una o l'altra non va a buon fine, rilanciatela per completarla, oppure avviate l'operazione inversa per rinunciarvi.
@@ -98,7 +103,7 @@ Il filtraggio si applica fin dall'inizio dell'attivazione, e può proseguire fin
 
 ### Stato di una macchina
 
-Quando il firewall è attivato, la colonna **Firewall** indica se ogni macchina è **Allowed** o **Blocked**, nell'elenco degli indirizzi IP di una rete privata e nelle schede di rete delle macchine virtuali. Una macchina bloccata può comunicare solo con le macchine della propria rete privata.
+Quando il firewall è attivato, la colonna **Firewall** indica se ogni macchina è **Allowed** o **Blocked**, nell'elenco degli indirizzi IP di una rete privata e nelle schede di rete delle macchine virtuali. Una macchina bloccata può comunicare solo con le macchine della propria rete privata e con i servizi del gateway.
 
 Il dettaglio dello stato mostra i flussi possibili con Internet e con le altre reti private. Per una macchina bloccata, indica la causa e propone un'azione per porvi rimedio, come l'aggiunta a un gruppo. Una macchina è bloccata quando:
 

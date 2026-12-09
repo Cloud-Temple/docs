@@ -15,7 +15,7 @@ Für eine schrittweise Einrichtung folgen Sie dem Tutorial [Datenflüsse mit der
 
 * **Alles wird blockiert, außer dem, was Sie zulassen.** Eine Freigabe, Policy genannt, erlaubt Maschinen, für bestimmte Dienste Verbindungen zu anderen Maschinen aufzubauen. Die Antworten werden automatisch durchgelassen.
 * **Maschinen im selben privaten Netzwerk kommunizieren immer miteinander.** Die Firewall kontrolliert die Kommunikation zwischen privaten Netzwerken und mit dem Internet. Um zwei Maschinen voneinander zu trennen, platzieren Sie sie in unterschiedlichen privaten Netzwerken.
-* **Die grundlegenden Dienste des VPC bleiben verfügbar**, unabhängig vom Zustand der Firewall: Adressvergabe (DHCP), Namensauflösung (DNS), Zeitsynchronisation (NTP) und Ping des Gateways.
+* **Die Dienste des Gateways bleiben verfügbar**, unabhängig vom Zustand der Firewall: Adressvergabe (DHCP), Namensauflösung (DNS) über das Gateway und Ping des Gateways. Sobald die Firewall aktiviert ist, benötigt eine Maschine, die einen externen DNS-Server oder Zeitserver (NTP) verwendet, für diesen Dienst eine Policy nach **Internet**: zum Beispiel DNS (TCP und UDP, Port 53) oder NTP (UDP, Port 123).
 
 ## Dienste, Gruppen und Policies
 
@@ -75,12 +75,17 @@ Welche IP-Adresse ein entfernter Dienst sieht, ist in der [FAQ](./faq.md#wie-gre
 
 Bereiten Sie Ihre Policies vor, bevor Sie die Firewall aktivieren: Solange sie deaktiviert ist, wird nichts blockiert, und die Ansicht **Map** der Konsole zeigt die Datenflüsse, die Ihre Policies zulassen werden.
 
-<img src={vpcFirewallMap} />
+<img src={vpcFirewallMap} alt="Ansicht Map der Firewall: die Gruppen und die Datenflüsse zwischen ihnen" />
 
 Bevor Sie die Aktivierung bestätigen, zieht die Konsole Bilanz: die Maschinen, die in ihrem privaten Netzwerk isoliert würden, die öffentlichen IPs, die aus dem Internet nicht mehr erreichbar wären, und die wirkungslosen Policies.
 
 :::warning[Policies vor der Aktivierung vorbereiten]
-Wird die Firewall ohne Policy aktiviert, blockiert sie die gesamte Kommunikation zwischen privaten Netzwerken und mit dem Internet, einschließlich des Internetzugangs. Erstellen Sie zuerst die Policies, die Ihre Anwendungen benötigen.
+Wird die Firewall ohne Policy aktiviert, blockiert sie die gesamte Kommunikation zwischen privaten Netzwerken und mit dem Internet, einschließlich des Internetzugangs. Erstellen Sie vor der Aktivierung die Policies, die Ihre Maschinen benötigen, insbesondere für:
+
+* den administrativen Zugriff (SSH, RDP);
+* die Namensauflösung und die Zeitsynchronisation, wenn Ihre Maschinen externe Server verwenden;
+* Updates und Monitoring;
+* die Datenflüsse Ihrer Anwendungen.
 :::
 
 Die Filterung beginnt bereits mit dem Start der Aktivierung und kann bis zum Abschluss der Deaktivierung andauern. Wird einer der beiden Vorgänge nicht abgeschlossen, starten Sie ihn erneut, um ihn zu beenden, oder starten Sie den umgekehrten Vorgang, um darauf zu verzichten.
@@ -98,7 +103,7 @@ Die Filterung beginnt bereits mit dem Start der Aktivierung und kann bis zum Abs
 
 ### Status einer Maschine
 
-Bei aktivierter Firewall zeigt die Spalte **Firewall** für jede Maschine an, ob sie **Allowed** oder **Blocked** ist: in der Liste der IP-Adressen eines privaten Netzwerks und in den Netzwerkadaptern der virtuellen Maschinen. Eine blockierte Maschine kommuniziert nur noch mit den Maschinen ihres privaten Netzwerks.
+Bei aktivierter Firewall zeigt die Spalte **Firewall** für jede Maschine an, ob sie **Allowed** oder **Blocked** ist: in der Liste der IP-Adressen eines privaten Netzwerks und in den Netzwerkadaptern der virtuellen Maschinen. Eine blockierte Maschine kommuniziert nur noch mit den Maschinen ihres privaten Netzwerks und mit den Diensten des Gateways.
 
 Die Details des Zustands zeigen die möglichen Datenflüsse mit dem Internet und mit den anderen privaten Netzwerken. Für eine blockierte Maschine nennen sie die Ursache und schlagen eine Aktion zur Abhilfe vor, etwa das Hinzufügen zu einer Gruppe. Eine Maschine ist blockiert, wenn:
 

@@ -1207,18 +1207,18 @@
       "it": "3937788bc775c711d2c8610b2d19e4f0fd810d7f68dcb946d223918cd5fefd15"
     },
     "network/vpc/firewall.md": {
-      "en": "d4f04d16a3cd660e6569f4a4119c3bd1230b926d6eab33fbdd5b2f1e2d4cb78b",
-      "de": "d4f04d16a3cd660e6569f4a4119c3bd1230b926d6eab33fbdd5b2f1e2d4cb78b",
-      "es": "d4f04d16a3cd660e6569f4a4119c3bd1230b926d6eab33fbdd5b2f1e2d4cb78b",
-      "it": "d4f04d16a3cd660e6569f4a4119c3bd1230b926d6eab33fbdd5b2f1e2d4cb78b"
+      "en": "093d1eb3761454182c1c1cd9d1cabfd206b624f956d769aa88ec74b19ae51c8b",
+      "de": "093d1eb3761454182c1c1cd9d1cabfd206b624f956d769aa88ec74b19ae51c8b",
+      "es": "093d1eb3761454182c1c1cd9d1cabfd206b624f956d769aa88ec74b19ae51c8b",
+      "it": "093d1eb3761454182c1c1cd9d1cabfd206b624f956d769aa88ec74b19ae51c8b"
     },
     "network/vpc/tutorials/firewall_configuration.md": {
-      "en": "8c3250097eb4c0afff05325fa6a4c0863713472ea5c39c4eb2d3a4549d987fef",
-      "de": "8c3250097eb4c0afff05325fa6a4c0863713472ea5c39c4eb2d3a4549d987fef",
-      "es": "8c3250097eb4c0afff05325fa6a4c0863713472ea5c39c4eb2d3a4549d987fef",
-      "it": "8c3250097eb4c0afff05325fa6a4c0863713472ea5c39c4eb2d3a4549d987fef"
+      "en": "b326877a8ebafa428a5421980d884cdc3222f4995e29eea2639a5effb26d9b06",
+      "de": "b326877a8ebafa428a5421980d884cdc3222f4995e29eea2639a5effb26d9b06",
+      "es": "b326877a8ebafa428a5421980d884cdc3222f4995e29eea2639a5effb26d9b06",
+      "it": "b326877a8ebafa428a5421980d884cdc3222f4995e29eea2639a5effb26d9b06"
     }
   },
-  "last_update": "2026-12-08T17:25:25.866773",
+  "last_update": "2026-12-09T11:33:04.679772",
   "version": "2.0"
 }

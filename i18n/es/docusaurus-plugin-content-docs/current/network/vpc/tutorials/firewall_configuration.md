@@ -44,7 +44,7 @@ Un servicio describe un protocolo y sus puertos. Es común a todos los VPC del t
 3. Indique el nombre (`postgresql`), el protocolo (`tcp`) y el puerto (`5432`). Varios puertos se separan con comas y un rango se escribe `8000-8100`; **All ports** cubre todos los puertos del protocolo.
 4. Haga clic en **Create**.
 
-<img src={vpcFirewallNewService} />
+<img src={vpcFirewallNewService} alt="Creación de un servicio en la Consola" />
 
 :::tip
 La creación de un servicio está disponible directamente desde el asistente de creación de una política, en el paso **Services**.
@@ -59,7 +59,7 @@ Un grupo reúne las direcciones IP estáticas de las máquinas que desempeñan l
 3. Indique el nombre (`database`) y seleccione las direcciones IP estáticas de los servidores de base de datos. Cada dirección se presenta con su red privada.
 4. Valide la creación.
 
-<img src={vpcFirewallNewGroup} />
+<img src={vpcFirewallNewGroup} alt="Creación de un grupo en la Consola" />
 
 Cree de la misma manera los grupos `web-frontend` y `app-backend`. Los grupos **Internet** y **Entire VPC** los proporciona la plataforma.
 
@@ -67,11 +67,11 @@ Cree de la misma manera los grupos `web-frontend` y `app-backend`. Los grupos **
 
 1. En la vista **Policies**, haga clic en **New policy**.
 2. Paso **Sources**: elija el grupo `app-backend`. **Add a group** añade otro origen; **New group** crea un grupo sin salir del asistente.
-   <img src={vpcFirewallNewPolicySources} />
+   <img src={vpcFirewallNewPolicySources} alt="Asistente de creación de una política, paso Sources" />
 3. Paso **Destinations**: elija el grupo `database`.
 4. Paso **Services**: elija el servicio `postgresql`.
 5. Paso **Summary**: compruebe el sentido del flujo. La opción **Enable the policy as soon as it is created** está marcada por defecto; desmárquela para preparar la política sin aplicarla.
-   <img src={vpcFirewallNewPolicySummary} />
+   <img src={vpcFirewallNewPolicySummary} alt="Asistente de creación de una política, paso Summary" />
 6. Haga clic en **Create the policy**.
 
 La política autoriza a `app-backend` a abrir conexiones hacia `database`, no a la inversa. Las respuestas de la base de datos pasan sin otra política.
@@ -80,13 +80,13 @@ No se acepta una política cuyo origen y destino tengan máquinas en una misma r
 
 Cree a continuación las políticas de los demás flujos de la tabla. La vista **Policies** las lista con sus servicios y su estado: mientras el cortafuegos está desactivado, una política activada aparece como **Paused**.
 
-<img src={vpcFirewallPolicies} />
+<img src={vpcFirewallPolicies} alt="Lista de políticas del cortafuegos" />
 
 ## Paso 4: Comprobar con el mapa
 
 Antes de la activación, la vista **Map** muestra los flujos que se autorizarán: cada grupo figura en ella con sus redes privadas, y cada flecha representa una política.
 
-<img src={vpcFirewallMap} />
+<img src={vpcFirewallMap} alt="Vista Map del cortafuegos: los grupos y los flujos entre ellos" />
 
 El recuadro **In no group** reúne las máquinas que no pertenecen a ningún grupo: solo les afectan las políticas de **Entire VPC**.
 
@@ -97,7 +97,7 @@ El recuadro **In no group** reúne las máquinas que no pertenecen a ningún gru
    * las máquinas aisladas en su red privada, a las que ninguna política abre flujos;
    * las IP públicas inaccesibles desde Internet, a falta de una política que autorice la entrada hacia ellas;
    * las políticas sin efecto.
-   <img src={vpcFirewallActivateModal} />
+   <img src={vpcFirewallActivateModal} alt="Ventana de confirmación de la activación del cortafuegos" />
 3. Si este balance corresponde a su intención, confirme con **Enable firewall**. Si no, cancele y complete las políticas.
 
 Una vez terminada la activación, el cortafuegos del VPC aparece como **Enabled** y las políticas **Paused** pasan al estado **Enabled**.
@@ -106,13 +106,13 @@ Una vez terminada la activación, el cortafuegos del VPC aparece como **Enabled*
 
 En la pestaña **Private networks** del VPC, despliegue una red: la columna **Firewall** indica si cada dirección IP estática está **Allowed** o **Blocked**. Haga clic en el estado para mostrar su detalle: la causa de un bloqueo, los flujos posibles con Internet y con las demás redes privadas, los grupos de la dirección y las acciones para remediarlo, como **Add to a group** o **Write a policy**.
 
-<img src={vpcFirewallIpStatus} />
+<img src={vpcFirewallIpStatus} alt="Estado del cortafuegos de una dirección IP estática" />
 
 ## Paso 7: Modificar o desactivar una política
 
 El menú **⋮** de una política propone **Edit**, **Disable** y **Delete**. Una política desactivada ya no autoriza nada pero conserva su configuración: el mismo menú propone entonces **Enable**.
 
-<img src={vpcFirewallPolicyActions} />
+<img src={vpcFirewallPolicyActions} alt="Menú de acciones de una política" />
 
 :::info
 Desactivar o eliminar una política bloquea las nuevas conexiones. Una conexión ya abierta continúa mientras transporte tráfico.

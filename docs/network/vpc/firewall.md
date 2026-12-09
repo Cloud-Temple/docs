@@ -15,7 +15,7 @@ Pour une mise en place pas à pas, suivez le tutoriel [Filtrer les flux avec le 
 
 * **Tout est bloqué, sauf ce que vous autorisez.** Une autorisation, appelée politique, permet à des machines d'ouvrir des connexions vers d'autres machines, pour des services donnés. Les réponses passent automatiquement.
 * **Les machines d'un même réseau privé communiquent toujours entre elles.** Le pare-feu contrôle les échanges entre réseaux privés et avec Internet. Pour séparer deux machines, placez-les sur des réseaux privés distincts.
-* **Les services de base du VPC restent disponibles**, quel que soit l'état du pare-feu : attribution des adresses (DHCP), résolution de noms (DNS), mise à l'heure (NTP) et ping de la passerelle.
+* **Les services de la passerelle restent disponibles**, quel que soit l'état du pare-feu : attribution des adresses (DHCP), résolution de noms (DNS) par la passerelle et ping de la passerelle. Une fois le pare-feu activé, une machine qui utilise un serveur DNS ou un serveur de temps (NTP) externe a besoin d'une politique vers **Internet** pour ce service : par exemple DNS (TCP et UDP, port 53) ou NTP (UDP, port 123).
 
 ## Services, groupes et politiques
 
@@ -75,12 +75,17 @@ L'adresse IP vue par un service distant est décrite dans la [FAQ](./faq.md#comm
 
 Préparez vos politiques avant d'activer le pare-feu : tant qu'il est désactivé, rien n'est bloqué, et la vue **Carte** de la Console montre les flux qu'elles autoriseront.
 
-<img src={vpcFirewallMap} />
+<img src={vpcFirewallMap} alt="Vue Carte du pare-feu : les groupes et les flux entre eux" />
 
 Avant de confirmer l'activation, la Console fait le bilan : les machines qui seraient isolées dans leur réseau privé, les IP publiques qui deviendraient injoignables depuis Internet et les politiques sans effet.
 
 :::warning[Préparer les politiques avant d'activer]
-Activé sans politique, le pare-feu bloque tous les échanges entre réseaux privés et avec Internet, accès à Internet compris. Créez d'abord les politiques dont vos applications ont besoin.
+Activé sans politique, le pare-feu bloque tous les échanges entre réseaux privés et avec Internet, accès à Internet compris. Avant de l'activer, créez les politiques dont vos machines ont besoin, en particulier pour :
+
+* les accès d'administration (SSH, RDP) ;
+* la résolution de noms et la mise à l'heure, si vos machines utilisent des serveurs externes ;
+* les mises à jour et la supervision ;
+* les flux de vos applications.
 :::
 
 Le filtrage commence dès le début de l'activation, et peut se poursuivre jusqu'à la fin de la désactivation. Si l'une ou l'autre n'aboutit pas, relancez-la pour la terminer, ou lancez l'opération inverse pour y renoncer.
@@ -98,7 +103,7 @@ Le filtrage commence dès le début de l'activation, et peut se poursuivre jusqu
 
 ### Statut d'une machine
 
-Lorsque le pare-feu est activé, la colonne **Pare-feu** indique si chaque machine est **Autorisée** ou **Bloquée**, dans la liste des adresses IP d'un réseau privé et dans les cartes réseau des machines virtuelles. Une machine bloquée ne communique plus qu'avec les machines de son réseau privé.
+Lorsque le pare-feu est activé, la colonne **Pare-feu** indique si chaque machine est **Autorisée** ou **Bloquée**, dans la liste des adresses IP d'un réseau privé et dans les cartes réseau des machines virtuelles. Une machine bloquée ne communique plus qu'avec les machines de son réseau privé et avec les services de la passerelle.
 
 Le détail de l'état montre les flux possibles avec Internet et avec les autres réseaux privés. Pour une machine bloquée, il donne la cause et propose une action pour y remédier, comme l'ajout à un groupe. Une machine est bloquée lorsque :
 

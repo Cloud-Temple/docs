@@ -15,7 +15,7 @@ For a step-by-step setup, follow the [Filter traffic with the firewall](./tutori
 
 * **Everything is blocked, except what you allow.** An authorization, called a policy, lets machines open connections to other machines, for specific services. Replies pass through automatically.
 * **Machines on the same private network can always communicate with each other.** The firewall controls the traffic between private networks and with the Internet. To separate two machines, place them on different private networks.
-* **The VPC's core services remain available**, whatever the state of the firewall: address assignment (DHCP), name resolution (DNS), time synchronization (NTP) and ping to the gateway.
+* **The gateway's services remain available**, whatever the state of the firewall: address assignment (DHCP), name resolution (DNS) by the gateway, and ping to the gateway. Once the firewall is enabled, a machine that uses an external DNS server or time server (NTP) needs a policy to **Internet** for that service: for example DNS (TCP and UDP, port 53) or NTP (UDP, port 123).
 
 ## Services, groups and policies
 
@@ -75,12 +75,17 @@ The IP address seen by a remote service is described in the [FAQ](./faq.md#how-d
 
 Prepare your policies before you enable the firewall: as long as it is disabled, nothing is blocked, and the Console's **Map** view shows the flows your policies will allow.
 
-<img src={vpcFirewallMap} />
+<img src={vpcFirewallMap} alt="Firewall Map view: the groups and the flows between them" />
 
 Before you confirm enabling the firewall, the Console gives a summary: the machines that would be isolated in their private network, the public IPs that would become unreachable from the Internet, and the ineffective policies.
 
 :::warning[Prepare the policies before enabling the firewall]
-Enabled without any policy, the firewall blocks all traffic between private networks and with the Internet, including access to the Internet. First create the policies your applications need.
+Enabled without any policy, the firewall blocks all traffic between private networks and with the Internet, including access to the Internet. Before enabling it, create the policies your machines need, in particular for:
+
+* administration access (SSH, RDP);
+* name resolution and time synchronization, if your machines use external servers;
+* updates and monitoring;
+* your application flows.
 :::
 
 Filtering starts as soon as the enabling operation begins, and may continue until the disabling operation is complete. If either one does not complete, run it again to finish it, or run the reverse operation to abandon it.
@@ -98,7 +103,7 @@ Filtering starts as soon as the enabling operation begins, and may continue unti
 
 ### Machine status
 
-When the firewall is enabled, the **Firewall** column shows whether each machine is **Allowed** or **Blocked**, in the IP address list of a private network and in the network adapters of virtual machines. A blocked machine can only communicate with the machines on its own private network.
+When the firewall is enabled, the **Firewall** column shows whether each machine is **Allowed** or **Blocked**, in the IP address list of a private network and in the network adapters of virtual machines. A blocked machine can only communicate with the machines on its own private network and with the gateway's services.
 
 The status details show the possible flows with the Internet and with the other private networks. For a blocked machine, they give the cause and suggest an action to fix it, such as adding it to a group. A machine is blocked when:
 

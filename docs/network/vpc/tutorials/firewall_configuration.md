@@ -44,7 +44,7 @@ Un service décrit un protocole et ses ports. Il est commun à tous les VPC du t
 3. Renseignez le nom (`postgresql`), le protocole (`tcp`) et le port (`5432`). Plusieurs ports se séparent par des virgules et une plage s'écrit `8000-8100` ; **Tous les ports** couvre tous les ports du protocole.
 4. Cliquez sur **Créer**.
 
-<img src={vpcFirewallNewService} />
+<img src={vpcFirewallNewService} alt="Création d'un service dans la Console" />
 
 :::tip
 La création d'un service est disponible directement depuis l'assistant de création d'une politique, à l'étape **Services**.
@@ -59,7 +59,7 @@ Un groupe rassemble les adresses IP statiques des machines qui jouent le même r
 3. Renseignez le nom (`database`) et sélectionnez les adresses IP statiques des serveurs de base de données. Chaque adresse est présentée avec son réseau privé.
 4. Validez la création.
 
-<img src={vpcFirewallNewGroup} />
+<img src={vpcFirewallNewGroup} alt="Création d'un groupe dans la Console" />
 
 Créez de la même façon les groupes `web-frontend` et `app-backend`. Les groupes **Internet** et **Tout le VPC** sont fournis par la plateforme.
 
@@ -67,11 +67,11 @@ Créez de la même façon les groupes `web-frontend` et `app-backend`. Les group
 
 1. Dans la vue **Politiques**, cliquez sur **Nouvelle politique**.
 2. Étape **Sources** : choisissez le groupe `app-backend`. **Ajouter un groupe** ajoute une autre source ; **Nouveau groupe** crée un groupe sans quitter l'assistant.
-   <img src={vpcFirewallNewPolicySources} />
+   <img src={vpcFirewallNewPolicySources} alt="Assistant de création d'une politique, étape Sources" />
 3. Étape **Destinations** : choisissez le groupe `database`.
 4. Étape **Services** : choisissez le service `postgresql`.
 5. Étape **Récapitulatif** : vérifiez le sens du flux. L'option **Activer la politique dès sa création** est cochée par défaut ; décochez-la pour préparer la politique sans l'appliquer.
-   <img src={vpcFirewallNewPolicySummary} />
+   <img src={vpcFirewallNewPolicySummary} alt="Assistant de création d'une politique, étape Récapitulatif" />
 6. Cliquez sur **Créer la politique**.
 
 La politique autorise `app-backend` à ouvrir des connexions vers `database`, pas l'inverse. Les réponses de la base de données passent sans autre politique.
@@ -80,13 +80,13 @@ Une politique dont la source et la destination ont des machines sur un même ré
 
 Créez ensuite les politiques des autres flux du tableau. La vue **Politiques** les liste avec leurs services et leur statut : tant que le pare-feu est désactivé, une politique activée est **En pause**.
 
-<img src={vpcFirewallPolicies} />
+<img src={vpcFirewallPolicies} alt="Liste des politiques du pare-feu" />
 
 ## Étape 4 : Vérifier avec la carte
 
 Avant l'activation, la vue **Carte** montre les flux qui seront autorisés : chaque groupe y figure avec ses réseaux privés, et chaque flèche représente une politique.
 
-<img src={vpcFirewallMap} />
+<img src={vpcFirewallMap} alt="Vue Carte du pare-feu : les groupes et les flux entre eux" />
 
 Le cadre **Dans aucun groupe** rassemble les machines qui n'appartiennent à aucun groupe : seules les politiques de **Tout le VPC** les concernent.
 
@@ -97,7 +97,7 @@ Le cadre **Dans aucun groupe** rassemble les machines qui n'appartiennent à auc
    * les machines isolées dans leur réseau privé, auxquelles aucune politique n'ouvre de flux ;
    * les IP publiques injoignables depuis Internet, faute de politique qui autorise l'entrée vers elles ;
    * les politiques sans effet.
-   <img src={vpcFirewallActivateModal} />
+   <img src={vpcFirewallActivateModal} alt="Fenêtre de confirmation de l'activation du pare-feu" />
 3. Si ce bilan correspond à votre intention, confirmez avec **Activer le pare-feu**. Sinon, annulez et complétez les politiques.
 
 Une fois l'activation terminée, le pare-feu du VPC est **Activé** et les politiques **En pause** passent à l'état **Activée**.
@@ -106,13 +106,13 @@ Une fois l'activation terminée, le pare-feu du VPC est **Activé** et les polit
 
 Dans l'onglet **Réseaux privés** du VPC, dépliez un réseau : la colonne **Pare-feu** indique si chaque adresse IP statique est **Autorisée** ou **Bloquée**. Cliquez sur l'état pour en afficher le détail : la cause d'un blocage, les flux possibles avec Internet et avec les autres réseaux privés, les groupes de l'adresse, et les actions pour y remédier, comme **Ajouter à un groupe** ou **Écrire une politique**.
 
-<img src={vpcFirewallIpStatus} />
+<img src={vpcFirewallIpStatus} alt="État d'une adresse IP statique vis-à-vis du pare-feu" />
 
 ## Étape 7 : Modifier ou désactiver une politique
 
 Le menu **⋮** d'une politique propose **Modifier**, **Désactiver** et **Supprimer**. Une politique désactivée n'autorise plus rien mais conserve sa configuration : le même menu propose alors **Activer**.
 
-<img src={vpcFirewallPolicyActions} />
+<img src={vpcFirewallPolicyActions} alt="Menu des actions d'une politique" />
 
 :::info
 Désactiver ou supprimer une politique bloque les nouvelles connexions. Une connexion déjà ouverte continue tant qu'elle transporte du trafic.

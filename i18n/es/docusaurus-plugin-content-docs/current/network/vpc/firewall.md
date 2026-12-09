@@ -15,7 +15,7 @@ Para una puesta en marcha paso a paso, siga el tutorial [Filtrar los flujos con 
 
 * **Todo está bloqueado, salvo lo que usted autorice.** Una autorización, llamada política, permite que unas máquinas abran conexiones hacia otras máquinas, para servicios determinados. Las respuestas pasan automáticamente.
 * **Las máquinas de una misma red privada siempre se comunican entre sí.** El cortafuegos controla las comunicaciones entre redes privadas y con Internet. Para separar dos máquinas, colóquelas en redes privadas distintas.
-* **Los servicios básicos del VPC siguen disponibles**, sea cual sea el estado del cortafuegos: asignación de direcciones (DHCP), resolución de nombres (DNS), sincronización horaria (NTP) y ping de la pasarela.
+* **Los servicios de la pasarela siguen disponibles**, sea cual sea el estado del cortafuegos: asignación de direcciones (DHCP), resolución de nombres (DNS) a través de la pasarela y ping de la pasarela. Una vez activado el cortafuegos, una máquina que utiliza un servidor DNS o un servidor de hora (NTP) externo necesita una política hacia **Internet** para ese servicio: por ejemplo, DNS (TCP y UDP, puerto 53) o NTP (UDP, puerto 123).
 
 ## Servicios, grupos y políticas
 
@@ -75,12 +75,17 @@ La dirección IP que ve un servicio remoto se describe en las [preguntas frecuen
 
 Prepare sus políticas antes de activar el cortafuegos: mientras esté desactivado, no se bloquea nada, y la vista **Map** de la Consola muestra los flujos que sus políticas autorizarán.
 
-<img src={vpcFirewallMap} />
+<img src={vpcFirewallMap} alt="Vista Map del cortafuegos: los grupos y los flujos entre ellos" />
 
 Antes de confirmar la activación, la Consola presenta un balance: las máquinas que quedarían aisladas en su red privada, las IP públicas que dejarían de ser accesibles desde Internet y las políticas sin efecto.
 
 :::warning[Preparar las políticas antes de activar]
-Si se activa sin ninguna política, el cortafuegos bloquea todas las comunicaciones entre redes privadas y con Internet, incluido el acceso a Internet. Cree primero las políticas que necesitan sus aplicaciones.
+Si se activa sin ninguna política, el cortafuegos bloquea todas las comunicaciones entre redes privadas y con Internet, incluido el acceso a Internet. Antes de activarlo, cree las políticas que necesitan sus máquinas, en particular para:
+
+* los accesos de administración (SSH, RDP);
+* la resolución de nombres y la sincronización horaria, si sus máquinas utilizan servidores externos;
+* las actualizaciones y la supervisión;
+* los flujos de sus aplicaciones.
 :::
 
 El filtrado comienza desde el inicio de la activación y puede continuar hasta el final de la desactivación. Si alguna de las dos no se completa, vuelva a lanzarla para terminarla, o lance la operación inversa para renunciar a ella.
@@ -98,7 +103,7 @@ El filtrado comienza desde el inicio de la activación y puede continuar hasta e
 
 ### Estado de una máquina
 
-Cuando el cortafuegos está activado, la columna **Firewall** indica si cada máquina está **Allowed** o **Blocked**, en la lista de direcciones IP de una red privada y en los adaptadores de red de las máquinas virtuales. Una máquina bloqueada ya solo se comunica con las máquinas de su red privada.
+Cuando el cortafuegos está activado, la columna **Firewall** indica si cada máquina está **Allowed** o **Blocked**, en la lista de direcciones IP de una red privada y en los adaptadores de red de las máquinas virtuales. Una máquina bloqueada ya solo se comunica con las máquinas de su red privada y con los servicios de la pasarela.
 
 El detalle del estado muestra los flujos posibles con Internet y con las demás redes privadas. Para una máquina bloqueada, indica la causa y propone una acción para remediarlo, como añadirla a un grupo. Una máquina está bloqueada cuando:
 
