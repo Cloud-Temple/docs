@@ -15,7 +15,7 @@ Für eine schrittweise Einrichtung folgen Sie dem Tutorial [Datenflüsse mit der
 
 * **Alles wird blockiert, außer dem, was Sie zulassen.** Eine Freigabe, Policy genannt, erlaubt Maschinen, für bestimmte Dienste Verbindungen zu anderen Maschinen aufzubauen. Die Antworten werden automatisch durchgelassen.
 * **Maschinen im selben privaten Netzwerk kommunizieren immer miteinander.** Die Firewall kontrolliert die Kommunikation zwischen privaten Netzwerken und mit dem Internet. Um zwei Maschinen voneinander zu trennen, platzieren Sie sie in unterschiedlichen privaten Netzwerken.
-* **Die Dienste des Gateways bleiben verfügbar**, unabhängig vom Zustand der Firewall: Adressvergabe (DHCP), Namensauflösung (DNS) über das Gateway und Ping des Gateways. Sobald die Firewall aktiviert ist, benötigt eine Maschine, die einen externen DNS-Server oder Zeitserver (NTP) verwendet, für diesen Dienst eine Policy nach **Internet**: zum Beispiel DNS (TCP und UDP, Port 53) oder NTP (UDP, Port 123).
+* **Die Dienste des Gateways bleiben verfügbar**, unabhängig vom Zustand der Firewall: Adressvergabe (DHCP), Namensauflösung (DNS) über das Gateway und Ping des Gateways. Sobald die Firewall aktiviert ist, benötigt eine Maschine, die einen externen DNS-Server verwendet, für diesen Dienst eine Policy nach **Internet**: DNS (TCP und UDP, Port 53).
 
 ## Dienste, Gruppen und Policies
 
@@ -83,7 +83,7 @@ Bevor Sie die Aktivierung bestätigen, zieht die Konsole Bilanz: die Maschinen, 
 Wird die Firewall ohne Policy aktiviert, blockiert sie die gesamte Kommunikation zwischen privaten Netzwerken und mit dem Internet, einschließlich des Internetzugangs. Erstellen Sie vor der Aktivierung die Policies, die Ihre Maschinen benötigen, insbesondere für:
 
 * den administrativen Zugriff (SSH, RDP);
-* die Namensauflösung und die Zeitsynchronisation, wenn Ihre Maschinen externe Server verwenden;
+* die Namensauflösung, wenn Ihre Maschinen externe DNS-Server verwenden;
 * Updates und Monitoring;
 * die Datenflüsse Ihrer Anwendungen.
 :::

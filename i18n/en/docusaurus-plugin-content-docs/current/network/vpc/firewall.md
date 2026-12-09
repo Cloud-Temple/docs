@@ -15,7 +15,7 @@ For a step-by-step setup, follow the [Filter traffic with the firewall](./tutori
 
 * **Everything is blocked, except what you allow.** An authorization, called a policy, lets machines open connections to other machines, for specific services. Replies pass through automatically.
 * **Machines on the same private network can always communicate with each other.** The firewall controls the traffic between private networks and with the Internet. To separate two machines, place them on different private networks.
-* **The gateway's services remain available**, whatever the state of the firewall: address assignment (DHCP), name resolution (DNS) by the gateway, and ping to the gateway. Once the firewall is enabled, a machine that uses an external DNS server or time server (NTP) needs a policy to **Internet** for that service: for example DNS (TCP and UDP, port 53) or NTP (UDP, port 123).
+* **The gateway's services remain available**, whatever the state of the firewall: address assignment (DHCP), name resolution (DNS) by the gateway, and ping to the gateway. Once the firewall is enabled, a machine that uses an external DNS server needs a policy to **Internet** for that service: DNS (TCP and UDP, port 53).
 
 ## Services, groups and policies
 
@@ -83,7 +83,7 @@ Before you confirm enabling the firewall, the Console gives a summary: the machi
 Enabled without any policy, the firewall blocks all traffic between private networks and with the Internet, including access to the Internet. Before enabling it, create the policies your machines need, in particular for:
 
 * administration access (SSH, RDP);
-* name resolution and time synchronization, if your machines use external servers;
+* name resolution, if your machines use external DNS servers;
 * updates and monitoring;
 * your application flows.
 :::

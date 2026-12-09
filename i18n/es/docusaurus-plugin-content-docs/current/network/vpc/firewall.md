@@ -15,7 +15,7 @@ Para una puesta en marcha paso a paso, siga el tutorial [Filtrar los flujos con 
 
 * **Todo está bloqueado, salvo lo que usted autorice.** Una autorización, llamada política, permite que unas máquinas abran conexiones hacia otras máquinas, para servicios determinados. Las respuestas pasan automáticamente.
 * **Las máquinas de una misma red privada siempre se comunican entre sí.** El cortafuegos controla las comunicaciones entre redes privadas y con Internet. Para separar dos máquinas, colóquelas en redes privadas distintas.
-* **Los servicios de la pasarela siguen disponibles**, sea cual sea el estado del cortafuegos: asignación de direcciones (DHCP), resolución de nombres (DNS) a través de la pasarela y ping de la pasarela. Una vez activado el cortafuegos, una máquina que utiliza un servidor DNS o un servidor de hora (NTP) externo necesita una política hacia **Internet** para ese servicio: por ejemplo, DNS (TCP y UDP, puerto 53) o NTP (UDP, puerto 123).
+* **Los servicios de la pasarela siguen disponibles**, sea cual sea el estado del cortafuegos: asignación de direcciones (DHCP), resolución de nombres (DNS) a través de la pasarela y ping de la pasarela. Una vez activado el cortafuegos, una máquina que utiliza un servidor DNS externo necesita una política hacia **Internet** para ese servicio: DNS (TCP y UDP, puerto 53).
 
 ## Servicios, grupos y políticas
 
@@ -83,7 +83,7 @@ Antes de confirmar la activación, la Consola presenta un balance: las máquinas
 Si se activa sin ninguna política, el cortafuegos bloquea todas las comunicaciones entre redes privadas y con Internet, incluido el acceso a Internet. Antes de activarlo, cree las políticas que necesitan sus máquinas, en particular para:
 
 * los accesos de administración (SSH, RDP);
-* la resolución de nombres y la sincronización horaria, si sus máquinas utilizan servidores externos;
+* la resolución de nombres, si sus máquinas utilizan servidores DNS externos;
 * las actualizaciones y la supervisión;
 * los flujos de sus aplicaciones.
 :::

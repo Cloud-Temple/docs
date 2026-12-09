@@ -15,7 +15,7 @@ Pour une mise en place pas à pas, suivez le tutoriel [Filtrer les flux avec le 
 
 * **Tout est bloqué, sauf ce que vous autorisez.** Une autorisation, appelée politique, permet à des machines d'ouvrir des connexions vers d'autres machines, pour des services donnés. Les réponses passent automatiquement.
 * **Les machines d'un même réseau privé communiquent toujours entre elles.** Le pare-feu contrôle les échanges entre réseaux privés et avec Internet. Pour séparer deux machines, placez-les sur des réseaux privés distincts.
-* **Les services de la passerelle restent disponibles**, quel que soit l'état du pare-feu : attribution des adresses (DHCP), résolution de noms (DNS) par la passerelle et ping de la passerelle. Une fois le pare-feu activé, une machine qui utilise un serveur DNS ou un serveur de temps (NTP) externe a besoin d'une politique vers **Internet** pour ce service : par exemple DNS (TCP et UDP, port 53) ou NTP (UDP, port 123).
+* **Les services de la passerelle restent disponibles**, quel que soit l'état du pare-feu : attribution des adresses (DHCP), résolution de noms (DNS) par la passerelle et ping de la passerelle. Une fois le pare-feu activé, une machine qui utilise un serveur DNS externe a besoin d'une politique vers **Internet** pour ce service : DNS (TCP et UDP, port 53).
 
 ## Services, groupes et politiques
 
@@ -83,7 +83,7 @@ Avant de confirmer l'activation, la Console fait le bilan : les machines qui ser
 Activé sans politique, le pare-feu bloque tous les échanges entre réseaux privés et avec Internet, accès à Internet compris. Avant de l'activer, créez les politiques dont vos machines ont besoin, en particulier pour :
 
 * les accès d'administration (SSH, RDP) ;
-* la résolution de noms et la mise à l'heure, si vos machines utilisent des serveurs externes ;
+* la résolution de noms, si vos machines utilisent des serveurs DNS externes ;
 * les mises à jour et la supervision ;
 * les flux de vos applications.
 :::

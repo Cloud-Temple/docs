@@ -1207,10 +1207,10 @@
       "it": "3937788bc775c711d2c8610b2d19e4f0fd810d7f68dcb946d223918cd5fefd15"
     },
     "network/vpc/firewall.md": {
-      "en": "093d1eb3761454182c1c1cd9d1cabfd206b624f956d769aa88ec74b19ae51c8b",
-      "de": "093d1eb3761454182c1c1cd9d1cabfd206b624f956d769aa88ec74b19ae51c8b",
-      "es": "093d1eb3761454182c1c1cd9d1cabfd206b624f956d769aa88ec74b19ae51c8b",
-      "it": "093d1eb3761454182c1c1cd9d1cabfd206b624f956d769aa88ec74b19ae51c8b"
+      "en": "fff50f69c6de89775a686f9589f057295aee737da623c77d7c353b9144a4a79c",
+      "de": "fff50f69c6de89775a686f9589f057295aee737da623c77d7c353b9144a4a79c",
+      "es": "fff50f69c6de89775a686f9589f057295aee737da623c77d7c353b9144a4a79c",
+      "it": "fff50f69c6de89775a686f9589f057295aee737da623c77d7c353b9144a4a79c"
     },
     "network/vpc/tutorials/firewall_configuration.md": {
       "en": "b326877a8ebafa428a5421980d884cdc3222f4995e29eea2639a5effb26d9b06",
@@ -1219,6 +1219,6 @@
       "it": "b326877a8ebafa428a5421980d884cdc3222f4995e29eea2639a5effb26d9b06"
     }
   },
-  "last_update": "2026-12-09T11:33:04.679772",
+  "last_update": "2026-12-09T18:16:13.051239",
   "version": "2.0"
 }

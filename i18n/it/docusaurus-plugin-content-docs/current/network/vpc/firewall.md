@@ -15,7 +15,7 @@ Per una configurazione passo dopo passo, seguite il tutorial [Filtrare i flussi 
 
 * **Tutto è bloccato, tranne ciò che autorizzate.** Un'autorizzazione, chiamata policy, permette a delle macchine di aprire connessioni verso altre macchine, per determinati servizi. Le risposte passano automaticamente.
 * **Le macchine di una stessa rete privata comunicano sempre tra loro.** Il firewall controlla gli scambi tra reti private e con Internet. Per separare due macchine, collocatele su reti private distinte.
-* **I servizi del gateway restano disponibili**, qualunque sia lo stato del firewall: assegnazione degli indirizzi (DHCP), risoluzione dei nomi (DNS) tramite il gateway e ping del gateway. Una volta attivato il firewall, una macchina che utilizza un server DNS o un server dell'ora (NTP) esterno ha bisogno di una policy verso **Internet** per quel servizio: per esempio DNS (TCP e UDP, porta 53) o NTP (UDP, porta 123).
+* **I servizi del gateway restano disponibili**, qualunque sia lo stato del firewall: assegnazione degli indirizzi (DHCP), risoluzione dei nomi (DNS) tramite il gateway e ping del gateway. Una volta attivato il firewall, una macchina che utilizza un server DNS esterno ha bisogno di una policy verso **Internet** per quel servizio: DNS (TCP e UDP, porta 53).
 
 ## Servizi, gruppi e policy
 
@@ -83,7 +83,7 @@ Prima di confermare l'attivazione, la Console ne presenta il bilancio: le macchi
 Attivato senza policy, il firewall blocca tutti gli scambi tra reti private e con Internet, compreso l'accesso a Internet. Prima di attivarlo, create le policy necessarie alle vostre macchine, in particolare per:
 
 * gli accessi di amministrazione (SSH, RDP);
-* la risoluzione dei nomi e la sincronizzazione dell'ora, se le vostre macchine utilizzano server esterni;
+* la risoluzione dei nomi, se le vostre macchine utilizzano server DNS esterni;
 * gli aggiornamenti e il monitoraggio;
 * i flussi delle vostre applicazioni.
 :::
