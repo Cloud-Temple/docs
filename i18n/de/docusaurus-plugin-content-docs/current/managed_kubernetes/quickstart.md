@@ -1,77 +1,99 @@
 ---
-title: Erste Schritte
+title: Einführung
 ---
-Willkommen im Schnellstart-Leitfaden für **Managed Kubernetes** von Cloud Temple.
+Willkommen beim Getting-Starte-Guide für **Managed Kubernetes** von Cloud Temple.
 
-Ziel dieses Abschnitts ist es, Sie zu den erforderlichen Ressourcen zu führen, um Ihr Cluster zu verwalten.
+Das Ziel dieses Abschnitts ist es, Sie zu den Ressourcen zu führen, die Sie benötigen, um Ihr Cluster zu verwalten.
 
 ---
 
-## Bevor Sie beginnen
+## Vor dem Start
 
 Um mit Ihrem Cluster zu interagieren, sind mehrere Elemente unerlässlich:
 
-1. **Die Datei `kubeconfig`** : Diese Datei, die Ihnen von den Cloud Temple-Teams bei der Bereitstellung des Dienstes zur Verfügung gestellt wird, enthält alle Informationen für eine sichere Verbindung.
-2. **Das Tool `kubectl`** : Dies ist die standardmäßige Befehlszeilenschnittstelle zur Steuerung eines Kubernetes-Clusters.
-3. **Das Tool `kubelogin`** (falls OIDC verwendet wird) : Wenn Ihr Cluster so konfiguriert ist, dass er sich über einen OIDC-Identitätsanbieter (wie Entra ID/Azure AD) authentifiziert, müssen Sie das Tool `kubelogin` installieren, um den Authentifizierungsablauf zu verwalten. Folgen Sie dem [Installationsleitfaden für kubelogin](https://github.com/int128/kubelogin).
+1. **Die Datei `kubeconfig`**: Diese Datei wird Ihnen von den Teams von Cloud Temple bei der Übergabe des Dienstes bereitgestellt und enthält alle Informationen für eine sichere Verbindung.
+2. **Das Tool `kubectl`**: Dies ist die Standard-Befehlszeilenschnittstelle zur Steuerung eines Kubernetes-Clusters.
+3. **Das Tool `kubelogin`** (falls OIDC verwendet wird): Wenn Ihr Cluster so konfiguriert ist, dass er sich über einen OIDC-Identitätsanbieter (wie Entra ID/Azure AD) authentifiziert, müssen Sie das Tool `kubelogin` installieren, um den Authentifizierungsablauf zu verwalten. Folgen Sie dem [Installationsguide für kubelogin](https://github.com/int128/kubelogin).
 
-> ℹ️[Empfohlene grafische Tools:]
-> Für eine visuellere Erfahrung und eine vereinfachte Verwaltung Ihrer Ressourcen empfehlen wir die Verwendung von **Lens**. Dies ist ein leistungsstarkes Tool für Kubernetes, mit dem Sie Ihren Cluster erkunden, Ihre Anwendungen verwalten und deren Status grafisch visualisieren können.
-> Einige unserer Tutorials verwenden Lens, um die Vorgänge zu veranschaulichen. Sie können es hier herunterladen: [https://k8slens.dev/](https://k8slens.dev/).
+:::tip[Empfohlene grafische Tools]
+
+Für eine visuellere Erfahrung und eine vereinfachte Verwaltung Ihrer Ressourcen empfehlen wir **Lens**. Dieses Tool ermöglicht es, Ihr Cluster zu erkunden, Ihre Anwendungen zu verwalten und deren Status grafisch darzustellen. Einige Tutorials verwenden es, um die Operationen zu veranschaulichen. Sie können es unter [https://k8slens.dev/](https://k8slens.dev/) herunterladen.
+
+:::
 
 ---
 
-## Zugriff auf Ihren verwalteten Kubernetes-Cluster
+## Zugriff auf Ihr Cluster
 
-Ihr Produktionscluster wird durch einen 5-stelligen Buchstabencode identifiziert (6 Buchstaben in Dev/Test). Dieser Code wird verwendet, um die URLs der verschiedenen Schnittstellen zu bilden. In den Tutorials werden wir **"ctodev"** verwenden.
+Ihr Cluster wird durch einen kurzen Code identifiziert. Dieser Code dient zum Aufbau der URLs der verschiedenen Schnittstellen. In den Tutorials verwenden wir **"ctodev"**.
 
-Die URLs lauten:
+Die Kubernetes-API, die in der Datei `kubeconfig` verwendet wird, ist unter folgender Adresse erreichbar:
 
-- Kubernetes-API (wird in kubeconfig verwendet):
+- **Managed Kubernetes**: `<identifiant>.mk.ms-cloud-temple.com:6443`, in unserem Beispiel also `https://ctodev.mk.ms-cloud-temple.com:6443`;
+- **Managed Core Kubernetes**: `<identifiant>.mck.ms-cloud-temple.com:6443`.
 
-  - **Kennung**.mk.ms-cloud-temple.com:6443  (also in unserem Beispiel: [https://ctodev.mk.ms-cloud-temple.com:6443](https://ctodev.mk.ms-cloud-temple.com:6443) )
-- öffentliche URLs:
+Bei Managed Kubernetes werden die Schnittstellen der verwalteten Dienste unter folgenden URLs veröffentlicht:
 
-  - k10.external-secured.**Kennung**.mk.ms-cloud-temple.com
-  - grafana.external-secured.**Kennung**.mk.ms-cloud-temple.com
-  - harbor.external-secured.**Kennung**.mk.ms-cloud-temple.com
-  - opencost.external-secured.**Kennung**.mk.ms-cloud-temple.com
-  - opencost-mcp.external-secured.**Kennung**.mk.ms-cloud-temple.com
+- k10.external-secured.**identifiant**.mk.ms-cloud-temple.com
+- grafana.external-secured.**identifiant**.mk.ms-cloud-temple.com
+- harbor.external-secured.**identifiant**.mk.ms-cloud-temple.com
+- opencost.external-secured.**identifiant**.mk.ms-cloud-temple.com
+- opencost-mcp.external-secured.**identifiant**.mk.ms-cloud-temple.com
 
->ℹ️[sichere URLs]
->Die oben genannten URLs sind nur von bekannten öffentlichen IPs aus zugänglich, die im Firewall der Lösung konfiguriert sind. Wenn Sie eine öffentliche IP hinzufügen möchten, müssen Sie einen Supportantrag stellen.
->
+:::info[Gesicherte URLs]
 
->ℹ️[interne URLs]
->Die unten genannten URLs sind nicht im Internet verfügbar. Sie sind nur im internen Netzwerk des verwalteten Kubernetes-Clusters zugänglich.
->  - ceph.internal.**Kennung**.mk.ms-cloud-temple.com
->  - argocd.internal.**Kennung**.mk.ms-cloud-temple.com
->  - hubble.internal.**Kennung**.mk.ms-cloud-temple.com
+Die oben genannten URLs sind nur von bekannten öffentlichen IPs aus erreichbar, die in der Firewall der Lösung konfiguriert sind. Um eine öffentliche IP hinzuzufügen, stellen Sie eine Support-Anfrage.
+
+:::
+
+:::info[Internete URLs]
+
+Die folgenden URLs sind nicht im Internet ausgesetzt. Sie sind nur aus dem internen Netzwerk des Clusters erreichbar:
+
+- ceph.internal.**identifiant**.mk.ms-cloud-temple.com
+- argocd.internal.**identifiant**.mk.ms-cloud-temple.com
+- hubble.internal.**identifiant**.mk.ms-cloud-temple.com
+
+:::
 
 ---
 
 ## Ihre Berechtigungen
 
->⚠[Dev/Test und Kubernetes Core]
->Für die verwalteten Kubernetes-Cluster **"Dev/Test"** und die Core-Cluster verfügt der Ihnen bereitgestellte Service-Account über alle Berechtigungen im gesamten Cluster (ClusterAdmin)
+### Managed Kubernetes
 
-Auf den Clustern **"Production"** sind Ihre Berechtigungen eingeschränkt. Sie verfügen über ein **"Erweiterter Viewer"**-Recht für die Cluster-Ressourcen. Dieses Recht gewährt schreibgeschützten Zugriff auf Schlüsselressourcen, sowohl auf Clusterebene als auch zur Diagnose:
+Sie verfügen über einen **Administratorzugriff** auf das Cluster. Alle Ihre Aktionen werden **protokolliert**, um die Nachverfolgbarkeit und Konformität sicherzustellen.
 
-- Namespaces : ermöglichen es den Tenants, die Namespaces für Tools und Dashboards aufzulisten.
-- Pods, Deployments,  ReplicaSets... : ermöglichen es den Tenants, die auf dem Cluster bereitgestellten Ressourcen aufzulisten.
-- Nodes : bieten Einblicke in die Kapazität, Taints und Labels der Knoten, um das Verhalten des Schedulers zu verstehen.
-- StorageClasses, PVs, PVCs, VolumeAttachments und CSIDrivers : ermöglichen es den Tenants, die verfügbaren Speicherklassen zu identifizieren und Bindungsprobleme zwischen PVC und PV oder Fehler im Zusammenhang mit CSI-Treibern zu beheben.
-- IngressClasses : informieren die Benutzer über die verfügbaren Ingress-Controller für das Routing der Anwendungen.
-- NetworkPolicies, ResourceQuotas, LimitRanges und Events : wesentlich zur Diagnose von Netzwerkbeschränkungen, Scheduling-Fehlern oder Verstößen gegen Ressourcenquotas.
+Die von Cloud Temple verwalteten Komponenten bleiben durch eine native Zulassungsprüfung (`ValidatingAdmissionPolicy`) geschützt, die direkt vom Kubernetes-API-Server ausgewertet wird:
 
-Der Ihnen zugewiesene Service-Account wurde zudem zum **Eigentümer eines ersten *Capsule-Tenants*** gemacht.
-Sie können Namespaces erstellen, die Ihrem Capsule-Tenant zugeordnet werden.
-Externe Konten (OIDC) sind Mitglieder desselben Capsule-Tenants, was ihnen ermöglicht, frei innerhalb der dem Tenant zugeordneten **Namespaces** zu interagieren. (Siehe das Tutorial „Berechtigungen mit Capsule verwalten“)
+- die Namespaces der Plattform und des Systems, einschließlich `kube-system`, können durch Ihre Identitäten nicht geändert werden;
+- die Prioritätsklassen `system-cluster-critical` und `system-node-critical` sind den Plattformkomponenten vorbehalten;
+- Sie sind frei, die Zulassungs-Webhooks Ihrer eigenen Operatoren zu verwalten, mit Ausnahme derer, die einen Dienst eines Plattform- oder System-Namespace aufrufen.
 
-Bestimmte Aktionen sind nicht erlaubt:
+Wenn eine legitime Aktion blockiert wird, kann Cloud Temple auf Ihre Anfrage hin eine benannte Ausnahme für eine bestimmte Ressource in einem geschützten Namespace gewähren.
 
-- Auflisten / Erstellen von Capsule-Tenants
-- Erstellen von CRDs: Wenn Sie eine Anwendung mit CRDs bereitstellen müssen (zum Beispiel das Helm-Chart eines Operators), müssen Sie sich an den Support wenden, damit diese CRDs importiert werden (durch Extraktion der YAML-Dateien aus dem Helm-Chart). Anschließend können Sie Ihr Helm-Chart mit der Option --skip-crds bereitstellen. Siehe: [Helm-3-Dokumentation](https://helm.sh/docs/chart_best_practices/custom_resource_definitions/)
+Ihnen anvertraute Service-Account ist auch **Eigentümer eines ersten *Tenant* Capsule**. Die Namespaces, die Sie erstellen, werden diesem zugeordnet, und Capsule wendet dort die Ressourcenquoten an. Sie können Capsule verwenden, um die Rechte Ihrer Teams oder Dienstleister einzuschränken, beispielsweise mit den Rollen `view` oder `edit` auf bestimmten Namespaces. Externe Konten (OIDC) sind Mitglieder dieses Tenants. Siehe das Tutorial [Berechtigungen mit Capsule verwalten](./tutorials/usingcapsule.md).
+
+Sie können die CRDs Ihrer eigenen Operatoren und Anwendungen installieren, beispielsweise mit dem Helm-Chart eines Operators. Je nach Ihrem Managed-Service-Vertrag kann Cloud Temple diese auch übernehmen.
+
+Die von Cloud Temple verwalteten Tools unterliegen den folgenden Nutzungsgrenzen:
+
+| Tool oder Namespace | Was Sie tun können |
+| --- | --- |
+| Capsule | Rechte und Isolation Ihrer Teams verwalten, Gruppen und neue Tenants erstellen. |
+| ArgoCD | Für Ihre Anwendungsbereitstellungen verwenden, sobald installiert. |
+| cert-manager | `ClusterIssuer` hinzufügen und Ihre Zertifikate verwalten, ohne das Tool selbst zu ändern. |
+| Harbor | Ihre Images speichern oder als Cache verwenden. |
+| Kasten | Labels zu Ihren Objekten hinzufügen, um Ihre Anwendungssicherungen zu verwalten, ohne die Kasten-Konfiguration zu ändern. |
+| Kyverno | Keine direkte Politik-Hinzufügung: Jede Anfrage richtet sich an Cloud Temple. |
+| Überwachung | Überwachung und alle Cluster-Protokolle nur lesend einsehen. |
+| OpenCost | Kosten einsehen, ohne Änderungsrechte. |
+| Rook-Ceph | Kein Zugriff auf den Storage-Backend. |
+| System-Namespaces (`owner=cloud-temple`) | Nur lesend; jede Änderung (z. B. von CoreDNS) erfolgt über eine Anfrage an Cloud Temple. |
+
+### Managed Core Kubernetes
+
+Sie verfügen über einen vollständigen Administratorzugriff (`cluster-admin`) auf all Ihre Umgebungen. Keine Politik wird von Cloud Temple auferlegt: Sie sind vollständig frei, aber verantwortlich für Konfigurationsfehler, die die Stabilität des Clusters beeinträchtigen könnten, beispielsweise ein fehlerhafter Webhook, der die API blockiert.
 
 ---
 
@@ -79,10 +101,10 @@ Bestimmte Aktionen sind nicht erlaubt:
   <div class="col col--4">
     <div className="card">
       <div className="card__header">
-        <h3>Tutorial: Bereitstellen Ihrer ersten Anwendung</h3>
+        <h3>Tutorial: Ihre erste Anwendung bereitstellen</h3>
       </div>
       <div className="card__body">
-        <p>Folgen Sie einer detaillierten Anleitung, um sich zu verbinden, eine "Hello World"-Anwendung bereitzustellen und sie im Internet verfügbar zu machen.</p>
+        <p>Folgen Sie einem detaillierten Guide, um sich zu verbinden, eine "Hello World"-Anwendung bereitzustellen und sie im Internet bereitzustellen.</p>
       </div>
       <div className="card__footer">
         <a href="./tutorials/firstdeploy" className="button button--primary button--block">Tutorial starten →</a>
@@ -92,10 +114,10 @@ Bestimmte Aktionen sind nicht erlaubt:
   <div class="col col--4">
     <div className="card">
       <div className="card__header">
-        <h3>Tutorial: Netzwerk verstehen</h3>
+        <h3>Tutorial: Das Netzwerk verstehen</h3>
       </div>
       <div className="card__body">
-        <p>Erfahren Sie mehr über den Adressplan, Ingress-Controller und wie Sie Ihre Dienste sicher verfügbar machen.</p>
+        <p>Entdecken Sie das Adressierungsplan, die Ingress-Controller und wie Sie Ihre Dienste sicher bereitstellen.</p>
       </div>
       <div className="card__footer">
         <a href="./tutorials/networking" className="button button--primary button--block">Netzwerk-Tutorial ansehen →</a>

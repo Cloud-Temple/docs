@@ -1,88 +1,90 @@
 ---
-title: Console concepts
+title: Console Concepts
 ---
 
-## Introduction
+## Overview
 
-The **Cloud Temple Console** is the entry point to the Cloud Temple products it integrates: compute, storage, network, security, AI and more. Some managed services (managed Kubernetes, managed databases, AIOps) are subscribed through Cloud Temple teams and are not driven from the Console. You use it to order and manage your resources in self-service, manage identities and access, track your operations and open your support requests.
+The **Cloud Temple Console** is the entry point to the Cloud Temple products it integrates: compute, storage, networking, security, AI, and others. Some managed services (managed Kubernetes, managed databases, AIOps) are subscribed to through Cloud Temple teams and are not managed from the Console. You order and manage your resources on a self-service basis, manage identities and access, monitor your operations, and submit support requests.
 
-It is designed *API-first*: the web interface relies on the public API, which you can use directly, with the Terraform provider or with the MCP server.
+It is designed *API-first*: the web interface is built on top of the public API, which you can use directly, with the Terraform provider, or with the MCP server.
 
-It is intended for IT teams that administer their platform, DevOps teams that automate it, security and compliance teams that control access and traceability, and production teams that track operations.
+It is intended for IT teams that administer their platform, DevOps teams that automate it, security and compliance teams that control access and traceability, and production teams that monitor operations.
 
-The model on which the Console is based (organization, tenants, users and permissions) is described in the Architecture section; its reference documentation is the [IAM](./iam/concepts.md) module.
+The model on which the Console is based (organization, tenants, users, and permissions) is described in the Architecture section; its reference documentation is the [IAM](./iam/concepts.md) module.
 
 ## Benefits
 
 | Benefit | Description |
 |---|---|
-| Single entry point | The resources of the products integrated into the Console in one portal, with a single set of credentials. |
-| Self-service | You create, configure and delete your resources at any time, without intervention from Cloud Temple. |
-| Automation | The platform can be driven by API or with Terraform, with versionable configurations that fit into your CI/CD pipelines. |
-| Security and traceability | Access filtered by IP address, two-factor authentication, permissions per tenant and logging of actions. |
+| Single entry point | Resources from products integrated into the Console in a single portal, with a single set of credentials. |
+| Self-service | You create, configure, and delete your resources at any time, without Cloud Temple intervention. |
+| Automation | The platform is managed via API or Terraform, with versionable configurations that can be integrated into your CI/CD pipelines. |
+| Security and traceability | Access filtered by IP address, two-factor authentication, per-tenant permissions, and action logging. |
 
 ## Features
 
 | Feature | Description |
 |---|---|
-| Web console | Dashboard, resource inventory, self-service orders, access to the subscribed products integrated into the Console. |
-| Identity and access management | Organization, tenants, users and permissions: see the [IAM](./iam/concepts.md) module. |
-| REST API | API documented in OpenAPI 3.0 format, available from the Console: see the [Console API](./api.md). |
-| Terraform provider | `Cloud-Temple/cloudtemple` provider, published on the Terraform Registry: see the [Terraform provider](../terraform/terraform.md). |
-| MCP server | Connection of an MCP-compatible (*Model Context Protocol*) AI client to your tenant, to query your environment. |
-| Operations tracking | [Scheduled operations and incidents](./status.md), [activity log](#activities). |
+| Web console | Dashboard, resource inventory, self-service commands, access to subscribed products integrated into the Console. |
+| Identity and access management | Organization, tenants, users, and permissions: see the [IAM](./iam/concepts.md) module. |
+| REST API | API documented in OpenAPI 3.0 format, viewable from the Console: see the [Console API](./api.md). |
+| Terraform provider | Provider `Cloud-Temple/cloudtemple`, published on the Terraform Registry: see the [Terraform provider](../terraform/terraform.md). |
+| MCP server | Connection of an MCP-compatible AI client (*Model Context Protocol*) to your tenant, to query your environment. |
+| Operations monitoring | [Scheduled operations and incidents](./status.md), [activity log](#activities). |
 | Support | Creation and tracking of support requests from the Console. |
 
 ## Architecture
 
-### Organisation and tenants
+### Organization and tenants
 
-The whole platform rests on two levels.
+The entire platform is based on two levels.
 
-**The organisation** represents your entity: company, department or team. It holds your contract and your billing, and brings together all user accounts. It also defines the authentication mechanism shared by these accounts: local to the Console, or federated with your own directory.
+**The organization** represents your entity: company, department, or team. It holds your contract and billing, and gathers all user accounts. It also defines the authentication mechanism common to these accounts: local to the Console, or federated to your own directory.
 
-**The tenant** is a working environment within the organisation. An organisation has at least one. Ordered resources are assigned to a specific tenant and are not shared with other tenants.
+**A tenant** is a working environment within the organization. An organization has at least one. Ordered resources are assigned to a specific tenant and are not shared with other tenants.
 
 ```
-Your organisation
-├── Tenant "production"
-├── Tenant "acceptance"
-└── Tenant "lab"
+Votre organisation
+├── Tenant « production »
+├── Tenant « recette »
+└── Tenant « lab »
 ```
 
-How you split your tenants is up to you: by environment (production, acceptance), by application or by criticality. You can add tenants at any time, and no product is activated by default: you choose the products of each tenant. Details are in [Organisations](./iam/concepts.md#organizations) and [Tenant](./iam/concepts.md#tenant).
+The tenant breakdown is up to you: by environment (production, staging), by application, or by criticality. You can add tenants at any time, and no product is enabled by default: you choose those for each tenant. The details are in [Organizations](./iam/concepts.md#organizations) and [Tenant](./iam/concepts.md#tenant).
 
-A tenant's resources are deployed in [regions and availability zones](../additional_content/concepts_regional.md).
+Tenant resources are deployed in [regions and availability zones](../additional_content/concepts_regional.md).
 
 ### Users and permissions
 
-A user's **credentials** are global to the organisation. Their **permissions**, however, are defined tenant by tenant: an account can be allowed to order resources in one tenant but not in another.
+A user's **credentials** are global to the organization. Their **permissions**, however, are defined per tenant: an account may be authorized to order resources in one tenant but not in another.
 
 Two roles should be distinguished:
 
-- the **organisation owner** manages accounts, tenants and allowed IP addresses. By default, they are the owner of every tenant of the organisation;
-- the **tenant owner** receives all the permissions related to the products activated on that tenant.
+- the **organization owner** manages accounts, tenants, and authorized IP addresses. By default, they are the owner of all tenants in the organization;
+- the **tenant owner** receives all permissions related to the products enabled on that tenant.
 
-The same person can hold both roles. The complete rules are in [Assigning permissions in a tenant](./iam/concepts.md#assigning-permissions-within-a-tenant) and the [list of permissions](./iam/concepts.md#permissions).
+The same person can hold both roles. The complete rules are in [Permission assignment within a tenant](./iam/concepts.md#assigning-permissions-within-a-tenant) and the [list of permissions](./iam/concepts.md#permissions).
 
 ### The interface and the API
 
-Everything you do in the Console is also possible through its [API](./api.md). It authenticates with an **API key** (*Personal Access Token*), tied to a tenant and to the user who created it. The [Terraform provider](../terraform/terraform.md), which manages your platform *as code*, also authenticates with API credentials generated from the Console.
+Everything you do in the Console is also possible through its [API](./api.md). It authenticates using an **API key** (*Personal Access Token*), linked to a tenant and the user who created it. The [Terraform provider](../terraform/terraform.md), which manages your platform *as code*, also authenticates with API credentials generated from the Console.
 
 ### Activities
 
-Every operation performed from the Console or through the API generates an **activity**: writes (creation, modification, deletion) as well as reads. Together, activities form the Console log. You view it in the **Logs** menu with the `activity_read` permission, or through the [API](./api.md#activities).
+Every operation performed from the Console or via the API generates an **activity**: writes (creation, modification, deletion) as well as reads. The set of all activities forms the Console log. You can view it in the **Logs** menu with the `activity_read` permission, or via the [API](./api.md#activities).
 
-For a write, the activity is also used to track the operation's progress: the API returns its identifier as soon as the request is accepted.
+The log records in particular the deletion of a user and the modification of their permissions, including the revocation of a permission.
+
+For a write operation, the activity also serves to track the progress of the operation: the API returns its identifier as soon as the request is accepted.
 
 #### Recent and Archived
 
-The log has two tabs:
+The log presents two tabs:
 
 - **Recent**: ongoing and most recent activities;
-- **Archived**: the history. Once the operation has finished, whether it succeeded or failed, the activity moves there between 24 and 30 hours after its creation, or within 6 hours after the end of a longer operation.
+- **Archived**: the history. Once the operation is completed, successful, or failed, the activity moves there between 24 and 30 hours after its creation, or within 6 hours following the end of a longer operation.
 
-Archived activities are retained for **558 days** (approximately 18 months) from the date they are archived. These durations are set by Cloud Temple, identical for all tenants, and cannot be configured.
+Archived activities are retained for **558 days** (approximately 18 months) from their archiving. These durations are set by Cloud Temple, identical for all tenants, and are not configurable.
 
 #### Activity content
 
@@ -92,38 +94,38 @@ Archived activities are retained for **558 days** (approximately 18 months) from
 | Tenant | Tenant or organization on which the operation is performed. |
 | Initiator | Identifier of the user who initiated the operation. |
 | Operation type | Read (`read`) or write (`write`). |
-| Module | Product concerned, for example `ComputeActivity`, `IAMActivity` or `BackupActivity`. |
-| Description and tags | Operation label and associated keywords. |
-| Affected resources | Identifiers and types of the resources targeted by the operation. |
+| Module | Product concerned, for example `ComputeActivity`, `IAMActivity`, or `BackupActivity`. |
+| Description and tags | Label of the operation and associated keywords. |
+| Resources concerned | Identifiers and types of the resources targeted by the operation. |
 | Creation date | Date and time of the request. |
-| Status | Pending, in progress (with its progress), completed (with its result, for example the identifier of the created resource) or failed (with the reason). Start and end dates are shown. |
+| Status | Pending, in progress (with its progress), completed (with its result, for example the identifier of the created resource), or failed (with the reason). Start and end dates are indicated. |
 
 The complete model is described in the [Console API](./api.md#activities).
 
-Activities track operations performed on the Console and its API. They do not cover events of the underlying infrastructure.
+Activities trace operations performed on the Console and its API. They do not cover events from the underlying infrastructure.
 
 ## Regions and availability zones
 
-The Console and the API are hosted in France. They drive the resources of your tenants, deployed in the regions and availability zones specific to each product.
+The Console and the API are hosted in France. They manage the resources of your tenants, deployed in the regions and availability zones specific to each product.
 
-## Technical specifications
+## Technical characteristics
 
 ### Interface
 
-The Console is available in French, English, German, Spanish and Italian.
+The Console is available in French, English, German, Spanish, and Italian.
 
 ### API and Terraform provider
 
-- The API follows the OpenAPI 3.0 format; its interactive documentation is available from the Console. Each write request generates an [activity](./api.md) that lets you track its status.
-- The Terraform provider is compatible with Terraform 1.0 and later, as well as with OpenTofu.
+- The API follows the OpenAPI 3.0 format; its interactive documentation is accessible from the Console. Each write request generates an [activity](./api.md) that allows you to track its status.
+- The Terraform provider is compatible with Terraform 1.0 and later versions, as well as with OpenTofu.
 
 ### MCP server
 
-The MCP server relies on the public API and applies the same controls: authentication by personal access token, permissions, IP address filtering and logging of actions. An AI client only acts within the permissions of the token used.
+The MCP server is built on the public API and inherits its controls: authentication by personal access token, permissions, IP address filtering, and action logging. An AI client acts only within the limits of the permissions of the token used.
 
 ### Limits
 
-- The API rate limits are defined per product; beyond them, the API returns an HTTP 429 error: see the [Console API](./api.md).
+- API rate limits are defined per product; beyond that, the API responds with an HTTP 429 error: see the [Console API](./api.md).
 
 ## Security and compliance
 
@@ -131,27 +133,29 @@ The MCP server relies on the public API and applies the same controls: authentic
 
 Access to the Console is protected at two levels:
 
-- **allowed IP addresses**: only the public IP addresses declared by your organisation can reach the Console. There is a single list for the whole organisation, whichever tenant it is edited from;
-- **two-factor authentication**: it is mandatory for all Console accounts. If your organisation is federated with your own directory, see the [authentication mechanisms](./iam/concepts.md#authentication-mechanisms).
+- **authorized IP addresses**: only public IP addresses declared by your organization can reach the Console. The list is unique for the entire organization, regardless of the tenant from which it is modified;
+- **two-factor authentication**: it is mandatory for all Console accounts. If your organization is federated to your own directory, see the [authentication mechanisms](./iam/concepts.md#authentication-mechanisms).
 
-The procedure is described in [Signing in and securing your access](./onboarding.md#step-2-log-in-and-secure-your-access).
+The procedure is described in [Logging in and securing your access](./onboarding.md#step-2-log-in-and-secure-your-access).
 
 ### Traceability
 
-Every operation, read or write, is logged as an [activity](#activities): identity of the initiator, date, type of operation and status. Archived activities are retained for 558 days (approximately 18 months), beyond the 6-month minimum associated with the Console's SecNumCloud qualification.
+Every operation, whether read or write, is logged as an [activity](#activities): identity of the initiator, date, operation type, and status. Archived activities are retained for 558 days (approximately 18 months), beyond the 6-month minimum associated with the SecNumCloud qualification of the Console.
 
 ### Certifications
 
-The Console is HDS and ISO 27001 certified, and included in the SecNumCloud-qualified and C5-compliant services.
+The Console is certified HDS and ISO 27001, and included in the services qualified SecNumCloud and compliant with C5.
 
 ## Reversibility
 
-The Console and the API do not store your application data: they keep configuration metadata and logs.
+The Console and the API do not store your application data: they retain configuration metadata and logs.
 
 - **Terraform configurations**: your configuration files and your state file belong to you.
-- **Activity logs**: can be exported through the Console API.
+- **Activity logs**: exportable in CSV format from the **Logs** menu of the Console or retrievable via the [API](./api.md#activities).
+
+**Before the service is closed**, export your activity logs yourself if you wish to keep a copy. In the **Logs** menu, click **Export CSV** in each tab whose data you wish to retain (**Recent**, **Archived**). The logs for the affected scope are deleted upon service closure and are no longer retrievable thereafter.
 
 ## Pricing
 
-The Console, the API, the MCP server and the Terraform provider are included at no extra cost in every Cloud Temple subscription. The resources you order are billed according to the price of each product. See the product page on the Cloud Temple website:
+The Console, the API, the MCP server, and the Terraform provider are included at no extra cost in any Cloud Temple subscription. The resources you order are billed according to the rate of each product. See the product page on the Cloud Temple website:
 [Console – API – Terraform Provider](https://www.cloud-temple.com/produits/console-api-provider-terraform/).

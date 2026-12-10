@@ -39,7 +39,11 @@ Vous pouvez obtenir l'adresse IP interne de l'Ingress ArgoCD avec la commande su
 kubectl get ingress argocd-server -n argocd
 ```
 
->ℹ️ Le mot de passe pour le compte `admin` vous est fourni par les équipes Cloud Temple lors de la livraison de votre cluster.
+:::info
+
+Le mot de passe pour le compte `admin` vous est fourni par les équipes Cloud Temple lors de la livraison de votre cluster.
+
+:::
 
 
 ## Déployer une application avec ArgoCD
@@ -54,13 +58,13 @@ ArgoCD a besoin d'un dépôt Git contenant les manifestes Kubernetes de l'applic
 
 Pour que l'application puisse être déployée dans un namespace géré par Capsule, nous devons d'abord créer ce namespace et lui appliquer le label de tenant approprié.
 
-Exécutez la commandes suivantes :
+Exécutez les commandes suivantes :
 
 ```bash
 # Crée le namespace
 kubectl create namespace guestbook
 
-# Applique le label pour l'associer au tenant "default" de Capsule (si besoin, car le namespace a surement déjà été associé avec votre tenant lors de sa création)
+# Applique le label pour l'associer au tenant "default" de Capsule (si besoin, car le namespace a sûrement déjà été associé avec votre tenant lors de sa création)
 kubectl label namespace guestbook capsule.clastix.io/tenant=default
 ```
 
@@ -177,8 +181,11 @@ ArgoCD va maintenant supprimer tous les composants de l'application `guestbook`.
 kubectl delete namespace guestbook
 ```
 
->ℹ️[Pour aller plus loin : la gestion des secrets]
->Ce tutoriel utilise un dépôt public sans données sensibles. Pour vos applications en production, il est crucial de ne jamais stocker de secrets (mots de passe, clés d'API) en clair dans votre dépôt Git. >Des solutions comme **Sealed Secrets** ou **OpenTofu** s'intègrent avec ArgoCD pour gérer vos secrets de manière sécurisée.
+:::info[Pour aller plus loin : la gestion des secrets]
+
+Ce tutoriel utilise un dépôt public sans données sensibles. Pour vos applications en production, il est crucial de ne jamais stocker de secrets (mots de passe, clés d'API) en clair dans votre dépôt Git. Des solutions comme **Sealed Secrets** ou **External Secrets Operator** s'intègrent avec ArgoCD pour gérer vos secrets de manière sécurisée.
+
+:::
 
 
 ## Conclusion

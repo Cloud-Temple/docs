@@ -1,45 +1,46 @@
 ---
 title: Speicherverwaltung
 ---
+## Ziele
 
-## Lernziele
+In diesem Tutorial erfahren Sie, wie Sie den persistenten Speicher in Ihrem Cluster **Managed Kubernetes** verwalten. Kubernetes verwendet das Konzept von `StorageClass`, um die verschiedenen verfügbaren Speichertypen zu definieren.
 
-In diesem Tutorial erfahren Sie, wie Sie den persistenten Speicher in Ihrem **Managed Kubernetes**-Cluster verwalten. Kubernetes verwendet das Konzept der `StorageClass`, um die verschiedenen verfügbaren Speichertypen zu definieren.
+Am Ende dieses Guides sind Sie in der Lage:
 
-Am Ende dieses Leitfadens werden Sie in der Lage sein:
-
-- Die verschiedenen angebotenen `StorageClasses` verstehen.
-- Einen `PersistentVolumeClaim` (PVC) erstellen, um Speicher anzufordern.
-- Diesen Speicher in Ihren Pods mounten.
+- Die verschiedenen angebotenen `StorageClasses` zu verstehen.
+- Einen `PersistentVolumeClaim` (PVC) zu erstellen, um Speicher anzufordern.
+- Diesen Speicher in Ihren Pods zu mounten.
 
 ## Verfügbare StorageClasses
 
-Cloud Temple bietet mehrere StorageClasses an, um Ihren unterschiedlichen Anforderungen in Bezug auf Leistung und Anwendungsfälle gerecht zu werden:
+Cloud Temple bietet mehrere Speicherklassen (StorageClasses) an, um Ihre verschiedenen Anforderungen in Bezug auf Leistung und Anwendungsfälle zu erfüllen:
 
 1. **`ceph-block` (Standard)**
 
    - **Zugriffstyp** : Block (`ReadWriteOnce`).
    - **Replikationsfaktor** : X3 (hohe Verfügbarkeit).
-   - **Anwendungsfall** : Dies ist die Standardklasse, ideal für Datenbanken und Anwendungen, die einen exklusiven und leistungsstarken Festplattenzugriff mit hoher Ausfallsicherheit erfordern.
+   - **Anwendungsfall** : Dies ist die Standardklasse, ideal für Datenbanken und Anwendungen, die einen exklusiven und leistungsstarken Disk-Zugriff mit hoher Resilienz benötigen.
 2. **`ceph-filesystem`**
 
    - **Zugriffstyp** : Dateisystem (`ReadWriteMany`).
-   - **Anwendungsfall** : Nützlich, wenn mehrere Pods (verteilt auf verschiedenen Knoten) gleichzeitig auf denselben Volume lesen und schreiben müssen (z. B. Dateifreigabe, CMS, statische Assets).
-3. **`ceph-block-norepl`**
-
-   - **Zugriffstyp** : Block (`ReadWriteOnce`).
-   - **Replikationsfaktor** : X1 (ohne zusätzliche Replikation).
-   - **Anwendungsfall** : Geeignet für Daten, bei denen die Replikation bereits auf Anwendungsebene verwaltet wird oder die keine hohe Ausfallsicherheit auf Speicherebene erfordern (Caches, ephemere Daten).
-4. **`topolvm-ssd` (optional)**
+   - **Anwendungsfall** : Nützlich, wenn mehrere Pods (auf verschiedenen Knoten verteilt) gleichzeitig auf denselben Volume lesen und schreiben müssen (z. B. Dateifreigabe, CMS, statische Assets).
+3. **`topolvm-ssd`**
 
    - **Zugriffstyp** : Lokal (`ReadWriteOnce`).
-   - **Anwendungsfall** : Lokaler Knotenspeicher mit sehr hoher Leistung (geringe Latenz). Achtung: Dieser Speicher ist an den physischen Knoten gebunden. Wird der Knoten gelöscht, gehen auch die Daten verloren.
+   - **Replikationsfaktor** : keiner, die Daten verbleiben auf der lokalen Festplatte des Workers.
+   - **Anwendungsfall** : Dies ist die Klasse für nicht replizierten Speicher. Sie bietet eine geringe Latenz und eignet sich für Anwendungen, die ihre Daten selbst replizieren (Kafka, MongoDB, PostgreSQL im Cluster…) oder für ephemere Daten. Dieser Speicher ist an den Knoten gebunden: Wenn der Knoten gelöscht wird, werden auch die Daten gelöscht.
+
+:::warning[Sicherung der TopoLVM-Volumes]
+
+TopoLVM unterstützt keine Snapshots. Ein Namespace, der von Kasten gesichert wird und ein `topolvm-ssd`-Volume enthält, schlägt bei der Sicherung vollständig fehl, einschließlich der Ceph-Volumes. Diese Volumes können nur im Blueprint-Modus gesichert werden, der auf Anfrage und nach Prüfung eingerichtet wird (siehe [Sicherung und Kontinuität](../concepts.md#sicherung-und-kontinuität)).
+
+:::
 
 ---
 
 ## Schritt 1: Einen PersistentVolumeClaim (PVC) erstellen
 
-Ein PVC ist eine Speicheranforderung. Hier erfahren Sie, wie Sie einen PVC für jeden Speichertyp erstellen.
+Ein PVC ist eine Speicheranforderung. So erstellen Sie einen PVC für jeden Speichertyp.
 
 ### Beispiel 1: Volume `ceph-block` (Standard)
 
@@ -77,23 +78,7 @@ spec:
   storageClassName: ceph-filesystem
 ```
 
-### Beispiel 3: Volume `ceph-block-norepl`
-
-```yaml
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: pvc-ceph-block-norepl
-spec:
-  accessModes:
-    - ReadWriteOnce
-  resources:
-    requests:
-      storage: 10Gi
-  storageClassName: ceph-block-norepl
-```
-
-### Beispiel 4: Lokales Volume mit `topolvm`
+### Beispiel 3: Lokales, nicht repliziertes Volume mit `topolvm-ssd`
 
 ```yaml
 apiVersion: v1
@@ -109,7 +94,7 @@ spec:
   storageClassName: topolvm-ssd
 ```
 
-Wenden Sie das Manifest Ihrer Wahl mit dem folgenden Befehl an:
+Wenden Sie das gewünschte Manifest mit dem folgenden Befehl an:
 
 ```bash
 kubectl apply -f mon-pvc.yaml
@@ -121,11 +106,11 @@ Sie können den Status Ihres PVC überprüfen:
 kubectl get pvc
 ```
 
-Der Status wechselt zu `Bound`, sobald das Volume bereitgestellt wurde.
+Der Status wechselt zu `Bound`, sobald das Volume zugewiesen wurde.
 
 ---
 
-## Schritt 2: Speicher in einem Pod verwenden
+## Schritt 2: Den Speicher in einem Pod verwenden
 
 Sobald der PVC erstellt wurde, können Sie ihn in einem Pod mounten, indem Sie ihn in den Abschnitten `volumes` und `volumeMounts` hinzufügen.
 
@@ -155,7 +140,7 @@ Wenden Sie das Manifest an:
 kubectl apply -f pod.yaml
 ```
 
-Überprüfen Sie, ob der Pod ausgeführt wird:
+Prüfen Sie, ob der Pod läuft:
 
 ```bash
 kubectl get pods
@@ -163,13 +148,13 @@ kubectl get pods
 
 ---
 
-## Bereinigung
+## Aufräumen
 
-Um Speicherressourcen freizugeben, löschen Sie zuerst den Pod und dann den PVC:
+Um die Speicherressourcen freizugeben, löschen Sie zuerst den Pod, dann den PVC:
 
 ```bash
 kubectl delete pod app-storage-demo
 kubectl delete pvc pvc-ceph-block
 ```
 
-> **Achtung** : Das Löschen des PVC führt standardmäßig zum Löschen des zugrunde liegenden Volumes und der darin enthaltenen Daten (gemäß der `ReclaimPolicy` der StorageClass, die standardmäßig `Delete` ist).
+> **Achtung** : Die Löschung des PVC führt standardmäßig zur Löschung des zugrunde liegenden Volumes und der darin enthaltenen Daten (je nach `ReclaimPolicy` der StorageClass, die in der Regel `Delete` ist).

@@ -1,14 +1,14 @@
 ---
-title: Concepts
+title: Conceptos
 ---
 
 ## Presentación
 
-El servicio **VM Instances** es un producto de cómputo compartido que permite desplegar máquinas virtuales bajo demanda, sin gestionar la infraestructura subyacente. Ofrece varias clases de servicio, desde el desarrollo con coste controlado hasta la producción crítica, y se integra nativamente con las redes Cloud Temple. Puede comenzar con una sola VM y escalar su uso sin mínimo.
+El servicio **VM Instances** es un producto de cómputo compartido que permite desplegar máquinas virtuales bajo demanda, sin gestionar la infraestructura subyacente. Ofrece varias clases de servicio, desde el desarrollo con costes controlados hasta la producción crítica, y se integra nativamente con las redes Cloud Temple. Puede comenzar con una sola VM y escalar su uso sin mínimo.
 
 ### Públicos y casos de uso
 
-- **Equipos de desarrollo** : entornos de prueba y de aceptación con coste controlado.
+- **Equipos de desarrollo** : entornos de prueba y de aceptación con costes controlados.
 - **Producción web y de aplicaciones** : alojamiento de aplicaciones de negocio y sitios web.
 - **Aplicaciones intensivas en datos** : bases de datos, procesamiento de datos.
 - **Empresas y sector público** : alojamiento de datos en un entorno soberano.
@@ -31,7 +31,7 @@ El servicio **VM Instances** es un producto de cómputo compartido que permite d
 | Plantillas predefinidas y personalizadas | Plantillas listas para usar, o número de vCPU y cantidad de RAM elegidos libremente.             |
 | Despliegue Marketplace    | Creación de VM desde las imágenes oficiales de la Marketplace Cloud Temple.                      |
 | Cloud-init                 | Preconfiguración automática de las instancias al inicio.                                         |
-| Elección de zona           | Selección de la zona de disponibilidad en el despliegue.                                             |
+| Elección de zona           | Selección de la zona de disponibilidad en el momento del despliegue.                                             |
 | Snapshots                  | Creación y gestión de snapshots desde la Consola.                                               |
 | Almacenamiento persistente        | Disco sistema y volúmenes adicionales Flash, en clase Standard o Enterprise.                   |
 | Red                     | Hasta 7 tarjetas de red, VPC con IP flotante, Private Backbone.                                 |
@@ -45,11 +45,11 @@ El servicio soporta **Cloud-init** para la preconfiguración automática de las 
 
 ### Migración de un SO fuera de la Marketplace
 
-Un sistema operativo que no está disponible en la Marketplace puede ser objeto de una migración mediante restauración **Veeam en modo Bare Metal Recovery**, sujeto a validación técnica. El funcionamiento de la infraestructura VM está entonces garantizado, pero no el del SO invitado, de sus aplicaciones o de los agentes necesarios cuando estos no están instalados o configurados correctamente. El soporte del SO invitado está entonces limitado.
+Un sistema operativo que no está disponible en la Marketplace puede ser objeto de una migración mediante restauración **Veeam en modo Bare Metal Recovery**, sujeto a validación técnica. El funcionamiento de la infraestructura VM queda garantizado, pero no el del SO invitado, de sus aplicaciones o de los agentes necesarios cuando estos no están instalados o configurados correctamente. El soporte del SO invitado queda entonces limitado.
 
 ### Automatización
 
-El servicio es completamente gestionable a través de:
+El servicio es completamente gestionable mediante:
 
 - **Consola Cloud Temple** : interfaz gráfica para la gestión diaria y la visualización de métricas (CPU, RAM, disco);
 - **API REST Cloud Temple** : control programático del ciclo de vida de las VM;
@@ -59,7 +59,7 @@ El servicio es completamente gestionable a través de:
 
 Las VM Instances se ejecutan sobre una infraestructura compartida, con un aislamiento lógico estricto entre los clientes. Todos los volúmenes son **volúmenes Flash persistentes montados en red** (*network-attached*): no existe almacenamiento local efímero, y sus datos se conservan independientemente del estado de la máquina virtual.
 
-Cada VM se conecta al **VPC** o al **Private Backbone** a través de sus tarjetas de red, y puede ser desplegada desde la Marketplace en la zona de disponibilidad de su elección.
+Cada VM se conecta al **VPC** o al **Private Backbone** a través de sus tarjetas de red, y puede desplegarse desde la Marketplace en la zona de disponibilidad de su elección.
 
 ## Regiones y zonas de disponibilidad
 
@@ -80,7 +80,7 @@ El servicio ofrece tres clases de servicio adaptadas a diferentes tipos de carga
 |--------|-------------|------------|
 | **Development** | Coste optimizado, para entornos de prueba, integración y aceptación. Adecuado para cargas no críticas con uso variable. | Compartidos |
 | **General Purpose** | Equilibrio óptimo vCPU/RAM para cargas de trabajo estándar (aplicaciones web, microservicios, bases de datos de tamaño moderado). | Compartidos |
-| **Performance** | Diseñado para cargas de trabajo intensivas que requieren altas prestaciones de CPU. **Los vCPU son dedicados** para garantizar prestaciones constantes. | vCPU dedicados |
+| **Performance** | Diseñado para cargas de trabajo intensivas que requieren un alto rendimiento de CPU. **Los vCPU son dedicados** para garantizar un rendimiento constante. | vCPU dedicados |
 
 ### Plantillas (Flavors)
 
@@ -110,7 +110,7 @@ Adecuado para aplicaciones web, microservicios y bases de datos de tamaño moder
 
 #### Performance
 
-Los **vCPU son dedicados** para garantizar prestaciones constantes, incluso bajo carga elevada.
+Los **vCPU son dedicados** para garantizar un rendimiento constante, incluso bajo carga elevada.
 
 | Flavor | vCPU | RAM | Uso típico |
 |--------|------|-----|------------|
@@ -127,6 +127,14 @@ Es posible crear una plantilla personalizada seleccionando libremente:
 - La cantidad de RAM
 
 Esta flexibilidad permite adaptar precisamente el dimensionamiento a las necesidades de las aplicaciones optimizando al mismo tiempo los costes.
+
+Los siguientes límites se aplican por VM, según la familia seleccionada y sujeto a la cuota y la capacidad disponible.
+
+| Familia | vCPU máximo | RAM máxima |
+| --- | ---: | ---: |
+| Development | 16 | 24 Gio |
+| General Purpose | 32 | 128 Gio |
+| Enterprise (beta) | 32 | 128 Gio |
 
 :::note
 Las especificaciones de las plantillas pueden evolucionar. Consulte la consola Cloud Temple para la lista actualizada.
@@ -173,7 +181,7 @@ Cada VM instance puede disponer de **1 a 7 tarjetas de red**. Cada tarjeta de re
 
 #### Compatibilidad de red
 
-Esta interfaz puede estar conectada a dos tipos de redes Cloud Temple:
+Esta interfaz puede conectarse a dos tipos de redes Cloud Temple:
 
 - **Red privada de backbone** : red privada compartida con aislamiento lógico estricto entre los tenants. Ideal para interconectar sus recursos Cloud Temple en un entorno controlado. [Más información](../../network/private_network/private_network.md)
 - **VPC (Virtual Private Cloud)** : red privada completamente gestionada que permite una segmentación avanzada y una configuración de red detallada de sus entornos. [Más información](../../network/vpc/vpc.md)
@@ -184,20 +192,20 @@ En una red **VPC**, es posible asociar una **IP flotante** a una VM instance. Un
 
 #### Appliances virtuales
 
-Las appliances virtuales **Stormshield** y **FortiVM** son compatibles con la **familia Enterprise**, sujeto al cumplimiento de los requisitos técnicos y del alcance de soporte aplicable.
+Las appliances virtuales **Stormshield** y **FortiVM** son compatibles con la **familia Enterprise**, sujeto al cumplimiento de los requisitos técnicos y al alcance de soporte aplicable.
 
 ### Límites
 
 - **Volúmenes** : 16 volúmenes adicionales por VM, de 1 a 2 048 Go cada uno.
 - **Tarjetas de red** : 7 por VM, con una sola red por tarjeta.
-- **Capacidad no reservada** : la creación y el reinicio de una VM están sujetos a la capacidad disponible. Solo una instancia reservada garantiza la capacidad, dentro del alcance de su reserva.
+- **Capacidad disponible** : la creación y el reinicio de una VM están sujetos a la capacidad disponible.
 
 ## Seguridad y conformidad
 
 VM Instances está certificado HDS e ISO 27001, y calificado SecNumCloud.
 
 - **Aislamiento** : entorno compartido con aislamiento lógico estricto entre los clientes.
-- **Cifrado** : el cifrado en reposo de la infraestructura de almacenamiento subyacente está garantizado por el servicio. El cifrado a nivel de aplicación de los datos (sistema de archivos, base de datos) queda a su cargo.
+- **Cifrado** : el cifrado en reposo de la infraestructura de almacenamiento subyacente está garantizado por el servicio. VM Instances no permite configurar una clave de cliente mediante un HSM-KMS para cifrar sus volúmenes. El cifrado a nivel de aplicación de los datos (sistema de archivos, base de datos) queda a su cargo.
 - **Residencia de los datos** : datos alojados en Francia.
 
 <a id="protection-des-données"></a>
@@ -231,7 +239,7 @@ Las herramientas VM, preinstaladas en las imágenes de la Marketplace, son neces
 
 ## Responsabilidades
 
-La distribución de las responsabilidades entre el cliente y Cloud Temple está detallada en la [matriz de responsabilidades (RACI) VM Instances](../../contractual/vm-instances/raci.md).
+La distribución de las responsabilidades entre el cliente y Cloud Temple se detalla en la [matriz de responsabilidades (RACI) VM Instances](../../contractual/vm-instances/raci.md).
 
 El acceso al servicio para un **cliente directo** requiere como mínimo el **Soporte Standard**, incluso si el cliente administra él mismo el SO y las aplicaciones. El **Soporte Basic** está destinado a los clientes acompañados por un partner formado.
 
@@ -245,5 +253,5 @@ El acceso al servicio para un **cliente directo** requiere como mínimo el **Sop
 
 ## Tarificación
 
-El cómputo se factura por hora, sin compromiso mensual; toda hora iniciada se debe. El apagado de una VM suspende la facturación de los vCPU y de la RAM, pero no la del almacenamiento. El detalle de las reglas de facturación y de las cuotas está descrito en la [FAQ VM Instances](./faq.md). Los precios están publicados en la página de producto del sitio Cloud Temple:
-[VM Instances — precios](https://www.cloud-temple.com/produits/vm-instances/).
+El cómputo se factura por hora, sin compromiso mensual; toda hora iniciada se debe. El apagado de una VM suspende la facturación de los vCPU y de la RAM, pero no la del almacenamiento. El detalle de las reglas de facturación y de las cuotas se describe en la [FAQ VM Instances](./faq.md). Los precios se publican en la página de producto del sitio Cloud Temple:
+[VM Instances — tarifas](https://www.cloud-temple.com/produits/vm-instances/).

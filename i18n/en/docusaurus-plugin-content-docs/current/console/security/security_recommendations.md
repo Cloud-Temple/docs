@@ -22,7 +22,7 @@ Access to the Console is the gateway to all your Cloud Temple services. It is th
 
 Access to the cloud management console is restricted to previously authorized IP addresses. This restriction allows access only to users from the specified IP ranges, thereby minimizing the risk of unauthorized access.
 
-You can configure these IP restrictions in your organization's settings. To learn how to configure IP filtering, refer to the [How do I authorize a new IP address to access the Console? | Cloud Temple Documentation](../../console/iam/quickstart#how-do-i-authorize-a-new-ip-address-to-access-the-console).
+You can configure these IP restrictions in your organization's settings. To learn how to configure IP filtering, refer to the [How do I authorize a new IP address to access the Console? | Cloud Temple Documentation](../../console/iam/quickstart#how-to-authorize-a-new-ip-address-to-access-the-console).
 
 To maximize the effectiveness of this mechanism, ensure that you:
 
@@ -161,7 +161,7 @@ Here are some best practices when using VM encryption:
 
 To limit the attack surface of your virtual machines, it is strongly recommended to restrict exposed services to the strict minimum. In particular, ensure that your resources are configured to **not publicly expose the administration interfaces and consoles** of deployed systems and applications.
 
-If you use Cloud Temple's Object Storage services, it is also advised to **not configure your buckets for public access**, except in cases where this is strictly necessary (see [Restricting access to your S3 buckets | Cloud Temple Documentation](../../storage/oss/quickstart#access-policy-management)).
+If you use Cloud Temple's Object Storage services, it is also advised to **not configure your buckets for public access**, except in cases where this is strictly necessary (see [Restricting access to your S3 buckets | Cloud Temple Documentation](../../storage/oss/quickstart#managing-access-policies)).
 
 ### Harden Virtual Machines (IaaS Services)
 

@@ -6,13 +6,16 @@ import gapischema from '@site/docs/managed_kubernetes/tutorials/images/gapi.png'
 
 ## Einführung
 
-Die Gateway API ist der neue Kubernetes-Standard für die Verwaltung des eingehenden Traffics. Sie löst die traditionelle Ingress-Ressource ab und bietet mehr Flexibilität, Funktionen (erweitertes Routing, Lastverteilung usw.) sowie eine bessere Trennung der Verantwortlichkeiten.
+Die Gateway API ist der neue Kubernetes-Standard für die Verwaltung des eingehenden Verkehrs. Sie ersetzt die traditionelle Ingress-Ressource und bietet mehr Flexibilität, Funktionen (erweitertes Routing, Lastverteilung usw.) sowie eine bessere Trennung der Verantwortlichkeiten.
 
-In Ihrem Cloud Temple Managed Kubernetes-Cluster wird **Cilium** als CNI verwendet und implementiert nativ die Unterstützung der Gateway API.
+In Ihrem Managed Kubernetes Cloud Temple Cluster wird **Cilium** als CNI verwendet und implementiert nativ die Unterstützung der Gateway API.
 
->ℹ️[Unterstützte Versionen]
->Diese Dokumentation gilt für Cluster, die **Cilium 1.8.4 oder höher** verwenden.
->Die **Gateway API CRDs in Version 1.4** sind auf Ihrem Cluster vorinstalliert.
+:::info[Unterstützte Versionen]
+
+Diese Dokumentation gilt für Cluster, die **Cilium 1.20 oder höher** verwenden.
+Die **CRD Gateway API** in Version 1.6.1 oder höher sind auf Ihrem Cluster vorinstalliert.
+
+:::
 
 ## Ziele
 
@@ -20,35 +23,35 @@ Dieses Tutorial führt Sie durch folgende Schritte:
 
 - Die grundlegenden Ressourcen der Gateway API (GatewayClass, Gateway, HTTPRoute) verstehen.
 - Eine Testanwendung bereitstellen.
-- Diese Anwendung über ein Cilium-Gateway freigeben.
+- Diese Anwendung über ein Cilium Gateway exponieren.
 - Den Zugriff testen.
 
 ## Voraussetzungen
 
-- Ein betriebsbereiter Managed Kubernetes Cloud Temple-Cluster.
-- Das Tool `kubectl`, das für den Zugriff auf Ihren Cluster konfiguriert ist.
+- Ein funktionsfähiger Managed Kubernetes Cloud Temple Cluster.
+- Das Tool `kubectl`, konfiguriert für den Zugriff auf Ihren Cluster.
 - Das Tool `cilium`.
 
-## Schlüsselkonzepte
+## Wichtige Konzepte
 
-Die Gateway API unterteilt die Netzwerkkonfiguration in drei Hauptressourcen:
+Die Gateway API zerlegt die Netzwerkkonfiguration in drei Hauptressourcen:
 
-1. **GatewayClass** : Definiert den Controller-Typ (hier `io.cilium/gateway`).
-2. **Gateway** : Instanziert einen Netzwerkeinstiegspunkt (Load Balancer).
-3. **HTTPRoute** : Definiert die Routing-Regeln (Pfade, Header) zu Kubernetes-Diensten.
+1. **GatewayClass**: Definiert den Typ des Controllers (hier `io.cilium/gateway`).
+2. **Gateway**: Instanziiert einen Netzwerk-Einstiegspunkt (Load Balancer).
+3. **HTTPRoute**: Definiert die Routing-Regeln (Pfade, Header) zu den Kubernetes-Services.
 
-<img src={gapischema} alt="GAPI-Schema"/>
+<img src={gapischema} alt="Schema GAPI"/>
 
 ## Schritt 1: Version und GatewayClass überprüfen
 
-Sie können mit folgenden Befehlen überprüfen, ob Ihr Cluster eine kompatible Version von Cilium (1.8.4+) verwendet:
+Sie können mit folgenden Befehlen überprüfen, ob Ihr Cluster eine kompatible Cilium-Version (1.20 oder höher) verwendet:
 
 ```bash
 cilium status
 cilium config view | grep -w "enable-gateway-api"
 ```
 
-Stellen Sie anschließend sicher, dass die Cilium-`GatewayClass` in Ihrem Cluster verfügbar ist:
+Stellen Sie anschließend sicher, dass die `GatewayClass` von Cilium auf Ihrem Cluster verfügbar ist:
 
 ```bash
 kubectl get gatewayclass
@@ -61,13 +64,17 @@ NAME      CONTROLLER           ACCEPTED   AGE
 cilium    io.cilium/gateway    True       2d
 ```
 
->ℹ️Wenn keine GatewayClass aufgelistet ist, stellen Sie sicher, dass die Gateway-API-Funktion in Ihrer Cilium-Installation aktiviert ist.
+:::info
 
-## Schritt 2 : Eine Demoanwendung bereitstellen
+Falls keine GatewayClass aufgelistet ist, stellen Sie sicher, dass die Gateway API-Funktion in Ihrer Cilium-Installation aktiviert ist.
+
+:::
+
+## Schritt 2: Eine Demo-Anwendung bereitstellen
 
 Wir werden eine einfache Anwendung bereitstellen, die Informationen zum Pod zurückgibt (echo-server).
 
-Erstellen Sie eine Datei `apps.yaml` :
+Erstellen Sie eine Datei `apps.yaml`:
 
 ```yaml
 apiVersion: apps/v1
@@ -106,15 +113,15 @@ spec:
     targetPort: 80
 ```
 
-Wenden Sie die Konfiguration an :
+Wenden Sie die Konfiguration an:
 
 ```bash
 kubectl apply -f apps.yaml
 ```
 
-## Schritt 3: Gateway erstellen
+## Schritt 3: Das Gateway erstellen
 
-Die Gateway wird die Erstellung eines LoadBalancers anfordern, um den Datenverkehr entgegenzunehmen.
+Das Gateway wird die Erstellung eines LoadBalancers anfordern, um den Verkehr zu empfangen.
 
 Erstellen Sie eine Datei `gateway.yaml`:
 
@@ -140,19 +147,19 @@ Wenden Sie die Konfiguration an:
 kubectl apply -f gateway.yaml
 ```
 
-Stellen Sie sicher, dass die Gateway eine IP-Adresse erhalten hat (dies kann einige Augenblicke dauern, bis der LoadBalancer von der Cloud-Temple-Infrastruktur bereitgestellt wird):
+Überprüfen Sie, ob das Gateway eine IP-Adresse erhalten hat (dies kann einige Minuten dauern, bis der LoadBalancer durch die Cloud Temple Infrastruktur provisioniert wurde):
 
 ```bash
 kubectl get gateway my-gateway
 ```
 
-Warten Sie, bis das Feld `PROGRAMMED` den Wert `True` aufweist und `ADDRESS` eine IP-Adresse anzeigt.
+Warten Sie, bis das Feld `PROGRAMMED` den Wert `True` hat und `ADDRESS` eine IP anzeigt.
 
 ## Schritt 4: Eine HTTPRoute erstellen
 
-Nun, da wir ein "Eingangstor" (Gateway) haben, müssen wir den Datenverkehr zu unserem Dienst leiten.
+Jetzt, da wir einen „Einstiegspunkt" (Gateway) haben, müssen wir den Verkehr zu unserem Service leiten.
 
-Erstellen Sie eine Datei `httproute.yaml` :
+Erstellen Sie eine Datei `httproute.yaml`:
 
 ```yaml
 apiVersion: gateway.networking.k8s.io/v1
@@ -172,13 +179,13 @@ spec:
       port: 80
 ```
 
-Wenden Sie die Konfiguration an :
+Wenden Sie die Konfiguration an:
 
 ```bash
 kubectl apply -f httproute.yaml
 ```
 
-## Schritt 5: Zugriff testen
+## Schritt 5: Den Zugriff testen
 
 Rufen Sie die IP-Adresse Ihres Gateways ab:
 
@@ -186,19 +193,19 @@ Rufen Sie die IP-Adresse Ihres Gateways ab:
 kubectl get gateway my-gateway -o jsonpath='{.status.addresses[0].value}'
 ```
 
-Senden Sie eine Anfrage an diese IP-Adresse zum Testen:
+Senden Sie eine Anfrage an diese IP, um zu testen:
 
 ```bash
 curl http://10.200.205.2
 ```
 
-Sie sollten eine JSON-Antwort von der Anwendung `echo-server` erhalten, die die Details des antwortenden Pods enthält.
+Sie sollten eine JSON-Antwort von der Anwendung `echo-server` erhalten, die die Details des Pods enthält, der geantwortet hat.
 
 ## Erweiterte Funktionen (Beispiel: Canary Release)
 
-Die Gateway API erleichtert erheblich erweiterte Bereitstellungsszenarien, wie Canary Releases (gewichtete Traffic-Verteilung).
+Die Gateway API erleichtert deutlich erweiterte Deployment-Szenarien, wie das Canary Release (gewichtete Verkehrsaufteilung).
 
-Gehen wir davon aus, dass wir eine v2 unserer Anwendung haben. Wir können den Traffic zu 90% an v1 und zu 10% an v2 verteilen, indem wir einfach die Gewichte in `backendRefs` anpassen:
+Angenommen, wir haben eine v2 unserer Anwendung. Wir können den Verkehr zu 90 % auf v1 und zu 10 % auf v2 aufteilen, indem wir einfach die Gewichte in `backendRefs` anpassen:
 
 ```yaml
 apiVersion: gateway.networking.k8s.io/v1
@@ -220,4 +227,4 @@ spec:
 
 ## Fazit
 
-Sie haben eine moderne Infrastruktur zur Dienstexposition mit der Cilium Gateway API eingerichtet. Dieser standardisierte Ansatz, der semantisch reicher ist als Ingress, wird empfohlen, um die erweiterten Netzwerkfunktionen von Kubernetes zu nutzen.
+Sie haben eine moderne Infrastruktur zur Service-Exposition mit der Cilium Gateway API eingerichtet. Dieser standardisierte Ansatz, der semantisch reicher ist als Ingress, wird empfohlen, um die erweiterten Netzwerkfähigkeiten von Kubernetes zu nutzen.

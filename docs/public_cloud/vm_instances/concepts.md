@@ -128,6 +128,14 @@ Il est possible de créer un gabarit personnalisé en sélectionnant librement :
 
 Cette flexibilité permet d'adapter précisément le dimensionnement aux besoins applicatifs tout en optimisant les coûts.
 
+Les limites suivantes s'appliquent par VM, selon la famille sélectionnée et sous réserve du quota et de la capacité disponible.
+
+| Famille | vCPU maximum | RAM maximale |
+| --- | ---: | ---: |
+| Development | 16 | 24 Gio |
+| General Purpose | 32 | 128 Gio |
+| Enterprise (bêta) | 32 | 128 Gio |
+
 :::note
 Les spécifications des gabarits peuvent évoluer. Consultez la console Cloud Temple pour la liste à jour.
 :::
@@ -190,14 +198,14 @@ Les appliances virtuelles **Stormshield** et **FortiVM** sont compatibles avec l
 
 - **Volumes** : 16 volumes additionnels par VM, de 1 à 2 048 Go chacun.
 - **Cartes réseau** : 7 par VM, avec un seul réseau par carte.
-- **Capacité non réservée** : la création et le redémarrage d'une VM sont soumis à la capacité disponible. Seule une instance réservée garantit la capacité, dans le périmètre de sa réservation.
+- **Capacité disponible** : la création et le redémarrage d'une VM sont soumis à la capacité disponible.
 
 ## Sécurité et conformité
 
 VM Instances est certifié HDS et ISO 27001, et qualifié SecNumCloud.
 
 - **Isolation** : environnement mutualisé avec isolation logique stricte entre les clients.
-- **Chiffrement** : le chiffrement au repos de l'infrastructure de stockage sous-jacente est assuré par le service. Le chiffrement applicatif des données (système de fichiers, base de données) reste à votre charge.
+- **Chiffrement** : le chiffrement au repos de l'infrastructure de stockage sous-jacente est assuré par le service. VM Instances ne permet pas de configurer une clé client via un HSM-KMS pour chiffrer ses volumes. Le chiffrement applicatif des données (système de fichiers, base de données) reste à votre charge.
 - **Résidence des données** : données hébergées en France.
 
 <a id="protection-des-données"></a>
