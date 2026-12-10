@@ -31,7 +31,7 @@ El funcionamiento del cortafuegos se describe en [Cortafuegos](../firewall.md).
 | `app-backend`    | `database`       | `postgresql` (tcp/5432)             | Acceso a la base de datos            |
 | **Entire VPC**   | **Internet**     | `https` (tcp/443)                   | Actualizaciones de las máquinas      |
 
-Una vez activado el cortafuegos, cualquier otro flujo queda bloqueado: los servidores web, por ejemplo, no alcanzan la base de datos.
+Una vez activado el cortafuegos, cualquier otro flujo entre redes privadas o con Internet queda bloqueado: los servidores web, por ejemplo, no alcanzan la base de datos.
 
 Los pasos siguientes detallan el flujo `app-backend` hacia `database`; los demás flujos se crean de la misma manera.
 

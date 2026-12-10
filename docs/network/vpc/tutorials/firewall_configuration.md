@@ -31,7 +31,7 @@ Le fonctionnement du pare-feu est décrit dans [Pare-feu](../firewall.md).
 | `app-backend`    | `database`       | `postgresql` (tcp/5432)             | Accès à la base de données         |
 | **Tout le VPC**  | **Internet**     | `https` (tcp/443)                   | Mises à jour des machines          |
 
-Une fois le pare-feu activé, tout autre flux est bloqué : les serveurs web, par exemple, n'atteignent pas la base de données.
+Une fois le pare-feu activé, tout autre flux entre réseaux privés ou avec Internet est bloqué : les serveurs web, par exemple, n'atteignent pas la base de données.
 
 Les étapes suivantes détaillent le flux `app-backend` vers `database` ; les autres flux se créent de la même façon.
 

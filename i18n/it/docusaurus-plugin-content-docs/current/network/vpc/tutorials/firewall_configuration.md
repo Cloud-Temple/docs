@@ -31,7 +31,7 @@ Il funzionamento del firewall è descritto in [Firewall](../firewall.md).
 | `app-backend`    | `database`       | `postgresql` (tcp/5432)             | Accesso al database                |
 | **Entire VPC**   | **Internet**     | `https` (tcp/443)                   | Aggiornamenti delle macchine       |
 
-Una volta attivato il firewall, qualsiasi altro flusso viene bloccato: i server web, per esempio, non raggiungono il database.
+Una volta attivato il firewall, qualsiasi altro flusso tra reti private o con Internet viene bloccato: i server web, per esempio, non raggiungono il database.
 
 I passi seguenti descrivono in dettaglio il flusso da `app-backend` verso `database`; gli altri flussi si creano allo stesso modo.
 

@@ -1213,12 +1213,12 @@
       "it": "fff50f69c6de89775a686f9589f057295aee737da623c77d7c353b9144a4a79c"
     },
     "network/vpc/tutorials/firewall_configuration.md": {
-      "en": "b326877a8ebafa428a5421980d884cdc3222f4995e29eea2639a5effb26d9b06",
-      "de": "b326877a8ebafa428a5421980d884cdc3222f4995e29eea2639a5effb26d9b06",
-      "es": "b326877a8ebafa428a5421980d884cdc3222f4995e29eea2639a5effb26d9b06",
-      "it": "b326877a8ebafa428a5421980d884cdc3222f4995e29eea2639a5effb26d9b06"
+      "en": "693de1e15b5c4ca44a159eb9ba81ebc1e8189c16fb710b0ff3a984e6ca274d38",
+      "de": "693de1e15b5c4ca44a159eb9ba81ebc1e8189c16fb710b0ff3a984e6ca274d38",
+      "es": "693de1e15b5c4ca44a159eb9ba81ebc1e8189c16fb710b0ff3a984e6ca274d38",
+      "it": "693de1e15b5c4ca44a159eb9ba81ebc1e8189c16fb710b0ff3a984e6ca274d38"
     }
   },
-  "last_update": "2026-12-09T18:16:13.051239",
+  "last_update": "2026-12-10T11:48:27.665156",
   "version": "2.0"
 }

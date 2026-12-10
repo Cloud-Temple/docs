@@ -31,7 +31,7 @@ Die Funktionsweise der Firewall ist unter [Firewall](../firewall.md) beschrieben
 | `app-backend`    | `database`       | `postgresql` (tcp/5432)             | Zugriff auf die Datenbank            |
 | **Entire VPC**   | **Internet**     | `https` (tcp/443)                   | Updates der Maschinen                |
 
-Sobald die Firewall aktiviert ist, wird jeder andere Datenfluss blockiert: Die Webserver erreichen zum Beispiel die Datenbank nicht.
+Sobald die Firewall aktiviert ist, wird jeder andere Datenfluss zwischen privaten Netzwerken oder mit dem Internet blockiert: Die Webserver erreichen zum Beispiel die Datenbank nicht.
 
 Die folgenden Schritte beschreiben den Datenfluss von `app-backend` nach `database`; die anderen Datenflüsse werden auf dieselbe Weise erstellt.
 
