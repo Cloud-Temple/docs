@@ -5,7 +5,7 @@ displayed_sidebar: docSidebar
 
 # Documentation changelog
 
-### December 7, 2026: VPC firewall
+### December 10, 2026: VPC firewall
 
 - **VPC**: New [Firewall](./network/vpc/firewall.md) page: filtering principle, services, groups and policies, enabling and statuses. The [Filter traffic with the firewall](./network/vpc/tutorials/firewall_configuration.md) tutorial sets it up in the Console, and the [FAQ](./network/vpc/faq.md) explains why machines no longer reach the Internet once the firewall is enabled.
 

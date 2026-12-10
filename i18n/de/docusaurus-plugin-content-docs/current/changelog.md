@@ -5,7 +5,7 @@ displayed_sidebar: docSidebar
 
 # Änderungsprotokoll der Dokumentation
 
-### 7. Dezember 2026 : VPC-Firewall
+### 10. Dezember 2026 : VPC-Firewall
 
 - **VPC**: Neue Seite [Firewall](./network/vpc/firewall.md): Filterprinzip, Dienste, Gruppen und Policies, Aktivierung und Status. Das Tutorial [Datenflüsse mit der Firewall filtern](./network/vpc/tutorials/firewall_configuration.md) richtet die Firewall in der Konsole ein, und die [FAQ](./network/vpc/faq.md) erklärt, warum die Maschinen nach der Aktivierung nicht mehr auf das Internet zugreifen.
 

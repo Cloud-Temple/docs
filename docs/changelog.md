@@ -5,7 +5,7 @@ displayed_sidebar: docSidebar
 
 # Historique de la documentation
 
-### 7 Décembre 2026 : Pare-feu du VPC
+### 10 Décembre 2026 : Pare-feu du VPC
 
 - **VPC** : Nouvelle page [Pare-feu](./network/vpc/firewall.md) : principe de filtrage, services, groupes et politiques, activation et statuts. Le tutoriel [Filtrer les flux avec le pare-feu](./network/vpc/tutorials/firewall_configuration.md) le met en place dans la Console, et la [FAQ](./network/vpc/faq.md) explique pourquoi les machines n'accèdent plus à Internet après l'activation.
 
