@@ -5,6 +5,10 @@ displayed_sidebar: docSidebar
 
 # Cronologia della documentazione
 
+### 10 Dicembre 2026 : Firewall del VPC
+
+- **VPC**: Nuova pagina [Firewall](./network/vpc/firewall.md): principio di filtraggio, servizi, gruppi e policy, attivazione e stati. Il tutorial [Filtrare i flussi con il firewall](./network/vpc/tutorials/firewall_configuration.md) lo mette in opera nella Console, e le [domande frequenti](./network/vpc/faq.md) spiegano perché le macchine non accedono più a Internet dopo l'attivazione.
+
 ### 10 Novembre 2026 : Nuova presentazione e documentazione armonizzata
 
 - **Presentazione**: La documentazione adotta l'identità visiva del sito cloud-temple.com: colori, carattere Montserrat, modalità scura predefinita, una pagina iniziale ridisegnata e una ricerca tradotta nelle cinque lingue.

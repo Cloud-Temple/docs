@@ -31,7 +31,7 @@ Deux points :
 
 ## Les machines de deux réseaux privés d'un même VPC peuvent-elles communiquer ?
 
-Oui. Le VPC route le trafic entre ses réseaux privés, sans configuration. Lorsque le pare-feu du VPC est activé, seuls les flux autorisés par ses règles passent.
+Oui. Le VPC route le trafic entre ses réseaux privés, sans configuration. Lorsque le pare-feu du VPC est activé, seuls les flux autorisés par ses politiques passent.
 
 ## Comment mes machines accèdent-elles à Internet ?
 
@@ -48,7 +48,11 @@ Activez la passerelle du VPC, puis associez une IP publique (IP flottante) à l'
 
 ## Comment configurer le pare-feu du VPC ?
 
-Par l'API : vous y définissez des groupes d'adresses IP, des services et les règles de flux entre ces groupes.
+Dans l'onglet **Pare-feu** du VPC, dans la Console, ou par l'API : vous y définissez des groupes d'adresses IP, des services et les politiques qui autorisent les flux entre ces groupes. Voir [Pare-feu](./firewall.md) et le tutoriel [Filtrer les flux avec le pare-feu](./tutorials/firewall_configuration.md).
+
+## Mes machines n'accèdent plus à Internet depuis l'activation du pare-feu : pourquoi ?
+
+Une fois activé, le pare-feu refuse aussi les flux sortants. Créez une politique dont la destination est le groupe **Internet**, pour les services nécessaires : par exemple **Tout le VPC** vers **Internet** pour `https`. Voir [Flux avec Internet](./firewall.md#flux-avec-internet).
 
 ## Le pare-feu filtre-t-il les flux à l'intérieur d'un réseau privé ?
 

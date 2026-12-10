@@ -31,7 +31,7 @@ Due punti:
 
 ## Le macchine di due reti private di uno stesso VPC possono comunicare?
 
-Sì. Il VPC instrada il traffico tra le sue reti private, senza configurazione. Con il firewall del VPC attivato, passano solo i flussi autorizzati dalle sue regole.
+Sì. Il VPC instrada il traffico tra le sue reti private, senza configurazione. Con il firewall del VPC attivato, passano solo i flussi autorizzati dalle sue policy.
 
 ## Come accedono a Internet le mie macchine?
 
@@ -48,7 +48,11 @@ Attivate il gateway del VPC, quindi associate un IP pubblico (IP flottante) all'
 
 ## Come si configura il firewall del VPC?
 
-Tramite l'API: vi si definiscono gruppi di indirizzi IP, servizi e le regole di flusso tra questi gruppi.
+Nella scheda **Firewall** del VPC, nella Console, oppure tramite l'API: vi si definiscono gruppi di indirizzi IP, servizi e le policy che autorizzano i flussi tra questi gruppi. Vedete [Firewall](./firewall.md) e il tutorial [Filtrare i flussi con il firewall](./tutorials/firewall_configuration.md).
+
+## Le mie macchine non accedono più a Internet dopo l'attivazione del firewall: perché?
+
+Una volta attivato, il firewall rifiuta anche i flussi in uscita. Create una policy la cui destinazione è il gruppo **Internet**, per i servizi necessari: per esempio **Entire VPC** verso **Internet** per `https`. Vedete [Flussi con Internet](./firewall.md#flussi-con-internet).
 
 ## Il firewall filtra i flussi all'interno di una rete privata?
 

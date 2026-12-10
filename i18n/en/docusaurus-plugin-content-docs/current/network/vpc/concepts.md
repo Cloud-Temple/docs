@@ -57,7 +57,7 @@ Two network consumption modes are offered:
 | **IPAM & DHCP**               | Reservation of private IP addresses by MAC address, assigned to machines via DHCP. |
 | **Internet access**           | Outbound access to the Internet once the gateway is activated: through the machine's floating IP if it has one, otherwise through the VPC's public IP address. |
 | **Floating IPs**              | Public IP address associated with a private IP address, to expose a machine on the Internet (1:1 address translation). |
-| **Firewall**                  | Filtering of flows between private networks and to and from the Internet, by address groups and services. Configurable via API. |
+| **Firewall**                  | Filtering of flows between private networks and to and from the Internet, by address groups and services. Configurable in the Console and via the API: see [Firewall](./firewall.md). |
 
 ### Deployment modes
 

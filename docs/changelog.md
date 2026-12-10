@@ -5,6 +5,10 @@ displayed_sidebar: docSidebar
 
 # Historique de la documentation
 
+### 10 Décembre 2026 : Pare-feu du VPC
+
+- **VPC** : Nouvelle page [Pare-feu](./network/vpc/firewall.md) : principe de filtrage, services, groupes et politiques, activation et statuts. Le tutoriel [Filtrer les flux avec le pare-feu](./network/vpc/tutorials/firewall_configuration.md) le met en place dans la Console, et la [FAQ](./network/vpc/faq.md) explique pourquoi les machines n'accèdent plus à Internet après l'activation.
+
 ### 10 Novembre 2026 : Nouvelle présentation et documentation harmonisée
 
 - **Présentation** : La documentation adopte la charte du site cloud-temple.com : couleurs, police Montserrat, mode sombre par défaut, page d'accueil repensée et recherche traduite dans les cinq langues.

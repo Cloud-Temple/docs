@@ -57,7 +57,7 @@ Deux modes de consommation réseau sont proposés :
 | **IPAM & DHCP**               | Réservation des adresses IP privées par adresse MAC, attribuées aux machines par DHCP. |
 | **Accès Internet**            | Sortie vers Internet une fois la passerelle activée : par l'IP flottante de la machine si elle en a une, sinon par l'adresse IP publique du VPC. |
 | **IP flottantes**             | Adresse IP publique associée à une adresse IP privée, pour exposer une machine sur Internet (traduction d'adresse 1:1). |
-| **Pare-feu**                  | Filtrage des flux entre les réseaux privés et avec Internet, par groupes d'adresses et services. Configurable par API. |
+| **Pare-feu**                  | Filtrage des flux entre les réseaux privés et avec Internet, par groupes d'adresses et services. Configurable dans la Console et par l'API : voir [Pare-feu](./firewall.md). |
 
 ### Modes de déploiement
 

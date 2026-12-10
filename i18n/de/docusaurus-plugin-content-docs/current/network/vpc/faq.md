@@ -31,7 +31,7 @@ Zwei Punkte:
 
 ## Können die Maschinen zweier privater Netzwerke desselben VPC miteinander kommunizieren?
 
-Ja. Der VPC routet den Verkehr zwischen seinen privaten Netzwerken, ohne Konfiguration. Bei aktivierter Firewall des VPC passieren nur die von ihren Regeln zugelassenen Datenflüsse.
+Ja. Der VPC routet den Verkehr zwischen seinen privaten Netzwerken, ohne Konfiguration. Bei aktivierter Firewall des VPC passieren nur die von ihren Policies zugelassenen Datenflüsse.
 
 ## Wie greifen meine Maschinen auf das Internet zu?
 
@@ -48,7 +48,11 @@ Aktivieren Sie das Gateway des VPC und ordnen Sie anschließend der privaten IP-
 
 ## Wie konfiguriere ich die Firewall des VPC?
 
-Über die API: Dort definieren Sie IP-Adressgruppen, Dienste und die Flussregeln zwischen diesen Gruppen.
+Im Tab **Firewall** des VPC in der Konsole oder über die API: Dort definieren Sie IP-Adressgruppen, Dienste und die Policies, die die Datenflüsse zwischen diesen Gruppen zulassen. Siehe [Firewall](./firewall.md) und das Tutorial [Datenflüsse mit der Firewall filtern](./tutorials/firewall_configuration.md).
+
+## Meine Maschinen erreichen das Internet seit der Aktivierung der Firewall nicht mehr: Warum?
+
+Sobald die Firewall aktiviert ist, lehnt sie auch die ausgehenden Datenflüsse ab. Erstellen Sie eine Policy, deren Ziel die Gruppe **Internet** ist, für die benötigten Dienste: zum Beispiel **Entire VPC** nach **Internet** für `https`. Siehe [Datenflüsse mit dem Internet](./firewall.md#datenflüsse-mit-dem-internet).
 
 ## Filtert die Firewall die Datenflüsse innerhalb eines privaten Netzwerks?
 
