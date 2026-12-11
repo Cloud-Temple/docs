@@ -6,11 +6,12 @@ import vpcCreateNetworkAdaptersVmSelectNetworks from '@site/docs/network/vpc/ima
 import vpcCreateNetworkAdaptersVm from '@site/docs/network/vpc/images/vpc_create_network_adapters_vm.png'
 import vpcDetailIpsPub from '@site/docs/network/vpc/images/vpc_detail_ips_pub.png'
 import vpcIpPubAssociate from '@site/docs/network/vpc/images/vpc_ip_pub_associate.png'
+import vpcIpPubEditPtr from '@site/docs/network/vpc/images/vpc_ip_pub_edit_ptr.png'
 import vpcMacAddressAssociateModale from '@site/docs/network/vpc/images/vpc_mac_address_associate_modale.png'
 
 # Configurazione della rete della VM
 
-Questo tutorial vi guida nel collegare una macchina virtuale a una rete VPC e nell'assegnarle un indirizzo IP statico (privato) e, se necessario, un indirizzo IP pubblico.
+Questo tutorial vi guida nel collegare una macchina virtuale a una rete VPC e nell'assegnarle un indirizzo IP statico (privato) e, se necessario, un indirizzo IP pubblico con il relativo record PTR.
 
 ## Prerequisiti
 
@@ -65,6 +66,21 @@ Se desiderate rendere la vostra VM accessibile da Internet. Il gateway del VPC d
 <img src={vpcIpPubAssociate} />
 
 4. Una volta effettuata l'associazione, potete utilizzare questo indirizzo IP pubblico per raggiungere la vostra VM.
+
+## 3. Record PTR di un indirizzo IP pubblico (Opzionale)
+
+Il record PTR associa un nome all'IP pubblico, per la risoluzione DNS inversa: un server di posta, per esempio, ne ha spesso bisogno perché i suoi messaggi vengano accettati.
+
+1. Dalla vista dettagliata del vostro VPC, nella scheda **Public IPs**, aprite il menu delle azioni dell'IP, quindi cliccate su **Edit**. Questa scheda mostra solo gli IP pubblici associati a un IP statico del VPC: per un IP pubblico non associato, utilizzate l'elenco **Public IPs** alla radice del menu VPC, che offre la stessa azione.
+
+2. Nel campo **PTR record**, inserite il nome desiderato, per esempio `mail.example.com`, quindi cliccate su **Save**.  
+<img src={vpcIpPubEditPtr} alt="Inserimento del record PTR di un indirizzo IP pubblico nella Console" />
+
+3. Una volta effettuata la modifica, il nome compare nella colonna **PTR record** della scheda **Public IPs**, nonché nell'elenco degli IP statici della rete privata, accanto all'IP pubblico associato.
+
+Il nome è composto da lettere, cifre, trattini e punti, senza punto finale: al massimo 63 caratteri tra due punti, 255 in totale. Per rimuovere il record, svuotate il campo, quindi salvate. Quando rilasciate l'IP pubblico, il suo record PTR viene eliminato.
+
+> **Nota**: Cloud Temple non verifica che il nome punti effettivamente all'indirizzo. Create anche il record A corrispondente nella vostra zona DNS: la maggior parte dei server di posta verifica che i due coincidano.
 
 ## Configurazione del sistema operativo ospite
 

@@ -5,6 +5,10 @@ displayed_sidebar: docSidebar
 
 # Cronologia della documentazione
 
+### 11 Dicembre 2026 : DNS inverso degli indirizzi IP pubblici del VPC
+
+- **VPC**: Il tutorial [Configurazione della rete della VM](./network/vpc/tutorials/vm_configuration.md) spiega come definire il record PTR di un indirizzo IP pubblico nella Console. La pagina [Concetti](./network/vpc/concepts.md) e le [domande frequenti](./network/vpc/faq.md) lo menzionano.
+
 ### 10 Dicembre 2026 : Firewall del VPC
 
 - **VPC**: Nuova pagina [Firewall](./network/vpc/firewall.md): principio di filtraggio, servizi, gruppi e policy, attivazione e stati. Il tutorial [Filtrare i flussi con il firewall](./network/vpc/tutorials/firewall_configuration.md) lo mette in opera nella Console, e le [domande frequenti](./network/vpc/faq.md) spiegano perché le macchine non accedono più a Internet dopo l'attivazione.

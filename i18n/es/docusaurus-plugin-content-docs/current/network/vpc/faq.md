@@ -46,6 +46,10 @@ Esta es la dirección que debe autorizar un socio que filtre las conexiones entr
 
 Active la pasarela del VPC y, a continuación, asocie una IP pública (IP flotante) a la dirección IP privada de la máquina: la traducción de direcciones es automática. Una IP pública se asocia a una sola dirección IP privada a la vez. Consulte el tutorial [Configuración de Red de la VM](./tutorials/vm_configuration.md).
 
+## ¿Cómo se define el DNS inverso (PTR) de una IP pública?
+
+En la pestaña **Public IPs** del VPC, elija **Edit** en el menú de acciones de la IP y, a continuación, rellene el campo **PTR record**. Una IP pública no asociada se encuentra en la lista **Public IPs** en la raíz del menú VPC. Cloud Temple no comprueba que este nombre apunte a la dirección: cree también el registro A correspondiente en su zona DNS. Consulte [Registro PTR de una IP pública](./tutorials/vm_configuration.md#3-registro-ptr-de-una-ip-pública-opcional).
+
 ## ¿Cómo se configura el cortafuegos del VPC?
 
 En la pestaña **Firewall** del VPC, en la Consola, o mediante la API: en ambos casos se definen grupos de direcciones IP, servicios y las políticas que autorizan los flujos entre esos grupos. Consulte [Cortafuegos](./firewall.md) y el tutorial [Filtrar los flujos con el cortafuegos](./tutorials/firewall_configuration.md).
