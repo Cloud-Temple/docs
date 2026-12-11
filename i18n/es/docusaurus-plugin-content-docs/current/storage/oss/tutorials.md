@@ -16,11 +16,13 @@ Esta sección reúne una serie de tutoriales para ayudarle a familiarizarse con 
 * [Sincronizar una carpeta con AWS CLI](./tutorials/aws-s3-sync.md)
 * [Copiar y sincronizar con Rclone](./tutorials/rclone.md)
 * [Utilizar el SDK Python (Boto3)](./tutorials/python-boto3.md)
+* [Configurar el checksum de las herramientas de AWS](./tutorials/checksum-aws.md)
 
 ### Gestión de accesos
 
 * [Gestionar el acceso a mi bucket](./tutorials/bucket-access.md)
 * [Configurar CORS en un bucket S3](./tutorials/cors.md)
+* [Cifrar sus objetos con su propia clave (SSE-C)](./tutorials/sse-c.md)
 
 ### Cas de uso avanzados
 
