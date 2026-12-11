@@ -44,7 +44,7 @@ Tramite il gateway del VPC, una volta attivato: l'attivazione è descritta nella
 
 ## Come esporre una macchina su Internet?
 
-Attivate il gateway del VPC, quindi associate un IP pubblico (IP flottante) all'indirizzo IP privato della macchina: la traduzione dell'indirizzo è automatica. Un IP pubblico si associa a un solo indirizzo IP privato alla volta. Vedete il tutorial [Configurazione della rete della VM](./tutorials/vm_configuration.md).
+Attivate il gateway del VPC, quindi associate un IP pubblico (IP flottante) all'indirizzo IP privato della macchina: la traduzione dell'indirizzo è automatica. Un IP pubblico si associa a un solo indirizzo IP privato alla volta. Finché il firewall del VPC è disattivato, tutte le connessioni in entrata verso l'IP pubblico raggiungono la macchina, indipendentemente dalla porta: prima dell'associazione, limitatele ai servizi da pubblicare, con il [firewall del VPC](./firewall.md) o quello della macchina. Vedete il tutorial [Configurazione della rete della VM](./tutorials/vm_configuration.md).
 
 ## Come si configura il firewall del VPC?
 

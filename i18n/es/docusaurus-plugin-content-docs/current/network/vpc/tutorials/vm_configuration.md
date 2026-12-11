@@ -56,6 +56,10 @@ Este método es útil para reservar una IP antes de crear la VM o para modificar
 
 Si desea que su VM sea accesible desde Internet. La pasarela del VPC debe estar activada (consulte la [guía de inicio](../quickstart.md)). Una IP pública se asocia a una sola IP estática a la vez.
 
+:::warning[Limitar los servicios expuestos antes de la asociación]
+Mientras el cortafuegos del VPC esté desactivado, todas las nuevas conexiones procedentes de Internet hacia la IP pública llegan a la máquina, sean cuales sean el puerto y el protocolo. Una vez activado el cortafuegos, solo pasan las que autoriza una política desde **Internet**. Antes de la asociación, compruebe por tanto que el [cortafuegos del VPC](../firewall.md) o el de la máquina solo autoriza los servicios que desea publicar.
+:::
+
 1. Desde la vista detallada de su VPC, acceda a la pestaña **Public IPs**.  
 <img src={vpcDetailIpsPub} />
 
