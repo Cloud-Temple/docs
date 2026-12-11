@@ -8,12 +8,12 @@ Cette page décrit ce qui est commun à toutes les offres. La page Concepts de c
 
 ## Offres concernées
 
-| Offre | Usage du stockage bloc | Classes disponibles |
-|---|---|---|
-| [IaaS VMware](../../iaas_vmware/concepts.md) | Datastores | Cinq classes Flash et Mass Storage |
-| [IaaS OpenSource](../../iaas_opensource/concepts.md) | Storage Repositories | Cinq classes Flash et Mass Storage |
-| [Bare Metal](../../iaas_bare-metal/concepts.md) | Volumes des serveurs | Cinq classes Flash et Mass Storage |
-| [VM Instances](../../public_cloud/vm_instances/concepts.md) | Disque système et volumes additionnels | Standard et Enterprise, pour les volumes additionnels |
+| Offre | Usage du stockage bloc | Classes disponibles | Taille maximale |
+|---|---|---|---|
+| [IaaS VMware](../../iaas_vmware/concepts.md) | Datastores | Cinq classes Flash et Mass Storage | 20 To par datastore |
+| [IaaS OpenSource](../../iaas_opensource/concepts.md) | Storage Repositories | Cinq classes Flash et Mass Storage | 40 To par Storage Repository |
+| [Bare Metal](../../iaas_bare-metal/concepts.md) | Volumes des serveurs | Cinq classes Flash et Mass Storage | 20 To par volume |
+| [VM Instances](../../public_cloud/vm_instances/concepts.md) | Disque système et volumes additionnels | Standard et Enterprise, pour les volumes additionnels | 2 048 Go par volume additionnel |
 
 ## Classes de stockage
 

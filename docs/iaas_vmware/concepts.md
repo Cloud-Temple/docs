@@ -243,6 +243,7 @@ Particularités du stockage bloc dans IaaS VMware :
 
 - Les limites de performance (IOPS et bande passante) s'appliquent au niveau du Datastore.
 - La taille minimale d'une LUN de stockage est de 500 Gio.
+- La taille maximale d’un datastore est de **20 To**.
 - La technologie IBM SVC délivre le niveau de performance requis grâce au cache mémoire de ses contrôleurs et à la répartition des IOPS d'un serveur sur plusieurs SAN. Elle permet aussi de répliquer vos LUNs entre les zones de disponibilité (voir la section « Réplication du stockage en mode bloc ») et facilite les interventions sur les baies de stockage.
 
 #### Utilisation dans le cadre de l'offre de calcul vmware
@@ -261,6 +262,7 @@ Une gestion proactive de l'espace disque est essentielle pour assurer le bon fon
 
 - Un cluster d'hyperviseurs ('Cpool') contient au maximum 32 hyperviseurs, tous de la même classe de lame.
 - La taille minimale d'une LUN de stockage est de 500 Gio.
+- La taille maximale d’un datastore est de **20 To**.
 - Un volume de stockage est plafonné à 30 000 IOPS et 1024 Mo/s (10 000 IOPS et 512 Mo/s en classe Essentiel).
 - La quantité physique de mémoire d'une lame ne peut pas être modifiée.
 - Le redémarrage automatique des machines virtuelles requiert au moins deux hyperviseurs par cluster, avec la High Availability activée.
