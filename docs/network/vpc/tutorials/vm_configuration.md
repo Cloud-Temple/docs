@@ -56,6 +56,10 @@ Cette méthode est utile pour réserver une IP avant la création de la VM ou po
 
 Si vous souhaitez rendre votre VM accessible depuis Internet. La passerelle du VPC doit être activée (voir le [guide de démarrage](../quickstart.md)). Une IP publique s'associe à une seule IP statique à la fois.
 
+:::warning[Limiter les services exposés avant l'association]
+Tant que le pare-feu du VPC est désactivé, toutes les nouvelles connexions venues d'Internet vers l'IP publique atteignent la machine, quels que soient le port et le protocole. Une fois le pare-feu activé, seules passent celles qu'une politique depuis **Internet** autorise. Avant l'association, vérifiez donc que le [pare-feu du VPC](../firewall.md) ou celui de la machine n'autorise que les services que vous souhaitez publier.
+:::
+
 1. Depuis la vue détaillée de votre VPC, accédez à l'onglet **IPs publiques**.
 <img src={vpcDetailIpsPub} />
 

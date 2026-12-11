@@ -44,7 +44,7 @@ Diese Adresse muss ein Partner freigeben, der eingehende Verbindungen filtert.
 
 ## Wie mache ich eine Maschine aus dem Internet erreichbar?
 
-Aktivieren Sie das Gateway des VPC und ordnen Sie anschließend der privaten IP-Adresse der Maschine eine öffentliche IP (Floating IP) zu: Die Adressübersetzung erfolgt automatisch. Eine öffentliche IP wird jeweils nur einer einzigen privaten IP-Adresse zugeordnet. Siehe das Tutorial [Netzwerkkonfiguration der VM](./tutorials/vm_configuration.md).
+Aktivieren Sie das Gateway des VPC und ordnen Sie anschließend der privaten IP-Adresse der Maschine eine öffentliche IP (Floating IP) zu: Die Adressübersetzung erfolgt automatisch. Eine öffentliche IP wird jeweils nur einer einzigen privaten IP-Adresse zugeordnet. Solange die Firewall des VPC deaktiviert ist, erreichen alle eingehenden Verbindungen zur öffentlichen IP die Maschine, unabhängig vom Port: Beschränken Sie sie vor der Zuordnung mit der [Firewall des VPC](./firewall.md) oder der Firewall der Maschine auf die Dienste, die Sie veröffentlichen möchten. Siehe das Tutorial [Netzwerkkonfiguration der VM](./tutorials/vm_configuration.md).
 
 ## Wie konfiguriere ich die Firewall des VPC?
 

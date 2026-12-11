@@ -56,6 +56,10 @@ Diese Methode eignet sich, um eine IP-Adresse vor der Erstellung der VM zu reser
 
 Wenn Sie Ihre VM aus dem Internet erreichbar machen möchten. Das Gateway des VPC muss aktiviert sein (siehe [Erste Schritte mit VPC](../quickstart.md)). Eine öffentliche IP lässt sich jeweils nur einer einzigen statischen IP zuordnen.
 
+:::warning[Erreichbare Dienste vor der Zuordnung einschränken]
+Solange die Firewall des VPC deaktiviert ist, erreichen alle neuen Verbindungen aus dem Internet zur öffentlichen IP die Maschine, unabhängig von Port und Protokoll. Sobald die Firewall aktiviert ist, gelangen nur die Verbindungen durch, die eine Policy von **Internet** erlaubt. Prüfen Sie daher vor der Zuordnung, dass die [Firewall des VPC](../firewall.md) oder die Firewall der Maschine nur die Dienste zulässt, die Sie veröffentlichen möchten.
+:::
+
 1. Öffnen Sie in der Detailansicht Ihres VPC den Tab **Public IPs**.  
 <img src={vpcDetailIpsPub} />
 
