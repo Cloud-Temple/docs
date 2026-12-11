@@ -6,11 +6,12 @@ import vpcCreateNetworkAdaptersVmSelectNetworks from '@site/docs/network/vpc/ima
 import vpcCreateNetworkAdaptersVm from '@site/docs/network/vpc/images/vpc_create_network_adapters_vm.png'
 import vpcDetailIpsPub from '@site/docs/network/vpc/images/vpc_detail_ips_pub.png'
 import vpcIpPubAssociate from '@site/docs/network/vpc/images/vpc_ip_pub_associate.png'
+import vpcIpPubEditPtr from '@site/docs/network/vpc/images/vpc_ip_pub_edit_ptr.png'
 import vpcMacAddressAssociateModale from '@site/docs/network/vpc/images/vpc_mac_address_associate_modale.png'
 
 # Configuration Réseau de la VM
 
-Ce tutoriel vous guide pour connecter une machine virtuelle à un réseau VPC et lui attribuer une IP statique (privée), ainsi qu'une IP publique si nécessaire.
+Ce tutoriel vous guide pour connecter une machine virtuelle à un réseau VPC et lui attribuer une IP statique (privée), ainsi qu'une IP publique et son enregistrement PTR si nécessaire.
 
 ## Prérequis
 
@@ -65,6 +66,21 @@ Si vous souhaitez rendre votre VM accessible depuis Internet. La passerelle du V
 <img src={vpcIpPubAssociate} />
 
 4. Une fois l'association effectuée, vous pouvez utiliser cette adresse IP publique pour joindre votre VM.
+
+## 3. Enregistrement PTR d'une IP publique (Optionnel)
+
+L'enregistrement PTR associe un nom à l'IP publique, pour la résolution DNS inverse : un serveur de messagerie, par exemple, en a souvent besoin pour que ses messages soient acceptés.
+
+1. Depuis la vue détaillée de votre VPC, onglet **IPs publiques**, ouvrez le menu d'actions de l'IP, puis cliquez sur **Modifier**. Cet onglet n'affiche que les IPs publiques associées à une IP statique du VPC : pour une IP publique non associée, passez par la liste **IPs publiques** à la racine du menu VPC, qui propose la même action.
+
+2. Dans le champ **Enregistrement PTR**, saisissez le nom souhaité, par exemple `mail.example.com`, puis cliquez sur **Sauvegarder**.
+<img src={vpcIpPubEditPtr} alt="Saisie de l'enregistrement PTR d'une IP publique dans la Console" />
+
+3. Une fois la modification effectuée, le nom s'affiche dans la colonne **Enregistrement PTR** de l'onglet **IPs publiques**, ainsi que dans la liste des IPs statiques du réseau privé, à côté de l'IP publique associée.
+
+Le nom se compose de lettres, de chiffres, de tirets et de points, sans point final : 63 caractères au plus entre deux points, 255 au total. Pour retirer l'enregistrement, videz le champ, puis sauvegardez. Lorsque vous libérez l'IP publique, son enregistrement PTR est supprimé.
+
+> **Note** : Cloud Temple ne vérifie pas que le nom désigne bien l'adresse. Créez aussi l'enregistrement A correspondant dans votre zone DNS : la plupart des serveurs de messagerie contrôlent la concordance des deux.
 
 ## Configuration de l'OS Invité
 

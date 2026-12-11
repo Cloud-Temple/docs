@@ -6,11 +6,12 @@ import vpcCreateNetworkAdaptersVmSelectNetworks from '@site/docs/network/vpc/ima
 import vpcCreateNetworkAdaptersVm from '@site/docs/network/vpc/images/vpc_create_network_adapters_vm.png'
 import vpcDetailIpsPub from '@site/docs/network/vpc/images/vpc_detail_ips_pub.png'
 import vpcIpPubAssociate from '@site/docs/network/vpc/images/vpc_ip_pub_associate.png'
+import vpcIpPubEditPtr from '@site/docs/network/vpc/images/vpc_ip_pub_edit_ptr.png'
 import vpcMacAddressAssociateModale from '@site/docs/network/vpc/images/vpc_mac_address_associate_modale.png'
 
 # Netzwerkkonfiguration der VM
 
-Dieses Tutorial führt Sie durch die Anbindung einer virtuellen Maschine an ein VPC-Netzwerk und die Zuweisung einer statischen (privaten) IP-Adresse sowie bei Bedarf einer öffentlichen IP-Adresse.
+Dieses Tutorial führt Sie durch die Anbindung einer virtuellen Maschine an ein VPC-Netzwerk und die Zuweisung einer statischen (privaten) IP-Adresse sowie bei Bedarf einer öffentlichen IP-Adresse mit ihrem PTR-Eintrag.
 
 ## Voraussetzungen
 
@@ -65,6 +66,21 @@ Wenn Sie Ihre VM aus dem Internet erreichbar machen möchten. Das Gateway des VP
 <img src={vpcIpPubAssociate} />
 
 4. Sobald die Zuordnung erfolgt ist, können Sie Ihre VM über diese öffentliche IP-Adresse erreichen.
+
+## 3. PTR-Eintrag einer öffentlichen IP-Adresse (optional)
+
+Der PTR-Eintrag ordnet der öffentlichen IP einen Namen zu, für die Reverse-DNS-Auflösung: Ein Mailserver beispielsweise benötigt ihn häufig, damit seine Nachrichten angenommen werden.
+
+1. Öffnen Sie in der Detailansicht Ihres VPC im Tab **Public IPs** das Aktionsmenü der IP und klicken Sie dann auf **Edit**. Dieser Tab zeigt nur die öffentlichen IPs an, die einer statischen IP des VPC zugeordnet sind: Für eine nicht zugeordnete öffentliche IP verwenden Sie die Liste **Public IPs** an der Wurzel des VPC-Menüs, die dieselbe Aktion bietet.
+
+2. Geben Sie im Feld **PTR record** den gewünschten Namen ein, zum Beispiel `mail.example.com`, und klicken Sie dann auf **Save**.  
+<img src={vpcIpPubEditPtr} alt="Eingabe des PTR-Eintrags einer öffentlichen IP-Adresse in der Konsole" />
+
+3. Sobald die Änderung erfolgt ist, erscheint der Name in der Spalte **PTR record** des Tabs **Public IPs** sowie in der Liste der statischen IPs des privaten Netzwerks, neben der zugeordneten öffentlichen IP.
+
+Der Name besteht aus Buchstaben, Ziffern, Bindestrichen und Punkten, ohne abschließenden Punkt: höchstens 63 Zeichen zwischen zwei Punkten, insgesamt 255. Um den Eintrag zu entfernen, leeren Sie das Feld und speichern Sie. Wenn Sie die öffentliche IP freigeben, wird ihr PTR-Eintrag gelöscht.
+
+> **Hinweis**: Cloud Temple prüft nicht, ob der Name tatsächlich auf die Adresse verweist. Legen Sie auch den passenden A-Eintrag in Ihrer DNS-Zone an: Die meisten Mailserver prüfen, ob beide übereinstimmen.
 
 ## Konfiguration des Gastbetriebssystems
 
