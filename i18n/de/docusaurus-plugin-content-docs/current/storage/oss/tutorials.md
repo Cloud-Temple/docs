@@ -24,6 +24,10 @@ This section contains a set of tutorials to help you get started with and use th
 * [CORS für einen S3-Bucket konfigurieren](./tutorials/cors.md)
 * [Ihre Objekte mit Ihrem eigenen Schlüssel verschlüsseln (SSE-C)](./tutorials/sse-c.md)
 
+### Fehlerbehebung
+
+* [Häufige Fehler beheben](./tutorials/common-errors.md)
+
 ### Advanced Use Cases
 
 * [Add the HASH of a file (Checksum)](./tutorials/file-hashing.md)

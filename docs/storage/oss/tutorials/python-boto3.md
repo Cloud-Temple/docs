@@ -18,7 +18,6 @@ Pour interagir avec le service, vous devez initialiser un client Boto3 en lui fo
 
 ```python
 import boto3
-from botocore.config import Config
 
 # Vos informations d'identification
 access_key = 'VOTRE_CLE_ACCES'
@@ -31,76 +30,25 @@ bucket_name = 'mon-bucket-test'
 ```
 
 :::info[Région]
-La région à utiliser pour le stockage objet Cloud Temple est **`fr1`**. Assurez-vous de bien configurer cette valeur dans le paramètre `region_name`.
+La région Cloud Temple (`fr1`) est celle qui figure dans l'URL de l'endpoint. Le paramètre `region_name` des outils AWS, lui, n'a pas d'effet sur le service : toute valeur est acceptée, y compris `us-east-1`, valeur par défaut de nombreux outils.
 :::
 
-### Spécificités de signature (SigV2 / SigV4)
-
-Le stockage objet Cloud Temple, basé sur **Dell ECS**, supporte deux versions de signature AWS :
-
-- **SigV4** (`signature_version='s3v4'`) : recommandé pour les opérations de **métadonnées** (LIST, HEAD)
-- **SigV2** (`signature_version='s3'`) : recommandé pour les opérations de **données** (PUT, GET, DELETE)
-
-:::caution[Approche hybride recommandée]
-Pour une compatibilité optimale, il est recommandé d'utiliser **deux clients Boto3** avec des configurations de signature différentes selon le type d'opération. Cela évite les erreurs `XAmzContentSHA256Mismatch` qui peuvent survenir avec SigV4 lors des opérations d'écriture.
-:::
+### Créer le client
 
 ```python
-import boto3
-from botocore.config import Config
-
-# Client SigV2 pour opérations sur données (PUT/GET/DELETE)
-config_v2 = Config(
-region_name='fr1',
-signature_version='s3',       # SigV2 (legacy)
-s3={'addressing_style': 'path'},
-retries={'max_attempts': 3, 'mode': 'adaptive'}
-)
-
-client_data = boto3.client(
-'s3',
-aws_access_key_id=access_key,
-aws_secret_access_key=secret_key,
-endpoint_url=endpoint_url,
-config=config_v2
-)
-
-# Client SigV4 pour opérations métadonnées (HEAD/LIST)
-config_v4 = Config(
-region_name='fr1',
-signature_version='s3v4',
-s3={'addressing_style': 'path', 'payload_signing_enabled': False},
-retries={'max_attempts': 3, 'mode': 'adaptive'}
-)
-
-client_metadata = boto3.client(
-'s3',
-aws_access_key_id=access_key,
-aws_secret_access_key=secret_key,
-endpoint_url=endpoint_url,
-config=config_v4
-)
-```
-
-:::tip[Configuration simplifiée]
-Si vous souhaitez utiliser un seul client, privilégiez **SigV2** (`signature_version='s3'`) avec le path-style addressing, qui fonctionne pour la majorité des opérations :
-
-```python
-config = Config(
-region_name='fr1',
-signature_version='s3',
-s3={'addressing_style': 'path'}
-)
-
 s3 = boto3.client(
-'s3',
-aws_access_key_id=access_key,
-aws_secret_access_key=secret_key,
-endpoint_url=endpoint_url,
-config=config
+    "s3",
+    aws_access_key_id=access_key,
+    aws_secret_access_key=secret_key,
+    endpoint_url=endpoint_url,
+    region_name=region,
 )
 ```
 
+La configuration par défaut de Boto3, qui signe les requêtes en **SigV4**, convient à toutes les opérations décrites sur cette page. Les exemples suivants supposent que ce client `s3` et les variables ci-dessus sont définis.
+
+:::caution[Signature SigV2]
+La signature SigV2 (`signature_version='s3'`) est obsolète et déconseillée. Avec elle, de nombreuses requêtes adressées au bucket échouent avec l'erreur `SignatureDoesNotMatch` (listage, suppression groupée, lecture de la configuration du bucket), en *path-style* comme, pour certaines, en *virtual-hosted*. Utilisez la signature SigV4, configuration par défaut de Boto3.
 :::
 
 ## 1. Lister les fichiers d'un bucket S3
@@ -108,30 +56,11 @@ config=config
 Pour lister tous les objets d'un bucket, vous pouvez utiliser un `paginator`. C'est la méthode la plus robuste pour parcourir un grand nombre d'objets sans risquer de dépasser les limites de réponse de l'API.
 
 ```python
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-import boto3
-from botocore.config import Config
+paginator = s3.get_paginator("list_objects_v2")
 
-# Initialisation du client S3 (SigV4 recommandé pour LIST)
-s3_client = boto3.client(
-'s3',
-aws_access_key_id=access_key,
-aws_secret_access_key=secret_key,
-endpoint_url=endpoint_url,
-config=Config(
-region_name='fr1',
-signature_version='s3v4',
-s3={'addressing_style': 'path'}
-)
-)
-
-paginator = s3_client.get_paginator('list_objects_v2')
-operation_parameters = {'Bucket': bucket_name}
-
-for page in paginator.paginate(**operation_parameters):
-for obj in page.get('Contents', []):
-print(f"{obj['Key']} - {obj['Size']} octets")
+for page in paginator.paginate(Bucket=bucket_name):
+    for obj in page.get("Contents", []):
+        print(f"{obj['Key']} - {obj['Size']} octets")
 ```
 
 ## 2. Téléverser un objet (Upload)
@@ -139,47 +68,35 @@ print(f"{obj['Key']} - {obj['Size']} octets")
 La méthode `put_object` permet de téléverser des données vers un bucket. Elle est particulièrement utile lorsque les données sont générées ou manipulées en mémoire.
 
 ```python
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-import boto3
 import json
-from botocore.config import Config
-
-# Configuration S3 (SigV2 recommandé pour PUT)
-s3 = boto3.client(
-'s3',
-aws_access_key_id=access_key,
-aws_secret_access_key=secret_key,
-endpoint_url=endpoint_url,
-config=Config(
-region_name='fr1',
-signature_version='s3',
-s3={'addressing_style': 'path'}
-)
-)
 
 json_file = {
-"id": 12345,
-"nom": "Dupont",
-"prenom": "Claire",
-"email": "claire.dupont@example.com",
-"actif": True,
-"date_creation": "2024-10-15T08:30:00Z"
+    "id": 12345,
+    "nom": "Dupont",
+    "prenom": "Claire",
+    "email": "claire.dupont@example.com",
+    "actif": True,
+    "date_creation": "2024-10-15T08:30:00Z",
 }
 
 key = "users/dupont_claire.json"
 
 # Conversion en chaîne JSON puis en bytes
-json_str = json.dumps(json_file, indent=2)
-body_bytes = json_str.encode("utf-8")
+body_bytes = json.dumps(json_file, indent=2).encode("utf-8")
 
 result = s3.put_object(
-Bucket=bucket_name,
-Key=key,
-Body=body_bytes,
-ContentType="application/json"
+    Bucket=bucket_name,
+    Key=key,
+    Body=body_bytes,
+    ContentType="application/json",
 )
 print(f"Upload réussi : {result['ResponseMetadata']['HTTPStatusCode']}")
+```
+
+Pour un fichier présent sur disque, la méthode `upload_file` découpe automatiquement les fichiers volumineux en plusieurs parties (*multipart upload*) :
+
+```python
+s3.upload_file("archive.tar.gz", bucket_name, "sauvegardes/archive.tar.gz")
 ```
 
 ### Définir les permissions (ACL) lors du téléversement
@@ -188,11 +105,11 @@ Vous pouvez spécifier les permissions d'accès (ACL) directement lors de l'appe
 
 ```python
 result = s3.put_object(
-Bucket=bucket_name,
-Key=key,
-Body=body_bytes,
-ContentType="application/json",
-ACL="public-read"  # Rendre l'objet lisible publiquement
+    Bucket=bucket_name,
+    Key=key,
+    Body=body_bytes,
+    ContentType="application/json",
+    ACL="public-read",  # Rendre l'objet lisible publiquement
 )
 ```
 
@@ -201,26 +118,8 @@ ACL="public-read"  # Rendre l'objet lisible publiquement
 Pour récupérer le contenu d'un objet, utilisez la méthode `get_object`. Elle retourne un objet de type `StreamingBody` que vous pouvez lire pour obtenir les données brutes.
 
 ```python
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-import boto3
-from botocore.config import Config
-
-# Initialisation du client S3 (SigV2 recommandé pour GET)
-s3 = boto3.client(
-'s3',
-aws_access_key_id=access_key,
-aws_secret_access_key=secret_key,
-endpoint_url=endpoint_url,
-config=Config(
-region_name='fr1',
-signature_version='s3',
-s3={'addressing_style': 'path'}
-)
-)
-
-response = s3.get_object(Bucket=bucket_name, Key='users/dupont_claire.json')
-content = response['Body'].read().decode('utf-8')
+response = s3.get_object(Bucket=bucket_name, Key="users/dupont_claire.json")
+content = response["Body"].read().decode("utf-8")
 print(content)
 ```
 
@@ -229,24 +128,6 @@ print(content)
 La méthode `delete_object` permet de supprimer définitivement un objet d'un bucket.
 
 ```python
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-import boto3
-from botocore.config import Config
-
-# Initialiser le client S3 (SigV2 recommandé pour DELETE)
-s3 = boto3.client(
-'s3',
-aws_access_key_id=access_key,
-aws_secret_access_key=secret_key,
-endpoint_url=endpoint_url,
-config=Config(
-region_name='fr1',
-signature_version='s3',
-s3={'addressing_style': 'path'}
-)
-)
-
 key = "users/dupont_claire.json"
 result = s3.delete_object(Bucket=bucket_name, Key=key)
 print(f"Suppression : {result['ResponseMetadata']['HTTPStatusCode']}")
@@ -261,24 +142,6 @@ Rendre un objet public signifie que n'importe qui disposant de l'URL peut y acc�
 :::
 
 ```python
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-import boto3
-from botocore.config import Config
-
-# Configuration S3
-s3 = boto3.client(
-    's3',
-    aws_access_key_id=access_key,
-    aws_secret_access_key=secret_key,
-    endpoint_url=endpoint_url,
-    config=Config(
-        region_name='fr1',
-        signature_version='s3',
-        s3={'addressing_style': 'path'}
-    )
-)
-
 key = "users/dupont_claire.json"
 s3.put_object_acl(Bucket=bucket_name, Key=key, ACL="public-read")
 
@@ -288,34 +151,19 @@ print("URL publique :", public_url)
 
 ## Dépannage
 
-### Erreur `XAmzContentSHA256Mismatch`
+Les messages d'erreur les plus fréquents sont recensés dans [Résoudre les erreurs courantes](./common-errors.md).
 
-Si vous rencontrez cette erreur lors d'opérations `PUT` :
+### Erreur `InvalidRequest` sur l'algorithme de checksum
 
-```
-An error occurred (XAmzContentSHA256Mismatch) when calling the PutObject operation
-```
-
-**Cause** : L'infrastructure de stockage objet Cloud Temple (Dell ECS) peut rencontrer des incompatibilités avec le calcul de hash SHA-256 utilisé par SigV4 pour les opérations d'écriture.
-
-**Solution** : Passez en signature SigV2 pour les opérations de données :
-
-```python
-config = Config(
-    region_name='fr1',
-    signature_version='s3',       # Utiliser SigV2 au lieu de s3v4
-    s3={'addressing_style': 'path'}
-)
-```
+Si un envoi ou une suppression groupée échoue avec `The algorithm type you specified in x-amz-checksum- header is invalid` ou `Checksum algorithm provided is unsupported`, la version de Boto3 utilisée calcule par défaut un checksum que le service ne prend pas en charge. Voir [Configurer le checksum des outils AWS](./checksum-aws.md).
 
 ### Erreur `SignatureDoesNotMatch`
 
 Si vous obtenez cette erreur, vérifiez :
 
-1. Que vos clés d'accès (`access_key_id` et `secret_access_key`) sont correctes
-2. Que la région est bien configurée sur `fr1`
-3. Que vous utilisez le bon endpoint (format : `https://VOTRE_NAMESPACE.s3.fr1.cloud-temple.com`)
+1. Que votre clé secrète (`aws_secret_access_key`) est correcte ; une clé d'accès inconnue produit l'erreur `InvalidAccessKeyId`
+2. Que le client n'est pas configuré en signature SigV2 (`signature_version='s3'`)
 
-### Le bucket n'est pas trouvé
+### Erreur `NoSuchKey` sur une opération de bucket
 
-Assurez-vous d'utiliser le **path-style addressing** (`s3={'addressing_style': 'path'}`) dans la configuration.
+Vérifiez que `endpoint_url` est l'URL de votre *namespace* (`https://VOTRE_NAMESPACE.s3.fr1.cloud-temple.com`), sans le nom du bucket. Voir [Points de terminaison et styles d'adressage](../concepts.md#points-de-terminaison-et-styles-dadressage).

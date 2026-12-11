@@ -24,6 +24,10 @@ This section gathers a set of tutorials to help you get started and use the Clou
 * [Configurare il CORS di un bucket S3](./tutorials/cors.md)
 * [Cifrare i vostri oggetti con la vostra chiave (SSE-C)](./tutorials/sse-c.md)
 
+### Risoluzione dei problemi
+
+* [Risolvere gli errori comuni](./tutorials/common-errors.md)
+
 ### Use case avanzati
 
 * [Aggiungere l'hash di un file (Checksum)](./tutorials/file-hashing.md)

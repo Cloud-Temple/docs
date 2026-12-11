@@ -50,21 +50,16 @@ El Almacenamiento de Objetos Cloud Temple es un servicio de almacenamiento de ob
     Default region name [None]: fr1
     Default output format [None]: json
     ```
-    A diferencia de `mc`, el cliente AWS no guarda el punto de terminación (endpoint). Deberá especificarlo para cada comando con la opción `--endpoint-url`.
+    El punto de terminación de su servicio es : `https://VOTRE_NAMESPACE.s3.fr1.cloud-temple.com` (consulte [Puntos de terminación y estilos de direccionamiento](./concepts.md#puntos-de-terminación-y-estilos-de-direccionamiento)). Indíquelo en cada comando con la opción `--endpoint-url`, como en los ejemplos de esta página.
 
-    El punto de terminación de su servicio es : `https://VOTRE_NAMESPACE.s3.fr1.cloud-temple.com`
-
-    **Consejo :** Para evitar tener que escribir el endpoint cada vez, puede definirlo en el archivo de configuración AWS (`~/.aws/config`) creando un perfil dedicado :
+    **Consejo :** Para evitar tener que escribir el endpoint cada vez, puede definirlo en un perfil dedicado del archivo de configuración AWS (`~/.aws/config`) :
     ```ini
     [profile cloudtemple]
     region = fr1
     output = json
-    s3 =
-      endpoint_url = https://VOTRE_NAMESPACE.s3.fr1.cloud-temple.com
-    s3api =
-      endpoint_url = https://VOTRE_NAMESPACE.s3.fr1.cloud-temple.com
+    endpoint_url = https://VOTRE_NAMESPACE.s3.fr1.cloud-temple.com
     ```
-    Podrá utilizar este perfil con la opción `--profile cloudtemple` en cada comando.
+    Utilice después este perfil con la opción `--profile cloudtemple`, o la variable `AWS_PROFILE=cloudtemple`.
 
   </TabItem>
 
@@ -138,11 +133,14 @@ El Almacenamiento de Objetos Cloud Temple es un servicio de almacenamiento de ob
     Si utiliza AWS CLI :
 
     ```bash
-    aws --endpoint-url https://<ecs-endpoint> \
-    s3api put-bucket-lifecycle-configuration \
+    aws s3api put-bucket-lifecycle-configuration \
     --bucket <nom-du-bucket> \
-    --lifecycle-configuration file://lifecycle.json
+    --lifecycle-configuration file://lifecycle.json \
+    --checksum-algorithm CRC32 \
+    --endpoint-url https://VOTRE_NAMESPACE.s3.fr1.cloud-temple.com
     ```
+
+    La opción `--checksum-algorithm` es necesaria a partir de AWS CLI 2.23.0: consulte [Configurar el checksum de las herramientas de AWS](./tutorials/checksum-aws.md).
   </TabItem>
   <TabItem value="MC CLI" label="MC CLI">
     ```bash
@@ -174,7 +172,7 @@ El Almacenamiento de Objetos Cloud Temple es un servicio de almacenamiento de ob
 
   <TabItem value="AWS CLI" label="AWS CLI">
     ```bash
-    ❯ aws s3 cp ./version.txt s3://demo-app/version.txt --endpoint-url https://VOTRE_NAMESPACE.s3.fr1.cloud-temple.com
+    ❯ aws s3 cp ./version.txt s3://demo-app/version.txt --checksum-algorithm CRC32 --endpoint-url https://VOTRE_NAMESPACE.s3.fr1.cloud-temple.com
     upload: ./version.txt to s3://demo-app/version.txt
     ```
   </TabItem>

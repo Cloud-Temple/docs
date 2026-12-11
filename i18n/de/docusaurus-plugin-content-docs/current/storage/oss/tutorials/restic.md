@@ -43,16 +43,10 @@ export AWS_SECRET_ACCESS_KEY="your_secret_key"
 export RESTIC_PASSWORD="your_password"
 ```
 
-For a custom S3 endpoint (non-AWS), also add:
+Geben Sie anschließend das Repository an: den Endpunkt Ihres *Namespace*, gefolgt vom Bucket-Namen und, falls gewünscht, einem Präfix:
 
 ```bash
-export RESTIC_REPOSITORY="s3:https://endpoint.custom:port/bucket_name"
-```
-
-Example:
-
-```bash
-export RESTIC_REPOSITORY="s3:https://s3.mycompany.local:9000/backup"
+export RESTIC_REPOSITORY="s3:https://IHR_NAMESPACE.s3.fr1.cloud-temple.com/IHR_BUCKET/restic"
 ```
 
 ## Initialize the Restic repository

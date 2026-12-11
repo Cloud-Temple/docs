@@ -38,7 +38,6 @@ The `ETag` matches the MD5 hash of the local file.
 You can also manually add a hash (for example, SHA-256) as an S3 attribute during upload.
 
 ```bash
-```
 
 # Calcolo SHA-256 locale
 
@@ -66,78 +65,6 @@ Metadata  :
 ```
 The SHA-256 hash is now present in the object's custom metadata.
 
-### 3. Risolvere gli errori `XAmzContentSHA256Mismatch` con AWS CLI o Terraform
+### 3. Errori di checksum con gli strumenti AWS recenti
 
-#### Origine del problema
-
-Errori di tipo `XAmzContentSHA256Mismatch` possono verificarsi a seguito di una modifica del comportamento predefinito del SDK AWS relativo al calcolo dei checksum. Questo SDK viene utilizzato sia da AWS CLI che da Terraform.
-
-#### Versioni interessate
-
-- **AWS CLI**: Versione 2.23.0 e successive
-- **Terraform**: Versione 1.11.2 e successive
-
-Queste versioni includono un SDK AWS che inserisce automaticamente l'intestazione `x-amz-checksum-mode` e calcola i checksum CRC32 per i caricamenti, il che può causare conflitti con la configurazione del server di archiviazione oggetti.
-
-#### Soluzione 1: Variabile di ambiente (Raccomandata)
-
-La soluzione più semplice consiste nel disabilitare questo nuovo comportamento tramite una variabile di ambiente.
-
-Per **AWS CLI**:
-```bash
-AWS_REQUEST_CHECKSUM_CALCULATION=WHEN_REQUIRED aws s3 cp file.txt s3://mio-bucket/
-```
-
-Per **Terraform**:
-
-```bash
-AWS_REQUEST_CHECKSUM_CALCULATION=WHEN_REQUIRED terraform apply
-```
-
-Per rendere questo parametro permanente nella tua sessione shell:
-
-```bash
-export AWS_REQUEST_CHECKSUM_CALCULATION=WHEN_REQUIRED
-```
-
-#### Soluzione 2: Configurazione nel profilo AWS (per AWS CLI)
-
-È possibile impostare questo parametro in modo permanente nel proprio profilo AWS CLI.
-
-1. Apri il file di configurazione AWS: `~/.aws/config`
-2. Aggiungi il seguente parametro nel tuo profilo:
-
-```ini
-[default]
-request_checksum_calculation = WHEN_REQUIRED
-```
-
-Questa soluzione è ideale se si utilizza regolarmente AWS CLI.
-
-#### Soluzione 3: Rollback (Non raccomandato)
-
-Come ultima risorsa, è possibile tornare a una versione precedente degli strumenti.
-
-Per **AWS CLI**, tornare alla versione 2.22.35:
-
-```bash
-pip install awscli==2.22.35
-```
-
-Per **Terraform**, tornare alla versione 1.11.1.
-
-#### Verifica
-
-Per confermare che la tua soluzione funzioni, esegui un comando semplice:
-
-```bash
-aws s3 ls
-```
-
-# or
-
-terraform plan
-
-```
-
-If the commands run without checksum errors, the issue is resolved.
+Le versioni recenti di AWS CLI, degli SDK AWS e degli strumenti che li utilizzano, come Terraform, calcolano per impostazione predefinita un checksum che il servizio non supporta: alcuni invii vengono quindi rifiutati con un errore `InvalidRequest`. Le impostazioni da applicare, e le loro differenze, sono descritte in [Configurare il checksum degli strumenti AWS](./checksum-aws.md).
