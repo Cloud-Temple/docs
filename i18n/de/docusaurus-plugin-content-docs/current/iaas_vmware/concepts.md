@@ -243,6 +243,7 @@ Besonderheiten des Blockspeichers in IaaS VMware:
 
 - Die Leistungsgrenzen (IOPS und Bandbreite) gelten auf Ebene des Datastores.
 - Die Mindestgröße einer Speicher-LUN beträgt 500 GiB.
+- Die maximale Größe eines Datastores beträgt **20 To**.
 - Die Technologie IBM SVC liefert das erforderliche Leistungsniveau dank des Speicher-Caches ihrer Controller und der Verteilung der IOPS eines Servers auf mehrere SANs. Sie dient auch dazu, Ihre LUNs zwischen Verfügbarkeitszonen zu replizieren (siehe Abschnitt „Replikation des Blockspeichers“), und erleichtert Eingriffe an den Speicher-Arrays.
 
 #### Nutzung im Rahmen des VMware-Compute-Angebots
@@ -261,6 +262,7 @@ Eine proaktive Verwaltung des Festplattenspeichers ist unerlässlich, um den ord
 
 - Ein Hypervisor-Cluster ('Cpool') enthält maximal 32 Hypervisoren, alle derselben Blade-Klasse.
 - Die Mindestgröße einer Speicher-LUN beträgt 500 GiB.
+- Die maximale Größe eines Datastores beträgt **20 To**.
 - Ein Speichervolume ist auf 30 000 IOPS und 1024 MB/s begrenzt (10 000 IOPS und 512 MB/s in der Klasse Essentiel).
 - Die physische Arbeitsspeichermenge eines Blades kann nicht geändert werden.
 - Der automatische Neustart virtueller Maschinen erfordert mindestens zwei Hypervisoren pro Cluster mit aktivierter High Availability.
