@@ -50,21 +50,16 @@ Cloud Temple Object Storage is a highly secure object storage service certified 
     Default region name [None]: fr1
     Default output format [None]: json
     ```
-    Unlike `mc`, the AWS client does not save the endpoint. You will need to specify it for each command using the `--endpoint-url` option.
+    Your service endpoint is: `https://VOTRE_NAMESPACE.s3.fr1.cloud-temple.com` (see [Endpoints and Addressing Styles](./concepts.md#endpoints-and-addressing-styles)). Specify it for each command with the `--endpoint-url` option, as in the examples on this page.
 
-    Your service endpoint is: `https://VOTRE_NAMESPACE.s3.fr1.cloud-temple.com`
-
-    **Tip:** To avoid typing the endpoint every time, you can define it in the AWS configuration file (`~/.aws/config`) by creating a dedicated profile:
+    **Tip:** To avoid typing the endpoint every time, you can define it in a dedicated profile in the AWS configuration file (`~/.aws/config`):
     ```ini
     [profile cloudtemple]
     region = fr1
     output = json
-    s3 =
-      endpoint_url = https://VOTRE_NAMESPACE.s3.fr1.cloud-temple.com
-    s3api =
-      endpoint_url = https://VOTRE_NAMESPACE.s3.fr1.cloud-temple.com
+    endpoint_url = https://VOTRE_NAMESPACE.s3.fr1.cloud-temple.com
     ```
-    You can then use this profile with the `--profile cloudtemple` option on each command.
+    Then use this profile with the `--profile cloudtemple` option, or the `AWS_PROFILE=cloudtemple` variable.
 
   </TabItem>
 
@@ -138,11 +133,14 @@ Cloud Temple Object Storage is a highly secure object storage service certified 
     If you are using AWS CLI:
 
     ```bash
-    aws --endpoint-url https://<ecs-endpoint> \
-    s3api put-bucket-lifecycle-configuration \
+    aws s3api put-bucket-lifecycle-configuration \
     --bucket <nom-du-bucket> \
-    --lifecycle-configuration file://lifecycle.json
+    --lifecycle-configuration file://lifecycle.json \
+    --checksum-algorithm CRC32 \
+    --endpoint-url https://VOTRE_NAMESPACE.s3.fr1.cloud-temple.com
     ```
+
+    The `--checksum-algorithm` option is required from AWS CLI 2.23.0 onwards: see [Configure the Checksum of AWS Tools](./tutorials/checksum-aws.md).
   </TabItem>
   <TabItem value="MC CLI" label="MC CLI">
     ```bash
@@ -174,7 +172,7 @@ Cloud Temple Object Storage is a highly secure object storage service certified 
 
   <TabItem value="AWS CLI" label="AWS CLI">
     ```bash
-    ❯ aws s3 cp ./version.txt s3://demo-app/version.txt --endpoint-url https://VOTRE_NAMESPACE.s3.fr1.cloud-temple.com
+    ❯ aws s3 cp ./version.txt s3://demo-app/version.txt --checksum-algorithm CRC32 --endpoint-url https://VOTRE_NAMESPACE.s3.fr1.cloud-temple.com
     upload: ./version.txt to s3://demo-app/version.txt
     ```
   </TabItem>

@@ -24,6 +24,10 @@ Cette section regroupe un ensemble de tutoriels pour vous aider à prendre en ma
 * [Configurer le CORS d'un bucket S3](./tutorials/cors.md)
 * [Chiffrer vos objets avec votre propre clé (SSE-C)](./tutorials/sse-c.md)
 
+### Dépannage
+
+* [Résoudre les erreurs courantes](./tutorials/common-errors.md)
+
 ### Cas d'usage avancés
 
 * [Ajouter le HASH d'un fichier (Checksum)](./tutorials/file-hashing.md)
