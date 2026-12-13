@@ -319,10 +319,11 @@ const sidebars: SidebarsConfig = {
           link: { type: 'doc', id: 'network/vpc/vpc' },
           items: [
             page('vpc', 'overview', 'network/vpc/vpc'),
-            page('vpc', 'concepts', 'network/vpc/concepts'),
+            pageWith('vpc', 'concepts', 'network/vpc/concepts', ['network/vpc/firewall']),
             page('vpc', 'quickstart', 'network/vpc/quickstart'),
             tutorials('vpc', { type: 'generated-index', slug: '/network/vpc/tutorials' }, [
               'network/vpc/tutorials/vm_configuration',
+              'network/vpc/tutorials/firewall_configuration',
             ]),
             page('vpc', 'faq', 'network/vpc/faq'),
           ],

@@ -26,8 +26,8 @@ Puede fijar la IP privada de su máquina virtual de dos maneras.
 Este método le permite configurar la red y la IP en una sola etapa durante la creación de la interfaz.
 
 1. Acceda a la vista detallada de su máquina virtual.
-2. Vaya al panel **Adaptadores de red**.
-3. Haga clic en el botón **Nuevo adaptador de red** para agregar una interfaz.
+2. Vaya al panel **Network adapters**.
+3. Haga clic en el botón **New network adapter** para agregar una interfaz.
 <img src={vpcCreateNetworkAdaptersVm} />
 
 4. En el cuadro de diálogo, seleccione su red VPC.
@@ -44,20 +44,22 @@ Este método le permite configurar la red y la IP en una sola etapa durante la c
 
 Este método es útil para reservar una IP antes de crear la VM o para modificar una asociación existente.
 
-1. Acceda a la vista detallada de su VPC, pestaña **Redes Privadas**.
+1. Acceda a la vista detallada de su VPC, pestaña **Private networks**.
 2. Despliegue el grupo de direcciones IP de la red correspondiente.
-3. Haga clic en la acción "Asociar a una dirección MAC" para una IP disponible.
+3. Haga clic en la acción "Associate with a MAC address" para una IP disponible.
 4. En el cuadro de diálogo, asocie una de las IPs estáticas a una dirección MAC de una VM.
 <img src={vpcMacAddressAssociateModale} />
 
+> **Nota**: Las IPs asignables comienzan en la dirección de red + 10 (por ejemplo `192.168.1.10` para `192.168.1.0/24`). Las direcciones anteriores están reservadas al VPC.
+
 ## 2. Asociación de una IP pública (Opcional)
 
-Si desea que su VM sea accesible desde Internet.
+Si desea que su VM sea accesible desde Internet. La pasarela del VPC debe estar activada (consulte la [guía de inicio](../quickstart.md)). Una IP pública se asocia a una sola IP estática a la vez.
 
-1. Desde la vista detallada de su VPC, acceda a la pestaña **IPs públicas**.  
+1. Desde la vista detallada de su VPC, acceda a la pestaña **Public IPs**.  
 <img src={vpcDetailIpsPub} />
 
-2. Haga clic en el botón **Asociar una IP pública**.
+2. Haga clic en el botón **Associate a public IP**.
 
 3. En el cuadro de diálogo, seleccione la red privada y la IP estática de destino y, a continuación, confirme la asociación.  
 <img src={vpcIpPubAssociate} />

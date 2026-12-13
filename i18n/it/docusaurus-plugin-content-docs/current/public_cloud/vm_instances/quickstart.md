@@ -154,7 +154,7 @@ Fate clic su **Crea** per avviare il deployment. La VM viene provisionata in poc
 
 ## Gestire le vostre macchine virtuali
 
-Dall'elenco, fate clic su una VM per espandere il suo pannello di dettaglio. Sono disponibili quattro schede :
+Dall'elenco, cliccate su una VM per aprire il suo pannello di dettaglio.
 
 ### Scheda Informazioni
 
@@ -185,6 +185,14 @@ Consultate le interfacce di rete della VM (nome della rete, indirizzo MAC, indir
 ![Détail VM - Snapshots](@site/docs/public_cloud/vm_instances/images/vm_instances_detail_snapshots.png)
 
 Create e gestite snapshot della vostra VM tramite il pulsante **+ Crea uno snapshot**. I permessi richiesti sono descritti nel tutorial [Creare e gestire gli snapshot](./tutorials/snapshots.md#prerequisiti).
+
+### Scheda Salute
+
+Nella scheda della VM, aprite la scheda **Salute** per consultare la sua cronologia di utilizzo della CPU e della memoria, i tassi di lettura e scrittura per disco e gli IOPS di lettura e scrittura della VM.
+
+I grafici disco misurano l'attività di lettura e scrittura. La capacità provisionata è indicata nella scheda della VM.
+
+Per sfruttare questi dati in Grafana o in un altro strumento compatibile con PromQL, consultate la [riferimento delle metriche VM Instances in Observability](../../console/metrics/concepts.md#metriche-vm-instances-in-prometheus).
 
 ## Automazione e Infrastructure as Code
 

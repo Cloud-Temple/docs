@@ -4,7 +4,6 @@ title: Concepts
 import cillium from '@site/docs/managed_kubernetes/images/cillium.png'
 import grafana from '@site/docs/managed_kubernetes/images/grafana.png'
 import archi_overview from '@site/docs/managed_kubernetes/images/archi_overview.png'
-import archi_overview_1az from '@site/docs/managed_kubernetes/images/archi_overview_1az.png'
 import arch_hld from '@site/docs/managed_kubernetes/images/archmk-prod.png'
 import arch_lld from '@site/docs/managed_kubernetes/images/archmck-prod-LLD-FR.png'
 
@@ -18,7 +17,7 @@ Managed Kubernetes se souscrit auprès des équipes Cloud Temple. Il ne se comma
 
 ## Présentation
 
-Managed Kubernetes est une plateforme d'orchestration de conteneurs entièrement managée, basée sur des standards open source validés par la CNCF. Chaque cluster est déployé dans un environnement dédié au client, sur une zone de disponibilité unique ou sur trois. La plateforme est livrée prête à l'emploi, avec une stack complète pour le réseau, la sécurité, le stockage, le déploiement continu, l'observabilité, la sauvegarde et la gestion des coûts.
+Managed Kubernetes est une plateforme d'orchestration de conteneurs entièrement managée, basée sur des standards open source validés par la CNCF. Chaque cluster est déployé dans un environnement dédié au client et réparti sur trois zones de disponibilité. La plateforme est livrée prête à l'emploi, avec une stack complète pour le réseau, la sécurité, le stockage, le déploiement continu, l'observabilité, la sauvegarde et la gestion des coûts.
 
 Pour les équipes qui préfèrent construire leur propre plateforme sur un socle minimal, l'offre [Managed Core Kubernetes](../managed_core_kubernetes/concepts.md) fournit uniquement les composants de base.
 
@@ -29,26 +28,27 @@ Pour les équipes qui préfèrent construire leur propre plateforme sur un socle
 | **OS**                           | ✅Talos                 | ✅Talos                     |
 | **CNI**                          | ✅Cilium                | ✅Cilium                    |
 | **Load Balancer**                | ✅MetalLB               | ✅MetalLB                   |
-| **Stockage distribué**           | ✅Rook-Ceph             | ✅Rook-Ceph                 |
-| **Stockage local**               | 🔵TopoLVM               | 🔵TopoLVM                   |
+| **Stockage distribué**           | ⚙️Rook-Ceph (optionnel) | ✅Rook-Ceph                 |
+| **Stockage local**               | ⚙️TopoLVM               | ✅TopoLVM                   |
 | **Observabilité CNI**            | ❌                      | ✅Hubble                    |
 | **Ingress**                      | ❌                      | ✅Ingress Nginx             |
 | **Observabilité**                | ❌                      | ✅Prometheus, Grafana, Loki |
 | **Sauvegarde et Migration**      | ❌                      | ✅Veeam Kasten              |
-| **Gouvernance et Sécurité**      | ❌                      | ✅Kyverno, Capsule          |
+| **Gouvernance et Sécurité**      | ❌                      | ✅Contrôle d'admission natif, Capsule |
 | **Gestion des certificats**      | ❌                      | ✅Cert-Manager              |
-| **Déploiement Continu (GitOps)** | ❌                      | ✅ArgoCD (désactivable)     |
+| **Déploiement Continu (GitOps)** | ❌                      | 🔵ArgoCD                    |
 | **Container Registry**           | ❌                      | ✅Harbor (désactivable)     |
 | **Authentification SSO**         | ❌                      | ✅Intégration OIDC (désactivable) |
 | **Autoscaling de pods**          | ❌                      | 🔵Keda                      |
 | **Gestion des Coûts (FinOps)**   | ❌                      | ✅OpenCost (désactivable)   |
-| **Observabilité (profiling)**    | ❌                      | 🔵Pyroscope + LLM           |
+| **Observabilité (profiling)**    | ❌                      | ✅Pyroscope                 |
 
-✅ : inclus
-🔵 : optionnel
+✅ : inclus et géré par Cloud Temple
+⚙️ : installé à la livraison, puis exploité par le client
+🔵 : désactivé par défaut, activé sur demande
 ❌ : non inclus
 
-Les composants marqués ✅ sont inclus dans l'offre. Ceux indiqués « désactivable » (ArgoCD, Harbor, OpenCost et l'authentification SSO) peuvent être désactivés.
+Les composants marqués ✅ sont inclus dans l'offre. Ceux indiqués « désactivable » (Harbor, OpenCost et l'authentification SSO) peuvent être désactivés.
 
 ### Publics et cas d'usage
 
@@ -66,7 +66,7 @@ Managed Kubernetes s'adresse aux équipes DevOps, aux développeurs d'applicatio
 | Avantage                      | Description                                                                                                        |
 |-------------------------------|--------------------------------------------------------------------------------------------------------------------|
 | Entièrement managé            | Configuration, déploiement et cycle de vie du cluster sont pris en charge.                                         |
-| Haute disponibilité           | En production, le cluster est réparti sur trois zones de disponibilité.                                            |
+| Haute disponibilité           | Le cluster est réparti sur trois zones de disponibilité.                                                           |
 | Sécurité by design            | OS minimaliste et immuable, géré uniquement par API, sans shell ni accès SSH.                                      |
 | Plateforme prête à l'emploi   | Réseau, observabilité, sauvegarde, gouvernance et certificats sont intégrés dès la livraison.                      |
 | Compatible CNCF               | Les standards open source évitent la dépendance technologique et garantissent la portabilité de vos applications. |
@@ -98,8 +98,8 @@ Les clusters reposent sur Talos Linux ([https://www.talos.dev/](https://www.talo
 
 ### Stockage
 
-- **Stockage distribué Rook-Ceph** : stockage **Ceph** open source pour les volumes persistants (PV). Il fournit les *storage-classes* *ceph-block* (bloc, répliqué multi-zones), *ceph-block-norepl* (bloc, non répliqué) et *ceph-filesystem* (fichier, répliqué multi-zones). Le stockage utilisé offre **7 500 IOPS**.
-- **Stockage local TopoLVM** (optionnel) : la *storage-class* *topolvm-ssd* stocke localement des données *sur les Worker nodes*. Cette option est utile pour les applications qui répliquent elles-mêmes leurs données (Kafka, MongoDB, PostgreSQL…) et bénéficient d'un stockage ultra-rapide, à faible latence. Elle sert généralement à dédier des *Worker nodes* à une charge de travail spécifique.
+- **Stockage distribué Rook-Ceph** : stockage **Ceph** open source pour les volumes persistants (PV). Il fournit les *storage-classes* *ceph-block* (bloc, répliqué multi-zones) et *ceph-filesystem* (fichier, répliqué multi-zones). Le stockage utilisé offre **7 500 IOPS**.
+- **Stockage local TopoLVM** : la *storage-class* *topolvm-ssd* stocke localement des données *sur les Worker nodes*. C'est la classe à utiliser pour un stockage non répliqué. Elle est utile pour les applications qui répliquent elles-mêmes leurs données (Kafka, MongoDB, PostgreSQL…) et bénéficient d'un stockage ultra-rapide, à faible latence. Elle sert généralement à dédier des *Worker nodes* à une charge de travail spécifique.
 
 ### Observabilité
 
@@ -109,22 +109,25 @@ La stack open source **Prometheus** est livrée en standard :
 - **Grafana**, avec de nombreux tableaux de bord ;
 - **Alloy**, pour la collecte des journaux et des métriques, en remplacement de Promtail ;
 - **Loki** : les journaux de la plateforme sont exportés vers le Stockage Objet Cloud Temple et intégrés dans Grafana ;
-- **Pyroscope** (optionnel) : plateforme de profilage en continu, interrogeable via un LLM.
+- **Pyroscope** : plateforme de profilage en continu, dont les flamegraphs s'affichent dans Grafana.
 
-<img src={grafana} />
+<img src={grafana} alt="Tableau de bord Grafana" />
+
+Les journaux des conteneurs et le journal d'audit de vos actions peuvent aussi être renvoyés vers un puits de journaux de votre choix (SIEM, Kafka en mTLS), en plus de Loki. Le renvoi est supervisé : une alerte se déclenche si l'envoi échoue pendant 15 minutes. Sa mise en place pour un puits donné est une prestation projet.
 
 ### Gouvernance et sécurité
 
-- **Kyverno** ([https://kyverno.io/](https://kyverno.io/)) : contrôleur d'admission qui applique des stratégies de sécurité et de gouvernance.
-- **Capsule** ([https://projectcapsule.dev/](https://projectcapsule.dev/)) : gestion des permissions avec la notion de *tenant*, qui centralise et délègue des droits sur plusieurs namespaces. Les utilisateurs de la plateforme disposent ainsi de droits restreints à leurs seuls namespaces.
+- **Protection de la plateforme** : vous disposez d'un accès administrateur au cluster, et toutes vos actions sont auditées. Les namespaces de la plateforme et du système, y compris `kube-system`, sont protégés par un contrôle d'admission natif (`ValidatingAdmissionPolicy`), évalué directement par le serveur d'API Kubernetes, sans webhook. Ce contrôle réserve aussi les classes de priorité `system-cluster-critical` et `system-node-critical` aux composants de la plateforme. Il ne s'applique qu'à vos identités. Sur demande, il peut passer en mode audit (les actions qui seraient refusées sont tracées sans être bloquées) ou accorder des exceptions nommées pour des ressources précises.
+- **Capsule** ([https://projectcapsule.dev/](https://projectcapsule.dev/)) : quotas de ressources et gestion des permissions avec la notion de *tenant*, qui centralise et délègue des droits sur plusieurs namespaces. Vous pouvez l'utiliser pour restreindre les droits de vos équipes ou de prestataires à certains namespaces, par exemple avec les rôles `view` ou `edit`.
+- **Kyverno** ([https://kyverno.io/](https://kyverno.io/)) : moteur de politiques installé et maintenu par Cloud Temple. Il ne porte plus la protection de la plateforme.
 - **Cert-Manager** : gestionnaire de certificats open source intégré nativement.
 - **Authentification SSO** (inclus, désactivable) : intégration avec un fournisseur d'identité externe OIDC (Microsoft Entra, FranceConnect, Okta, AWS IAM, Google, Salesforce…).
 
 ### Déploiement et automatisation
 
-- **ArgoCD** (inclus, désactivable) : déploiements automatisés en GitOps, au sein d'une chaîne **CI/CD**.
+- **ArgoCD** (désactivé par défaut, activé sur demande) : déploiements automatisés en GitOps, au sein d'une chaîne **CI/CD**.
 - **Harbor** (inclus, désactivable) : **registre de conteneurs** qui stocke les images de vos conteneurs et vos charts Helm directement dans le cluster. Il effectue des **scans de vulnérabilités** sur vos images et se synchronise avec d'autres registres ([https://goharbor.io/](https://goharbor.io/)).
-- **Keda** (optionnel) : autoscaling des pods à partir de métriques avancées, par exemple un nombre de connexions HTTP.
+- **KEDA** (désactivé par défaut, activé sur demande) : autoscaling des pods à partir de métriques avancées, par exemple un nombre de connexions HTTP.
 - **OpenCost** (inclus, désactivable, [https://github.com/opencost/opencost](https://github.com/opencost/opencost)) : suivi FinOps de la consommation des ressources Kubernetes et refacturation par projet ou namespace.
 
 ### Sauvegarde
@@ -142,23 +145,21 @@ Le cluster de production est réparti sur trois zones de disponibilité :
 - **Control Plane** : trois nœuds, un par zone ;
 - **nœuds de stockage** : trois nœuds Rook-Ceph dédiés, un par zone ;
 - **nœuds Worker** : au moins trois, un par zone, ajustables selon vos besoins ;
-- **nœuds Worker Bare Metal** (optionnel) : pour des besoins de performance spécifiques, notamment les GPU ;
+- **nœuds Worker Bare Metal** (optionnel) : serveurs physiques, avec ou sans GPU, ajoutés par groupes de trois ;
 - **Git Runner** : un nœud pour les pipelines CI/CD ;
-- **pare-feu managé** : deux machines virtuelles, qui filtrent les IP publiques de l'API Kubernetes et des ingress sécurisés.
+- **pare-feu managé** : une paire de pare-feu en haute disponibilité (actif-passif), un membre par zone, qui filtre les IP publiques de l'API Kubernetes et des ingress sécurisés. Si le membre actif tombe, l'autre reprend ses adresses, ses sessions et son routage en quelques secondes. Un pare-feu existant du client peut être réutilisé.
+
+Au-delà du pool de workers standard, un cluster peut porter plusieurs **pools de nœuds dédiés**, chacun avec son nombre de nœuds, son dimensionnement et ses labels et taints Kubernetes : par exemple un pool mémoire pour des bases de données et un pool calcul pour des traitements par lots. Les pools sont déclarés à la commande et modifiables en cours de vie ; chacun est réparti sur les trois zones.
+
+#### Préproduction
+
+Un environnement de **préproduction équivalent à la production** est **obligatoire** en Managed Kubernetes : même topologie, même configuration et même politique de sécurité. Il permet de valider chaque mise à jour du socle et de vos applications avant la production. Une offre Managed Kubernetes de production comprend donc deux clusters de 9 nœuds. En Managed Core Kubernetes, la préproduction est fortement recommandée, sans être obligatoire.
 
 #### Schémas d'architecture
 
 <img src={arch_hld} alt="Vue d'ensemble de l'architecture Managed Kubernetes" />
 
 <img src={arch_lld} alt="Vue détaillée de l'architecture Managed Kubernetes" />
-
-<a id="devtest-mono-ou-dual-zone"></a>
-
-### Dev/test (mono zone)
-
-<img src={archi_overview_1az} />
-
-Le cluster de développement et de test est déployé sur une seule zone de disponibilité, avec un Control Plane, trois nœuds Worker au minimum et un Git Runner. Le stockage Ceph est mutualisé sur les nœuds Worker.
 
 ### Intégrations
 
@@ -168,7 +169,7 @@ Le cluster de développement et de test est déployé sur une seule zone de disp
 
 ## Régions et zones de disponibilité
 
-Managed Kubernetes est disponible dans la région FR1. Un cluster de production est réparti sur trois zones de disponibilité ; un cluster de développement et de test est déployé sur une seule. Les données sont hébergées en France.
+Managed Kubernetes est disponible dans la région FR1. Chaque cluster est réparti sur trois zones de disponibilité. Les données sont hébergées en France.
 
 <a id="noeuds-kubernetes"></a>
 
@@ -178,16 +179,16 @@ Managed Kubernetes est disponible dans la région FR1. Un cluster de production 
 
 | **AZ** | **Machine**         | **vCores** | **RAM** | **Stockage local**                    |
 | ------ | ------------------- | ---------- | ------- | ------------------------------------- |
-| AZ07   | Git Runner          | 4          | 8 Go    | OS: 256 Go                            |
+| AZ07   | Git Runner          | 4          | 8 Go    | OS: 30 Go                             |
 | AZ05   | Control Plane 1     | 8          | 12 Go   | OS: 128 Go                             |
 | AZ06   | Control Plane 2     | 8          | 12 Go   | OS: 128 Go                             |
 | AZ07   | Control Plane 3     | 8          | 12 Go   | OS: 128 Go                             |
 | AZ05   | Storage Node 1 (**) | 12         | 24 Go   | OS: 128 Go + Ceph 500 Go minimum (***) |
 | AZ06   | Storage Node 2 (**) | 12         | 24 Go   | OS: 128 Go + Ceph 500 Go minimum (***) |
 | AZ07   | Storage Node 3 (**) | 12         | 24 Go   | OS: 128 Go + Ceph 500 Go minimum (***) |
-| AZ05   | Worker Node 1 (*)   | 12         | 24 Go   | OS: 128 Go                             |
-| AZ06   | Worker Node 2 (*)   | 12         | 24 Go   | OS: 128 Go                             |
-| AZ07   | Worker Node 3 (*)   | 12         | 24 Go   | OS: 128 Go                             |
+| AZ05   | Worker Node 1 (*)   | 12         | 24 Go   | OS: 128 Go + données 100 Go (TopoLVM)  |
+| AZ06   | Worker Node 2 (*)   | 12         | 24 Go   | OS: 128 Go + données 100 Go (TopoLVM)  |
+| AZ07   | Worker Node 3 (*)   | 12         | 24 Go   | OS: 128 Go + données 100 Go (TopoLVM)  |
 
 (*) : la taille et le nombre des Worker Nodes s'adaptent à votre besoin en capacité de calcul. Il est recommandé d'augmenter leur nombre par lot de 3 pour conserver une distribution multi-zonale cohérente, et d'avoir des Worker Nodes de taille identique, comme le conseille la CNCF.
 
@@ -195,34 +196,31 @@ Managed Kubernetes est disponible dans la région FR1. Un cluster de production 
 
 (***) : chaque nœud de stockage est livré avec au minimum 500 Go d'espace disque, pour un stockage utile Ceph distribué de 500 Go (les données sont répliquées sur chaque zone, donc trois fois). L'espace libre disponible pour le client est d'environ 350 Go. Cette taille initiale peut être augmentée à la construction ou plus tard. Des quotas sont appliqués sur Ceph, avec une répartition bloc / fichier.
 
-### Nœuds d'un cluster de développement et de test
+### Gabarit minimal
 
-| **AZ** | **Machine**       | **vCores** | **RAM** | **Stockage local**                   |
-| ------ | ----------------- | ---------- | ------- | ------------------------------------ |
-| AZ0n   | Git Runner        | 4          | 8 Go    | OS: 256 Go                           |
-| AZ0n   | Control Plane     | 8          | 12 Go   | OS: 128 Go                            |
-| AZ0n   | Worker Node 1 (*) | 12         | 24 Go   | OS: 128 Go + Ceph 300 Go minimum (**) |
-| AZ0n   | Worker Node 2 (*) | 12         | 24 Go   | OS: 128 Go + Ceph 300 Go minimum (**) |
-| AZ0n   | Worker Node 3 (*) | 12         | 24 Go   | OS: 128 Go + Ceph 300 Go minimum (**) |
+En dessous du gabarit par défaut, un cluster peut descendre jusqu'à 9 nœuds pour un total de 42 vCPU et 96 Go de RAM :
 
-(*) : la taille et le nombre des Worker Nodes s'adaptent à votre besoin. Le minimum de trois Worker Nodes est imposé par la réplication du stockage.
+| Rôle | Nombre | Taille minimale |
+| --- | --- | --- |
+| Control Plane | 3 | 4 vCPU, 8 Go de RAM |
+| Nœud Ceph (un disque de données) | 3 | 6 vCPU, 16 Go de RAM |
+| Worker Node | 3 | 4 vCPU, 8 Go de RAM |
 
-(**) : trois Worker Nodes servent de nœuds de stockage et sont livrés avec au minimum 300 Go d'espace disque, pour un stockage utile distribué de 300 Go (les données sont répliquées trois fois). L'espace libre disponible pour le client est d'environ 150 Go. Cette taille initiale peut être augmentée à la construction ou plus tard.
+La plateforme occupe environ 1 vCPU et 2,5 Go de RAM par Worker Node. Au gabarit minimal, les mises à jour et les reconstructions Ceph sont plus lentes, sans bloquer le cluster.
 
 ### Limites
 
-| Paramètre                          | Production                         | Développement et test              |
-|------------------------------------|------------------------------------|------------------------------------|
-| Nombre de Worker Nodes             | 3 minimum (1 par zone), 100 maximum | 3 minimum, 100 maximum            |
-| Taille minimale d'un Worker Node   | 12 cœurs, 24 Go de RAM             | 12 cœurs, 24 Go de RAM             |
-| Taille maximale d'un Worker Node   | Taille de l'hyperviseur, jusqu'à 112 cœurs et 1 536 Go de RAM (lames Performance 3) | Idem |
-| Pods par Worker Node               | 110                                | 110                                |
+| Paramètre                          | Valeur                             |
+|------------------------------------|------------------------------------|
+| Nombre de Worker Nodes             | 3 minimum (1 par zone), 100 maximum recommandé |
+| Taille maximale d'un Worker Node   | Taille de l'hyperviseur, jusqu'à 112 cœurs et 1 536 Go de RAM (lames Performance 3) |
+| Pods par Worker Node               | 110 par défaut                     |
 
 ### Classes de stockage et quotas
 
-La plateforme occupe environ 180 Gi sur le cluster Ceph, en production comme en recette.
+La plateforme occupe environ 180 Gi sur le cluster Ceph.
 
-Le tableau détaille les usages des classes de stockage répliquées et du stockage local. Le [tutoriel sur les volumes persistants](./tutorials/usingstorage.md) décrit également le stockage bloc non répliqué.
+Le tableau détaille les usages des classes de stockage. Pour un stockage non répliqué, utilisez `topolvm-ssd`. Le [tutoriel sur les volumes persistants](./tutorials/usingstorage.md) donne des exemples pour chaque classe.
 
 | StorageClass | Backend | Mode d'accès | Usage typique |
 | --- | --- | --- | --- |
@@ -279,7 +277,8 @@ Managed Kubernetes est certifié HDS et ISO 27001, et disponible sur des service
 
 - **OS immuable** : sans shell ni accès SSH, géré uniquement par API.
 - **Chiffrement** : données chiffrées au repos et en transit, chiffrement physique des liens entre zones de disponibilité.
-- **Gouvernance** : politiques Kyverno, permissions par tenant avec Capsule, journal d'audit complet.
+- **Chiffrement du trafic entre nœuds** : le plan de contrôle et etcd sont toujours protégés par TLS. Le trafic entre pods de nœuds différents, y compris vers les OSD Ceph, peut en outre être chiffré par WireGuard, porté par Cilium. Cette option est désactivée par défaut et s'active par cluster, sur demande. Elle peut s'étendre au trafic entre nœuds hors pods, ou passer en mode strict, qui rejette tout trafic non chiffré entre pods.
+- **Gouvernance** : protection de la plateforme par contrôle d'admission natif, isolation et quotas par tenant avec Capsule, journal d'audit complet.
 - **Résidence des données** : France (FR1), dans des formats Kubernetes standards.
 
 ## Sauvegarde et continuité
@@ -292,9 +291,9 @@ Managed Kubernetes est certifié HDS et ISO 27001, et disponible sur des service
 
 - **Sauvegarde du cluster via Kasten K10** (partie Disaster Recovery et Infrastructure), avec tests de reprise après sinistre.
 - **Périmètre socle** : namespaces & PVC (Ceph RBD), objets CRD critiques infra, observabilité, opérateurs standards.
-- **etcd (état du cluster)** : snapshot quotidien pris par Cloud Temple hors Kasten, avec la configuration des nœuds Talos ; il sert à reconstruire le plan de contrôle. Les snapshots sont conservés 2 jours sur la VM de management, elle-même sauvegardée au niveau IaaS par une politique quotidienne avec 35 jours de rétention.
+- **etcd (état du cluster)** : snapshot quotidien pris par Cloud Temple hors Kasten, avec la configuration des nœuds Talos ; il sert à reconstruire le plan de contrôle. Les snapshots sont conservés 2 jours hors du cluster, sur une machine elle-même sauvegardée chaque jour avec 35 jours de rétention.
 - **Fréquence** : quotidienne (rétention 7 j) et hebdomadaire (rétention 4 sem).
-- **Engagements en production sur trois zones**. Le RPO est de 24 h maximum et le RTO de 4 h maximum. La reconstruction du cluster et la restauration des composants via Kasten sont automatisées. Les clusters mono-AZ disposent de sauvegardes sans engagement de RTO.
+- **Engagements** : le RPO est de 24 h maximum et le RTO de 4 h maximum. La reconstruction du cluster et la restauration des composants via Kasten sont automatisées.
 - **Cible** : S3 Cloud Temple (FR), chiffrement côté serveur.
 
 ### Sauvegarde des charges de travail client
@@ -316,7 +315,7 @@ Les labels permettent d'inscrire vos charges de travail à une politique de sauv
 ### Versions de référence (novembre 2026)
 
 - **Kubernetes** v1.36.6
-- **Talos** v1.13.12
+- **Talos** v1.14.6
 
 Les versions exactes déployées figurent dans le dossier d'architecture technique (DAT) de chaque cluster. Les versions de référence évoluent au fil des mises à jour du socle.
 
@@ -326,9 +325,9 @@ Les versions exactes déployées figurent dans le dossier d'architecture techniq
 - **Talos OS :** aligné sur les versions stables de Kubernetes.
   - Chaque branche est maintenue environ 12 mois, patchs de sécurité inclus.
   - Rythme d'upgrade recommandé : trois fois par an, en cohérence avec les upgrades Kubernetes.
-  - Les patchs critiques (CVE, noyau) sont appliqués en rolling upgrade, sans interruption de service.
+  - Les patchs critiques (CVE, noyau) sont appliqués en rolling upgrade (voir [Maintenance](#responsabilités)).
 - **Mises à jour :**
-  - **majeures** (Kubernetes N+1, Talos X+1) : planifiées trois fois par an, en rolling update ;
+  - **majeures** (Kubernetes N+1, Talos X+1) : planifiées trois fois par an, en rolling upgrade ;
   - **mineures** : appliquées automatiquement dans un délai de 30 à 60 jours.
 - **Dépréciation :** la version N-3 arrive en fin de support 90 jours après la sortie de la version N.
 
@@ -340,8 +339,6 @@ Les versions exactes déployées figurent dans le dossier d'architecture techniq
 |-----------------------------|-----------------------------------------------|
 | Cluster de production (API Kubernetes) | 99,95 %                            |
 | Stockage de production (volumes Ceph)  | 99,90 %                            |
-
-Les clusters de développement et de test n'ont pas d'objectif de disponibilité.
 
 ### Délais de support
 
@@ -361,7 +358,7 @@ La répartition des responsabilités entre le client et Cloud Temple est détail
 - **Cloud Temple** est responsable du socle Kubernetes et des services managés : sécurité, sauvegarde du cluster, supervision, mises à jour et opérateurs inclus.
 - **Le client** est responsable de ses projets applicatifs, de ses opérateurs métiers, de ses pipelines CI/CD et des sauvegardes de ses applications.
 - **Support** : niveaux 1, 2 et 3 inclus pour le socle (infrastructure et opérateurs standards). Les délais dépendent de la [sévérité de l'incident](#délais-de-support).
-- **Maintenance** : patching régulier de Talos, de Kubernetes et des opérateurs standards, en rolling upgrade, sans interruption de service.
+- **Maintenance** : patching régulier de Talos, de Kubernetes et des opérateurs standards, en rolling upgrade, nœud par nœud. Les applications déployées avec plusieurs réplicas ne subissent pas de coupure ; une application à une seule réplique est coupée quelques minutes à chaque redémarrage de son nœud. Le registre Harbor est indisponible quelques minutes pendant sa propre mise à jour.
 
 ## Réversibilité
 

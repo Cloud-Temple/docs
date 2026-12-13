@@ -5,6 +5,10 @@ displayed_sidebar: docSidebar
 
 # Documentation changelog
 
+### December 10, 2026: VPC firewall
+
+- **VPC**: New [Firewall](./network/vpc/firewall.md) page: filtering principle, services, groups and policies, enabling and statuses. The [Filter traffic with the firewall](./network/vpc/tutorials/firewall_configuration.md) tutorial sets it up in the Console, and the [FAQ](./network/vpc/faq.md) explains why machines no longer reach the Internet once the firewall is enabled.
+
 ### November 10, 2026: New look and harmonized documentation
 
 - **Look and feel**: The documentation adopts the cloud-temple.com website's visual identity: colors, Montserrat font, dark mode by default, a redesigned home page, and search translated into all five languages.

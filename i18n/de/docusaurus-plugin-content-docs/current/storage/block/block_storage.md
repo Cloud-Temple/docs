@@ -8,12 +8,12 @@ Diese Seite beschreibt, was allen Angeboten gemeinsam ist. Die Seite Konzepte je
 
 ## Betroffene Angebote
 
-| Angebot | Nutzung des Blockspeichers | Verfügbare Klassen |
-|---|---|---|
-| [IaaS VMware](../../iaas_vmware/concepts.md) | Datastores | Fünf Flash-Klassen und Mass Storage |
-| [IaaS OpenSource](../../iaas_opensource/concepts.md) | Storage Repositories | Fünf Flash-Klassen und Mass Storage |
-| [Bare Metal](../../iaas_bare-metal/concepts.md) | Volumes der Server | Fünf Flash-Klassen und Mass Storage |
-| [VM Instances](../../public_cloud/vm_instances/concepts.md) | Systemfestplatte und zusätzliche Volumes | Standard und Enterprise, für zusätzliche Volumes |
+| Angebot | Nutzung des Blockspeichers | Verfügbare Klassen | Maximale Größe |
+|---|---|---|---|
+| [IaaS VMware](../../iaas_vmware/concepts.md) | Datastores | Fünf Flash-Klassen und Mass Storage | 20 To pro Datastore |
+| [IaaS OpenSource](../../iaas_opensource/concepts.md) | Storage Repositories | Fünf Flash-Klassen und Mass Storage | 40 To pro Storage Repository |
+| [Bare Metal](../../iaas_bare-metal/concepts.md) | Volumes der Server | Fünf Flash-Klassen und Mass Storage | 20 To pro Volume |
+| [VM Instances](../../public_cloud/vm_instances/concepts.md) | Systemfestplatte und zusätzliche Volumes | Standard und Enterprise, für zusätzliche Volumes | 2 048 Go pro zusätzlichem Volume |
 
 ## Speicherklassen
 

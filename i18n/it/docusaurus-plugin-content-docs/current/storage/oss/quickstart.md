@@ -1,5 +1,5 @@
 ---
-title: Guida introduttiva
+title: Guida di avvio rapido
 ---
 import S3ListBucket from '@site/docs/storage/oss/images/S3_list_bucket.png'
 import S3Accounts from '@site/docs/storage/oss/images/S3_accounts.png'
@@ -18,17 +18,17 @@ import S3Delete from '@site/docs/storage/oss/images/S3_delete.png'
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-Il Storage oggetti Cloud Temple è un servizio di archiviazione oggetti altamente sicuro e certificato SecNumCloud, basato sul protocollo Amazon S3. Vi consente di archiviare tutti i tipi di dati, inclusi quelli più sensibili, in conformità con i più elevati standard di sicurezza. Potete gestire il vostro archivio direttamente dalla console Cloud Temple e integrare numerose librerie esistenti o client CLI per un utilizzo programmatico.
+Lo Storage di Oggetti Cloud Temple è un servizio di storage di oggetti altamente sicuro e qualificato SecNumCloud, basato sul protocollo Amazon S3. Consente di archiviare tutti i tipi di dati, inclusi quelli più sensibili, in conformità con i più elevati requisiti di sicurezza. È possibile gestire lo storage direttamente dalla console Cloud Temple e integrare numerose librerie esistenti o client CLI per un uso programmatico.
 
 ## Prima di iniziare
 
 <Tabs>
   <TabItem value="Console Cloud Temple" label="Console Cloud Temple" default>
 
-    Per eseguire le azioni descritte di seguito, è necessario disporre di:
+    Per eseguire le operazioni presentate di seguito, è necessario disporre di:
 
-    *   Un account Cloud Temple collegato alla console
-    *   Il ruolo 'Owner' oppure le autorizzazioni IAM che vi consentono di eseguire azioni sul tenant dell'organizzazione interessata.
+    *   Un account Cloud Temple connesso alla console
+    *   Lo stato 'Owner' o le autorizzazioni IAM che consentono di eseguire operazioni sul tenant dell'organizzazione interessata.
 
   </TabItem>
   <TabItem value="MC CLI" label="MC CLI">
@@ -36,13 +36,13 @@ Il Storage oggetti Cloud Temple è un servizio di archiviazione oggetti altament
     ❯ mc alias set cloudtemple-fr1 https://VOTRE_NAMESPACE.s3.fr1.cloud-temple.com VOTRE_CLE_ACCES VOTRE_CLE_SECRETE
     Added `cloudtemple-fr1` successfully.
     ```
-    - Sostituite `VOTRE_NAMESPACE` con il vostro namespace. Questo parametro è disponibile nella console Cloud Temple, nel dettaglio di un bucket.
-    - Sostituite `VOTRE_CLE_ACCES` e `VOTRE_CLE_SECRETE` con le chiavi del vostro account di archiviazione.
+    - Sostituire `VOTRE_NAMESPACE` con il proprio namespace. Questo parametro è disponibile nella console Cloud Temple, nel dettaglio di un bucket.
+    - Sostituire `VOTRE_CLE_ACCES` e `VOTRE_CLE_SECRETE` con quelle del proprio account di storage.
 
   </TabItem>
   <TabItem value="AWS CLI" label="AWS CLI">
 
-    Il client AWS viene configurato tramite il comando `aws configure`. Dovrete inserire le vostre chiavi di accesso e la regione predefinita.
+    Il client AWS si configura tramite il comando `aws configure`. Sarà necessario inserire le proprie chiavi di accesso e la regione predefinita.
     ```bash
     ❯ aws configure
     AWS Access Key ID [None]: VOTRE_CLE_ACCES
@@ -50,11 +50,11 @@ Il Storage oggetti Cloud Temple è un servizio di archiviazione oggetti altament
     Default region name [None]: fr1
     Default output format [None]: json
     ```
-    A differenza di `mc`, il client AWS non salva l'endpoint. Dovrete specificarlo per ogni comando tramite l'opzione `--endpoint-url`.
+    A differenza di `mc`, il client AWS non salva il punto di terminazione (endpoint). Sarà necessario specificarlo per ogni comando con l'opzione `--endpoint-url`.
 
-    L'endpoint del vostro servizio è: `https://VOTRE_NAMESPACE.s3.fr1.cloud-temple.com`
+    Il punto di terminazione del proprio servizio è: `https://VOTRE_NAMESPACE.s3.fr1.cloud-temple.com`
 
-    **Suggerimento:** Per evitare di digitare l'endpoint ogni volta, potete impostarlo nel file di configurazione AWS (`~/.aws/config`) creando un profilo dedicato:
+    **Suggerimento:** Per evitare di digitare l'endpoint ogni volta, è possibile definirlo nel file di configurazione AWS (`~/.aws/config`) creando un profilo dedicato:
     ```ini
     [profile cloudtemple]
     region = fr1
@@ -64,18 +64,19 @@ Il Storage oggetti Cloud Temple è un servizio di archiviazione oggetti altament
     s3api =
       endpoint_url = https://VOTRE_NAMESPACE.s3.fr1.cloud-temple.com
     ```
-    Potrete quindi utilizzare questo profilo con l'opzione `--profile cloudtemple` in ogni comando.
+    Sarà quindi possibile utilizzare questo profilo con l'opzione `--profile cloudtemple` su ogni comando.
 
   </TabItem>
+
 </Tabs>
 
-## Elenco di tutti i bucket S3 del vostro tenant
+## Elenicare tutti i bucket S3 del proprio tenant
 
 <Tabs>
   <TabItem value="Console Cloud Temple" label="Console Cloud Temple" default>
-    Potete accedere all'insieme di tutti i vostri bucket tramite il menu '__Archiviazione oggetti__' della console Cloud Temple:
+    È possibile accedere a tutti i propri bucket tramite il menu '__Storage di Oggetti__' della console Cloud Temple:
     <img src={S3ListBucket} />
-    Potete visualizzare tutti i conti creati sul vostro tenant e autorizzati ad accedere al servizio S3 tramite la scheda '__Account di archiviazione__'.
+    È possibile visualizzare tutti gli account creati sul proprio tenant e autorizzati ad accedere al servizio S3 tramite la scheda '__Account di storage__'.
     <img src={S3Accounts} />
   </TabItem>
   <TabItem value="MC CLI" label="MC CLI">
@@ -94,49 +95,52 @@ Il Storage oggetti Cloud Temple è un servizio di archiviazione oggetti altament
     2025-01-29 14:40:40 test
     ```
   </TabItem>
+
 </Tabs>
 
-## Esplorare un bucket S3
+## Sfoglia un bucket S3
 
 <Tabs>
   <TabItem value="Console Cloud Temple" label="Console Cloud Temple" default>
-    Quando fate clic sul nome di un bucket, avete accesso per primo alla scheda '__File__' per visualizzarne il contenuto:
+    Quando si fa clic sul nome di un bucket, si ha accesso in primo luogo alla scheda '__File__' per visualizzarne il contenuto:
     <img src={S3Files} />
-    Nella scheda '__Impostazioni__' potete visualizzare i dettagli delle informazioni del vostro bucket S3:
+    Nella scheda '__Parametri__' è possibile visualizzare il dettaglio delle informazioni del proprio bucket S3:
     <img src={S3Params} />
 
-    **Nota importante**: il concetto di '__Protezione dalla cancellazione__' si riferisce alla durata di protezione dei dati, e non a una cancellazione programmata. I dati rimangono accessibili per l'intera durata configurata. Per attivare la cancellazione automatica dei dati al termine del periodo di conservazione, è necessario definire una politica di ciclo di vita (lifecycle).
+    La **Protezione dalla cancellazione** configura una durata di ritenzione a livello del bucket. Questa impostazione è distinta dal blocco S3 Object Lock e non programma alcuna cancellazione automatica.
 
-    **Esempio di politica di ciclo di vita** (`lifecycle.json`):
+    Il versioning conserva le versioni precedenti degli oggetti. Per farle scadere automaticamente, configurare una regola di ciclo di vita con `NoncurrentVersionExpiration`. Il ritardo di questa regola inizia quando la versione diventa non corrente. Una regola `Expiration` si applica agli oggetti correnti.
+
+    **Esempio di policy di ciclo di vita** (`lifecycle.json`):
 
     **Prerequisiti**:
 
-    - deve essere utilizzato il conto di archiviazione '__chiave di accesso globale__', poiché deve disporre dei permessi '__s3:PutLifecycleConfiguration__' e '__s3:GetLifecycleConfiguration__' sul bucket.
+    - l'account di storage '__chiave di accesso globale__' deve essere utilizzato poiché deve avere i diritti '__s3:PutLifecycleConfiguration__' e '__s3:GetLifecycleConfiguration__' sul bucket.
 
     ```json
     {
       "Rules": [
         {
           "ID": "DeleteOldObjects",
-          "Prefix": "",  // "" = tutto il bucket, altrimenti specificare un prefisso
+          "Prefix": "",
           "Status": "Enabled",
           "Expiration": {
-            "Days": 30  // elimina dopo 30 giorni
+            "Days": 30
           },
           "NoncurrentVersionExpiration": {
-            "NoncurrentDays": 7  // elimina le vecchie versioni 7 giorni dopo la creazione di una nuova
+            "NoncurrentDays": 7
           }
         }
       ]
     }
     ```
 
-    Se utilizzate AWS CLI:
+    Se si utilizza AWS CLI:
 
     ```bash
     aws --endpoint-url https://<ecs-endpoint> \
     s3api put-bucket-lifecycle-configuration \
-    --bucket <nome-del-bucket> \
+    --bucket <nom-du-bucket> \
     --lifecycle-configuration file://lifecycle.json
     ```
   </TabItem>
@@ -202,36 +206,36 @@ Il Storage oggetti Cloud Temple è un servizio di archiviazione oggetti altament
   <TabItem value="MC CLI" label="MC CLI" default>
     ```bash
     ❯ mc rm cloudtemple-fr1/demo-app/version.txt
-    Eliminato `cloudtemple-fr1/demo-app/version.txt`.
+    Removed `cloudtemple-fr1/demo-app/version.txt`.
     ```
   </TabItem>
 
   <TabItem value="AWS CLI" label="AWS CLI">
     ```bash
-    ❯ aws s3 rm s3://demo-app/version.txt --endpoint-url https://VOTRO_NAMESPACE.s3.fr1.cloud-temple.com
-    eliminato: s3://demo-app/version.txt
+    ❯ aws s3 rm s3://demo-app/version.txt --endpoint-url https://VOTRE_NAMESPACE.s3.fr1.cloud-temple.com
+    delete: s3://demo-app/version.txt
     ```
   </TabItem>
 
 </Tabs>
 
-## Creazione di un nuovo account di archiviazione
+## Creazione di un nuovo account di storage
 
 <Tabs>
   <TabItem value="Console Cloud Temple" label="Console Cloud Temple" default>
-    La creazione di un account di archiviazione sul vostro tenant avviene premendo il pulsante '__Nuovo account di archiviazione__' in alto a destra, nell'opzione '__Account di archiviazione__':
+    La creazione di un account di storage sul proprio tenant si effettua premendo il pulsante '__Nuovo account di storage__' in alto a destra, nella scheda '__Account di storage__':
     <img src={S3CreateAccount} />
-    La piattaforma vi fornisce quindi la chiave di accesso e la chiave segreta del vostro bucket:
+    La piattaforma fornisce quindi la chiave di accesso e la chiave segreta del proprio bucket:
     <img src={S3StorageKeys} />
-    __ATTENZIONE:__ Le chiavi segreta e di accesso vengono visualizzate una sola volta. Dopo questa prima visualizzazione, non sarà più possibile consultare nuovamente la chiave segreta. È quindi fondamentale annotare immediatamente queste informazioni; in caso contrario, sarà necessario generare una nuova coppia di chiavi.
-    La rigenerazione avviene nelle opzioni della chiave selezionando l'opzione "Reimposta chiave di accesso".
+    __ATTENZIONE:__ Le chiavi segreta e di accesso vengono presentate una sola volta. Dopo questa prima apparizione, diventa impossibile consultare nuovamente la chiave segreta. È quindi essenziale annotare immediatamente queste informazioni; in caso contrario, sarà necessario generare una nuova coppia di chiavi.
+    La rigenerazione si effettua a livello delle opzioni delle chiavi scegliendo l'opzione "Reimposta chiave di accesso".
     <img src={S3Keyregen} />
   </TabItem>
   <TabItem value="AWS CLI" label="AWS CLI">
-    La creazione di account di archiviazione è un'operazione specifica della piattaforma Cloud Temple e deve essere eseguita tramite la console, come descritto nell'opzione precedente.
+    La creazione di account di storage è un'operazione specifica della piattaforma Cloud Temple e deve essere eseguita tramite la console, come descritto nella prima scheda.
   </TabItem>
   <TabItem value="MC CLI" label="MC CLI">
-    La creazione di account di archiviazione è un'operazione specifica della piattaforma Cloud Temple e deve essere eseguita tramite la console.
+    La creazione di account di storage è un'operazione specifica della piattaforma Cloud Temple e deve essere eseguita tramite la console.
   </TabItem>
 </Tabs>
 
@@ -239,18 +243,18 @@ Il Storage oggetti Cloud Temple è un servizio di archiviazione oggetti altament
 
 <Tabs>
   <TabItem value="Console Cloud Temple" label="Console Cloud Temple" default>
-    La creazione di un nuovo bucket avviene facendo clic sul pulsante '__Nuovo bucket__' in alto a destra dello schermo:
+    La creazione di un nuovo bucket si effettua facendo clic sul pulsante '__Nuovo bucket__' in alto a destra dello schermo:
     <img src={S3Create} />
-    Viene quindi visualizzata una finestra in cui è necessario compilare i seguenti campi:
-    1. La **regione** di creazione del vostro bucket,
-    2. Il **tipo** di bucket, preselezionato: «Performance Object Storage S3 API», l'unico tipo disponibile oggi,
-    3. Il **nome** del vostro bucket (deve essere univoco).
+    Viene quindi visualizzata una finestra in cui è necessario inserire:
+    1. La **regione** di creazione del proprio bucket,
+    2. Il **tipo** di bucket, precompilato: « Performance Object Storage S3 API », unico tipo disponibile al momento,
+    3. Il **nome** del proprio bucket (deve essere univoco).
     <img src={S3CreatePopup_001} />
   </TabItem>
   <TabItem value="AWS CLI" label="AWS CLI">
     ```bash
     ❯ aws s3 mb s3://nouveau-bucket --endpoint-url https://VOTRE_NAMESPACE.s3.fr1.cloud-temple.com
-    make_bucket: nuovo-bucket
+    make_bucket: nouveau-bucket
     ```
   </TabItem>
   <TabItem value="MC CLI" label="MC CLI">
@@ -261,18 +265,18 @@ Il Storage oggetti Cloud Temple è un servizio di archiviazione oggetti altament
   </TabItem>
 </Tabs>
 
-## Eliminazione di un bucket S3
+## Cancellazione di un bucket S3
 
 <Tabs>
   <TabItem value="Console Cloud Temple" label="Console Cloud Temple" default>
-    L'eliminazione di un bucket avviene nelle azioni associate al bucket selezionando l'opzione __'Elimina'__.
+    La cancellazione di un bucket si effettua nelle azioni associate al bucket scegliendo l'opzione __'Elimina'__.
     <img src={S3Delete} />
-    _**ATTENZIONE: L'eliminazione è definitiva e non esiste alcun modo per recuperare i dati.**_
+    _**ATTENZIONE: La cancellazione è definitiva e non esiste alcun modo per recuperare i dati.**_
   </TabItem>
   <TabItem value="AWS CLI" label="AWS CLI">
     ```bash
     ❯ aws s3 rb s3://nouveau-bucket --endpoint-url https://VOTRE_NAMESPACE.s3.fr1.cloud-temple.com
-    remove_bucket: nuovo-bucket
+    remove_bucket: nouveau-bucket
     ```
   </TabItem>
   <TabItem value="MC CLI" label="MC CLI">
@@ -283,18 +287,20 @@ Il Storage oggetti Cloud Temple è un servizio di archiviazione oggetti altament
   </TabItem>
 </Tabs>
 
-## Gestione delle politiche di accesso
+## Gestione delle policy di accesso
 
 <Tabs>
   <TabItem value="Console Cloud Temple" label="Console Cloud Temple" default>
-    L'associazione del conto ai bucket e la configurazione delle restrizioni di accesso vengono eseguite nell'interfaccia '__Politiche__' del bucket.
+    L'associazione degli account ai bucket e la configurazione delle restrizioni di accesso vengono effettuate nella scheda '__Policy__' del bucket.
     <img src={S3AccountAssign} />
-    Questa interfaccia consente di concedere l'accesso al conto di archiviazione al bucket in base a quattro ruoli predefiniti (read_only, read_write, write_only, maintainer).
+    Questa interfaccia consente di concedere l'accesso dell'account di storage al bucket secondo quattro ruoli predefiniti (read_only, read_write, write_only, maintainer).
+
+    Il ruolo `write_only` autorizza la scrittura di oggetti (`s3:PutObject`), la cancellazione di oggetti (`s3:DeleteObject`) e la cancellazione di versioni (`s3:DeleteObjectVersion`), subordinatamente alle protezioni e alle policy applicabili al bucket e all'oggetto.
   </TabItem>
   <TabItem value="AWS CLI" label="AWS CLI">
-    La gestione avanzata delle politiche di accesso tramite il client AWS (`put-bucket-policy`) è un'operazione complessa. Per la maggior parte dei casi d'uso, raccomandiamo di utilizzare la console Cloud Temple per una configurazione semplificata e sicura.
+    La gestione dettagliata delle policy di accesso tramite il client AWS (`put-bucket-policy`) è un'operazione avanzata. Per la maggior parte dei casi d'uso, si consiglia di passare tramite la console Cloud Temple per una configurazione semplificata e sicura.
   </TabItem>
   <TabItem value="MC CLI" label="MC CLI">
-    La gestione avanzata delle politiche di accesso tramite il client `mc` (`policy` commands) è un'operazione complessa. Per la maggior parte dei casi d'uso, raccomandiamo di utilizzare la console Cloud Temple per una configurazione semplificata e sicura.
+    La gestione dettagliata delle policy di accesso tramite il client `mc` (`policy` commands) è un'operazione avanzata. Per la maggior parte dei casi d'uso, si consiglia di passare tramite la console Cloud Temple per una configurazione semplificata e sicura.
   </TabItem>
 </Tabs>

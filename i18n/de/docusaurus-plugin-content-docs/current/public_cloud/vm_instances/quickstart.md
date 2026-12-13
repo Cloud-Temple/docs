@@ -153,7 +153,7 @@ Klicken Sie auf **Erstellen**, um die Bereitstellung zu starten. Die VM wird inn
 
 ## Ihre virtuellen Maschinen verwalten
 
-Klicken Sie in der Liste auf eine VM, um deren Detailansicht aufzurufen. Vier Registerkarten sind verfügbar:
+Klicken Sie in der Liste auf eine VM, um ihr Detailpanel zu öffnen.
 
 ### Registerkarte Informationen
 
@@ -184,6 +184,14 @@ Rufen Sie die Netzwerkschnittstellen der VM ab (Netzwerkname, MAC-Adresse, IPv4/
 ![Detail VM - Snapshots](@site/docs/public_cloud/vm_instances/images/vm_instances_detail_snapshots.png)
 
 Erstellen und verwalten Sie Snapshots Ihrer VM über die Schaltfläche **+ Snapshot erstellen**. Die erforderlichen Berechtigungen sind im Tutorial [Snapshots erstellen und verwalten](./tutorials/snapshots.md#voraussetzungen) beschrieben.
+
+### Registerkarte Gesundheit
+
+Öffnen Sie im VM-Datensheet die Registerkarte **Gesundheit**, um die Historie der CPU- und Speichernutzung, die Lese- und Schreibdatenraten pro Festplatte sowie die Lese- und Schreib-IOPS der VM einzusehen.
+
+Die Festplattendiagramme messen die Lese- und Schreibaktivität. Die provisionierte Kapazität wird im VM-Datensheet angezeigt.
+
+Um diese Daten in Grafana oder einem anderen PromQL-kompatiblen Tool zu nutzen, siehe [Referenz der VM-Instance-Metriken in Observability](../../console/metrics/concepts.md#vm-instanz-metriken-in-prometheus).
 
 ## Automatisierung und Infrastructure as Code
 

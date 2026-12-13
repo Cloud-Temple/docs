@@ -154,7 +154,7 @@ Click **Create** to launch the deployment. The VM is provisioned in a few minute
 
 ## Managing Your Virtual Machines
 
-From the list, click on a VM to open its detail panel. Four tabs are available:
+From the list, click on a VM to open its detail panel.
 
 ### Information Tab
 
@@ -185,6 +185,14 @@ View the VM's network interfaces (network name, MAC address, IPv4/IPv6 address).
 ![Détail VM - Snapshots](@site/docs/public_cloud/vm_instances/images/vm_instances_detail_snapshots.png)
 
 Create and manage snapshots of your VM via the **+ Create a snapshot** button. The required permissions are detailed in the [Take and Manage Snapshots](./tutorials/snapshots.md#prerequisites) tutorial.
+
+### Health Tab
+
+In the VM card, open the **Health** tab to view its CPU and memory usage history, read and write throughput per disk, and the VM's read and write IOPS.
+
+The disk charts measure read and write activity. The provisioned capacity is indicated in the VM card.
+
+To use this data in Grafana or another PromQL-compatible tool, see the [VM Instances metrics reference in Observability](../../console/metrics/concepts.md#vm-instance-metrics-in-prometheus).
 
 ## Automation and Infrastructure as Code
 

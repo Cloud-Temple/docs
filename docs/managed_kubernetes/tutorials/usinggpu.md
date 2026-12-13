@@ -10,7 +10,7 @@ Ce tutoriel vous montre comment déployer un pod qui utilise une ressource GPU s
 
 ## Prérequis
 
-- Un cluster Managed Kubernetes avec au moins un nœd worker de type "Bare Metal" avec GPU.
+- Un cluster Managed Kubernetes avec au moins un nœud worker de type "Bare Metal" avec GPU.
 
 ## Manifeste de Pod d'exemple
 

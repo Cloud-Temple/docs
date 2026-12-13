@@ -26,8 +26,8 @@ Questo tutorial vi guida nel collegare una macchina virtuale a una rete VPC e ne
 Questo metodo vi permette di configurare rete e indirizzo IP in un'unica operazione durante la creazione dell'interfaccia.
 
 1. Accedete alla vista dettagliata della vostra macchina virtuale.
-2. Andate alla scheda **Adattatori di rete**.
-3. Cliccate sul pulsante **Nuovo adattatore di rete** per aggiungere un'interfaccia.
+2. Andate alla scheda **Network adapters**.
+3. Cliccate sul pulsante **New network adapter** per aggiungere un'interfaccia.
 <img src={vpcCreateNetworkAdaptersVm} />
 
 4. Nella finestra modale, selezionate la vostra rete VPC.
@@ -44,20 +44,22 @@ Questo metodo vi permette di configurare rete e indirizzo IP in un'unica operazi
 
 Questo metodo è utile per prenotare un indirizzo IP prima della creazione della VM o per modificare un'associazione esistente.
 
-1. Accedete alla vista dettagliata del vostro VPC, scheda **Reti Private**.
+1. Accedete alla vista dettagliata del vostro VPC, scheda **Private networks**.
 2. Espandete il pool di indirizzi IP della rete interessata.
-3. Cliccate sull'azione "Associa a un indirizzo MAC" per un indirizzo IP disponibile.
+3. Cliccate sull'azione "Associate with a MAC address" per un indirizzo IP disponibile.
 4. Nella finestra modale, associate una delle IP statiche a un indirizzo MAC di una VM.
 <img src={vpcMacAddressAssociateModale} />
 
+> **Nota**: Gli indirizzi IP assegnabili iniziano dall'indirizzo di rete + 10 (per esempio `192.168.1.10` per `192.168.1.0/24`). Gli indirizzi precedenti sono riservati al VPC.
+
 ## 2. Associazione di un indirizzo IP pubblico (Opzionale)
 
-Se desiderate rendere la vostra VM accessibile da Internet.
+Se desiderate rendere la vostra VM accessibile da Internet. Il gateway del VPC deve essere attivato (vedete la [guida introduttiva](../quickstart.md)). Un IP pubblico si associa a un solo IP statico alla volta.
 
-1. Dalla vista dettagliata del vostro VPC, accedete alla scheda **IP pubbliche**.  
+1. Dalla vista dettagliata del vostro VPC, accedete alla scheda **Public IPs**.  
 <img src={vpcDetailIpsPub} />
 
-2. Cliccate sul pulsante **Associa un IP pubblico**.
+2. Cliccate sul pulsante **Associate a public IP**.
 
 3. Nella finestra modale, selezionate la rete privata e l'IP statico di destinazione, quindi confermate l'associazione.  
 <img src={vpcIpPubAssociate} />

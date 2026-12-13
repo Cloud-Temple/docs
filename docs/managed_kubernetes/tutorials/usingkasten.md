@@ -31,13 +31,19 @@ Le tableau de bord Kasten est accessible via une URL sécurisée, construite à 
    Remplacez `<identifiant>` par l'identifiant de votre cluster. Par exemple, si votre identifiant est `ctodev`, l'URL sera : `https://k10.external-secured.ctodev.mk.ms-cloud-temple.com/k10/`.
 2. **Accédez à l'URL** dans votre navigateur.
 
-   > ℹ️Note sur la sécurité
-   > L'accès à cette URL est restreint aux adresses IP publiques que vous avez déclarées. Si vous ne parvenez pas à vous connecter, assurez-vous que votre adresse IP est autorisée en contactant le support Cloud Temple.
-   >
+   :::info[Note sur la sécurité]
 
-<img src={k10dashboard} alt="Kasten dahsboard"/>
+   L'accès à cette URL est restreint aux adresses IP publiques que vous avez déclarées. Si vous ne parvenez pas à vous connecter, assurez-vous que votre adresse IP est autorisée en contactant le support Cloud Temple.
 
-> ℹ️[Guide de démarrage rapide intégré] La console Kasten inclut un guide de démarrage rapide interactif sur sa page d'accueil. N'hésitez pas à le suivre pour une première prise en main directement depuis l'interface.
+   :::
+
+<img src={k10dashboard} alt="Tableau de bord Kasten"/>
+
+:::info[Guide de démarrage rapide intégré]
+
+La console Kasten inclut un guide de démarrage rapide interactif sur sa page d'accueil. N'hésitez pas à le suivre pour une première prise en main directement depuis l'interface.
+
+:::
 
 ## 2. Comprendre le stockage des sauvegardes
 
@@ -47,13 +53,23 @@ Vous n'avez aucune configuration à effectuer. L'emplacement de stockage est dé
 
 <img src={k10s3location} alt="Kasten S3 configuration"/>
 
-> ℹ️[Modèle de coût] Le service Veeam Kasten est inclus dans le produit Managed Kubernetes. Le stockage des sauvegardes sur notre S3 souverain est facturé à l'usage. Consultez les [tarifs publics sur le site Cloud Temple](https://www.cloud-temple.com/nos-tarifs-publics/) pour plus de détails.
+:::info[Modèle de coût]
+
+Le service Veeam Kasten est inclus dans le produit Managed Kubernetes. Le stockage des sauvegardes sur notre S3 souverain est facturé à l'usage. Consultez les [tarifs publics sur le site Cloud Temple](https://www.cloud-temple.com/nos-tarifs-publics/) pour plus de détails.
+
+:::
 
 ## 3. Créer une politique de sauvegarde
 
 Une politique de sauvegarde (`Policy`) est un ensemble de règles qui définissent quand et comment sauvegarder vos applications.
 
-⚠[Politique de sauvegarde existante] Une politique de sauvegarde nommée `infra-backups` est déjà configurée dans votre instance Kasten. Cette politique assure la sauvegarde des composants essentiels livrés avec le cluster.
+:::warning[Politique de sauvegarde existante]
+
+Une politique de sauvegarde nommée `infra-backups` est déjà configurée dans votre instance Kasten. Cette politique assure la sauvegarde des composants essentiels livrés avec le cluster.
+
+etcd, qui contient l'état du cluster, n'est pas sauvegardé par Kasten : Cloud Temple en prend un snapshot quotidien, hors Kasten, qui sert à reconstruire le plan de contrôle. Les objectifs pour le socle de la plateforme sont un RPO de 24 h maximum et un RTO de 4 h maximum.
+
+:::
 
 <img src={k10infrabackups} alt="Kasten infra backups"/>
 
@@ -78,7 +94,7 @@ La politique s'exécutera automatiquement à la fréquence définie. Vous pouvez
 
 ### Politiques de sauvegarde rapides
 
-Pour faciliter la prise en main de Kasten, Cloud-Temple a livré *24 politiques de sauvegarde*, qui effectuent un backup à heure fixe, avec une rétention de 7 jours dans S3.
+Pour faciliter la prise en main de Kasten, Cloud Temple a livré *24 politiques de sauvegarde*, qui effectuent un backup à heure fixe, avec une rétention de 7 jours dans S3.
 
 <img src={k10policies} alt="Kasten policies"/>
 

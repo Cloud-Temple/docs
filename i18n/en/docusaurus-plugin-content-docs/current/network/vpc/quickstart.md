@@ -11,7 +11,6 @@ import vpcActivateGatewayButton from '@site/docs/network/vpc/images/vpc_activate
 import vpcActivateGatewayModal from '@site/docs/network/vpc/images/vpc_activate_gatewat_modale.png'
 import vpcOrders from '@site/docs/network/vpc/images/vpc_orders.png'
 import vpcStaticIps from '@site/docs/network/vpc/images/vpc_static_ips.png'
-import vpcNewStaticIps from '@site/docs/network/vpc/images/vpc_new_static_ips.png'
 import vpcNewStaticIpsModale from '@site/docs/network/vpc/images/vpc_new_static_ips_modale.png'
 import vpcStaticIpsAssociate from '@site/docs/network/vpc/images/vpc_static_ips_associate_png.png'
 
@@ -21,7 +20,7 @@ This guide walks you through creating your first Virtual Private Cloud (VPC) and
 
 ## Prerequisites
 
-A VPC in dedicated mode requires a subscription to the **IaaS Open Source** offer; shared mode relies on the VM Instances offer (see the deployment modes in the [concepts](./concepts.md)).
+A VPC of the **Dedicated** type requires a subscription to the **IaaS Open Source** offer and at least one OpenIaaS availability zone. The **Mutualized** type requires no prior infrastructure (see the deployment modes in the [concepts](./concepts.md)).
 
 ## Step 1: Access the Console
 
@@ -36,13 +35,13 @@ A VPC in dedicated mode requires a subscription to the **IaaS Open Source** offe
 <img src={vpcCreateButton} />
 
 2. Fill in the guided form:
-    * **VPC Name**: Choose a unique name to identify your environment.
-    * **Description**: (Optional) Add a description.
+    * **Name**: Choose a unique name to identify your environment.
+    * **Type**: **Mutualized** or **Dedicated**, depending on the infrastructure that will host the VPC. The Dedicated type is only offered with the IaaS Open Source offer and at least one OpenIaaS availability zone.
 <img src={vpcCreateModal} />
 
 3. Confirm the creation.
 
-> **Note**: VPC provisioning is fully automated and generally takes less than one hour.
+> **Note**: VPC provisioning is fully automated.
 
 ### Alternative: Via the Orders Menu
 
@@ -60,10 +59,12 @@ Once your VPC is active:
 <img src={vpcDetailsView} />
 
 2. Go to the **Private Networks** tab.
-3. Click **Add a network**.
+3. Click **Add network**.
 4. Configure your network:
     * **Name**: Name of the network segment (e.g. `backend`, `frontend`).
-    * **CIDR**: IP address range (e.g. `192.168.1.0/24`).
+    * **IP range**: private address range in CIDR notation (e.g. `192.168.1.0/24`). It must belong to the RFC 1918 ranges, be `/24` or larger, and not overlap the other networks of the VPC. The addresses assignable to machines start at the network address + 10 (`192.168.1.10` in this example).
+
+A VPC has at most 16 private networks.
 
 <img src={vpcNewPrivateNetwork} />
 
@@ -82,8 +83,6 @@ To enable Internet access and service exposure:
 > **Note**: The **Public IPs** list at the root of the VPC menu displays all public IPs (associated or not). The **Public IPs** tab in a VPC's details allows you to manage those associated with that VPC (requires an active gateway).
 
 1. Click the button to order new IPs, or click the "Associate" action to associate one of the IP addresses from the list that is not yet associated.
-<img src={vpcNewStaticIps} />
-
 <img src={vpcStaticIpsAssociate} />
 <img src={vpcNewStaticIpsModale} />
 
@@ -91,6 +90,6 @@ To enable Internet access and service exposure:
 
 ## Step 5: Connect Your Resources
 
-Your private networks are now available in all availability zones (AZ) of the region. You can connect your IaaS Open Source virtual machines or your servers directly from their respective configuration interfaces.
+Your private networks are now available in all availability zones (AZ) of the region. You can connect your IaaS Open Source, IaaS VMware or VM Instances virtual machines directly from their respective configuration interfaces.
 
-To learn how to configure a VPC network on a virtual machine, see our tutorial: [Configure a Static IP and a VM](./tutorials/vm_configuration).
+To learn how to configure a VPC network on a virtual machine, see our tutorial: [Configure a Static IP and a VM](./tutorials/vm_configuration.md).

@@ -2,11 +2,11 @@
 title: Häufig gestellte Fragen
 ---
 
-## Deckt der 24/7-Bereitschaftsdienst ausschließlich IaaS ab?
+## Deckt der Bereitschaftsdienst 24/7 und 7 Tage die Woche nur IaaS ab?
 
-Der Bereitschaftsdienst deckt Produktionsvorfälle ab, die in die Verantwortung von Cloud Temple fallen, über alle Cloud-Produkte und die Konsole hinweg. Regelmäßige Unterstützungsanfragen werden während der Geschäftszeiten gemäß dem abonnierten Support-Level bearbeitet. Die Kontaktkanäle und die Reaktionsgarantien sind in den [Support-Level](https://www.cloud-temple.com/produits/niveaux-de-support/) im Detail beschrieben.
+Der Bereitschaftsdienst deckt Produktionsvorfälle ab, die in die Verantwortung von Cloud Temple fallen, über alle Cloud-Produkte und die Konsole hinweg. Regelmäßige Unterstützungsanfragen werden während der Geschäftszeiten gemäß dem abonnierten Support-Level bearbeitet. Die Kontaktkanäle und die Reaktionsgarantien sind in den [Support-Leveln](https://www.cloud-temple.com/produits/niveaux-de-support/) detailliert beschrieben.
 
-## Welche Frist ist für die Inbetriebnahme einer Cloud-Umgebung einzuplanen?
+## Wie lange dauert die Inbetriebnahme einer Cloud-Umgebung?
 
 Die Bereitstellungsdauer hängt von den bestellten Produkten und der verfügbaren Kapazität ab. Für ein Projekt mit einem Startdatum prüfen Sie den Bestand der erforderlichen Ressourcen in den gewählten Zonen und vereinbaren Sie einen Zeitplan mit Ihrem Ansprechpartner bei Cloud Temple. Planen Sie zusätzlich Zeit für die Vorbereitung der Landing Zone ein, insbesondere für die Konfiguration der Zugriffe und des Netzwerks. Konsultieren Sie den [Onboarding-Prozess](./onboarding.md), um die Inbetriebnahmeschritte zu identifizieren.
 
@@ -22,14 +22,16 @@ Sobald die Operation abgeschlossen, erfolgreich oder fehlgeschlagen ist, wechsel
 
 558 Tage, also etwa 18 Monate, ab dem Zeitpunkt ihrer Archivierung. Diese Dauer geht über das Minimum von 6 Monaten hinaus, das mit der SecNumCloud-Zertifizierung der Konsole verbunden ist.
 
-## Gilt diese Dauer für alle Tenant?
+## Gelten diese Zeiträume für alle Tenant?
 
-Ja. Sie wird von Cloud Temple auf Plattformebene festgelegt, ist für alle Tenant identisch und nicht konfigurierbar.
+Ja. Sie werden von Cloud Temple auf Plattformebene festgelegt, sind für alle Tenant identisch und nicht konfigurierbar.
 
 ## Wie kann man archivierte Aktivitäten einsehen oder abrufen?
 
 In der Konsole über das Menü **Logs**, Registerkarte **Archiviert**, mit der Berechtigung `activity_read`. Über die API mit der Route `GET /activity/v1/activities/archive`: siehe die [API der Konsole](./api.md#die-aktivitäten).
 
-## Decken die Aktivitäten Infrastrukturereignisse ab?
+Um eine Kopie Ihrer Protokolle zu bewahren, exportieren Sie diese vor der Stilllegung des Dienstes. Siehe [Reversibilität](./concepts.md#reversibilität).
 
-Nein. Sie protokollieren die Operationen, die auf der Konsole und deren API ausgeführt werden, nicht jedoch die Ereignisse der zugrunde liegenden Infrastruktur.
+## Erfassen die Aktivitäten Infrastrukturereignisse?
+
+Nein. Sie protokollieren die Operationen, die über die Konsole und deren API ausgeführt werden, nicht jedoch die Ereignisse der zugrunde liegenden Infrastruktur.

@@ -10,9 +10,12 @@ L'API Gateway est la nouvelle norme Kubernetes pour la gestion du trafic entrant
 
 Dans votre cluster Managed Kubernetes Cloud Temple, **Cilium** est utilisé comme CNI et implémente nativement le support de Gateway API.
 
->ℹ️[Versions supportées]
->Cette documentation s'applique aux clusters utilisant **Cilium 1.8.4 ou supérieur**.
->Les **Gateway API CRDs en version 1.4** sont préinstallées sur votre cluster.
+:::info[Versions supportées]
+
+Cette documentation s'applique aux clusters utilisant **Cilium 1.20 ou supérieur**.
+Les **CRD Gateway API**, en version 1.6.1 ou supérieure, sont préinstallées sur votre cluster.
+
+:::
 
 ## Objectifs
 
@@ -41,7 +44,7 @@ Gateway API décompose la configuration réseau en trois ressources principales 
 
 ## Étape 1 : Vérifier la version et la GatewayClass
 
-Vous pouvez vérifier que votre cluster utilise une version compatible de Cilium (1.8.4+) à l'aide des commandes :
+Vous pouvez vérifier que votre cluster utilise une version compatible de Cilium (1.20 ou supérieure) à l'aide des commandes :
 
 ```bash
 cilium status
@@ -61,7 +64,11 @@ NAME      CONTROLLER           ACCEPTED   AGE
 cilium    io.cilium/gateway    True       2d
 ```
 
->ℹ️Si aucune GatewayClass n'est listée, assurez-vous que la fonctionnalité Gateway API est activée dans votre installation Cilium.
+:::info
+
+Si aucune GatewayClass n'est listée, assurez-vous que la fonctionnalité Gateway API est activée dans votre installation Cilium.
+
+:::
 
 ## Étape 2 : Déployer une application de démonstration
 

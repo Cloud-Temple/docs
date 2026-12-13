@@ -181,6 +181,21 @@ Cloud Temple met également à disposition une [collection de dashboards](https:
 
 Pour connecter votre instance Grafana à la Console, suivez le [guide de démarrage](quickstart.md).
 
+#### Métriques VM Instances dans Prometheus
+
+Le proxy Prometheus de la Console expose les séries utilisées par l'[onglet Santé de chaque VM](../../public_cloud/vm_instances/quickstart.md#onglet-santé).
+
+| Mesure | Unité | Périmètre | Série Prometheus |
+| --- | --- | --- | --- |
+| Utilisation du CPU | % | VM | `pubcloud_tenant_vm_cpu_usage_percent_gauge` |
+| Utilisation de la mémoire | % | VM | `pubcloud_tenant_vm_memory_percent_gauge` |
+| Débit de lecture | Octets/s | Disque | `pubcloud_tenant_vm_disk_xvd_read_bytes_gauge` |
+| Débit d'écriture | Octets/s | Disque | `pubcloud_tenant_vm_disk_xvd_write_bytes_gauge` |
+| IOPS de lecture | Opérations/s | Ensemble des disques de la VM | `pubcloud_tenant_vm_iops_read_gauge` |
+| IOPS d'écriture | Opérations/s | Ensemble des disques de la VM | `pubcloud_tenant_vm_iops_write_gauge` |
+
+Dans vos requêtes PromQL, utilisez le label `vm_uuid` avec l'UUID indiqué dans l'onglet **Informations** de la VM. Ajoutez le filtre `stat="avg"` pour sélectionner les séries moyennes utilisées dans la Console.
+
 ## Architecture
 
 Un proxy Prometheus intégré à la Console expose les métriques de vos ressources. Votre outil de visualisation (Grafana, par exemple) interroge ce proxy comme une datasource Prometheus, avec vos identifiants de la Console.

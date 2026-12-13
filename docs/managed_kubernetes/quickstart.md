@@ -15,63 +15,85 @@ Pour interagir avec votre cluster, plusieurs éléments sont indispensables :
 2. **L'outil `kubectl`** : Il s'agit de l'interface en ligne de commande standard pour piloter un cluster Kubernetes.
 3. **L'outil `kubelogin`** (si OIDC est utilisé) : Si votre cluster est configuré pour s'authentifier via un fournisseur d'identité OIDC (comme Entra ID/Azure AD), vous devez installer l'outil `kubelogin` pour gérer le flux d'authentification. Suivez le [guide d&#39;installation de kubelogin](https://github.com/int128/kubelogin).
 
-> ℹ️[Outils graphiques recommandés:]
-> Pour une expérience plus visuelle et une gestion simplifiée de vos ressources, nous vous recommandons l'utilisation de **Lens**. C'est un outil puissant pour Kubernetes qui vous permet d'explorer votre cluster, de gérer vos applications et de visualiser leur état de manière graphique.
-> Certains de nos tutoriels utiliseront Lens pour illustrer les manipulations. Vous pouvez le télécharger ici : [https://k8slens.dev/](https://k8slens.dev/).
+:::tip[Outils graphiques recommandés]
+
+Pour une expérience plus visuelle et une gestion simplifiée de vos ressources, nous vous recommandons **Lens**. Cet outil permet d'explorer votre cluster, de gérer vos applications et de visualiser leur état de manière graphique. Certains tutoriels l'utilisent pour illustrer les manipulations. Vous pouvez le télécharger sur [https://k8slens.dev/](https://k8slens.dev/).
+
+:::
 
 ---
 
-## Accéder à votre cluster Kubernetes Managé
+## Accéder à votre cluster
 
-Votre cluster de production est identifié par un code à 5 lettres (6 lettres en Dev/Test). Ce code est utilisé pour construire les url des différentes interfaces. Dans les tutoriaux, nous utiliserons **"ctodev"**.
+Votre cluster est identifié par un code court. Ce code sert à construire les URL des différentes interfaces. Dans les tutoriels, nous utilisons **"ctodev"**.
 
-Les urls sont:
+L'API Kubernetes, utilisée dans le fichier `kubeconfig`, est accessible à l'adresse suivante :
 
-- API kubernetes (utilisée dans kubeconfig):
+- **Managed Kubernetes** : `<identifiant>.mk.ms-cloud-temple.com:6443`, donc dans notre exemple `https://ctodev.mk.ms-cloud-temple.com:6443` ;
+- **Managed Core Kubernetes** : `<identifiant>.mck.ms-cloud-temple.com:6443`.
 
-  - **identifiant**.mk.ms-cloud-temple.com:6443  (donc dans notre exemple: [https://ctodev.mk.ms-cloud-temple.com:6443](https://ctodev.mk.ms-cloud-temple.com:6443) )
-- url publiques :
+En Managed Kubernetes, les interfaces des services managés sont publiées aux URL suivantes :
 
-  - k10.external-secured.**identifiant**.mk.ms-cloud-temple.com
-  - grafana.external-secured.**identifiant**.mk.ms-cloud-temple.com
-  - harbor.external-secured.**identifiant**.mk.ms-cloud-temple.com
-  - opencost.external-secured.**identifiant**.mk.ms-cloud-temple.com
-  - opencost-mcp.external-secured.**identifiant**.mk.ms-cloud-temple.com
+- k10.external-secured.**identifiant**.mk.ms-cloud-temple.com
+- grafana.external-secured.**identifiant**.mk.ms-cloud-temple.com
+- harbor.external-secured.**identifiant**.mk.ms-cloud-temple.com
+- opencost.external-secured.**identifiant**.mk.ms-cloud-temple.com
+- opencost-mcp.external-secured.**identifiant**.mk.ms-cloud-temple.com
 
->ℹ️[url sécurisées]
->Les url ci dessus ne sont accessible que depuis des IP publiques connues, configurées dans le firewall de la solution. Si vous souhaitez ajouter une IP publique, il faut faire une demande de support.
->
+:::info[URL sécurisées]
 
->ℹ️[url internes]
->Les url ci dessous ne sont pas exposées sur Internet. Elles ne sont accessibles que sur le réseau Interne Kubernetes Managé.
->  - ceph.internal.**identifiant**.mk.ms-cloud-temple.com
->  - argocd.internal.**identifiant**.mk.ms-cloud-temple.com
->  - hubble.internal.**identifiant**.mk.ms-cloud-temple.com
+Les URL ci-dessus ne sont accessibles que depuis des IP publiques connues, configurées dans le pare-feu de la solution. Pour ajouter une IP publique, faites une demande de support.
+
+:::
+
+:::info[URL internes]
+
+Les URL suivantes ne sont pas exposées sur Internet. Elles ne sont accessibles que depuis le réseau interne du cluster :
+
+- ceph.internal.**identifiant**.mk.ms-cloud-temple.com
+- argocd.internal.**identifiant**.mk.ms-cloud-temple.com
+- hubble.internal.**identifiant**.mk.ms-cloud-temple.com
+
+:::
 
 ---
 
 ## Vos permissions
 
->⚠[Dev/Test et Kubernetes Core]
->Pour les clusters Kubernetes Managé **"Dev/Test"** et les clusters Core, le compte de service qui vous a été fourni dispose de toutes les permissions sur l'ensemble du cluster (ClusterAdmin)
+### Managed Kubernetes
 
-Sur les cluster **"Production"**, vos permissions sont limitées. Vous disposez d"un droit **"Viewer Etendu"** sur les ressources du cluster. Ce droit accorde un accès en lecture seule à des ressources clés, à la fois au niveau du cluster et pour le diagnostic :
+Vous disposez d'un **accès administrateur** au cluster. Toutes vos actions sont **auditées**, pour assurer la traçabilité et la conformité.
 
-- Namespaces : autorisent les locataires à lister les espaces de noms pour les outils et tableaux de bord.
-- Pods, deployments,  replicaset... : autorisent les locataires à lister les ressources déployées sur le cluster.
-- Nodes : offrent une visibilité sur la capacité, les taints et les labels des nœuds afin de comprendre le comportement du planificateur.
-- StorageClasses, PVs, PVCs, VolumeAttachments et CSIDrivers : permettent aux locataires d’identifier les classes de stockage disponibles et de résoudre les problèmes de liaison entre PVC et PV ou les erreurs liées aux pilotes CSI.
-- IngressClasses : informent les utilisateurs sur les contrôleurs d’ingress disponibles pour le routage des applications.
-- NetworkPolicies, ResourceQuotas, LimitRanges et Events : essentiels pour diagnostiquer les restrictions réseau, les échecs de planification ou les violations de quotas de ressources.
+Les composants gérés par Cloud Temple restent protégés par un contrôle d'admission natif (`ValidatingAdmissionPolicy`), évalué directement par le serveur d'API Kubernetes :
 
-Le compte de service qui vous a été confié a aussi été rendu **propriétaire d'un premier *tenant* Capsule**.
-Vous pouvez créer des Namespaces, qui seront rattachés à votre tenant Capsule.
-Les comptes externes (OIDC) sont des membres de ce même tenant Capsule, ce qui leur permet d'interagir librement à l'intérieur des **namespaces** qui sont associés au tenant. (Voir le tutoriel "Gérer les permissions avec Capsule")
+- les namespaces de la plateforme et du système, y compris `kube-system`, ne peuvent pas être modifiés par vos identités ;
+- les classes de priorité `system-cluster-critical` et `system-node-critical` sont réservées aux composants de la plateforme ;
+- vous restez libre de gérer les webhooks d'admission de vos propres opérateurs, sauf ceux qui appellent un service d'un namespace de la plateforme ou du système.
 
-Certaines actions ne sont pas permises :
+Si une action légitime est bloquée, Cloud Temple peut accorder, à votre demande, une exception nommée pour une ressource précise d'un namespace protégé.
 
-- lister / créer des tenant Capsule
-- créer des CRD: Si vous devez déployer une application avec des CRD (helm chart d'un opérateur par exemple), vous devrez interagir avec le support pour que ces CRD soient importées (via extraction des yaml depuis le chart helm). Vous pourrez ensuite déployer votre chart helm avec l'option --skip-crds. Voir : [Documentation Helm 3](https://helm.sh/docs/chart_best_practices/custom_resource_definitions/)
+Le compte de service qui vous a été confié est aussi **propriétaire d'un premier *tenant* Capsule**. Les namespaces que vous créez y sont rattachés, et Capsule y applique les quotas de ressources. Vous pouvez utiliser Capsule pour restreindre les droits de vos équipes ou de prestataires, par exemple avec les rôles `view` ou `edit` sur certains namespaces. Les comptes externes (OIDC) sont membres de ce tenant. Voir le tutoriel [Gérer les permissions avec Capsule](./tutorials/usingcapsule.md).
+
+Vous pouvez installer les CRD de vos propres opérateurs et applications, par exemple avec le chart Helm d'un opérateur. Selon votre contrat d'infogérance, Cloud Temple peut aussi les prendre en charge.
+
+Les outils managés par Cloud Temple restent soumis aux limites d'usage suivantes :
+
+| Outil ou namespace | Ce que vous pouvez faire |
+| --- | --- |
+| Capsule | Gérer les droits et l'isolation de vos équipes, créer des groupes et de nouveaux tenants. |
+| ArgoCD | L'utiliser pour vos déploiements applicatifs, une fois installé. |
+| cert-manager | Ajouter des `ClusterIssuer` et gérer vos certificats, sans modifier l'outil lui-même. |
+| Harbor | Stocker vos images ou l'utiliser comme cache. |
+| Kasten | Ajouter des labels à vos objets pour gérer vos sauvegardes applicatives, sans modifier la configuration de Kasten. |
+| Kyverno | Aucun ajout direct de politique : toute demande s'adresse à Cloud Temple. |
+| Supervision | Consulter en lecture seule la supervision et l'ensemble des journaux du cluster. |
+| OpenCost | Consulter les coûts, sans droit de modification. |
+| Rook-Ceph | Aucun accès au backend de stockage. |
+| Namespaces système (`owner=cloud-temple`) | Lecture seule ; toute modification (par exemple de CoreDNS) passe par une demande à Cloud Temple. |
+
+### Managed Core Kubernetes
+
+Vous disposez d'un accès administrateur complet (`cluster-admin`) sur tous vos environnements. Aucune politique n'est imposée par Cloud Temple : vous êtes entièrement libre, mais responsable des erreurs de configuration qui compromettraient la stabilité du cluster, par exemple un webhook défectueux qui bloque l'API.
 
 ---
 

@@ -11,7 +11,6 @@ import vpcActivateGatewayButton from '@site/docs/network/vpc/images/vpc_activate
 import vpcActivateGatewayModal from '@site/docs/network/vpc/images/vpc_activate_gatewat_modale.png'
 import vpcOrders from '@site/docs/network/vpc/images/vpc_orders.png'
 import vpcStaticIps from '@site/docs/network/vpc/images/vpc_static_ips.png'
-import vpcNewStaticIps from '@site/docs/network/vpc/images/vpc_new_static_ips.png'
 import vpcNewStaticIpsModale from '@site/docs/network/vpc/images/vpc_new_static_ips_modale.png'
 import vpcStaticIpsAssociate from '@site/docs/network/vpc/images/vpc_static_ips_associate_png.png'
 
@@ -21,7 +20,7 @@ Esta guía le acompaña en la creación de su primer Virtual Private Cloud (VPC)
 
 ## Prerrequisitos
 
-Un VPC en modo dedicado requiere haber suscrito la oferta **IaaS Open Source**; el modo mutualizado se basa en la oferta VM Instances (consulte los modos de despliegue en los [conceptos](./concepts.md)).
+Un VPC de tipo **Dedicated** requiere una suscripción a la oferta **IaaS Open Source** y al menos una zona de disponibilidad OpenIaaS. El tipo **Mutualized** no requiere ninguna infraestructura previa (consulte los modos de despliegue en los [conceptos](./concepts.md)).
 
 ## Paso 1: Acceder a la Consola
 
@@ -32,21 +31,21 @@ Un VPC en modo dedicado requiere haber suscrito la oferta **IaaS Open Source**; 
 
 ## Paso 2: Pedir un VPC
 
-1. Haga clic en el botón **Nuevo VPC**.
+1. Haga clic en el botón **New VPC**.
 <img src={vpcCreateButton} />
 
 2. Complete el formulario guiado:
-    * **Nombre del VPC**: Elija un nombre único para identificar su entorno.
-    * **Descripción**: (Opcional) Agregue una descripción.
+    * **Name**: Elija un nombre único para identificar su entorno.
+    * **Type**: **Mutualized** o **Dedicated**, según la infraestructura que alojará el VPC. El tipo Dedicated solo se ofrece con la oferta IaaS Open Source y al menos una zona de disponibilidad OpenIaaS.
 <img src={vpcCreateModal} />
 
 3. Valide la creación.
 
-> **Nota**: El aprovisionamiento del VPC es completamente automatizado y generalmente toma menos de una hora.
+> **Nota**: El aprovisionamiento del VPC es completamente automatizado.
 
 ### Alternativa: A través del menú Pedidos
 
-También puede iniciar el pedido de recursos VPC directamente desde el menú **Marketplace** > **Pedidos**.
+También puede iniciar el pedido de recursos VPC directamente desde el menú **Marketplace** > **Orders**.
 
 <img src={vpcOrders} />
 
@@ -59,11 +58,13 @@ Una vez que su VPC esté activo:
 1. Acceda al detalle de su VPC haciendo clic en su nombre.
 <img src={vpcDetailsView} />
 
-2. Vaya a la pestaña **Redes Privadas**.
-3. Haga clic en **Agregar una red**.
+2. Vaya a la pestaña **Private networks**.
+3. Haga clic en **Add network**.
 4. Configure su red:
-    * **Nombre**: Nombre del segmento de red (ej: `backend`, `frontend`).
-    * **CIDR**: Rango de direcciones IP (ej: `192.168.1.0/24`).
+    * **Name**: Nombre del segmento de red (ej: `backend`, `frontend`).
+    * **IP range**: rango de direcciones privadas en notación CIDR (ej: `192.168.1.0/24`). Debe pertenecer a los rangos RFC 1918, tener un tamaño `/24` o mayor y no solaparse con las demás redes del VPC. Las direcciones asignables a las máquinas comienzan en la dirección de red + 10 (`192.168.1.10` en este ejemplo).
+
+Un VPC tiene como máximo 16 redes privadas.
 
 <img src={vpcNewPrivateNetwork} />
 
@@ -76,14 +77,12 @@ Para permitir el acceso a Internet y la exposición de servicios:
 
 <img src={vpcActivateGatewayModal} />
 
-1. Una vez que la pasarela esté activa, vaya a la pestaña **IPs públicas**.
+1. Una vez que la pasarela esté activa, vaya a la pestaña **Public IPs**.
 <img src={vpcStaticIps} />
 
-> **Nota**: La lista **IPs públicas** en la raíz del menú VPC muestra todas las IPs públicas (asociadas o no). La pestaña **IPs públicas** en el detalle de un VPC permite gestionar las asociadas a ese VPC (requiere la pasarela activa).
+> **Nota**: La lista **Public IPs** en la raíz del menú VPC muestra todas las IPs públicas (asociadas o no). La pestaña **Public IPs** en el detalle de un VPC permite gestionar las asociadas a ese VPC (requiere la pasarela activa).
 
-1. Haga clic en el botón para pedir nuevas IPs, o haga clic en la acción "Asociar" para asociar una de las direcciones IP de la lista que aún no lo está.
-<img src={vpcNewStaticIps} />
-
+1. Haga clic en el botón para pedir nuevas IPs, o haga clic en la acción "Associate" para asociar una de las direcciones IP de la lista que aún no lo está.
 <img src={vpcStaticIpsAssociate} />
 <img src={vpcNewStaticIpsModale} />
 
@@ -91,6 +90,6 @@ Para permitir el acceso a Internet y la exposición de servicios:
 
 ## Paso 5: Conectar sus recursos
 
-Sus redes privadas están ahora disponibles en todas las zonas de disponibilidad (AZ) de la región. Puede conectar sus máquinas virtuales IaaS Open Source o sus servidores directamente desde sus respectivas interfaces de configuración.
+Sus redes privadas están ahora disponibles en todas las zonas de disponibilidad (AZ) de la región. Puede conectar sus máquinas virtuales IaaS Open Source, IaaS VMware o VM Instances directamente desde sus respectivas interfaces de configuración.
 
-Para aprender a configurar una red VPC en una máquina virtual, consulte nuestro tutorial: [Configurar una IP Estática y una VM](./tutorials/vm_configuration).
+Para aprender a configurar una red VPC en una máquina virtual, consulte nuestro tutorial: [Configurar una IP Estática y una VM](./tutorials/vm_configuration.md).

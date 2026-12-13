@@ -34,9 +34,8 @@ C'est notamment le cas lors de la création d'une VM, de l'augmentation de ses
 ressources ou de l'ajout de stockage.
 
 Vous pouvez consulter vos plafonds et leur utilisation dans la **Console
-Cloud Temple**. Un quota autorise une consommation maximale ; il ne constitue
-pas une réservation de capacité physique. Pour une instance non réservée, la
-création ou le redémarrage reste soumis à la capacité disponible.
+Cloud Temple**. Un quota fixe un plafond de consommation. La création ou le
+redémarrage d'une instance reste soumis à la capacité disponible.
 
 ## Comment augmenter ses quotas ?
 
@@ -61,8 +60,6 @@ facturation du compute est à l'heure, **toute heure entamée étant due**.
 | **Stockage de sauvegarde** | Facturé selon le stockage consommé. | Reste facturé si les sauvegardes sont conservées. |
 | **Réseau, tenant et support** | Selon les services et abonnements souscrits. | Selon les services et abonnements souscrits. |
 
-Les **instances réservées** relèvent des conditions de leur réservation.
-
 ## Que reste-t-il facturé lorsque la VM est éteinte ?
 
 L'arrêt de la VM **suspend la facturation des vCPU et de la RAM**. Il ne
@@ -77,8 +74,8 @@ de libération ou de réservation des ressources physiques.
 
 ## La capacité est-elle garantie au redémarrage ou à la création ?
 
-Pour une instance **non réservée**, le redémarrage après un arrêt et la création
-d'une nouvelle VM sont soumis à la capacité disponible. Il n'y a pas
+Le redémarrage après un arrêt et la création d'une nouvelle VM sont soumis à
+la capacité disponible. Il n'y a pas
 d'engagement de retrouver une taille donnée, même si cette taille avait été
 utilisée lors d'une précédente campagne. Détruire puis recréer la VM ne
 constitue pas une réservation de capacité.
@@ -106,7 +103,7 @@ même s'il administre lui-même l'OS et les applications.
 Le **Support Basic** est destiné aux clients accompagnés par un **partenaire
 formé**. Il ne constitue pas une alternative au Support Standard pour un
 client direct. Le périmètre du partenaire et les conditions du support sont
-à définir dans la souscription.
+à définir dans la souscription. Voir les [niveaux de support](https://www.cloud-temple.com/produits/niveaux-de-support/) pour les plages horaires et les délais de prise en charge.
 
 ## Peut-on administrer une instance en SSH sans Bastion ?
 
@@ -183,7 +180,9 @@ Oui, une migration peut être étudiée par restauration **Veeam en mode Bare Me
 
 Pour une VM restaurée depuis un environnement client, le support porte sur l'infrastructure VM. Le bon fonctionnement de l'OS invité, des applications et des agents nécessaires n'est pas garanti si ceux-ci ne sont pas installés ou configurés correctement. Le support de l'OS invité est alors limité.
 
-L'import de disques **VHD/VMDK** n'est pas disponible. Suivez l'évolution du produit sur la [Roadmap](https://github.com/orgs/Cloud-Temple/projects/2/views/1?filterQuery=secondary-product%3A%22VM+Instances%22).
+## Peut-on importer un disque VHD ou VMDK dans VM Instances ?
+
+Oui. Vous pouvez importer un disque de données **VHD** ou **VMDK** depuis le service Stockage Objet de votre tenant et suivre la progression de l'import dans la Console. Cette opération ajoute un disque de données à une VM Instance. La migration d'une VM complète, y compris son système d'exploitation, nécessite une procédure de migration distincte. Un export VMDK d'une instance Amazon EC2 ne suffit donc pas à recréer cette instance dans VM Instances.
 
 ## Le disque système est-il inclus gratuitement ?
 
@@ -192,6 +191,26 @@ Non. Un disque système est créé automatiquement avec chaque VM pour héberger
 ## Stormshield et FortiVM sont-ils compatibles avec VM Instances ?
 
 Oui, les appliances virtuelles Stormshield et FortiVM sont compatibles avec la **famille Enterprise**, sous réserve du respect des prérequis techniques et du périmètre de support applicable.
+
+## Peut-on augmenter la fréquence des sauvegardes automatiques ?
+
+La fréquence est fixe. Lorsque la sauvegarde automatique est activée, elle s'exécute une fois par jour. Les politiques disponibles sont décrites dans la section **Sauvegarde et continuité** de la [page Concepts](./concepts.md).
+
+## Comment la rétention des sauvegardes est-elle calculée ?
+
+Sur **Development (DEV)** et **General Purpose (GP)**, la rétention est exprimée en nombre de points de restauration. Avec une politique de 30 points, si 30 sauvegardes sont effectuées le même jour, les 30 points conservés correspondent à cette seule journée. Sur **Enterprise**, la rétention est exprimée en jours.
+
+## Les sauvegardes VM Instances sont-elles immuables ?
+
+L'immuabilité via S3 Object Lock n'est pas disponible pour les sauvegardes VM Instances.
+
+## Peut-on restaurer un fichier depuis une sauvegarde ?
+
+La restauration fichier par fichier n'est pas disponible pour les sauvegardes VM Instances.
+
+## Où sont stockées les sauvegardes ?
+
+Les sauvegardes sont stockées dans des buckets dédiés du service S3 de Cloud Temple. Les clients n'ont pas d'accès direct à ces buckets.
 
 ## La réplication automatique d'une VM entre zones de disponibilité est-elle incluse ?
 

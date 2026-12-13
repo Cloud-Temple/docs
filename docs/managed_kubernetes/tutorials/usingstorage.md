@@ -24,15 +24,17 @@ Cloud Temple propose plusieurs classes de stockage (StorageClasses) pour répond
 
    - **Type d'accès** : Système de fichiers (`ReadWriteMany`).
    - **Cas d'usage** : Utile lorsque plusieurs Pods (répartis sur différents nœuds) ont besoin de lire et d'écrire simultanément sur le même volume (ex: partage de fichiers, CMS, assets statiques).
-3. **`ceph-block-norepl`**
-
-   - **Type d'accès** : Bloc (`ReadWriteOnce`).
-   - **Facteur de réplication** : X1 (sans réplication supplémentaire).
-   - **Cas d'usage** : Destiné aux données pour lesquelles la réplication est déjà gérée au niveau applicatif ou qui ne nécessitent pas de résilience élevée au niveau du stockage (caches, données éphémères).
-4. **`topolvm-ssd` (optionnel)**
+3. **`topolvm-ssd`**
 
    - **Type d'accès** : Local (`ReadWriteOnce`).
-   - **Cas d'usage** : Stockage local au nœud offrant de très hautes performances (faible latence). Attention, ce stockage est lié au nœud physique. Si le nœud est supprimé, les données le sont également.
+   - **Facteur de réplication** : aucun, les données restent sur le disque local du worker.
+   - **Cas d'usage** : C'est la classe à utiliser pour un stockage non répliqué. Elle offre une faible latence et convient aux applications qui répliquent elles-mêmes leurs données (Kafka, MongoDB, PostgreSQL en cluster…) ou aux données éphémères. Ce stockage est lié au nœud : si le nœud est supprimé, les données le sont également.
+
+:::warning[Sauvegarde des volumes TopoLVM]
+
+TopoLVM ne gère pas les snapshots. Un namespace sauvegardé par Kasten qui contient un volume `topolvm-ssd` voit toute sa sauvegarde échouer, volumes Ceph compris. Ces volumes se sauvegardent uniquement en mode blueprint, mis en place sur étude, à votre demande (voir [Sauvegarde et continuité](../concepts.md#sauvegarde-et-continuité)).
+
+:::
 
 ---
 
@@ -76,23 +78,7 @@ spec:
   storageClassName: ceph-filesystem
 ```
 
-### Exemple 3 : Volume `ceph-block-norepl`
-
-```yaml
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: pvc-ceph-block-norepl
-spec:
-  accessModes:
-    - ReadWriteOnce
-  resources:
-    requests:
-      storage: 10Gi
-  storageClassName: ceph-block-norepl
-```
-
-### Exemple 4 : Volume local avec `topolvm`
+### Exemple 3 : Volume local non répliqué avec `topolvm-ssd`
 
 ```yaml
 apiVersion: v1

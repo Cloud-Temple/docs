@@ -152,7 +152,7 @@ Vous devriez recevoir une réponse du serveur NGINX de démo.
 ```bash
 StatusCode        : 200
 StatusDescription : OK
-Content           : Server address: 10.247.1.223:80
+Content           : Server address: 10.241.1.223:80
                     Server name: hello-world-deployment-669dfbd799-plcbg
                     Date: 29/Oct/2025:15:40:04 +0000
                     URI: /
@@ -168,13 +168,16 @@ RawContent        : HTTP/1.1 200 OK
                     Server: ng...
 ```
 
->⚠[Pour aller plus loin : la sécurité en production]
->Ce tutoriel vous a montré les bases du déploiement. Pour un environnement de production, il est crucial d'appliquer des mesures de sécurité supplémentaires :
->
->- **Utilisez des images sécurisées** : Privilégiez des images provenant de votre registre d'entreprise sécurisé comme **Harbor** plutôt que des images publiques.
->- **Contrôlez les flux réseau** : Mettez en place des `NetworkPolicies` pour restreindre les communications aux seuls flux nécessaires entre vos applications.
->- **Appliquez des politiques de gouvernance** : Utilisez des outils comme **Kyverno** pour imposer des règles de sécurité (ex: interdire les conteneurs "root", exiger des `requests` et `limits` de ressources, etc.).
->- **Appliquez des Pod Disruption Budget** : un PDB assure que vos application reste toujours disponible.
+:::warning[Pour aller plus loin : la sécurité en production]
+
+Ce tutoriel vous a montré les bases du déploiement. Pour un environnement de production, il est crucial d'appliquer des mesures de sécurité supplémentaires :
+
+- **Utilisez des images sécurisées** : Privilégiez des images provenant de votre registre d'entreprise sécurisé comme **Harbor** plutôt que des images publiques.
+- **Contrôlez les flux réseau** : Mettez en place des `NetworkPolicies` pour restreindre les communications aux seuls flux nécessaires entre vos applications.
+- **Appliquez des politiques de gouvernance** : Utilisez des outils comme **Kyverno** pour imposer des règles de sécurité (ex: interdire les conteneurs "root", exiger des `requests` et `limits` de ressources, etc.).
+- **Appliquez des Pod Disruption Budget** : un PDB assure que vos applications restent disponibles pendant les opérations de maintenance des nœuds.
+
+:::
 
 
 ## Nettoyage

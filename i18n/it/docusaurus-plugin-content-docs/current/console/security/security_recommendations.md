@@ -62,7 +62,7 @@ Per gli account gestiti localmente dalla Console (senza federazione), l'MFA è a
 
 Per ulteriori informazioni:  
 
-- [Cos'è l'MFA ed è obbligatorio? | Documentazione Cloud Temple](../../console/iam/quickstart?_highlight=*facteur#cosè-lmfa-ed-è-obbligatorio)
+- [Cos'è l'MFA ed è obbligatorio? | Documentazione Cloud Temple](../../console/iam/quickstart?_highlight=*facteur#cosè-il-mfa-ed-è-obbligatorio)
 - [Tutorial: Federazione dell'identità con Microsoft EntraID | Documentazione Cloud Temple](../../console/iam/tutorials/sso_azuread)
 - [Tutorial: Federazione dell'identità con Microsoft ADFS | Documentazione Cloud Temple](../../console/iam/tutorials/sso_adfs)
 
@@ -161,7 +161,7 @@ Ecco alcune best practice in caso di utilizzo della crittografia delle VM :
 
 Per limitare la superficie di attacco delle vostre macchine virtuali, è fortemente consigliato limitare allo stretto necessario i servizi esposti. In particolare, assicuratevi di configurare le vostre risorse in modo da **non esporre pubblicamente le interfacce di amministrazione e le console** dei sistemi e delle applicazioni distribuite.
 
-Se utilizzate i servizi Object Storage di Cloud Temple, è inoltre consigliabile **non configurare i bucket con accesso pubblico**, salvo nei casi in cui ciò sia strettamente necessario (vedete [Limitazione degli accessi ai bucket S3 | Documentazione Cloud Temple](../../storage/oss/quickstart#gestione-delle-politiche-di-accesso)).
+Se utilizzate i servizi Object Storage di Cloud Temple, è inoltre consigliabile **non configurare i bucket con accesso pubblico**, salvo nei casi in cui ciò sia strettamente necessario (vedete [Limitazione degli accessi ai bucket S3 | Documentazione Cloud Temple](../../storage/oss/quickstart#gestione-delle-policy-di-accesso)).
 
 ### Indurire le macchine virtuali (servizi IaaS)
 
