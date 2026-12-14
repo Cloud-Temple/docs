@@ -73,18 +73,18 @@ Mientras el cortafuegos del VPC esté desactivado, todas las nuevas conexiones p
 
 ## 3. Registro PTR de una IP pública (Opcional)
 
-El registro PTR asocia un nombre a la IP pública, para la resolución DNS inversa: un servidor de correo, por ejemplo, lo necesita a menudo para que se acepten sus mensajes.
+El registro PTR asocia un nombre a la IP pública, para la resolución DNS inversa.
 
 1. Desde la vista detallada de su VPC, en la pestaña **Public IPs**, abra el menú de acciones de la IP y, a continuación, haga clic en **Edit**. Esta pestaña solo muestra las IP públicas asociadas a una IP estática del VPC: para una IP pública no asociada, utilice la lista **Public IPs** en la raíz del menú VPC, que ofrece la misma acción.
 
 2. En el campo **PTR record**, introduzca el nombre deseado, por ejemplo `mail.example.com`, y, a continuación, haga clic en **Save**.  
 <img src={vpcIpPubEditPtr} alt="Introducción del registro PTR de una IP pública en la Consola" />
 
-3. Una vez realizada la modificación, el nombre aparece en la columna **PTR record** de la pestaña **Public IPs**, así como en la lista de IPs estáticas de la red privada, junto a la IP pública asociada.
+3. Una vez realizada la modificación, el nombre aparece en la columna **PTR record** de la pestaña **Public IPs**, así como en la lista de IPs estáticas de la red privada, junto a la IP pública asociada. Antes de basarse en este nombre, compruebe que está publicado consultando el DNS inverso, por ejemplo con `dig -x <IP pública>`.
 
 El nombre se compone de letras, cifras, guiones y puntos, sin punto final: 63 caracteres como máximo entre dos puntos, 255 en total. Para retirar el registro, vacíe el campo y, a continuación, guarde. Cuando libera la IP pública, su registro PTR se elimina.
 
-> **Nota**: Cloud Temple no comprueba que el nombre apunte realmente a la dirección. Cree también el registro A correspondiente en su zona DNS: la mayoría de los servidores de correo comprueban que ambos coincidan.
+> **Nota**: Cloud Temple no comprueba que el nombre apunte realmente a la dirección. Cree también el registro A correspondiente en su zona DNS.
 
 ## Configuración del SO invitado
 

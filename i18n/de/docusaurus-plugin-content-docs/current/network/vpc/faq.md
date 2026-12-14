@@ -48,7 +48,7 @@ Aktivieren Sie das Gateway des VPC und ordnen Sie anschließend der privaten IP-
 
 ## Wie lege ich das Reverse DNS (PTR) einer öffentlichen IP-Adresse fest?
 
-Wählen Sie im Tab **Public IPs** des VPC im Aktionsmenü der IP **Edit** und füllen Sie dann das Feld **PTR record** aus. Eine nicht zugeordnete öffentliche IP finden Sie in der Liste **Public IPs** an der Wurzel des VPC-Menüs. Cloud Temple prüft nicht, ob dieser Name auf die Adresse verweist: Legen Sie auch den passenden A-Eintrag in Ihrer DNS-Zone an. Siehe [PTR-Eintrag einer öffentlichen IP-Adresse](./tutorials/vm_configuration.md#3-ptr-eintrag-einer-öffentlichen-ip-adresse-optional).
+Wählen Sie im Tab **Public IPs** des VPC im Aktionsmenü der IP **Edit** und füllen Sie dann das Feld **PTR record** aus. Eine nicht zugeordnete öffentliche IP finden Sie in der Liste **Public IPs** an der Wurzel des VPC-Menüs. Cloud Temple prüft nicht, ob dieser Name auf die Adresse verweist: Legen Sie auch den passenden A-Eintrag in Ihrer DNS-Zone an. Prüfen Sie anschließend mit `dig -x <öffentliche IP>`, ob der PTR-Eintrag veröffentlicht ist. Siehe [PTR-Eintrag einer öffentlichen IP-Adresse](./tutorials/vm_configuration.md#3-ptr-eintrag-einer-öffentlichen-ip-adresse-optional).
 
 ## Wie konfiguriere ich die Firewall des VPC?
 

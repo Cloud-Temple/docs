@@ -73,18 +73,18 @@ Solange die Firewall des VPC deaktiviert ist, erreichen alle neuen Verbindungen 
 
 ## 3. PTR-Eintrag einer öffentlichen IP-Adresse (optional)
 
-Der PTR-Eintrag ordnet der öffentlichen IP einen Namen zu, für die Reverse-DNS-Auflösung: Ein Mailserver beispielsweise benötigt ihn häufig, damit seine Nachrichten angenommen werden.
+Der PTR-Eintrag ordnet der öffentlichen IP einen Namen zu, für die Reverse-DNS-Auflösung.
 
 1. Öffnen Sie in der Detailansicht Ihres VPC im Tab **Public IPs** das Aktionsmenü der IP und klicken Sie dann auf **Edit**. Dieser Tab zeigt nur die öffentlichen IPs an, die einer statischen IP des VPC zugeordnet sind: Für eine nicht zugeordnete öffentliche IP verwenden Sie die Liste **Public IPs** an der Wurzel des VPC-Menüs, die dieselbe Aktion bietet.
 
 2. Geben Sie im Feld **PTR record** den gewünschten Namen ein, zum Beispiel `mail.example.com`, und klicken Sie dann auf **Save**.  
 <img src={vpcIpPubEditPtr} alt="Eingabe des PTR-Eintrags einer öffentlichen IP-Adresse in der Konsole" />
 
-3. Sobald die Änderung erfolgt ist, erscheint der Name in der Spalte **PTR record** des Tabs **Public IPs** sowie in der Liste der statischen IPs des privaten Netzwerks, neben der zugeordneten öffentlichen IP.
+3. Sobald die Änderung erfolgt ist, erscheint der Name in der Spalte **PTR record** des Tabs **Public IPs** sowie in der Liste der statischen IPs des privaten Netzwerks, neben der zugeordneten öffentlichen IP. Bevor Sie sich auf diesen Namen verlassen, prüfen Sie per Reverse-DNS-Abfrage, ob er veröffentlicht ist, zum Beispiel mit `dig -x <öffentliche IP>`.
 
 Der Name besteht aus Buchstaben, Ziffern, Bindestrichen und Punkten, ohne abschließenden Punkt: höchstens 63 Zeichen zwischen zwei Punkten, insgesamt 255. Um den Eintrag zu entfernen, leeren Sie das Feld und speichern Sie. Wenn Sie die öffentliche IP freigeben, wird ihr PTR-Eintrag gelöscht.
 
-> **Hinweis**: Cloud Temple prüft nicht, ob der Name tatsächlich auf die Adresse verweist. Legen Sie auch den passenden A-Eintrag in Ihrer DNS-Zone an: Die meisten Mailserver prüfen, ob beide übereinstimmen.
+> **Hinweis**: Cloud Temple prüft nicht, ob der Name tatsächlich auf die Adresse verweist. Legen Sie auch den passenden A-Eintrag in Ihrer DNS-Zone an.
 
 ## Konfiguration des Gastbetriebssystems
 

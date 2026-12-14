@@ -48,7 +48,7 @@ Activate the VPC gateway, then associate a public IP (floating IP) with the mach
 
 ## How do I set the reverse DNS (PTR) of a public IP?
 
-In the VPC's **Public IPs** tab, choose **Edit** in the IP's actions menu, then fill in the **PTR record** field. A public IP that is not associated is in the **Public IPs** list at the root of the VPC menu. Cloud Temple does not check that this name points to the address: also create the matching A record in your DNS zone. See [PTR record of a public IP](./tutorials/vm_configuration.md#3-ptr-record-of-a-public-ip-optional).
+In the VPC's **Public IPs** tab, choose **Edit** in the IP's actions menu, then fill in the **PTR record** field. A public IP that is not associated is in the **Public IPs** list at the root of the VPC menu. Cloud Temple does not check that this name points to the address: also create the matching A record in your DNS zone. Then check that the PTR is published with `dig -x <public IP>`. See [PTR record of a public IP](./tutorials/vm_configuration.md#3-ptr-record-of-a-public-ip-optional).
 
 ## How do I configure the VPC firewall?
 

@@ -73,18 +73,18 @@ Finché il firewall del VPC è disattivato, tutte le nuove connessioni provenien
 
 ## 3. Record PTR di un indirizzo IP pubblico (Opzionale)
 
-Il record PTR associa un nome all'IP pubblico, per la risoluzione DNS inversa: un server di posta, per esempio, ne ha spesso bisogno perché i suoi messaggi vengano accettati.
+Il record PTR associa un nome all'IP pubblico, per la risoluzione DNS inversa.
 
 1. Dalla vista dettagliata del vostro VPC, nella scheda **Public IPs**, aprite il menu delle azioni dell'IP, quindi cliccate su **Edit**. Questa scheda mostra solo gli IP pubblici associati a un IP statico del VPC: per un IP pubblico non associato, utilizzate l'elenco **Public IPs** alla radice del menu VPC, che offre la stessa azione.
 
 2. Nel campo **PTR record**, inserite il nome desiderato, per esempio `mail.example.com`, quindi cliccate su **Save**.  
 <img src={vpcIpPubEditPtr} alt="Inserimento del record PTR di un indirizzo IP pubblico nella Console" />
 
-3. Una volta effettuata la modifica, il nome compare nella colonna **PTR record** della scheda **Public IPs**, nonché nell'elenco degli IP statici della rete privata, accanto all'IP pubblico associato.
+3. Una volta effettuata la modifica, il nome compare nella colonna **PTR record** della scheda **Public IPs**, nonché nell'elenco degli IP statici della rete privata, accanto all'IP pubblico associato. Prima di fare affidamento su questo nome, verificate che sia pubblicato interrogando il DNS inverso, per esempio con `dig -x <IP pubblico>`.
 
 Il nome è composto da lettere, cifre, trattini e punti, senza punto finale: al massimo 63 caratteri tra due punti, 255 in totale. Per rimuovere il record, svuotate il campo, quindi salvate. Quando rilasciate l'IP pubblico, il suo record PTR viene eliminato.
 
-> **Nota**: Cloud Temple non verifica che il nome punti effettivamente all'indirizzo. Create anche il record A corrispondente nella vostra zona DNS: la maggior parte dei server di posta verifica che i due coincidano.
+> **Nota**: Cloud Temple non verifica che il nome punti effettivamente all'indirizzo. Create anche il record A corrispondente nella vostra zona DNS.
 
 ## Configurazione del sistema operativo ospite
 

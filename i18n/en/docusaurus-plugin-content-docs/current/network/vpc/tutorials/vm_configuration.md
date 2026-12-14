@@ -73,18 +73,18 @@ As long as the VPC firewall is disabled, all new connections from the Internet t
 
 ## 3. PTR Record of a Public IP (Optional)
 
-The PTR record associates a name with the public IP, for reverse DNS resolution: a mail server, for example, often needs one for its messages to be accepted.
+The PTR record associates a name with the public IP, for reverse DNS resolution.
 
 1. From the detailed view of your VPC, in the **Public IPs** tab, open the IP's actions menu, then click **Edit**. This tab only shows the public IPs associated with a static IP of the VPC: for a public IP that is not associated, use the **Public IPs** list at the root of the VPC menu, which offers the same action.
 
 2. In the **PTR record** field, enter the desired name, for example `mail.example.com`, then click **Save**.  
 <img src={vpcIpPubEditPtr} alt="Entering the PTR record of a public IP in the Console" />
 
-3. Once the change is complete, the name appears in the **PTR record** column of the **Public IPs** tab, as well as in the private network's list of static IPs, next to the associated public IP.
+3. Once the change is complete, the name appears in the **PTR record** column of the **Public IPs** tab, as well as in the private network's list of static IPs, next to the associated public IP. Before relying on this name, check that it is published by querying reverse DNS, for example with `dig -x <public IP>`.
 
 The name consists of letters, digits, hyphens and dots, without a trailing dot: at most 63 characters between two dots, 255 in total. To remove the record, clear the field, then save. When you release the public IP, its PTR record is deleted.
 
-> **Note**: Cloud Temple does not check that the name actually points to the address. Also create the matching A record in your DNS zone: most mail servers check that the two match.
+> **Note**: Cloud Temple does not check that the name actually points to the address. Also create the matching A record in your DNS zone.
 
 ## Guest OS Configuration
 
