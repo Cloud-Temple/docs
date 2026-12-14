@@ -46,6 +46,23 @@ sidebar_position: 2
 - **Keys**: each object in a bucket is uniquely identified by a key (a file name).
 - **Endpoints**: the regional URLs you use to access the service API.
 
+### Endpoints and addressing styles
+
+The endpoint of an account is the URL of its *namespace*: `https://YOUR_NAMESPACE.s3.fr1.cloud-temple.com`. The `fr1` region is the only one available. A bucket can be addressed in two ways:
+
+| Style | URL format |
+|---|---|
+| *Path-style* | `https://YOUR_NAMESPACE.s3.fr1.cloud-temple.com/YOUR_BUCKET/object` |
+| *Virtual-hosted* (*host-style*) | `https://YOUR_BUCKET.YOUR_NAMESPACE.s3.fr1.cloud-temple.com/object` |
+
+- The region is the one in the URL. The region parameter of AWS tools (`region`, `region_name`) has no effect on the service: any value is accepted, including `us-east-1`, the default value of many tools.
+  The service accepts all values in the same way; only the behavior of some tools changes:
+  - with `us-east-1`, Boto3 generates pre-signed URLs with SigV2 signing (SigV4 with other values); pre-signed URLs for bucket operations, such as listing, are then rejected (`SignatureDoesNotMatch`). To generate pre-signed URLs, force SigV4 with `Config(signature_version="s3v4")`;
+  - when creating a bucket, AWS CLI sends the region (`LocationConstraint`) except with `us-east-1`; the bucket is created in either case.
+- In your tools (AWS CLI, SDKs, Rclone, Restic, etc.), always specify the *namespace* URL, without the bucket name: with an endpoint that contains the bucket, requests fail (`NoSuchKey`).
+- With this endpoint, AWS CLI and Boto3 use *path-style* by default. To switch to *virtual-hosted*, add `addressing_style = virtual` under `s3 =` in the profile in `~/.aws/config`, or `Config(s3={"addressing_style": "virtual"})` in Boto3.
+- *Virtual-hosted* requires a DNS-compatible bucket name; otherwise, only *path-style* is possible. The Console shows whether the TLS certificate of your *namespace* for *virtual-hosted* is available.
+
 <a id="architecture-technique"></a>
 
 ## Architecture
