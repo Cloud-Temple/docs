@@ -133,7 +133,7 @@ Laden Sie das Objekt mit dieser URL herunter und senden Sie dabei den base64-kod
 ```bash
 curl -o datei.dat \
   -H 'x-amz-server-side-encryption-customer-algorithm: AES256' \
-  -H "x-amz-server-side-encryption-customer-key: $(base64 -w0 mein-schluessel.bin)" \
+  -H "x-amz-server-side-encryption-customer-key: $(openssl base64 -A -in mein-schluessel.bin)" \
   -H "x-amz-server-side-encryption-customer-key-MD5: $(openssl dgst -md5 -binary mein-schluessel.bin | base64)" \
   'VORSIGNIERTE_URL'
 ```

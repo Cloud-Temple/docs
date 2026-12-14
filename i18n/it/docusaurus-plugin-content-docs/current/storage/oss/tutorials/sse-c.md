@@ -133,7 +133,7 @@ Scaricare l'oggetto con questo URL, inviando la chiave codificata in base64 e la
 ```bash
 curl -o file.dat \
   -H 'x-amz-server-side-encryption-customer-algorithm: AES256' \
-  -H "x-amz-server-side-encryption-customer-key: $(base64 -w0 mia-chiave.bin)" \
+  -H "x-amz-server-side-encryption-customer-key: $(openssl base64 -A -in mia-chiave.bin)" \
   -H "x-amz-server-side-encryption-customer-key-MD5: $(openssl dgst -md5 -binary mia-chiave.bin | base64)" \
   'URL_PREFIRMATO'
 ```
