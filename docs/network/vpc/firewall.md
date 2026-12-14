@@ -33,14 +33,16 @@ Les services sont communs à tous les VPC du tenant : un service se crée une fo
 
 ### Groupes
 
-Un groupe rassemble des machines qui jouent le même rôle, par l'adresse IP statique réservée pour leur interface réseau. Un groupe peut réunir des machines de plusieurs réseaux privés, et une machine peut appartenir à plusieurs groupes.
+Un groupe rassemble des machines qui jouent le même rôle, par l'adresse IP statique réservée pour leur interface réseau. Un groupe peut réunir des machines de plusieurs réseaux privés, et une machine peut appartenir à plusieurs groupes. Seules les adresses IP statiques du VPC peuvent en faire partie : un groupe ne désigne jamais une adresse ou une plage extérieure au VPC.
 
 Chaque VPC dispose aussi de deux groupes fournis par la plateforme :
 
 | Groupe | Désigne |
 |---|---|
 | **Internet** | Tout ce qui est à l'extérieur du VPC. |
-| **Tout le VPC** | Toutes les machines du VPC, y compris celles ajoutées plus tard. |
+| **Tout le VPC** | Toutes les machines qui ont une adresse IP statique réservée dans le VPC, y compris celles ajoutées plus tard. |
+
+Une machine sans adresse IP statique réservée n'appartient à aucun groupe, pas même **Tout le VPC** : une fois le pare-feu activé, elle ne communique plus qu'avec les machines de son réseau privé et avec les services de la passerelle.
 
 ### Politiques
 

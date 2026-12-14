@@ -355,10 +355,10 @@
       "it": "f9779cdd753720756737c12954a66e98ff0724d06d7ae1a1651b9ab77fb486be"
     },
     "iaas_opensource/tutorials/create_vm.md": {
-      "en": "f2345bf54515addac1804ca391bbe1e0d65e8f4ad0529091724ba0a1fec067bb",
-      "de": "f2345bf54515addac1804ca391bbe1e0d65e8f4ad0529091724ba0a1fec067bb",
-      "es": "f2345bf54515addac1804ca391bbe1e0d65e8f4ad0529091724ba0a1fec067bb",
-      "it": "f2345bf54515addac1804ca391bbe1e0d65e8f4ad0529091724ba0a1fec067bb"
+      "en": "51f7781e8b7c82b5a061a4a259f5cee6828bf49c4776bf6fd2a7712c92e62ebd",
+      "de": "51f7781e8b7c82b5a061a4a259f5cee6828bf49c4776bf6fd2a7712c92e62ebd",
+      "es": "51f7781e8b7c82b5a061a4a259f5cee6828bf49c4776bf6fd2a7712c92e62ebd",
+      "it": "51f7781e8b7c82b5a061a4a259f5cee6828bf49c4776bf6fd2a7712c92e62ebd"
     },
     "iaas_opensource/tutorials/high_availability/manage_pool.md": {
       "en": "ea4edf13cfc04a3710c14aafb08bffc807a8193a87b801da784911e67e9909b4",
@@ -865,10 +865,10 @@
       "it": "009e17f65e7252e85736ff008ec01b8d6e755413738c34110c9044ae96d3b501"
     },
     "network/vpc/quickstart.md": {
-      "en": "271d819ab27c7c45e4d1c040eea5bc58f8bfa60ca2e81c8fa0c8717cc7bb4c0b",
-      "de": "271d819ab27c7c45e4d1c040eea5bc58f8bfa60ca2e81c8fa0c8717cc7bb4c0b",
-      "es": "271d819ab27c7c45e4d1c040eea5bc58f8bfa60ca2e81c8fa0c8717cc7bb4c0b",
-      "it": "271d819ab27c7c45e4d1c040eea5bc58f8bfa60ca2e81c8fa0c8717cc7bb4c0b"
+      "en": "cb4be536c3aaef87c536b3fb385dddf12311198d7f5f846d4298044190217be2",
+      "de": "cb4be536c3aaef87c536b3fb385dddf12311198d7f5f846d4298044190217be2",
+      "es": "cb4be536c3aaef87c536b3fb385dddf12311198d7f5f846d4298044190217be2",
+      "it": "cb4be536c3aaef87c536b3fb385dddf12311198d7f5f846d4298044190217be2"
     },
     "network/vpc/tutorials/vm_configuration.md": {
       "en": "e8d4a96949b484c88c93b72989b7349c500538ec5b8d73dd9b5a222ea2b25851",
@@ -1213,10 +1213,10 @@
       "it": "693de1e15b5c4ca44a159eb9ba81ebc1e8189c16fb710b0ff3a984e6ca274d38"
     },
     "network/vpc/firewall.md": {
-      "en": "fff50f69c6de89775a686f9589f057295aee737da623c77d7c353b9144a4a79c",
-      "de": "fff50f69c6de89775a686f9589f057295aee737da623c77d7c353b9144a4a79c",
-      "es": "fff50f69c6de89775a686f9589f057295aee737da623c77d7c353b9144a4a79c",
-      "it": "fff50f69c6de89775a686f9589f057295aee737da623c77d7c353b9144a4a79c"
+      "en": "c83e624f33eb56535b43721b1be227a55fbc840c8f76c099443e2b1909e862ea",
+      "de": "c83e624f33eb56535b43721b1be227a55fbc840c8f76c099443e2b1909e862ea",
+      "es": "c83e624f33eb56535b43721b1be227a55fbc840c8f76c099443e2b1909e862ea",
+      "it": "c83e624f33eb56535b43721b1be227a55fbc840c8f76c099443e2b1909e862ea"
     },
     "storage/oss/tutorials/sse-c.md": {
       "en": "879d093430e56b82d3c465e20de643bd4e74650a8e685c41d3bf734409de471a",

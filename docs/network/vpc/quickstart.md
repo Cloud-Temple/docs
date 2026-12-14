@@ -77,16 +77,16 @@ Pour permettre l'accès Internet et l'exposition de services :
 
 <img src={vpcActivateGatewayModal} />
 
-1. Une fois la passerelle active, allez dans l'onglet **IPs publiques**.
+2. Une fois la passerelle active, allez dans l'onglet **IPs publiques**.
 <img src={vpcStaticIps} />
 
 > **Note** : La liste **IPs publiques** à la racine du menu VPC affiche toutes les IPs publiques (associées ou non). L'onglet **IPs publiques** dans le détail d'un VPC permet de gérer celles associées à ce VPC (nécessite la passerelle active).
 
-1. Cliquez sur le bouton pour commander de nouvelles IPs, ou cliquez sur l'action "Associer" pour associer une des adresses IPs de la liste qui ne l'est pas encore.
+3. Cliquez sur le bouton pour commander de nouvelles IPs, ou cliquez sur l'action "Associer" pour associer une des adresses IPs de la liste qui ne l'est pas encore.
 <img src={vpcStaticIpsAssociate} />
 <img src={vpcNewStaticIpsModale} />
 
-1. Sélectionnez le nombre d'IPs que vous souhaitez commander puis confirmez votre commande.
+4. Sélectionnez le nombre d'IPs que vous souhaitez commander puis confirmez votre commande.
 
 ## Étape 5 : Connecter vos ressources
 

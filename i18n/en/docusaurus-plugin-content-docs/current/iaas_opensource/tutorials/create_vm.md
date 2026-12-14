@@ -81,10 +81,7 @@ For each network adapter:
 
 - **Network**: Select the virtual network (with VPC or Private Backbone indication)
 - **MAC Address**: Optional, automatically generated if not specified
-
-:::info[VPC]
-VPC network configuration is only available from the Network tab of the virtual machine once the operation is complete.
-:::
+- **Static IP address**: Required for a VPC network, to be chosen among the available addresses of the private network
 
 Click **Add network adapter** to create a new interface.
 

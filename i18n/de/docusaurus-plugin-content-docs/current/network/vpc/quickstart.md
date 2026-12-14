@@ -77,16 +77,16 @@ Um den Internetzugang und die Veröffentlichung von Diensten zu ermöglichen:
 
 <img src={vpcActivateGatewayModal} />
 
-1. Sobald das Gateway aktiv ist, gehen Sie zum Tab **Public IPs**.
+2. Sobald das Gateway aktiv ist, gehen Sie zum Tab **Public IPs**.
 <img src={vpcStaticIps} />
 
 > **Hinweis** : Die Liste **Public IPs** an der Wurzel des VPC-Menüs zeigt alle öffentlichen IPs an (mit oder ohne Zuordnung). Der Tab **Public IPs** in den Details eines VPC dient zur Verwaltung der diesem VPC zugeordneten IPs (erfordert ein aktives Gateway).
 
-1. Klicken Sie auf die Schaltfläche, um neue IPs zu bestellen, oder klicken Sie auf die Aktion "Associate", um eine der Adressen aus der Liste zuzuordnen, die noch nicht zugeordnet ist.
+3. Klicken Sie auf die Schaltfläche, um neue IPs zu bestellen, oder klicken Sie auf die Aktion "Associate", um eine der Adressen aus der Liste zuzuordnen, die noch nicht zugeordnet ist.
 <img src={vpcStaticIpsAssociate} />
 <img src={vpcNewStaticIpsModale} />
 
-1. Wählen Sie die Anzahl der IPs aus, die Sie bestellen möchten, und bestätigen Sie Ihre Bestellung.
+4. Wählen Sie die Anzahl der IPs aus, die Sie bestellen möchten, und bestätigen Sie Ihre Bestellung.
 
 ## Schritt 5: Ihre Ressourcen verbinden
 

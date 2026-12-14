@@ -33,14 +33,16 @@ Los servicios son comunes a todos los VPC del tenant: un servicio se crea una ve
 
 ### Grupos
 
-Un grupo reúne máquinas que desempeñan la misma función, a través de la dirección IP estática reservada para su interfaz de red. Un grupo puede incluir máquinas de varias redes privadas, y una máquina puede pertenecer a varios grupos.
+Un grupo reúne máquinas que desempeñan la misma función, a través de la dirección IP estática reservada para su interfaz de red. Un grupo puede incluir máquinas de varias redes privadas, y una máquina puede pertenecer a varios grupos. Solo las direcciones IP estáticas del VPC pueden formar parte de él: un grupo nunca designa una dirección o un rango exterior al VPC.
 
 Cada VPC dispone además de dos grupos proporcionados por la plataforma:
 
 | Grupo | Designa |
 |---|---|
 | **Internet** | Todo lo que está fuera del VPC. |
-| **Entire VPC** | Todas las máquinas del VPC, incluidas las que se añadan más adelante. |
+| **Entire VPC** | Todas las máquinas que tienen una dirección IP estática reservada en el VPC, incluidas las que se añadan más adelante. |
+
+Una máquina sin dirección IP estática reservada no pertenece a ningún grupo, ni siquiera a **Entire VPC**: una vez activado el cortafuegos, solo se comunica con las máquinas de su red privada y con los servicios de la pasarela.
 
 ### Políticas
 
