@@ -80,7 +80,7 @@ L'enregistrement PTR associe un nom à l'IP publique, pour la résolution DNS in
 2. Dans le champ **Enregistrement PTR**, saisissez le nom souhaité, par exemple `mail.example.com`, puis cliquez sur **Sauvegarder**.
 <img src={vpcIpPubEditPtr} alt="Saisie de l'enregistrement PTR d'une IP publique dans la Console" />
 
-3. Une fois la modification effectuée, le nom s'affiche dans la colonne **Enregistrement PTR** de l'onglet **IPs publiques**, ainsi que dans la liste des IPs statiques du réseau privé, à côté de l'IP publique associée. Avant de vous appuyer sur ce nom, vérifiez qu'il est publié en interrogeant le DNS inverse, par exemple avec `dig -x <IP publique>`.
+3. Une fois la modification effectuée, le nom s'affiche dans la colonne **Enregistrement PTR** de l'onglet **IPs publiques**, ainsi que dans la liste des IPs statiques du réseau privé, à côté de l'IP publique associée. La publication sur le DNS public peut prendre jusqu'à une heure : avant de vous appuyer sur ce nom, vérifiez qu'il est publié en interrogeant le DNS inverse, par exemple avec `dig -x <IP publique>`.
 
 Le nom se compose de lettres, de chiffres, de tirets et de points, sans point final : 63 caractères au plus entre deux points, 255 au total. Pour retirer l'enregistrement, videz le champ, puis sauvegardez. Lorsque vous libérez l'IP publique, son enregistrement PTR est supprimé.
 

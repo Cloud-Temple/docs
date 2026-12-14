@@ -48,7 +48,7 @@ Active la pasarela del VPC y, a continuación, asocie una IP pública (IP flotan
 
 ## ¿Cómo se define el DNS inverso (PTR) de una IP pública?
 
-En la pestaña **Public IPs** del VPC, elija **Edit** en el menú de acciones de la IP y, a continuación, rellene el campo **PTR record**. Una IP pública no asociada se encuentra en la lista **Public IPs** en la raíz del menú VPC. Cloud Temple no comprueba que este nombre apunte a la dirección: cree también el registro A correspondiente en su zona DNS. Compruebe después que el PTR está publicado con `dig -x <IP pública>`. Consulte [Registro PTR de una IP pública](./tutorials/vm_configuration.md#3-registro-ptr-de-una-ip-pública-opcional).
+En la pestaña **Public IPs** del VPC, elija **Edit** en el menú de acciones de la IP y, a continuación, rellene el campo **PTR record**. Una IP pública no asociada se encuentra en la lista **Public IPs** en la raíz del menú VPC. Cloud Temple no comprueba que este nombre apunte a la dirección: cree también el registro A correspondiente en su zona DNS. La publicación del PTR puede tardar hasta una hora: compruébela con `dig -x <IP pública>`. Consulte [Registro PTR de una IP pública](./tutorials/vm_configuration.md#3-registro-ptr-de-una-ip-pública-opcional).
 
 ## ¿Cómo se configura el cortafuegos del VPC?
 

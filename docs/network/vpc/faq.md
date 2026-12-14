@@ -48,7 +48,7 @@ Activez la passerelle du VPC, puis associez une IP publique (IP flottante) à l'
 
 ## Comment définir le DNS inverse (PTR) d'une IP publique ?
 
-Dans l'onglet **IPs publiques** du VPC, choisissez **Modifier** dans le menu d'actions de l'IP, puis renseignez le champ **Enregistrement PTR**. Une IP publique non associée se trouve dans la liste **IPs publiques** à la racine du menu VPC. Cloud Temple ne vérifie pas que ce nom désigne l'adresse : créez aussi l'enregistrement A correspondant dans votre zone DNS. Vérifiez ensuite que le PTR est publié avec `dig -x <IP publique>`. Voir [Enregistrement PTR d'une IP publique](./tutorials/vm_configuration.md#3-enregistrement-ptr-dune-ip-publique-optionnel).
+Dans l'onglet **IPs publiques** du VPC, choisissez **Modifier** dans le menu d'actions de l'IP, puis renseignez le champ **Enregistrement PTR**. Une IP publique non associée se trouve dans la liste **IPs publiques** à la racine du menu VPC. Cloud Temple ne vérifie pas que ce nom désigne l'adresse : créez aussi l'enregistrement A correspondant dans votre zone DNS. La publication du PTR peut prendre jusqu'à une heure : vérifiez-la avec `dig -x <IP publique>`. Voir [Enregistrement PTR d'une IP publique](./tutorials/vm_configuration.md#3-enregistrement-ptr-dune-ip-publique-optionnel).
 
 ## Comment configurer le pare-feu du VPC ?
 

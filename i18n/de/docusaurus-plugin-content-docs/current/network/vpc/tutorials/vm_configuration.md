@@ -80,7 +80,7 @@ Der PTR-Eintrag ordnet der öffentlichen IP einen Namen zu, für die Reverse-DNS
 2. Geben Sie im Feld **PTR record** den gewünschten Namen ein, zum Beispiel `mail.example.com`, und klicken Sie dann auf **Save**.  
 <img src={vpcIpPubEditPtr} alt="Eingabe des PTR-Eintrags einer öffentlichen IP-Adresse in der Konsole" />
 
-3. Sobald die Änderung erfolgt ist, erscheint der Name in der Spalte **PTR record** des Tabs **Public IPs** sowie in der Liste der statischen IPs des privaten Netzwerks, neben der zugeordneten öffentlichen IP. Bevor Sie sich auf diesen Namen verlassen, prüfen Sie per Reverse-DNS-Abfrage, ob er veröffentlicht ist, zum Beispiel mit `dig -x <öffentliche IP>`.
+3. Sobald die Änderung erfolgt ist, erscheint der Name in der Spalte **PTR record** des Tabs **Public IPs** sowie in der Liste der statischen IPs des privaten Netzwerks, neben der zugeordneten öffentlichen IP. Die Veröffentlichung im öffentlichen DNS kann bis zu einer Stunde dauern: Bevor Sie sich auf diesen Namen verlassen, prüfen Sie per Reverse-DNS-Abfrage, ob er veröffentlicht ist, zum Beispiel mit `dig -x <öffentliche IP>`.
 
 Der Name besteht aus Buchstaben, Ziffern, Bindestrichen und Punkten, ohne abschließenden Punkt: höchstens 63 Zeichen zwischen zwei Punkten, insgesamt 255. Um den Eintrag zu entfernen, leeren Sie das Feld und speichern Sie. Wenn Sie die öffentliche IP freigeben, wird ihr PTR-Eintrag gelöscht.
 

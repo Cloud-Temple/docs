@@ -48,7 +48,7 @@ Attivate il gateway del VPC, quindi associate un IP pubblico (IP flottante) all'
 
 ## Come definire il DNS inverso (PTR) di un indirizzo IP pubblico?
 
-Nella scheda **Public IPs** del VPC, scegliete **Edit** nel menu delle azioni dell'IP, quindi compilate il campo **PTR record**. Un IP pubblico non associato si trova nell'elenco **Public IPs** alla radice del menu VPC. Cloud Temple non verifica che questo nome punti all'indirizzo: create anche il record A corrispondente nella vostra zona DNS. Verificate poi che il PTR sia pubblicato con `dig -x <IP pubblico>`. Vedete [Record PTR di un indirizzo IP pubblico](./tutorials/vm_configuration.md#3-record-ptr-di-un-indirizzo-ip-pubblico-opzionale).
+Nella scheda **Public IPs** del VPC, scegliete **Edit** nel menu delle azioni dell'IP, quindi compilate il campo **PTR record**. Un IP pubblico non associato si trova nell'elenco **Public IPs** alla radice del menu VPC. Cloud Temple non verifica che questo nome punti all'indirizzo: create anche il record A corrispondente nella vostra zona DNS. La pubblicazione del PTR può richiedere fino a un'ora: verificatela con `dig -x <IP pubblico>`. Vedete [Record PTR di un indirizzo IP pubblico](./tutorials/vm_configuration.md#3-record-ptr-di-un-indirizzo-ip-pubblico-opzionale).
 
 ## Come si configura il firewall del VPC?
 

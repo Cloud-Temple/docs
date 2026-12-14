@@ -80,7 +80,7 @@ The PTR record associates a name with the public IP, for reverse DNS resolution.
 2. In the **PTR record** field, enter the desired name, for example `mail.example.com`, then click **Save**.  
 <img src={vpcIpPubEditPtr} alt="Entering the PTR record of a public IP in the Console" />
 
-3. Once the change is complete, the name appears in the **PTR record** column of the **Public IPs** tab, as well as in the private network's list of static IPs, next to the associated public IP. Before relying on this name, check that it is published by querying reverse DNS, for example with `dig -x <public IP>`.
+3. Once the change is complete, the name appears in the **PTR record** column of the **Public IPs** tab, as well as in the private network's list of static IPs, next to the associated public IP. Publication to public DNS can take up to an hour: before relying on this name, check that it is published by querying reverse DNS, for example with `dig -x <public IP>`.
 
 The name consists of letters, digits, hyphens and dots, without a trailing dot: at most 63 characters between two dots, 255 in total. To remove the record, clear the field, then save. When you release the public IP, its PTR record is deleted.
 

@@ -80,7 +80,7 @@ El registro PTR asocia un nombre a la IP pública, para la resolución DNS inver
 2. En el campo **PTR record**, introduzca el nombre deseado, por ejemplo `mail.example.com`, y, a continuación, haga clic en **Save**.  
 <img src={vpcIpPubEditPtr} alt="Introducción del registro PTR de una IP pública en la Consola" />
 
-3. Una vez realizada la modificación, el nombre aparece en la columna **PTR record** de la pestaña **Public IPs**, así como en la lista de IPs estáticas de la red privada, junto a la IP pública asociada. Antes de basarse en este nombre, compruebe que está publicado consultando el DNS inverso, por ejemplo con `dig -x <IP pública>`.
+3. Una vez realizada la modificación, el nombre aparece en la columna **PTR record** de la pestaña **Public IPs**, así como en la lista de IPs estáticas de la red privada, junto a la IP pública asociada. La publicación en el DNS público puede tardar hasta una hora: antes de basarse en este nombre, compruebe que está publicado consultando el DNS inverso, por ejemplo con `dig -x <IP pública>`.
 
 El nombre se compone de letras, cifras, guiones y puntos, sin punto final: 63 caracteres como máximo entre dos puntos, 255 en total. Para retirar el registro, vacíe el campo y, a continuación, guarde. Cuando libera la IP pública, su registro PTR se elimina.
 
