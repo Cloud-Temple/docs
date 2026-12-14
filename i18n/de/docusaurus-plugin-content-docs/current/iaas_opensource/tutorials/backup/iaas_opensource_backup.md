@@ -1,13 +1,11 @@
 ---
-title: Häufig gestellte Fragen zur Sicherung
+title: Eine virtuelle Maschine sichern und wiederherstellen
 tags:
   - iaas_opensource
   - tutorials
   - iaas_opensource_backup
 ---
 
-import backupCloneOpenIaas_001 from '@site/docs/iaas_opensource/tutorials/backup/images/backup_clone_iaas_opensource_001.png'
-import backupCloneOpenIaas_002 from '@site/docs/iaas_opensource/tutorials/backup/images/backup_clone_iaas_opensource_002.png'
 import backupPolicyOpenIaas_001 from '@site/docs/iaas_opensource/tutorials/backup/images/backup_policy_iaas_opensource_001.png'
 import backupPolicyOpenIaas_002 from '@site/docs/iaas_opensource/tutorials/backup/images/backup_policy_iaas_opensource_002.png'
 import backupPolicyOpenIaas_003 from '@site/docs/iaas_opensource/tutorials/backup/images/backup_policy_iaas_opensource_003.png'
@@ -17,54 +15,53 @@ import backupPolicyOpenIaas_006 from '@site/docs/iaas_opensource/tutorials/backu
 import backupRestorationOpenIaas_001 from '@site/docs/iaas_opensource/tutorials/backup/images/backup_restoration_iaas_opensource_001.png'
 import backupRestorationOpenIaas_002 from '@site/docs/iaas_opensource/tutorials/backup/images/backup_restoration_iaas_opensource_002.png'
 
----
+Dieses Tutorial beschreibt die Verwaltung der Sicherungen einer virtuellen OpenIaaS-Maschine in der Cloud Temple Console: eine Sicherungsrichtlinie zuweisen, sie entfernen, die Ausführung der Sicherungen überwachen und eine Maschine wiederherstellen. Die Funktionsweise der Sicherung ist unter [Sicherung virtueller Maschinen](../../concepts.md#sicherung-virtueller-maschinen) beschrieben.
 
-### How to clone a virtual machine?
+## Eine Sicherungsrichtlinie hinzufügen
 
-You can export a virtual machine by clicking the __'Export'__ icon:
+1. Öffnen Sie im Menü **OpenIaaS** die Seite **Virtuelle Maschinen**.
+2. Wählen Sie die virtuelle Maschine und anschließend den Tab **Sicherungsrichtlinien** aus.
 
-<img src={backupCloneOpenIaas_001} />
-<img src={backupCloneOpenIaas_002} />
+   <img src={backupPolicyOpenIaas_001} alt="Tab Sicherungsrichtlinien einer virtuellen Maschine" />
 
-### Wie füge ich eine Sicherungspolitik einer virtuellen Maschine hinzu?
+3. Klicken Sie auf **Richtlinie hinzufügen**, wählen Sie die Richtlinie in der Liste aus und klicken Sie dann auf **Hinzufügen**.
 
-Gehen Sie auf der Seite __'Virtuelle Maschinen'__ im Bereich __'OpenIaaS'__ im grünen Menüband auf der linken Seite des Bildschirms.
+   <img src={backupPolicyOpenIaas_002} alt="Fenster Richtlinie hinzufügen" />
 
-Wählen Sie eine virtuelle Maschine aus und wechseln Sie zum Tab __'Sicherungspolitiken'__ dieser Maschine:
+## Eine Sicherungsrichtlinie entfernen
 
-<img src={backupPolicyOpenIaas_001} />
+:::warning[Mindestens eine Richtlinie pro Maschine]
+SecNumCloud schreibt vor, dass jeder virtuellen Maschine mindestens eine Sicherungsrichtlinie zugewiesen ist.
+:::
 
-Fügen Sie die gewünschte Sicherungspolitik hinzu:
+1. Öffnen Sie den Tab **Sicherungsrichtlinien** der virtuellen Maschine.
+2. Wählen Sie im Aktionsmenü der Richtlinie **Entfernen** und bestätigen Sie.
 
-<img src={backupPolicyOpenIaas_002} />
+   <img src={backupPolicyOpenIaas_003} alt="Aktion Entfernen im Menü einer Sicherungsrichtlinie" />
 
-### How to remove a backup policy from a virtual machine?
+## Die Ausführung der Sicherungen prüfen
 
-Go to the __'Virtual Machines'__ page, select a virtual machine, then the __'Backup Policies'__ tab for that machine.
+1. Öffnen Sie im Menü **Sicherung** die Seite **Berichte** und wählen Sie eine Richtlinie aus.
 
-Delete the desired backup policy and confirm the deletion:
+   <img src={backupPolicyOpenIaas_004} alt="Auswahl einer Richtlinie auf der Seite Berichte" />
 
-<img src={backupPolicyOpenIaas_003} />
+2. Die Sicherungen der Richtlinie werden nach **Startdatum** sortiert angezeigt.
 
-__*Note:*__ *Warning! __SecNumCloud requires that at least one backup policy is assigned__ to each virtual machine.*
+   <img src={backupPolicyOpenIaas_005} alt="Liste der Sicherungen einer Richtlinie" />
 
-### How to check whether a backup has been successfully executed?
+3. Um die Details einer Sicherung anzuzeigen, verwenden Sie die Aktion **Anzeigen**.
 
-Go to the __'Reports'__ page in the __'Backup'__ menu in the navigation menu on the left side of your screen. Select the policy of your choice and click on it.
+   <img src={backupPolicyOpenIaas_006} alt="Details einer Sicherung" />
 
-<img src={backupPolicyOpenIaas_004} />
+## Eine virtuelle Maschine wiederherstellen
 
-Once a policy is selected, you can view the backups sorted by __Start Date__.
+Die Wiederherstellung ersetzt die ursprüngliche virtuelle Maschine nicht: Sie erstellt eine neue, datierte virtuelle Maschine auf dem ausgewählten Speicher.
 
-<img src={backupPolicyOpenIaas_005} />
+1. Wählen Sie auf der Seite **Virtuelle Maschinen** die virtuelle Maschine und anschließend den Tab **Sicherungen** aus.
+2. Wählen Sie im Aktionsmenü der wiederherzustellenden Sicherung **Wiederherstellen**.
 
-For complete details about each backup, use the __View__ action.
+   <img src={backupRestorationOpenIaas_001} alt="Aktion Wiederherstellen im Menü einer Sicherung" />
 
-<img src={backupPolicyOpenIaas_006} />
+3. Wählen Sie den Ziel-Blockspeicher aus und klicken Sie dann auf **Wiederherstellen**. Aktivieren Sie **Neue MAC-Adresse generieren**, wenn die ursprüngliche Maschine im selben Netzwerk in Betrieb bleibt: Zwei Schnittstellen mit derselben MAC-Adresse im selben Netzwerk stehen in Konflikt.
 
-### Wie starte ich eine Wiederherstellung?
-
-Gehen Sie auf die Seite __'Virtuelle Maschinen'__, wählen Sie eine virtuelle Maschine aus und wechseln Sie zum Tab __'Sicherungen'__ dieser Maschine. Um die Wiederherstellung zu starten, wählen Sie die Sicherung aus, die wiederhergestellt werden soll.
-
-<img src={backupRestorationOpenIaas_001} />
-<img src={backupRestorationOpenIaas_002} />
+   <img src={backupRestorationOpenIaas_002} alt="Wiederherstellungsfenster mit der Auswahl des Zielspeichers" />

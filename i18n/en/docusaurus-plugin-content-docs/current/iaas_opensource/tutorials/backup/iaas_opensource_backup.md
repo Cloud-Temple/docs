@@ -1,13 +1,11 @@
 ---
-title: Frequently Asked Questions about Backup
+title: Back up and restore a virtual machine
 tags:
   - iaas_opensource
   - tutorials
   - iaas_opensource_backup
 ---
 
-import backupCloneOpenIaas_001 from '@site/docs/iaas_opensource/tutorials/backup/images/backup_clone_iaas_opensource_001.png'
-import backupCloneOpenIaas_002 from '@site/docs/iaas_opensource/tutorials/backup/images/backup_clone_iaas_opensource_002.png'
 import backupPolicyOpenIaas_001 from '@site/docs/iaas_opensource/tutorials/backup/images/backup_policy_iaas_opensource_001.png'
 import backupPolicyOpenIaas_002 from '@site/docs/iaas_opensource/tutorials/backup/images/backup_policy_iaas_opensource_002.png'
 import backupPolicyOpenIaas_003 from '@site/docs/iaas_opensource/tutorials/backup/images/backup_policy_iaas_opensource_003.png'
@@ -17,54 +15,53 @@ import backupPolicyOpenIaas_006 from '@site/docs/iaas_opensource/tutorials/backu
 import backupRestorationOpenIaas_001 from '@site/docs/iaas_opensource/tutorials/backup/images/backup_restoration_iaas_opensource_001.png'
 import backupRestorationOpenIaas_002 from '@site/docs/iaas_opensource/tutorials/backup/images/backup_restoration_iaas_opensource_002.png'
 
----
+This tutorial describes how to manage the backups of an OpenIaaS virtual machine from the Cloud Temple Console: assign a backup policy, remove it, monitor backup runs and restore a machine. How backup works is described in [Virtual machine backup](../../concepts.md#virtual-machine-backup).
 
-### How to clone a virtual machine?
+## Add a backup policy
 
-You can export a virtual machine by clicking the __'Export'__ icon:
+1. In the **OpenIaaS** menu, open the **Virtual Machines** page.
+2. Select the virtual machine, then the **Backup Policies** tab.
 
-<img src={backupCloneOpenIaas_001} />
-<img src={backupCloneOpenIaas_002} />
+   <img src={backupPolicyOpenIaas_001} alt="Backup Policies tab of a virtual machine" />
 
-### How to Add a Backup Policy to a Virtual Machine?
+3. Click **Add a policy**, choose the policy from the list, then click **Add**.
 
-Go to the __'Virtual Machines'__ page in the __'OpenIaaS'__ section of the green sidebar menu on the left side of the screen.
+   <img src={backupPolicyOpenIaas_002} alt="Add a policy window" />
 
-Select a virtual machine, then choose the __'Backup Policies'__ tab for that machine:
+## Remove a backup policy
 
-<img src={backupPolicyOpenIaas_001} />
+:::warning[At least one policy per machine]
+SecNumCloud requires at least one backup policy to be assigned to each virtual machine.
+:::
 
-Add the desired backup policy:
+1. Open the **Backup Policies** tab of the virtual machine.
+2. In the policy's action menu, choose **Remove**, then confirm.
 
-<img src={backupPolicyOpenIaas_002} />
+   <img src={backupPolicyOpenIaas_003} alt="Remove action in a backup policy menu" />
 
-### How to remove a backup policy from a virtual machine?
+## Check backup runs
 
-Go to the __'Virtual Machines'__ page, select a virtual machine, then navigate to the __'Backup Policies'__ tab for that machine.
+1. In the **Backup** menu, open the **Reports** page, then select a policy.
 
-Remove the desired backup policy and confirm the deletion:
+   <img src={backupPolicyOpenIaas_004} alt="Selecting a policy on the Reports page" />
 
-<img src={backupPolicyOpenIaas_003} />
+2. The policy's backups are displayed, sorted by **Start Date**.
 
-__*Note:*__ *Warning! __SecNumCloud requires that at least one backup policy be assigned__ to each virtual machine.*
+   <img src={backupPolicyOpenIaas_005} alt="List of a policy's backups" />
 
-### How to check if a backup has executed successfully?
+3. To display the details of a backup, use the **View** action.
 
-Go to the __'Reports'__ page in the __'Backup'__ menu from the navigation menu on the left side of your screen. Select the policy of your choice and choose it.
+   <img src={backupPolicyOpenIaas_006} alt="Details of a backup" />
 
-<img src={backupPolicyOpenIaas_004} />
+## Restore a virtual machine
 
-Once a policy is selected, you can access backups sorted by __Start Date__.
+Restoring does not replace the original virtual machine: it creates a new, dated virtual machine on the selected storage.
 
-<img src={backupPolicyOpenIaas_005} />
+1. On the **Virtual Machines** page, select the virtual machine, then the **Backups** tab.
+2. In the action menu of the backup to restore, choose **Restore**.
 
-You can view the complete details of each backup by using the __View__ action.
+   <img src={backupRestorationOpenIaas_001} alt="Restore action in a backup menu" />
 
-<img src={backupPolicyOpenIaas_006} />
+3. Select the destination block storage, then click **Restore**. Check **Generate a new MAC address** if the original machine stays in service on the same network: two interfaces that share a MAC address on the same network conflict.
 
-### How to initiate a restoration?
-
-Go to the __'Virtual Machines'__ page, select a virtual machine, then the __'Backups'__ tab for that machine. To start the restoration, select the backup you want to restore.
-
-<img src={backupRestorationOpenIaas_001} />
-<img src={backupRestorationOpenIaas_002} />
+   <img src={backupRestorationOpenIaas_002} alt="Restore window with the choice of destination storage" />
