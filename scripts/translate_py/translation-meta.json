@@ -331,10 +331,10 @@
       "it": "6c3fffcc8539fe290b894d319e4a2abfc0dd9b0cdc52cb81c095c7ce54ec8e16"
     },
     "iaas_opensource/faq.md": {
-      "en": "755f348608e1e3aa053dc2ef11019194248a2d9f31d9df231d0e17a6f0a53d9f",
-      "de": "755f348608e1e3aa053dc2ef11019194248a2d9f31d9df231d0e17a6f0a53d9f",
-      "es": "755f348608e1e3aa053dc2ef11019194248a2d9f31d9df231d0e17a6f0a53d9f",
-      "it": "755f348608e1e3aa053dc2ef11019194248a2d9f31d9df231d0e17a6f0a53d9f"
+      "en": "6526511b5d0e77287470243e3e8477c5f36607a2474c3ef0834df84fe7909b3f",
+      "de": "6526511b5d0e77287470243e3e8477c5f36607a2474c3ef0834df84fe7909b3f",
+      "es": "6526511b5d0e77287470243e3e8477c5f36607a2474c3ef0834df84fe7909b3f",
+      "it": "6526511b5d0e77287470243e3e8477c5f36607a2474c3ef0834df84fe7909b3f"
     },
     "iaas_opensource/iaas_opensource.md": {
       "en": "ccf7c2b360fe0da02368a3fbaed5d9f69e3a3bb2bb8a1fd44edf31865f2ae10c",
@@ -349,10 +349,10 @@
       "it": "58bb93ae440811ca90d51553bf7f41370a85c592e1dbfa8a2796ab6c85b7a8c8"
     },
     "iaas_opensource/tutorials/backup/iaas_opensource_backup.md": {
-      "en": "f9779cdd753720756737c12954a66e98ff0724d06d7ae1a1651b9ab77fb486be",
-      "de": "f9779cdd753720756737c12954a66e98ff0724d06d7ae1a1651b9ab77fb486be",
-      "es": "f9779cdd753720756737c12954a66e98ff0724d06d7ae1a1651b9ab77fb486be",
-      "it": "f9779cdd753720756737c12954a66e98ff0724d06d7ae1a1651b9ab77fb486be"
+      "en": "e8048c3d71b348b8c3ceb0f81733636243ff1d62d36e21a90bfc37cdf717a709",
+      "de": "e8048c3d71b348b8c3ceb0f81733636243ff1d62d36e21a90bfc37cdf717a709",
+      "es": "e8048c3d71b348b8c3ceb0f81733636243ff1d62d36e21a90bfc37cdf717a709",
+      "it": "e8048c3d71b348b8c3ceb0f81733636243ff1d62d36e21a90bfc37cdf717a709"
     },
     "iaas_opensource/tutorials/create_vm.md": {
       "en": "f2345bf54515addac1804ca391bbe1e0d65e8f4ad0529091724ba0a1fec067bb",
@@ -1231,6 +1231,6 @@
       "it": "ec2ead8c96fb9b7935b12e5b7177b9f8ce250c0e56e56b63f076bd0b3524ed71"
     }
   },
-  "last_update": "2026-12-14T10:53:40.818501",
+  "last_update": "2026-12-14T11:23:56.604915",
   "version": "2.0"
 }
