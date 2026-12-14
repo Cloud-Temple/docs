@@ -243,6 +243,7 @@ Particolarità dello storage a blocchi in IaaS VMware:
 
 - I limiti di prestazione (IOPS e larghezza di banda) si applicano a livello del Datastore.
 - La dimensione minima di una LUN di storage è di 500 GiB.
+- La dimensione massima di un datastore è di **20 To**.
 - La tecnologia IBM SVC fornisce il livello di prestazioni richiesto grazie alla cache di memoria dei suoi controller e alla ripartizione degli IOPS di un server su più SAN. Permette anche di replicare le vostre LUN tra zone di disponibilità (vedete la sezione «Replicazione dello storage in modalità a blocchi») e facilita gli interventi sugli array di storage.
 
 #### Utilizzo nell'ambito dell'offerta di calcolo VMware
@@ -261,6 +262,7 @@ Una gestione proattiva dello spazio su disco è essenziale per garantire il corr
 
 - Un cluster di hypervisor ('Cpool') contiene al massimo 32 hypervisor, tutti della stessa classe di lama.
 - La dimensione minima di una LUN di storage è di 500 GiB.
+- La dimensione massima di un datastore è di **20 To**.
 - Un volume di storage è limitato a 30 000 IOPS e 1024 MB/s (10 000 IOPS e 512 MB/s in classe Essenziale).
 - La quantità fisica di memoria di una lama non può essere modificata.
 - Il riavvio automatico delle macchine virtuali richiede almeno due hypervisor per cluster, con la High Availability attivata.
