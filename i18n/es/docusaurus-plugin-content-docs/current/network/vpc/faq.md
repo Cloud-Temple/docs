@@ -44,7 +44,7 @@ Esta es la dirección que debe autorizar un socio que filtre las conexiones entr
 
 ## ¿Cómo expongo una máquina en Internet?
 
-Active la pasarela del VPC y, a continuación, asocie una IP pública (IP flotante) a la dirección IP privada de la máquina: la traducción de direcciones es automática. Una IP pública se asocia a una sola dirección IP privada a la vez. Consulte el tutorial [Configuración de Red de la VM](./tutorials/vm_configuration.md).
+Active la pasarela del VPC y, a continuación, asocie una IP pública (IP flotante) a la dirección IP privada de la máquina: la traducción de direcciones es automática. Una IP pública se asocia a una sola dirección IP privada a la vez. Mientras el cortafuegos del VPC esté desactivado, todas las conexiones entrantes hacia la IP pública llegan a la máquina, sea cual sea el puerto: antes de la asociación, limítelas a los servicios que desea publicar, con el [cortafuegos del VPC](./firewall.md) o el de la máquina. Consulte el tutorial [Configuración de Red de la VM](./tutorials/vm_configuration.md).
 
 ## ¿Cómo se configura el cortafuegos del VPC?
 
