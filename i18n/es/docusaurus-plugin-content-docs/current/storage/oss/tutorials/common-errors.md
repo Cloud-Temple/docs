@@ -10,7 +10,6 @@ Esta página recoge los mensajes de error más frecuentes con el Almacenamiento 
 |---|---|---|---|
 | `InvalidRequest`: `The algorithm type you specified in x-amz-checksum- header is invalid` | A partir de la versión 2.23.0, AWS CLI calcula por defecto un checksum `CRC64NVME`, que el servicio no admite | Añadir `--checksum-algorithm CRC32` al comando | [Configurar el checksum de las herramientas de AWS](./checksum-aws.md) |
 | `InvalidRequest`: `Checksum algorithm provided is unsupported. Please try again with any of the valid types: [CRC32, CRC32C, SHA1, SHA256]` | Misma causa, en un envío en varias partes (*multipart upload*) | Añadir `--checksum-algorithm CRC32` al comando | [Configurar el checksum de las herramientas de AWS](./checksum-aws.md) |
-| `XAmzContentSHA256Mismatch` | La herramienta envía los datos en flujo, con un checksum transmitido al final de la solicitud, y el servicio rechaza este modo de envío | Definir `AWS_REQUEST_CHECKSUM_CALCULATION=WHEN_REQUIRED`: la herramienta envía entonces la huella del contenido en su lugar | [Configurar el checksum de las herramientas de AWS](./checksum-aws.md) |
 
 ## Errores de autenticación y de acceso
 

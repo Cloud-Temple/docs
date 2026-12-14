@@ -67,4 +67,4 @@ The SHA-256 hash is now present in the object's custom metadata.
 
 ### 3. Prüfsummenfehler mit aktuellen AWS-Tools
 
-Aktuelle Versionen von AWS CLI, der AWS-SDKs und der darauf basierenden Tools wie Terraform berechnen standardmäßig eine Prüfsumme, die der Dienst nicht unterstützt: Manche Uploads werden dann mit einem Fehler `InvalidRequest` abgelehnt. Die anzuwendenden Einstellungen und ihre Unterschiede sind unter [Prüfsummen der AWS-Tools konfigurieren](./checksum-aws.md) beschrieben.
+Seit Version 2.23.0 berechnet AWS CLI standardmäßig eine `CRC64NVME`-Prüfsumme, die der Dienst nicht unterstützt: Manche Uploads werden dann mit einem Fehler `InvalidRequest` abgelehnt. Andere Tools, die auf einem AWS-SDK basieren, können sich je nach Version ebenso verhalten. Die anzuwendenden Einstellungen und ihre Unterschiede sind unter [Prüfsummen der AWS-Tools konfigurieren](./checksum-aws.md) beschrieben.

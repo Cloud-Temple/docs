@@ -1027,10 +1027,10 @@
       "it": "2348b776db3934a391e691c405b5b5f4eabe0b19c854eff8edc9c398bf9abe30"
     },
     "storage/oss/tutorials/file-hashing.md": {
-      "en": "73623df105ccc604de9fe67586d0663770b51546c2876bd432656196f929ca9f",
-      "de": "73623df105ccc604de9fe67586d0663770b51546c2876bd432656196f929ca9f",
-      "es": "73623df105ccc604de9fe67586d0663770b51546c2876bd432656196f929ca9f",
-      "it": "73623df105ccc604de9fe67586d0663770b51546c2876bd432656196f929ca9f"
+      "en": "85763f52cb42002df825a7292d777b6788fcbe472d80cc45e1c2170452a0b924",
+      "de": "85763f52cb42002df825a7292d777b6788fcbe472d80cc45e1c2170452a0b924",
+      "es": "85763f52cb42002df825a7292d777b6788fcbe472d80cc45e1c2170452a0b924",
+      "it": "85763f52cb42002df825a7292d777b6788fcbe472d80cc45e1c2170452a0b924"
     },
     "storage/oss/tutorials/mc-mirror.md": {
       "en": "3c2845975fee1434fc338fba31af1d03552d4c364da1544817f4f4e5cc50cde9",
@@ -1231,12 +1231,12 @@
       "it": "ec2ead8c96fb9b7935b12e5b7177b9f8ce250c0e56e56b63f076bd0b3524ed71"
     },
     "storage/oss/tutorials/common-errors.md": {
-      "en": "37279c8b1eddfb5db3f1e68c5259d80119cdbaf150bc612df2f90606a9a5be2e",
-      "de": "37279c8b1eddfb5db3f1e68c5259d80119cdbaf150bc612df2f90606a9a5be2e",
-      "es": "37279c8b1eddfb5db3f1e68c5259d80119cdbaf150bc612df2f90606a9a5be2e",
-      "it": "37279c8b1eddfb5db3f1e68c5259d80119cdbaf150bc612df2f90606a9a5be2e"
+      "en": "0bb31b2647ce17ae59770bd36706fcd4e97dcabd846d051e238c43e37b80e9f9",
+      "de": "0bb31b2647ce17ae59770bd36706fcd4e97dcabd846d051e238c43e37b80e9f9",
+      "es": "0bb31b2647ce17ae59770bd36706fcd4e97dcabd846d051e238c43e37b80e9f9",
+      "it": "0bb31b2647ce17ae59770bd36706fcd4e97dcabd846d051e238c43e37b80e9f9"
     }
   },
-  "last_update": "2026-12-14T10:53:40.818501",
+  "last_update": "2026-12-14T11:53:10.698912",
   "version": "2.0"
 }

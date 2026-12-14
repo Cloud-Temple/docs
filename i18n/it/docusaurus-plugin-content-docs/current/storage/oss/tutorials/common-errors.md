@@ -10,7 +10,6 @@ Questa pagina elenca i messaggi di errore più frequenti con lo storage a oggett
 |---|---|---|---|
 | `InvalidRequest`: `The algorithm type you specified in x-amz-checksum- header is invalid` | A partire dalla versione 2.23.0, AWS CLI calcola per impostazione predefinita un checksum `CRC64NVME`, che il servizio non supporta | Aggiungere `--checksum-algorithm CRC32` al comando | [Configurare il checksum degli strumenti AWS](./checksum-aws.md) |
 | `InvalidRequest`: `Checksum algorithm provided is unsupported. Please try again with any of the valid types: [CRC32, CRC32C, SHA1, SHA256]` | Stessa causa, su un invio in più parti (*multipart upload*) | Aggiungere `--checksum-algorithm CRC32` al comando | [Configurare il checksum degli strumenti AWS](./checksum-aws.md) |
-| `XAmzContentSHA256Mismatch` | Lo strumento invia i dati in flusso, con un checksum trasmesso alla fine della richiesta, e il servizio rifiuta questa modalità di invio | Definire `AWS_REQUEST_CHECKSUM_CALCULATION=WHEN_REQUIRED`: lo strumento invia allora l'impronta del contenuto al suo posto | [Configurare il checksum degli strumenti AWS](./checksum-aws.md) |
 
 ## Errori di autenticazione e di accesso
 

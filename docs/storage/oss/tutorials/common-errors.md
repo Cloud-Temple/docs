@@ -10,7 +10,6 @@ Cette page recense les messages d'erreur les plus fréquents avec le Stockage Ob
 |---|---|---|---|
 | `InvalidRequest` : `The algorithm type you specified in x-amz-checksum- header is invalid` | À partir de la version 2.23.0, AWS CLI calcule par défaut un checksum `CRC64NVME`, que le service ne prend pas en charge | Ajouter `--checksum-algorithm CRC32` à la commande | [Configurer le checksum des outils AWS](./checksum-aws.md) |
 | `InvalidRequest` : `Checksum algorithm provided is unsupported. Please try again with any of the valid types: [CRC32, CRC32C, SHA1, SHA256]` | Même cause, sur un envoi en plusieurs parties (*multipart upload*) | Ajouter `--checksum-algorithm CRC32` à la commande | [Configurer le checksum des outils AWS](./checksum-aws.md) |
-| `XAmzContentSHA256Mismatch` | L'outil envoie les données en flux, avec un checksum transmis en fin de requête, et le service refuse ce mode d'envoi | Définir `AWS_REQUEST_CHECKSUM_CALCULATION=WHEN_REQUIRED` : l'outil envoie alors l'empreinte du contenu à la place | [Configurer le checksum des outils AWS](./checksum-aws.md) |
 
 ## Erreurs d'authentification et d'accès
 

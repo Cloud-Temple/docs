@@ -67,4 +67,4 @@ The SHA-256 hash is now present in the object's custom metadata.
 
 ### 3. Errori di checksum con gli strumenti AWS recenti
 
-Le versioni recenti di AWS CLI, degli SDK AWS e degli strumenti che li utilizzano, come Terraform, calcolano per impostazione predefinita un checksum che il servizio non supporta: alcuni invii vengono quindi rifiutati con un errore `InvalidRequest`. Le impostazioni da applicare, e le loro differenze, sono descritte in [Configurare il checksum degli strumenti AWS](./checksum-aws.md).
+Dalla versione 2.23.0, AWS CLI calcola per impostazione predefinita un checksum `CRC64NVME`, che il servizio non supporta: alcuni invii vengono quindi rifiutati con un errore `InvalidRequest`. Altri strumenti basati su un SDK AWS possono, a seconda della versione, comportarsi allo stesso modo. Le impostazioni da applicare, e le loro differenze, sono descritte in [Configurare il checksum degli strumenti AWS](./checksum-aws.md).

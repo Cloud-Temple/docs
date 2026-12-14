@@ -10,7 +10,6 @@ This page lists the most frequent error messages with Object Storage, their caus
 |---|---|---|---|
 | `InvalidRequest`: `The algorithm type you specified in x-amz-checksum- header is invalid` | From version 2.23.0 onwards, AWS CLI computes a `CRC64NVME` checksum by default, which the service does not support | Add `--checksum-algorithm CRC32` to the command | [Configure the Checksum of AWS Tools](./checksum-aws.md) |
 | `InvalidRequest`: `Checksum algorithm provided is unsupported. Please try again with any of the valid types: [CRC32, CRC32C, SHA1, SHA256]` | Same cause, on an upload in several parts (*multipart upload*) | Add `--checksum-algorithm CRC32` to the command | [Configure the Checksum of AWS Tools](./checksum-aws.md) |
-| `XAmzContentSHA256Mismatch` | The tool streams the data, with a checksum sent at the end of the request, and the service rejects this upload mode | Set `AWS_REQUEST_CHECKSUM_CALCULATION=WHEN_REQUIRED`: the tool then sends the content hash instead | [Configure the Checksum of AWS Tools](./checksum-aws.md) |
 
 ## Authentication and Access Errors
 
