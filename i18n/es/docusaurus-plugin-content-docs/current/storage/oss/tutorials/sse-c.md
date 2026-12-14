@@ -133,7 +133,7 @@ Descargue el objeto con esta URL, enviando la clave codificada en base64 y su hu
 ```bash
 curl -o archivo.dat \
   -H 'x-amz-server-side-encryption-customer-algorithm: AES256' \
-  -H "x-amz-server-side-encryption-customer-key: $(base64 -w0 mi-clave.bin)" \
+  -H "x-amz-server-side-encryption-customer-key: $(openssl base64 -A -in mi-clave.bin)" \
   -H "x-amz-server-side-encryption-customer-key-MD5: $(openssl dgst -md5 -binary mi-clave.bin | base64)" \
   'URL_PREFIRMADA'
 ```

@@ -44,7 +44,7 @@ This is the address that a partner filtering incoming connections must allow.
 
 ## How do I expose a machine on the Internet?
 
-Activate the VPC gateway, then associate a public IP (floating IP) with the machine's private IP address: address translation is automatic. A public IP is associated with only one private IP address at a time. See the [Network Configuration of the VM](./tutorials/vm_configuration.md) tutorial.
+Activate the VPC gateway, then associate a public IP (floating IP) with the machine's private IP address: address translation is automatic. A public IP is associated with only one private IP address at a time. As long as the VPC firewall is disabled, all incoming connections to the public IP reach the machine, whatever the port: before the association, limit them to the services to publish, with the [VPC firewall](./firewall.md) or the machine's firewall. See the [Network Configuration of the VM](./tutorials/vm_configuration.md) tutorial.
 
 ## How do I configure the VPC firewall?
 

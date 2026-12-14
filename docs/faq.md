@@ -8,11 +8,23 @@ hide_table_of_contents: true
 
 Retrouvez ci-dessous les questions fréquemment posées sur les produits et services Cloud Temple.
 
+## Où sont hébergés les services et comment vérifier leur qualification SecNumCloud ?
+
+La page [Régions et zones de disponibilité](./additional_content/concepts_regional.md) présente les sites et les zones de la région FR1. La qualification SecNumCloud porte sur un périmètre de services. Pour vérifier le périmètre d'une offre et obtenir les attestations applicables, consultez les [démarches de conformité de Cloud Temple](https://www.cloud-temple.com/demarches-conformite/).
+
 ---
 
 ## Gestion et gouvernance
 
 <div class="book-grid">
+  <a class="book-card book-card--green" href="./console/faq">
+    <div class="book-card-spine"></div>
+    <div class="book-card-body">
+      <div class="book-card-title">Console</div>
+      <div class="book-card-desc">Questions sur le support, la mise en service et les activités de la Console.</div>
+      <div class="book-card-cta">Consulter la FAQ →</div>
+    </div>
+  </a>
   <a class="book-card book-card--green" href="./console/iam/quickstart">
     <div class="book-card-spine"></div>
     <div class="book-card-body">
@@ -48,7 +60,7 @@ Retrouvez ci-dessous les questions fréquemment posées sur les produits et serv
     <div class="book-card-spine"></div>
     <div class="book-card-body">
       <div class="book-card-title">Bare Metal</div>
-      <div class="book-card-desc">Rubrique en cours de rédaction.</div>
+      <div class="book-card-desc">Questions sur l'installation et l'infogérance de l'hyperviseur.</div>
       <div class="book-card-cta">Consulter la FAQ →</div>
     </div>
   </a>
@@ -79,7 +91,7 @@ Retrouvez ci-dessous les questions fréquemment posées sur les produits et serv
     <div class="book-card-spine"></div>
     <div class="book-card-body">
       <div class="book-card-title">IaaS VMware</div>
-      <div class="book-card-desc">Rubrique en cours de rédaction.</div>
+      <div class="book-card-desc">Questions sur l'import et la migration de machines virtuelles.</div>
       <div class="book-card-cta">Consulter la FAQ →</div>
     </div>
   </a>
@@ -118,7 +130,7 @@ Retrouvez ci-dessous les questions fréquemment posées sur les produits et serv
     <div class="book-card-spine"></div>
     <div class="book-card-body">
       <div class="book-card-title">Internet</div>
-      <div class="book-card-desc">Rubrique en cours de rédaction.</div>
+      <div class="book-card-desc">Questions sur la bande passante, la facturation et les adresses IP.</div>
       <div class="book-card-cta">Consulter la FAQ →</div>
     </div>
   </a>

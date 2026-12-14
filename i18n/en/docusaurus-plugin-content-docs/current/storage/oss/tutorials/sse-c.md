@@ -133,7 +133,7 @@ Download the object with this URL, sending the base64-encoded key and its MD5 di
 ```bash
 curl -o file.dat \
   -H 'x-amz-server-side-encryption-customer-algorithm: AES256' \
-  -H "x-amz-server-side-encryption-customer-key: $(base64 -w0 my-key.bin)" \
+  -H "x-amz-server-side-encryption-customer-key: $(openssl base64 -A -in my-key.bin)" \
   -H "x-amz-server-side-encryption-customer-key-MD5: $(openssl dgst -md5 -binary my-key.bin | base64)" \
   'PRESIGNED_URL'
 ```
