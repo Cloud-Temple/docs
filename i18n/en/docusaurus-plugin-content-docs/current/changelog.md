@@ -5,6 +5,10 @@ displayed_sidebar: docSidebar
 
 # Documentation changelog
 
+### December 11, 2026: Reverse DNS for VPC public IPs
+
+- **VPC**: The [Network Configuration of the VM](./network/vpc/tutorials/vm_configuration.md) tutorial explains how to set the PTR record of a public IP in the Console. The [Concepts](./network/vpc/concepts.md) page and the [FAQ](./network/vpc/faq.md) mention it.
+
 ### December 10, 2026: VPC firewall
 
 - **VPC**: New [Firewall](./network/vpc/firewall.md) page: filtering principle, services, groups and policies, enabling and statuses. The [Filter traffic with the firewall](./network/vpc/tutorials/firewall_configuration.md) tutorial sets it up in the Console, and the [FAQ](./network/vpc/faq.md) explains why machines no longer reach the Internet once the firewall is enabled.

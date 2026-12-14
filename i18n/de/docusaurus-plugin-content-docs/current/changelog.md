@@ -5,6 +5,10 @@ displayed_sidebar: docSidebar
 
 # Änderungsprotokoll der Dokumentation
 
+### 11. Dezember 2026 : Reverse DNS der öffentlichen IP-Adressen des VPC
+
+- **VPC**: Das Tutorial [Netzwerkkonfiguration der VM](./network/vpc/tutorials/vm_configuration.md) erklärt, wie Sie den PTR-Eintrag einer öffentlichen IP-Adresse in der Konsole festlegen. Die Seite [Konzepte](./network/vpc/concepts.md) und die [FAQ](./network/vpc/faq.md) erwähnen ihn.
+
 ### 10. Dezember 2026 : VPC-Firewall
 
 - **VPC**: Neue Seite [Firewall](./network/vpc/firewall.md): Filterprinzip, Dienste, Gruppen und Policies, Aktivierung und Status. Das Tutorial [Datenflüsse mit der Firewall filtern](./network/vpc/tutorials/firewall_configuration.md) richtet die Firewall in der Konsole ein, und die [FAQ](./network/vpc/faq.md) erklärt, warum die Maschinen nach der Aktivierung nicht mehr auf das Internet zugreifen.

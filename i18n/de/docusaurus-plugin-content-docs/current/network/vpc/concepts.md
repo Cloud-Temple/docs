@@ -57,6 +57,7 @@ Es werden zwei Netzwerk-Nutzungsmodelle angeboten:
 | **IPAM & DHCP**               | Reservierung der privaten IP-Adressen pro MAC-Adresse, die den Maschinen per DHCP zugewiesen werden. |
 | **Internetzugang**            | Ausgang ins Internet, sobald das Gateway aktiviert ist: über die Floating IP der Maschine, sofern sie eine hat, andernfalls über die öffentliche IP-Adresse des VPC. |
 | **Floating IPs**              | Öffentliche IP-Adresse, die einer privaten IP-Adresse zugeordnet ist, um eine Maschine im Internet zu exponieren (1:1-Adressübersetzung). |
+| **Reverse DNS (PTR)**         | Anpassbarer PTR-Eintrag für jede Floating IP, in der Konsole und über die API: siehe [Netzwerkkonfiguration der VM](./tutorials/vm_configuration.md#3-ptr-eintrag-einer-öffentlichen-ip-adresse-optional). |
 | **Firewall**                  | Filterung der Flüsse zwischen den privaten Netzwerken sowie mit dem Internet, anhand von Adressgruppen und Diensten. In der Konsole und über die API konfigurierbar: siehe [Firewall](./firewall.md). |
 
 ### Bereitstellungsmodi

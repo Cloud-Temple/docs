@@ -46,6 +46,10 @@ This is the address that a partner filtering incoming connections must allow.
 
 Activate the VPC gateway, then associate a public IP (floating IP) with the machine's private IP address: address translation is automatic. A public IP is associated with only one private IP address at a time. As long as the VPC firewall is disabled, all incoming connections to the public IP reach the machine, whatever the port: before the association, limit them to the services to publish, with the [VPC firewall](./firewall.md) or the machine's firewall. See the [Network Configuration of the VM](./tutorials/vm_configuration.md) tutorial.
 
+## How do I set the reverse DNS (PTR) of a public IP?
+
+In the VPC's **Public IPs** tab, choose **Edit** in the IP's actions menu, then fill in the **PTR record** field. A public IP that is not associated is in the **Public IPs** list at the root of the VPC menu. Cloud Temple does not check that this name points to the address: also create the matching A record in your DNS zone. Publication of the PTR can take up to an hour: check it with `dig -x <public IP>`. See [PTR record of a public IP](./tutorials/vm_configuration.md#3-ptr-record-of-a-public-ip-optional).
+
 ## How do I configure the VPC firewall?
 
 In the VPC's **Firewall** tab in the Console, or through the API: you define IP address groups, services and the policies that allow flows between these groups. See [Firewall](./firewall.md) and the [Filter traffic with the firewall](./tutorials/firewall_configuration.md) tutorial.

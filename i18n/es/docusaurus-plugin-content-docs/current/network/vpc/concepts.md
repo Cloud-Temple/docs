@@ -57,6 +57,7 @@ Se proponen dos modos de consumo de red:
 | **IPAM & DHCP**               | Reserva de las direcciones IP privadas por dirección MAC, asignadas a las máquinas por DHCP. |
 | **Acceso a Internet**         | Salida hacia Internet una vez activada la pasarela: por la IP flotante de la máquina si tiene una; si no, por la dirección IP pública del VPC. |
 | **IP flotantes**              | Dirección IP pública asociada a una dirección IP privada, para exponer una máquina en Internet (traducción de direcciones 1:1). |
+| **DNS inverso (PTR)**         | Registro PTR personalizable para cada IP flotante, en la Consola y mediante la API: consulte [Configuración de Red de la VM](./tutorials/vm_configuration.md#3-registro-ptr-de-una-ip-pública-opcional). |
 | **Cortafuegos**               | Filtrado de los flujos entre las redes privadas y con Internet, por grupos de direcciones y servicios. Configurable en la Consola y mediante la API: consulte [Cortafuegos](./firewall.md). |
 
 ### Modos de despliegue

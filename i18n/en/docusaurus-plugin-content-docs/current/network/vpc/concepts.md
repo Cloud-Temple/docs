@@ -57,6 +57,7 @@ Two network consumption modes are offered:
 | **IPAM & DHCP**               | Reservation of private IP addresses by MAC address, assigned to machines via DHCP. |
 | **Internet access**           | Outbound access to the Internet once the gateway is activated: through the machine's floating IP if it has one, otherwise through the VPC's public IP address. |
 | **Floating IPs**              | Public IP address associated with a private IP address, to expose a machine on the Internet (1:1 address translation). |
+| **Reverse DNS (PTR)**         | Customizable PTR record for each floating IP, in the Console and via the API: see [Network Configuration of the VM](./tutorials/vm_configuration.md#3-ptr-record-of-a-public-ip-optional). |
 | **Firewall**                  | Filtering of flows between private networks and to and from the Internet, by address groups and services. Configurable in the Console and via the API: see [Firewall](./firewall.md). |
 
 ### Deployment modes
