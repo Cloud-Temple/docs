@@ -44,7 +44,7 @@ C'est cette adresse qu'un partenaire qui filtre les connexions entrantes doit au
 
 ## Comment exposer une machine sur Internet ?
 
-Activez la passerelle du VPC, puis associez une IP publique (IP flottante) à l'adresse IP privée de la machine : la traduction d'adresse est automatique. Une IP publique s'associe à une seule adresse IP privée à la fois. Voir le tutoriel [Configuration réseau de la VM](./tutorials/vm_configuration.md).
+Activez la passerelle du VPC, puis associez une IP publique (IP flottante) à l'adresse IP privée de la machine : la traduction d'adresse est automatique. Une IP publique s'associe à une seule adresse IP privée à la fois. Tant que le pare-feu du VPC est désactivé, toutes les connexions entrantes vers l'IP publique atteignent la machine, quel que soit le port : avant l'association, limitez-les aux services à publier, avec le [pare-feu du VPC](./firewall.md) ou celui de la machine. Voir le tutoriel [Configuration réseau de la VM](./tutorials/vm_configuration.md).
 
 ## Comment configurer le pare-feu du VPC ?
 
