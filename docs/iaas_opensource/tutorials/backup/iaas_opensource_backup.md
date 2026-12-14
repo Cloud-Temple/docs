@@ -1,13 +1,11 @@
 ---
-title: Questions fréquentes concernant la sauvegarde
+title: Sauvegarder et restaurer une machine virtuelle
 tags:
   - iaas_opensource
   - tutorials
   - iaas_opensource_backup
 ---
 
-import backupCloneOpenIaas_001 from '@site/docs/iaas_opensource/tutorials/backup/images/backup_clone_iaas_opensource_001.png'
-import backupCloneOpenIaas_002 from '@site/docs/iaas_opensource/tutorials/backup/images/backup_clone_iaas_opensource_002.png'
 import backupPolicyOpenIaas_001 from '@site/docs/iaas_opensource/tutorials/backup/images/backup_policy_iaas_opensource_001.png'
 import backupPolicyOpenIaas_002 from '@site/docs/iaas_opensource/tutorials/backup/images/backup_policy_iaas_opensource_002.png'
 import backupPolicyOpenIaas_003 from '@site/docs/iaas_opensource/tutorials/backup/images/backup_policy_iaas_opensource_003.png'
@@ -17,64 +15,53 @@ import backupPolicyOpenIaas_006 from '@site/docs/iaas_opensource/tutorials/backu
 import backupRestorationOpenIaas_001 from '@site/docs/iaas_opensource/tutorials/backup/images/backup_restoration_iaas_opensource_001.png'
 import backupRestorationOpenIaas_002 from '@site/docs/iaas_opensource/tutorials/backup/images/backup_restoration_iaas_opensource_002.png'
 
----
+Ce tutoriel décrit la gestion des sauvegardes d'une machine virtuelle OpenIaaS depuis la Console Cloud Temple : assigner une politique de sauvegarde, la retirer, suivre l'exécution des sauvegardes et restaurer une machine. Le fonctionnement de la sauvegarde est décrit dans [Sauvegarde de machines virtuelles](../../concepts.md#sauvegarde-de-machines-virtuelles).
 
-### Comment cloner une machine virtuelle ?
+## Ajouter une politique de sauvegarde
 
-Vous pouvez expoter une machine virtuelle en cliquant sur l'icône __'Exporter'__ :
+1. Dans le menu **OpenIaaS**, ouvrez la page **Machines virtuelles**.
+2. Sélectionnez la machine virtuelle, puis l'onglet **Politiques de sauvegardes**.
 
-<img src={backupCloneOpenIaas_001} />
-<img src={backupCloneOpenIaas_002} />
+   <img src={backupPolicyOpenIaas_001} alt="Onglet Politiques de sauvegardes d'une machine virtuelle" />
 
----
+3. Cliquez sur **Ajouter une politique**, choisissez la politique dans la liste, puis cliquez sur **Ajouter**.
 
-### Comment ajouter une politique de sauvegarde à une machine virtuelle ?
+   <img src={backupPolicyOpenIaas_002} alt="Fenêtre Ajouter une politique" />
 
-Allez sur la page __'Machines Virtuelles'__ dans la section __'OpenIaaS'__ du bandeau de menu vert sur le côté gauche de l'écran.
+## Retirer une politique de sauvegarde
 
-Sélectionnez une machine virtuelle puis l'onglet __'Politiques de sauvegardes'__ de cette machine :
+:::warning[Au moins une politique par machine]
+SecNumCloud impose qu'au moins une politique de sauvegarde soit assignée à chaque machine virtuelle.
+:::
 
-<img src={backupPolicyOpenIaas_001} />
+1. Ouvrez l'onglet **Politiques de sauvegardes** de la machine virtuelle.
+2. Dans le menu d'actions de la politique, choisissez **Retirer**, puis confirmez.
 
-Ajoutez la politique de sauvegarde voulue :
+   <img src={backupPolicyOpenIaas_003} alt="Action Retirer dans le menu d'une politique de sauvegarde" />
 
-<img src={backupPolicyOpenIaas_002} />
+## Vérifier l'exécution des sauvegardes
 
----
+1. Dans le menu **Sauvegarde**, ouvrez la page **Rapports**, puis sélectionnez une politique.
 
-### Comment supprimer une politique de sauvegarde d'une machine virtuelle ?
+   <img src={backupPolicyOpenIaas_004} alt="Sélection d'une politique sur la page Rapports" />
 
-Allez sur la page __'Machines Virtuelles'__, sélectionnez une machine virtuelle puis l'onglet __'Politiques de sauvegardes'__ de cette machine.
+2. Les sauvegardes de la politique s'affichent, triées par **Date de départ**.
 
-Supprimez la politique de sauvegarde voulue et confirmez la suppression :
+   <img src={backupPolicyOpenIaas_005} alt="Liste des sauvegardes d'une politique" />
 
-<img src={backupPolicyOpenIaas_003} />
+3. Pour afficher le détail d'une sauvegarde, utilisez l'action **Visualiser**.
 
-__*Remarque :*__ *Attention ! __SecNumCloud impose qu'il y ait au minimum une politique de sauvegarde assignée__ pour chaque machine virtuelle.*
+   <img src={backupPolicyOpenIaas_006} alt="Détail d'une sauvegarde" />
 
----
+## Restaurer une machine virtuelle
 
-### Comment savoir si une sauvegarde s'est bien exécutée ?
+La restauration ne remplace pas la machine virtuelle d'origine : elle crée une nouvelle machine virtuelle, datée, sur le stockage sélectionné.
 
-Allez sur la page __'Rapports'__ du menu __'Sauvegarde'__ dans le menu de navigation à gauche de votre écran. Choisissez la politique de votre choix et sélectionnez-la.
+1. Sur la page **Machines virtuelles**, sélectionnez la machine virtuelle, puis l'onglet **Sauvegardes**.
+2. Dans le menu d'actions de la sauvegarde à restaurer, choisissez **Restaurer**.
 
-<img src={backupPolicyOpenIaas_004} />
+   <img src={backupRestorationOpenIaas_001} alt="Action Restaurer dans le menu d'une sauvegarde" />
 
-Une fois une politique sélectionnée, vous avez accès aux sauvegardes triées par __Date de départ__.
+3. Sélectionnez le stockage bloc de destination, puis cliquez sur **Restaurer**. Cochez **Générer une nouvelle adresse MAC** si la machine d'origine reste en service sur le même réseau : deux interfaces qui partagent une adresse MAC sur un même réseau entrent en conflit.
 
-<img src={backupPolicyOpenIaas_005} />
-
-Vous avez à votre disposition le détail complet de chaque sauvegarde à partir de l'action __Visualiser__.
-
-<img src={backupPolicyOpenIaas_006} />
-
----
-
-### Comment lancer une restauration ?
-
-Allez sur la page __'Machines Virtuelles'__, sélectionnez une machine virtuelle puis l'onglet __'Sauvegardes'__ de cette machine. Pour lancer la restauration, sélectionnez la sauvegarde à restaurer.
-
-<img src={backupRestorationOpenIaas_001} />
-<img src={backupRestorationOpenIaas_002} />
-
----
+   <img src={backupRestorationOpenIaas_002} alt="Fenêtre de restauration avec le choix du stockage de destination" />

@@ -4,14 +4,14 @@ title: Synchronisieren eines Verzeichnisses mit AWS CLI
 
 Wie `mc` bietet auch die AWS CLI den Befehl `aws s3 sync` für das Synchronisieren von Verzeichnissen. Dieser Befehl vergleicht den Inhalt des Quellverzeichnisses und des S3-Buckets, um nur neue oder geänderte Dateien zu übertragen.
 
-Vergessen Sie nicht, Ihren [AWS-Client wie im Leitfaden „Erste Schritte“ beschrieben](../quickstart.md) einzurichten und den Parameter `--endpoint-url` zu verwenden.
+Vergessen Sie nicht, Ihren [AWS-Client wie im Leitfaden „Erste Schritte“ beschrieben](../quickstart.md) einzurichten und den Parameter `--endpoint-url` zu verwenden. Ab Version 2.23.0 von AWS CLI fügen Sie außerdem `--checksum-algorithm CRC32` zu den Befehlen hinzu, die Dateien hochladen: siehe [Prüfsummen der AWS-Tools konfigurieren](./checksum-aws.md).
 
 ### Beispiel für die Grundform
 
 Um den Inhalt des lokalen Verzeichnisses `./mon-site` mit dem Bucket `s3://demo-app` zu synchronisieren:
 
 ```bash
-❯ aws s3 sync ./mon-site/ s3://demo-app/ --endpoint-url https://VOTRE_NAMESPACE.s3.fr1.cloud-temple.com
+❯ aws s3 sync ./mon-site/ s3://demo-app/ --checksum-algorithm CRC32 --endpoint-url https://VOTRE_NAMESPACE.s3.fr1.cloud-temple.com
 ```
 
 ### Nützliche Optionen
@@ -22,7 +22,7 @@ Um den Inhalt des lokalen Verzeichnisses `./mon-site` mit dem Bucket `s3://demo-
 
 ```bash
 # Simulation der Synchronisation mit Löschen zur Überprüfung von Änderungen
-❯ aws s3 sync ./mon-site/ s3://demo-app/ --endpoint-url https://VOTRE_NAMESPACE.s3.fr1.cloud-temple.com --delete --dryrun
+❯ aws s3 sync ./mon-site/ s3://demo-app/ --checksum-algorithm CRC32 --endpoint-url https://VOTRE_NAMESPACE.s3.fr1.cloud-temple.com --delete --dryrun
 (dryrun) delete: s3://demo-app/old-file.html
 (dryrun) upload: mon-site/new-file.css to s3://demo-app/new-file.css
 ```

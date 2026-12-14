@@ -46,6 +46,23 @@ Lo **Storage Oggetti** è un servizio di storage distribuito, scalabile ed econo
 - **Chiavi** : ogni oggetto di un bucket è identificato in modo univoco da una chiave (un nome file).
 - **Endpoint** : gli URL regionali che utilizzate per accedere all'API del servizio.
 
+### Endpoint e stili di indirizzamento
+
+L'endpoint (punto di terminazione) di un account è l'URL del suo *namespace*: `https://VOSTRO_NAMESPACE.s3.fr1.cloud-temple.com`. La regione `fr1` è l'unica disponibile. Un bucket può essere indirizzato in due modi:
+
+| Stile | Formato dell'URL |
+|---|---|
+| *Path-style* | `https://VOSTRO_NAMESPACE.s3.fr1.cloud-temple.com/VOSTRO_BUCKET/oggetto` |
+| *Virtual-hosted* (*host-style*) | `https://VOSTRO_BUCKET.VOSTRO_NAMESPACE.s3.fr1.cloud-temple.com/oggetto` |
+
+- La regione è quella dell'URL. Il parametro di regione degli strumenti AWS (`region`, `region_name`) non ha alcun effetto sul servizio: qualsiasi valore è accettato, compreso `us-east-1`, valore predefinito di numerosi strumenti.
+  Il servizio accetta tutti i valori allo stesso modo; cambia soltanto il comportamento di alcuni strumenti:
+  - con `us-east-1`, Boto3 genera gli URL pre-firmati con firma SigV2 (SigV4 con gli altri valori); quelli delle operazioni su un bucket, come l'elenco, vengono allora rifiutati (`SignatureDoesNotMatch`). Per generare URL pre-firmati, imponete SigV4 con `Config(signature_version="s3v4")`;
+  - alla creazione di un bucket, AWS CLI trasmette la regione (`LocationConstraint`) tranne che con `us-east-1`; il bucket viene creato in ogni caso.
+- Negli strumenti (AWS CLI, SDK, Rclone, Restic…), indicate sempre l'URL del *namespace*, senza il nome del bucket: con un endpoint che contiene il bucket, le richieste falliscono (`NoSuchKey`).
+- Con questo endpoint, AWS CLI e Boto3 usano il *path-style* per impostazione predefinita. Per passare al *virtual-hosted*, aggiungete `addressing_style = virtual` sotto `s3 =` nel profilo di `~/.aws/config`, oppure `Config(s3={"addressing_style": "virtual"})` in Boto3.
+- Il *virtual-hosted* presuppone un nome di bucket compatibile con il DNS; altrimenti è possibile solo il *path-style*. La Console indica se il certificato TLS del vostro *namespace* per il *virtual-hosted* è disponibile.
+
 <a id="architecture-technique"></a>
 
 ## Architettura
