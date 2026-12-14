@@ -16,11 +16,13 @@ This section gathers a set of tutorials to help you get started and use the Clou
 * [Sincronizzare una cartella con AWS CLI](./tutorials/aws-s3-sync.md)
 * [Copiare e sincronizzare con Rclone](./tutorials/rclone.md)
 * [Utilizzare il SDK Python (Boto3)](./tutorials/python-boto3.md)
+* [Configurare il checksum degli strumenti AWS](./tutorials/checksum-aws.md)
 
 ### Gestione degli accessi
 
 * [Gestire l'accesso al mio bucket](./tutorials/bucket-access.md)
 * [Configurare il CORS di un bucket S3](./tutorials/cors.md)
+* [Cifrare i vostri oggetti con la vostra chiave (SSE-C)](./tutorials/sse-c.md)
 
 ### Use case avanzati
 
