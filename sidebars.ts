@@ -411,6 +411,7 @@ const sidebars: SidebarsConfig = {
               'storage/oss/tutorials/checksum-aws',
               'storage/oss/tutorials/file-hashing',
               'storage/oss/tutorials/restic',
+              'storage/oss/tutorials/common-errors',
             ]),
             page('oss', 'faq', 'storage/oss/faq'),
           ],

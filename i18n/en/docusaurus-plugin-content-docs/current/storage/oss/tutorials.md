@@ -24,6 +24,10 @@ This section gathers a set of tutorials to help you get started with and use the
 * [Configuring CORS on an S3 bucket](./tutorials/cors.md)
 * [Encrypt Your Objects with Your Own Key (SSE-C)](./tutorials/sse-c.md)
 
+### Troubleshooting
+
+* [Resolve Common Errors](./tutorials/common-errors.md)
+
 ### Advanced Use Cases
 
 * [Add the HASH of a file (Checksum)](./tutorials/file-hashing.md)
