@@ -243,6 +243,7 @@ Particularities of block storage in IaaS VMware:
 
 - The performance limits (IOPS and bandwidth) apply at the Datastore level.
 - The minimum size of a storage LUN is 500 GiB.
+- The maximum size of a datastore is **20 TB**.
 - IBM SVC technology delivers the required level of performance thanks to the memory cache of its controllers and to the distribution of a server's IOPS across several SANs. It is also used to replicate your LUNs between availability zones (see the "Block storage replication" section) and makes interventions on the storage arrays easier.
 
 #### Use within the VMware compute offering
@@ -261,6 +262,7 @@ Proactive disk space management is essential to ensure that your virtual machine
 
 - A hypervisor cluster ('Cpool') contains a maximum of 32 hypervisors, all of the same blade class.
 - The minimum size of a storage LUN is 500 GiB.
+- The maximum size of a datastore is **20 TB**.
 - A storage volume is capped at 30 000 IOPS and 1024 MB/s (10 000 IOPS and 512 MB/s in the Essential class).
 - The physical amount of memory of a blade cannot be changed.
 - Automatic restart of virtual machines requires at least two hypervisors per cluster, with High Availability enabled.
