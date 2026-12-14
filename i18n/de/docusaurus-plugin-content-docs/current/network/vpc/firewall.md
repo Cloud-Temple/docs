@@ -33,14 +33,16 @@ Dienste sind allen VPC des Tenants gemeinsam: Ein Dienst wird einmal erstellt un
 
 ### Gruppen
 
-Eine Gruppe fasst Maschinen zusammen, die dieselbe Rolle haben, und zwar über die statische IP-Adresse, die für ihre Netzwerkschnittstelle reserviert ist. Eine Gruppe kann Maschinen aus mehreren privaten Netzwerken umfassen, und eine Maschine kann mehreren Gruppen angehören.
+Eine Gruppe fasst Maschinen zusammen, die dieselbe Rolle haben, und zwar über die statische IP-Adresse, die für ihre Netzwerkschnittstelle reserviert ist. Eine Gruppe kann Maschinen aus mehreren privaten Netzwerken umfassen, und eine Maschine kann mehreren Gruppen angehören. Nur statische IP-Adressen des VPC können Mitglied sein: Eine Gruppe bezeichnet nie eine Adresse oder einen Bereich außerhalb des VPC.
 
 Jeder VPC verfügt außerdem über zwei von der Plattform bereitgestellte Gruppen:
 
 | Gruppe | Bezeichnet |
 |---|---|
 | **Internet** | Alles außerhalb des VPC. |
-| **Entire VPC** | Alle Maschinen des VPC, einschließlich der später hinzugefügten. |
+| **Entire VPC** | Alle Maschinen, die im VPC eine reservierte statische IP-Adresse haben, einschließlich der später hinzugefügten. |
+
+Eine Maschine ohne reservierte statische IP-Adresse gehört keiner Gruppe an, auch nicht **Entire VPC**: Sobald die Firewall aktiviert ist, kommuniziert sie nur noch mit den Maschinen ihres privaten Netzwerks und mit den Diensten des Gateways.
 
 ### Policies
 

@@ -33,14 +33,16 @@ I servizi sono comuni a tutti i VPC del tenant: un servizio si crea una volta e 
 
 ### Gruppi
 
-Un gruppo riunisce macchine che svolgono lo stesso ruolo, tramite l'indirizzo IP statico riservato per la loro interfaccia di rete. Un gruppo può comprendere macchine di più reti private, e una macchina può appartenere a più gruppi.
+Un gruppo riunisce macchine che svolgono lo stesso ruolo, tramite l'indirizzo IP statico riservato per la loro interfaccia di rete. Un gruppo può comprendere macchine di più reti private, e una macchina può appartenere a più gruppi. Solo gli indirizzi IP statici del VPC possono farne parte: un gruppo non designa mai un indirizzo o un intervallo esterno al VPC.
 
 Ogni VPC dispone inoltre di due gruppi forniti dalla piattaforma:
 
 | Gruppo | Designa |
 |---|---|
 | **Internet** | Tutto ciò che si trova all'esterno del VPC. |
-| **Entire VPC** | Tutte le macchine del VPC, comprese quelle aggiunte in seguito. |
+| **Entire VPC** | Tutte le macchine che hanno un indirizzo IP statico riservato nel VPC, comprese quelle aggiunte in seguito. |
+
+Una macchina senza indirizzo IP statico riservato non appartiene ad alcun gruppo, nemmeno a **Entire VPC**: una volta attivato il firewall, comunica solo con le macchine della sua rete privata e con i servizi del gateway.
 
 ### Policy
 

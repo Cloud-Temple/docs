@@ -81,10 +81,7 @@ Für jeden Netzwerkadapter:
 
 - **Netzwerk** : Wählen Sie das virtuelle Netzwerk (mit Hinweis auf VPC oder Private Backbone)
 - **MAC-Adresse** : Optional, wird automatisch generiert, wenn nicht angegeben
-
-:::info[VPC]
-Die Konfiguration von VPC-Netzwerken ist erst nach Abschluss des Vorgangs über den Reiter „Netzwerk“ der virtuellen Maschine verfügbar.
-:::
+- **Static IP address** : Für ein VPC-Netzwerk erforderlich, aus den verfügbaren Adressen des privaten Netzwerks auszuwählen
 
 Klicken Sie auf **Netzwerkadapter hinzufügen**, um eine neue Schnittstelle zu erstellen.
 

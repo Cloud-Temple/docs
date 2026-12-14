@@ -77,16 +77,16 @@ To enable Internet access and service exposure:
 
 <img src={vpcActivateGatewayModal} />
 
-1. Once the gateway is active, go to the **Public IPs** tab.
+2. Once the gateway is active, go to the **Public IPs** tab.
 <img src={vpcStaticIps} />
 
 > **Note**: The **Public IPs** list at the root of the VPC menu displays all public IPs (associated or not). The **Public IPs** tab in a VPC's details allows you to manage those associated with that VPC (requires an active gateway).
 
-1. Click the button to order new IPs, or click the "Associate" action to associate one of the IP addresses from the list that is not yet associated.
+3. Click the button to order new IPs, or click the "Associate" action to associate one of the IP addresses from the list that is not yet associated.
 <img src={vpcStaticIpsAssociate} />
 <img src={vpcNewStaticIpsModale} />
 
-1. Select the number of IPs you want to order, then confirm your order.
+4. Select the number of IPs you want to order, then confirm your order.
 
 ## Step 5: Connect Your Resources
 

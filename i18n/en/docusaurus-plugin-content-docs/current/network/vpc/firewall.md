@@ -33,14 +33,16 @@ Services are shared by all VPCs of the tenant: you create a service once and reu
 
 ### Groups
 
-A group gathers machines that play the same role, through the static IP address reserved for their network interface. A group can bring together machines from several private networks, and a machine can belong to several groups.
+A group gathers machines that play the same role, through the static IP address reserved for their network interface. A group can bring together machines from several private networks, and a machine can belong to several groups. Only static IP addresses of the VPC can be members: a group never designates an address or a range outside the VPC.
 
 Each VPC also has two groups provided by the platform:
 
 | Group | Designates |
 |---|---|
 | **Internet** | Everything outside the VPC. |
-| **Entire VPC** | All machines of the VPC, including those added later. |
+| **Entire VPC** | All machines that have a static IP address reserved in the VPC, including those added later. |
+
+A machine without a reserved static IP address belongs to no group, not even **Entire VPC**: once the firewall is enabled, it only communicates with the machines of its private network and with the gateway services.
 
 ### Policies
 

@@ -77,16 +77,16 @@ Para permitir el acceso a Internet y la exposición de servicios:
 
 <img src={vpcActivateGatewayModal} />
 
-1. Una vez que la pasarela esté activa, vaya a la pestaña **Public IPs**.
+2. Una vez que la pasarela esté activa, vaya a la pestaña **Public IPs**.
 <img src={vpcStaticIps} />
 
 > **Nota**: La lista **Public IPs** en la raíz del menú VPC muestra todas las IPs públicas (asociadas o no). La pestaña **Public IPs** en el detalle de un VPC permite gestionar las asociadas a ese VPC (requiere la pasarela activa).
 
-1. Haga clic en el botón para pedir nuevas IPs, o haga clic en la acción "Associate" para asociar una de las direcciones IP de la lista que aún no lo está.
+3. Haga clic en el botón para pedir nuevas IPs, o haga clic en la acción "Associate" para asociar una de las direcciones IP de la lista que aún no lo está.
 <img src={vpcStaticIpsAssociate} />
 <img src={vpcNewStaticIpsModale} />
 
-1. Seleccione el número de IPs que desea pedir y luego confirme su pedido.
+4. Seleccione el número de IPs que desea pedir y luego confirme su pedido.
 
 ## Paso 5: Conectar sus recursos
 
