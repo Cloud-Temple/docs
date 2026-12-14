@@ -407,9 +407,9 @@
     "message": "Übersicht",
     "description": "The label for the doc item 'Vue d'ensemble' in sidebar 'docSidebar', linking to the doc network/vpc/vpc"
   },
-  "sidebar.docSidebar.doc.vpc_concepts": {
+  "sidebar.docSidebar.category.vpc_concepts": {
     "message": "Konzepte",
-    "description": "The label for the doc item 'Concepts' in sidebar 'docSidebar', linking to the doc network/vpc/concepts"
+    "description": "The label for category 'Concepts' in sidebar 'docSidebar'"
   },
   "sidebar.docSidebar.doc.vpc_quickstart": {
     "message": "Erste Schritte",

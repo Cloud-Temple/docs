@@ -2,6 +2,14 @@
 title: Questions fréquentes
 ---
 
+## L'astreinte 24 h/24 et 7 j/7 couvre-t-elle uniquement l'IaaS ?
+
+L'astreinte couvre les incidents de production relevant de la responsabilité de Cloud Temple sur l'ensemble de ses produits cloud et sur la Console. Les demandes d'assistance courantes sont traitées aux heures ouvrées selon le niveau de support souscrit. Les canaux de contact et les garanties d'intervention sont détaillés dans les [niveaux de support](https://www.cloud-temple.com/produits/niveaux-de-support/).
+
+## Quel délai prévoir pour mettre en service un environnement cloud ?
+
+Le délai de mise à disposition dépend des produits commandés et de la capacité disponible. Pour un projet avec une date de démarrage, vérifiez le stock des ressources nécessaires dans les zones retenues et convenez d'un calendrier avec votre interlocuteur Cloud Temple. Prévoyez également le temps de préparation de la landing zone, notamment pour configurer les accès et le réseau. Consultez le [parcours de démarrage](./onboarding.md) pour identifier les étapes de mise en service.
+
 ## Quelles opérations génèrent une activité ?
 
 Toutes les opérations réalisées depuis la Console ou par son API : les écritures (création, modification, suppression) comme les lectures. Chaque activité indique notamment l'initiateur, la date, le type d'opération, les ressources concernées et l'état. Voir [Activités](./concepts.md#activités).
@@ -21,6 +29,8 @@ Oui. Elles sont fixées par Cloud Temple au niveau de la plateforme, identiques 
 ## Comment consulter ou récupérer les activités archivées ?
 
 Dans la Console, depuis le menu **Logs**, onglet **Archivés**, avec la permission `activity_read`. Par l'API, avec la route `GET /activity/v1/activities/archive` : voir l'[API de la Console](./api.md#les-activités).
+
+Pour conserver une copie de vos journaux, exportez-les avant la fermeture du service. Voir [Réversibilité](./concepts.md#réversibilité).
 
 ## Les activités couvrent-elles les événements d'infrastructure ?
 

@@ -35,7 +35,7 @@ Le service **VM Instances** est un produit de compute mutualisé qui permet de d
 | Snapshots                  | Création et gestion de snapshots depuis la Console.                                               |
 | Stockage persistant        | Disque système et volumes additionnels Flash, en classe Standard ou Enterprise.                   |
 | Réseau                     | Jusqu'à 7 cartes réseau, VPC avec IP flottante, Private Backbone.                                 |
-| Sauvegarde (optionnelle)   | Politique `Backup 30 snapshots` avec un snapshot quotidien.                                       |
+| Sauvegarde (optionnelle)   | Sauvegarde automatique quotidienne avec une rétention selon la famille de VM.                    |
 
 ### Déploiement et images
 
@@ -128,6 +128,14 @@ Il est possible de créer un gabarit personnalisé en sélectionnant librement :
 
 Cette flexibilité permet d'adapter précisément le dimensionnement aux besoins applicatifs tout en optimisant les coûts.
 
+Les limites suivantes s'appliquent par VM, selon la famille sélectionnée et sous réserve du quota et de la capacité disponible.
+
+| Famille | vCPU maximum | RAM maximale |
+| --- | ---: | ---: |
+| Development | 16 | 24 Gio |
+| General Purpose | 32 | 128 Gio |
+| Enterprise (bêta) | 32 | 128 Gio |
+
 :::note
 Les spécifications des gabarits peuvent évoluer. Consultez la console Cloud Temple pour la liste à jour.
 :::
@@ -190,14 +198,14 @@ Les appliances virtuelles **Stormshield** et **FortiVM** sont compatibles avec l
 
 - **Volumes** : 16 volumes additionnels par VM, de 1 à 2 048 Go chacun.
 - **Cartes réseau** : 7 par VM, avec un seul réseau par carte.
-- **Capacité non réservée** : la création et le redémarrage d'une VM sont soumis à la capacité disponible. Seule une instance réservée garantit la capacité, dans le périmètre de sa réservation.
+- **Capacité disponible** : la création et le redémarrage d'une VM sont soumis à la capacité disponible.
 
 ## Sécurité et conformité
 
 VM Instances est certifié HDS et ISO 27001, et qualifié SecNumCloud.
 
 - **Isolation** : environnement mutualisé avec isolation logique stricte entre les clients.
-- **Chiffrement** : le chiffrement au repos de l'infrastructure de stockage sous-jacente est assuré par le service. Le chiffrement applicatif des données (système de fichiers, base de données) reste à votre charge.
+- **Chiffrement** : le chiffrement au repos de l'infrastructure de stockage sous-jacente est assuré par le service. VM Instances ne permet pas de configurer une clé client via un HSM-KMS pour chiffrer ses volumes. Le chiffrement applicatif des données (système de fichiers, base de données) reste à votre charge.
 - **Résidence des données** : données hébergées en France.
 
 <a id="protection-des-données"></a>
@@ -206,7 +214,16 @@ VM Instances est certifié HDS et ISO 27001, et qualifié SecNumCloud.
 
 ### Sauvegarde (optionnelle)
 
-Deux politiques de sauvegarde sont disponibles : **`No Backup`** et **`Backup 30 snapshots`**. Avec `Backup 30 snapshots`, un snapshot est créé automatiquement chaque soir entre **20 h et 22 h**. Si le client déclenche un backup supplémentaire en journée, deux snapshots sont créés le même jour : la rétention active couvre alors **29 jours** au lieu de 30. Cette option est **facturée en supplément**.
+La sauvegarde automatique est une option facturée en supplément. Lorsqu'elle est activée, elle s'exécute une fois par jour, entre **20 h et 22 h**. La fréquence automatique est fixe. La politique `No Backup` désactive la sauvegarde automatique.
+
+| Famille de VM | Politiques de rétention |
+| --- | --- |
+| **Development (DEV)** et **General Purpose (GP)** | 7, 30 ou 90 points de restauration. |
+| **Enterprise** | 7, 30 ou 90 jours. |
+
+Sur **DEV** et **GP**, plusieurs sauvegardes effectuées le même jour comptent chacune comme un point de restauration. Par exemple, avec une politique de **30 points de restauration**, si 30 sauvegardes sont effectuées le même jour, les 30 points conservés correspondent à cette seule journée.
+
+Les sauvegardes sont stockées dans des buckets dédiés du service S3 de Cloud Temple. Ces buckets ne sont pas directement accessibles aux clients. Les sauvegardes VM Instances ne prennent pas en charge l'immuabilité via S3 Object Lock ni la restauration fichier par fichier.
 
 :::info
 La réplication de VM n'est pas incluse.
@@ -216,7 +233,7 @@ La réplication de VM n'est pas incluse.
 
 ## Disponibilité du service
 
-L'objectif de disponibilité est de **99,95 % par VM Instance**, mesuré sur un mois. Il couvre les ressources de calcul (CPU, RAM) ; la connectivité réseau et le stockage persistant ont leurs propres engagements. La garantie de ressources dépend de la classe de service choisie.
+L'objectif de disponibilité est de **99,9 % par VM Instance**, mesuré sur un mois. Il couvre les ressources de calcul (CPU, RAM) ; la connectivité réseau et le stockage persistant ont leurs propres engagements. La garantie de ressources dépend de la classe de service choisie.
 
 Les tools VM, pré-installés sur les images de la Marketplace, sont nécessaires à la mesure de disponibilité : il est recommandé de ne pas les désactiver ni les supprimer.
 

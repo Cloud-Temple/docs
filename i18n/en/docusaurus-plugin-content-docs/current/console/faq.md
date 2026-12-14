@@ -2,26 +2,36 @@
 title: Frequently Asked Questions
 ---
 
-## What operations generate an activity?
+## Does the 24/7 on-call service cover IaaS only?
 
-All operations performed from the Console or through its API: writes (creation, modification, deletion) as well as reads. Each activity shows, among other things, the initiator, the date, the operation type, the affected resources and the status. See [Activities](./concepts.md#activities).
+The on-call service covers production incidents falling under Cloud Temple's responsibility across all its cloud products and the Console. Routine assistance requests are handled during business hours according to the subscribed support level. Contact channels and response guarantees are detailed in the [niveaux de support](https://www.cloud-temple.com/produits/niveaux-de-support/).
 
-## When does an activity move from "Recent" to "Archived"?
+## What lead time should be expected to provision a cloud environment?
 
-Once the operation has finished, whether it succeeded or failed, the activity moves to **Archived** between 24 and 30 hours after its creation. A longer operation stays in **Recent** while it is in progress, then moves to **Archived** within 6 hours after it ends.
+The provisioning lead time depends on the ordered products and available capacity. For a project with a start date, verify the stock of required resources in the selected zones and agree on a schedule with your Cloud Temple contact. Also allow time for landing zone preparation, particularly for configuring access and networking. See the [parcours de démarrage](./onboarding.md) to identify the provisioning steps.
+
+## Which operations generate activity?
+
+All operations performed from the Console or via its API: writes (creation, modification, deletion) as well as reads. Each activity indicates in particular the initiator, the date, the operation type, the affected resources, and the status. See [Activités](./concepts.md#activities).
+
+## When does an activity move from « Récents » to « Archivés »?
+
+Once the operation is completed, successful, or failed, the activity moves to **Archived** between 24 and 30 hours after its creation. A longer-running operation remains in **Recent** while it is in progress, then moves to **Archived** within 6 hours of its completion.
 
 ## How long are archived activities retained?
 
-558 days, or approximately 18 months, from the date they are archived. This goes beyond the 6-month minimum associated with the Console's SecNumCloud qualification.
+558 days, approximately 18 months, from the date of archiving. This period exceeds the 6-month minimum associated with the SecNumCloud qualification of the Console.
 
-## Are these durations the same for all tenants?
+## Are these retention periods the same for all tenants?
 
-Yes. They are set by Cloud Temple at the platform level, identical for all tenants, and cannot be configured.
+Yes. They are set by Cloud Temple at the platform level, identical for all tenants, and are not configurable.
 
-## How can I view or retrieve archived activities?
+## How to view or retrieve archived activities?
 
-In the Console, from the **Logs** menu, **Archived** tab, with the `activity_read` permission. Through the API, with the `GET /activity/v1/activities/archive` route: see the [Console API](./api.md#activities).
+In the Console, from the **Logs** menu, **Archived** tab, with the `activity_read` permission. Via the API, using the `GET /activity/v1/activities/archive` route: see the [API de la Console](./api.md#activities).
+
+To keep a copy of your logs, export them before the service is shut down. See [Réversibilité](./concepts.md#reversibility).
 
 ## Do activities cover infrastructure events?
 
-No. They track operations performed on the Console and its API, not events of the underlying infrastructure.
+No. They trace operations performed on the Console and its API, not events from the underlying infrastructure.

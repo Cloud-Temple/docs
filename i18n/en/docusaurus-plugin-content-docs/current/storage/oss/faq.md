@@ -65,7 +65,7 @@ Two solutions:
 - revoke the account's access to a bucket it no longer needs, from that bucket's '__Policies__' tab;
 - use another storage account for the additional buckets.
 
-See [Access Policy Management](./quickstart.md#access-policy-management).
+See [Access Policy Management](./quickstart.md#managing-access-policies).
 
 ## Why is a request from a browser denied with `InvalidCorsRequest`?
 

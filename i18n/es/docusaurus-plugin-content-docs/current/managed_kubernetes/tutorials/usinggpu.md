@@ -1,20 +1,20 @@
 ---
-title: Utilizar una GPU NVIDIA
+title: Utiliser un GPU NVIDIA
 ---
 
 import nvidiasmi from '@site/docs/managed_kubernetes/tutorials/images/nvidiasmi.png'
 
-# Utilizar una GPU NVIDIA en Managed Kubernetes
+# Utiliser un GPU NVIDIA sur Managed Kubernetes
 
-Este tutorial le muestra cómo desplegar un pod que utiliza un recurso GPU en un clúster de Managed Kubernetes configurado con nodos "Bare Metal" equipados con GPUs NVIDIA.
+Ce tutoriel vous montre comment déployer un pod qui utilise une ressource GPU sur un cluster Managed Kubernetes configuré avec des nœuds "Bare Metal" équipés de GPU NVIDIA.
 
-## Prerrequisitos
+## Prérequis
 
-- Un clúster de Kubernetes administrado con al menos un nodo worker de tipo "Bare Metal" con GPU.
+- Un cluster Managed Kubernetes avec au moins un nœud worker de type "Bare Metal" avec GPU.
 
-## Ejemplo de manifiesto de Pod
+## Manifeste de Pod d'exemple
 
-A continuación se muestra un ejemplo de manifiesto de pod que ejecuta el comando `nvidia-smi` para verificar la presencia y el estado de la tarjeta GPU.
+Voici un exemple de manifeste de pod qui exécute la commande `nvidia-smi` pour vérifier la présence et l'état de la carte GPU.
 
 ```yaml
 apiVersion: v1
@@ -31,29 +31,29 @@ spec:
     command: ["nvidia-smi"]
 ```
 
-### Explicación del Manifiesto
+### Explication du Manifeste
 
-- **`runtimeClassName: nvidia`**: Esta es la parte más importante. Indica a Kubernetes que utilice el runtime de NVIDIA. El toolkit de NVIDIA se encarga entonces de inyectar los controladores de NVIDIA directamente en el pod, lo que permite que el contenedor acceda a la GPU.
-- **`restartPolicy: Never`**: Dado que este pod es solo un comando de verificación, no queremos que se reinicie después de su ejecución.
-- **`image: "nvidia/cuda:..."`**: Utilizamos una imagen proporcionada por NVIDIA que contiene las herramientas necesarias para interactuar con la GPU.
-- **`command: ["nvidia-smi"]`**: Este es el comando que se ejecutará dentro del contenedor. `nvidia-smi` es una herramienta de línea de comandos que proporciona información sobre las GPU de NVIDIA.
+- **`runtimeClassName: nvidia`**: C'est la partie la plus importante. Elle indique à Kubernetes d'utiliser le runtime NVIDIA. Le toolkit NVIDIA s'occupe alors d'injecter les drivers NVIDIA directement dans le pod, ce qui permet au conteneur d'accéder au GPU.
+- **`restartPolicy: Never`**: Comme ce pod est juste une commande de vérification, nous ne voulons pas qu'il redémarre après son exécution.
+- **`image: "nvidia/cuda:..."`**: Nous utilisons une image fournie par NVIDIA qui contient les outils nécessaires pour interagir avec le GPU.
+- **`command: ["nvidia-smi"]`**: C'est la commande qui sera exécutée à l'intérieur du conteneur. `nvidia-smi` est un outil en ligne de commande qui fournit des informations sur les GPU NVIDIA.
 
-Para obtener más información sobre el funcionamiento del toolkit de NVIDIA, puede consultar la [documentación oficial en GitHub](https://github.com/NVIDIA/nvidia-container-toolkit).
+Pour plus d'informations sur le fonctionnement du toolkit NVIDIA, vous pouvez consulter la [documentation officielle sur GitHub](https://github.com/NVIDIA/nvidia-container-toolkit).
 
-## Despliegue y Verificación
+## Déploiement et Vérification
 
-1. **Despliegue el pod** utilizando el comando `kubectl apply` :
+1. **Déployez le pod** en utilisant la commande `kubectl apply` :
 
     ```shell
     kubectl apply -f nvidia-smi.yaml
     ```
 
-2. **Verifique los logs del pod** para ver la salida del comando `nvidia-smi` :
+2. **Vérifiez les logs du pod** pour voir la sortie de la commande `nvidia-smi` :
 
     ```shell
     kubectl logs nvidia-cuda-check
     ```
 
-Si todo está configurado correctamente, debería ver una salida similar a esta, que muestra los detalles de su tarjeta GPU :
+Si tout est configuré correctement, vous devriez voir une sortie similaire à celle-ci, montrant les détails de votre carte GPU :
 
 <img src={nvidiasmi} alt="nvidia-smi command result"/>

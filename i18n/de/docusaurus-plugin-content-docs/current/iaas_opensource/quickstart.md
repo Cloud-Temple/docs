@@ -88,6 +88,31 @@ Sowie das Ändern bestimmter Optionen, wie z. B.:
 
 <img src={openIaasVirtualMachineAdvancedOverview} />
 
+### Snapshots einer virtuellen Maschine
+
+Ein Snapshot erfasst den Zustand einer virtuellen Maschine zu einem bestimmten Zeitpunkt. Er dient als Wiederherstellungspunkt vor einem Eingriff, etwa einem Update oder einer Migration.
+
+Folgende Operationen sind an den Snapshots einer virtuellen Maschine möglich:
+
+- einen Snapshot erstellen;
+- seinen Namen und seine Beschreibung ändern;
+- ihn löschen;
+- die virtuelle Maschine auf den Zustand des Snapshots zurücksetzen.
+
+Die erforderlichen Berechtigungen sind folgende:
+
+| Operation | Berechtigung |
+|---|---|
+| Snapshots anzeigen | `compute_iaas_opensource_read` |
+| Einen Snapshot erstellen, ändern, löschen oder wiederherstellen | `compute_iaas_opensource_snapshot` **oder** `compute_iaas_opensource_management` |
+| Eine virtuelle Maschine wiederherstellen, die an ein VPC-Netzwerk angebunden ist | Zusätzlich zur vorherigen Zeile: `vpc_write` |
+
+Das Löschen einer virtuellen Festplatte und die übrigen Verwaltungsoperationen der virtuellen Maschine (Änderung, Löschung usw.) bleiben der Berechtigung `compute_iaas_opensource_management` vorbehalten. Um ausschließlich die Snapshots zu delegieren, zum Beispiel an ein Skript, siehe den [auf Snapshots beschränkten PAT](../console/api.md#auf-snapshots-beschränkter-pat).
+
+:::warning[Wiederherstellung eines Snapshots]
+Die Wiederherstellung eines Snapshots setzt die virtuelle Maschine auf den Zustand des Snapshots zurück: Seitdem geschriebene Daten gehen verloren. Eine Berechtigung `compute_iaas_opensource_snapshot` bleibt daher ein sensibles Recht.
+:::
+
 ### Konsole einer virtuellen Maschine
 
 Die Konsole einer virtuellen Maschine ist über die Liste der virtuellen Maschinen zugänglich, indem Sie auf das Symbol __'Konsole'__ klicken:

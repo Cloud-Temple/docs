@@ -5,12 +5,12 @@ displayed_sidebar: docSidebar
 
 # Rete
 
-I servizi di rete di Cloud Temple consentono di costruire una topologia adatta alla vostra architettura: isolamento tramite reti private, routing avanzato con VPC o connettività Internet diretta.
+I servizi di rete di Cloud Temple consentono di costruire una topologia adatta alla vostra architettura: isolamento tramite reti private, reti private instradate e accesso Internet gestiti con VPC o connettività Internet diretta.
 
 <div class="card-grid">
   <div class="card">
     <h3>VPC</h3>
-    <p>Virtual Private Cloud: segmenta e isola le vostre risorse in reti virtuali dedicate con routing personalizzato.</p>
+    <p>Virtual Private Cloud: segmentate le vostre risorse in reti private instradate tra loro, con accesso Internet, IP pubblici e firewall integrati.</p>
     <a href="./vpc" class="card-link">Scoprite VPC →</a>
   </div>
   <div class="card">

@@ -50,21 +50,16 @@ Le Stockage Objet Cloud Temple est un service de stockage d'objets hautement sé
     Default region name [None]: fr1
     Default output format [None]: json
     ```
-    Contrairement à `mc`, le client AWS ne sauvegarde pas le point de terminaison (endpoint). Vous devrez le spécifier pour chaque commande avec l'option `--endpoint-url`.
+    Le point de terminaison de votre service est : `https://VOTRE_NAMESPACE.s3.fr1.cloud-temple.com` (voir [Points de terminaison et styles d'adressage](./concepts.md#points-de-terminaison-et-styles-dadressage)). Précisez-le à chaque commande avec l'option `--endpoint-url`, comme dans les exemples de cette page.
 
-    Le point de terminaison de votre service est : `https://VOTRE_NAMESPACE.s3.fr1.cloud-temple.com`
-
-    **Astuce :** Pour éviter de taper le endpoint à chaque fois, vous pouvez le définir dans le fichier de configuration AWS (`~/.aws/config`) en créant un profil dédié :
+    **Astuce :** Pour éviter de taper le endpoint à chaque fois, vous pouvez le définir dans un profil dédié du fichier de configuration AWS (`~/.aws/config`) :
     ```ini
     [profile cloudtemple]
     region = fr1
     output = json
-    s3 =
-      endpoint_url = https://VOTRE_NAMESPACE.s3.fr1.cloud-temple.com
-    s3api =
-      endpoint_url = https://VOTRE_NAMESPACE.s3.fr1.cloud-temple.com
+    endpoint_url = https://VOTRE_NAMESPACE.s3.fr1.cloud-temple.com
     ```
-    Vous pourrez ensuite utiliser ce profil avec l'option `--profile cloudtemple` sur chaque commande.
+    Utilisez ensuite ce profil avec l'option `--profile cloudtemple`, ou la variable `AWS_PROFILE=cloudtemple`.
 
   </TabItem>
 
@@ -107,7 +102,9 @@ Le Stockage Objet Cloud Temple est un service de stockage d'objets hautement sé
     Dans l'onglet '__Paramètres__' vous pouvez voir le détail des informations de votre bucket S3 :
     <img src={S3Params} />
 
-    **Note importante** : La notion de '__Protection de suppression__' correspond à la durée de protection de la donnée, et non à une suppression programmée. Les données restent accessibles pendant toute la période de configurée. Pour provoquer une suppression automatique des données à l'issue de la période de rétention, il est nécessaire de définir une politique de cycle de vie (lifecycle).
+    La **Protection de suppression** configure une durée de rétention au niveau du bucket. Ce réglage est distinct du verrouillage S3 Object Lock et ne programme aucune suppression automatique.
+
+    Le versioning conserve les versions antérieures des objets. Pour les faire expirer automatiquement, configurez une règle de cycle de vie avec `NoncurrentVersionExpiration`. Le délai de cette règle commence lorsque la version devient non courante. Une règle `Expiration` porte sur les objets courants.
 
     **Exemple de politique de cycle de vie** (`lifecycle.json`):
 
@@ -120,13 +117,13 @@ Le Stockage Objet Cloud Temple est un service de stockage d'objets hautement sé
       "Rules": [
         {
           "ID": "DeleteOldObjects",
-          "Prefix": "",  // "" = tout le bucket, sinon mettre un préfixe spécifique
+          "Prefix": "",
           "Status": "Enabled",
           "Expiration": {
-            "Days": 30  // supprime après 30 jours
+            "Days": 30
           },
           "NoncurrentVersionExpiration": {
-            "NoncurrentDays": 7  // supprime les anciennes versions 7 jours après création d'une nouvelle
+            "NoncurrentDays": 7
           }
         }
       ]
@@ -136,11 +133,14 @@ Le Stockage Objet Cloud Temple est un service de stockage d'objets hautement sé
     Si vous utilisez AWS CLI :
 
     ```bash
-    aws --endpoint-url https://<ecs-endpoint> \
-    s3api put-bucket-lifecycle-configuration \
+    aws s3api put-bucket-lifecycle-configuration \
     --bucket <nom-du-bucket> \
-    --lifecycle-configuration file://lifecycle.json
+    --lifecycle-configuration file://lifecycle.json \
+    --checksum-algorithm CRC32 \
+    --endpoint-url https://VOTRE_NAMESPACE.s3.fr1.cloud-temple.com
     ```
+
+    L'option `--checksum-algorithm` est nécessaire à partir d'AWS CLI 2.23.0 : voir [Configurer le checksum des outils AWS](./tutorials/checksum-aws.md).
   </TabItem>
   <TabItem value="MC CLI" label="MC CLI">
     ```bash
@@ -172,7 +172,7 @@ Le Stockage Objet Cloud Temple est un service de stockage d'objets hautement sé
 
   <TabItem value="AWS CLI" label="AWS CLI">
     ```bash
-    ❯ aws s3 cp ./version.txt s3://demo-app/version.txt --endpoint-url https://VOTRE_NAMESPACE.s3.fr1.cloud-temple.com
+    ❯ aws s3 cp ./version.txt s3://demo-app/version.txt --checksum-algorithm CRC32 --endpoint-url https://VOTRE_NAMESPACE.s3.fr1.cloud-temple.com
     upload: ./version.txt to s3://demo-app/version.txt
     ```
   </TabItem>
@@ -292,6 +292,8 @@ Le Stockage Objet Cloud Temple est un service de stockage d'objets hautement sé
     Les associations de compte aux buckets et la configuration des restrictions d'accès sont réalisées dans l'onglet '__Politiques__' du bucket.
     <img src={S3AccountAssign} />
     Cette interface vous permet de donner l'accès du compte de stockage au bucket selon quatre rôles prédéfinis (read_only, read_write, write_only, maintainer).
+
+    Le rôle `write_only` autorise l'écriture d'objets (`s3:PutObject`), la suppression d'objets (`s3:DeleteObject`) et la suppression de versions (`s3:DeleteObjectVersion`), sous réserve des protections et politiques applicables au bucket et à l'objet.
   </TabItem>
   <TabItem value="AWS CLI" label="AWS CLI">
     La gestion fine des politiques d'accès via le client AWS (`put-bucket-policy`) est une opération avancée. Pour la majorité des cas d'usage, nous recommandons de passer par la console Cloud Temple pour une configuration simplifiée et sécurisée.

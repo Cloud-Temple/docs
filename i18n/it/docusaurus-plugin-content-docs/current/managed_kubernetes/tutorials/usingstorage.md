@@ -1,49 +1,50 @@
 ---
 title: Gestione dello storage
 ---
-
 ## Obiettivi
 
 In questo tutorial, scoprirete come gestire lo storage persistente nel vostro cluster **Managed Kubernetes**. Kubernetes utilizza il concetto di `StorageClass` per definire i diversi tipi di storage disponibili.
 
 Al termine di questa guida, sarete in grado di:
 
-- Comprendere le diverse `StorageClass` offerte.
+- Comprendere le diverse `StorageClasses` proposte.
 - Creare un `PersistentVolumeClaim` (PVC) per richiedere dello storage.
 - Montare questo storage nei vostri Pod.
 
 ## Le StorageClasses disponibili
 
-Cloud Temple offre diverse classi di storage (StorageClasses) per soddisfare le vostre diverse esigenze in termini di prestazioni e casi d'uso:
+Cloud Temple propone diverse classi di storage (StorageClasses) per rispondere ai vostri diversi bisogni in termini di prestazioni e casi d'uso:
 
-1. **`ceph-block` (predefinito)**
+1. **`ceph-block` (predefinita)**
 
    - **Tipo di accesso** : Blocco (`ReadWriteOnce`).
    - **Fattore di replicazione** : X3 (alta disponibilità).
-   - **Caso d'uso** : È la classe predefinita, ideale per database e applicazioni che richiedono un accesso esclusivo e performante al disco, con elevata resilienza.
+   - **Caso d'uso** : È la classe predefinita, ideale per i database e le applicazioni che richiedono un accesso esclusivo e performante al disco, con un'elevata resilienza.
 2. **`ceph-filesystem`**
 
    - **Tipo di accesso** : File system (`ReadWriteMany`).
-   - **Caso d'uso** : Utile quando più Pod (distribuiti su nodi diversi) devono leggere e scrivere contemporaneamente sullo stesso volume (es: condivisione di file, CMS, asset statici).
-3. **`ceph-block-norepl`**
-
-   - **Tipo di accesso** : Blocco (`ReadWriteOnce`).
-   - **Fattore di replicazione** : X1 (senza replicazione aggiuntiva).
-   - **Caso d'uso** : Destinato a dati per i quali la replicazione è già gestita a livello applicativo o che non richiedono un'elevata resilienza a livello di storage (cache, dati effimeri).
-4. **`topolvm-ssd` (opzionale)**
+   - **Caso d'uso** : Utile quando più Pod (distribuiti su diversi nodi) hanno bisogno di leggere e scrivere simultaneamente sullo stesso volume (es: condivisione di file, CMS, asset statici).
+3. **`topolvm-ssd`**
 
    - **Tipo di accesso** : Locale (`ReadWriteOnce`).
-   - **Caso d'uso** : Storage locale al nodo che offre prestazioni molto elevate (bassa latenza). Attenzione, questo storage è legato al nodo fisico. Se il nodo viene rimosso, anche i dati vengono eliminati.
+   - **Fattore di replicazione** : nessuno, i dati restano sul disco locale del worker.
+   - **Caso d'uso** : È la classe da utilizzare per uno storage non replicato. Offre una bassa latenza ed è adatta alle applicazioni che replicano da sole i propri dati (Kafka, MongoDB, PostgreSQL in cluster…) o ai dati effimeri. Questo storage è legato al nodo: se il nodo viene eliminato, i dati vengono eliminati anch'essi.
+
+:::warning[Backup dei volumi TopoLVM]
+
+TopoLVM non gestisce gli snapshot. Un namespace backupato da Kasten che contiene un volume `topolvm-ssd` vede fallire l'intero backup, volumi Ceph compresi. Questi volumi si backupano esclusivamente in modalità blueprint, configurato su studio, su vostra richiesta (vedi [Backup e continuità](../concepts.md#backup-e-continuità)).
+
+:::
 
 ---
 
-## Passaggio 1 : Creare un PersistentVolumeClaim (PVC)
+## Passo 1: Creare un PersistentVolumeClaim (PVC)
 
-Un PVC è una richiesta di archiviazione. Ecco come creare un PVC per ogni tipo di archiviazione.
+Un PVC è una richiesta di storage. Ecco come creare un PVC per ogni tipo di storage.
 
 ### Esempio 1: Volume `ceph-block` (Predefinito)
 
-Se non si specifica `storageClassName`, la classe `ceph-block` verrà utilizzata per impostazione predefinita.
+Se non specificate un `storageClassName`, la classe `ceph-block` verrà utilizzata per impostazione predefinita.
 
 ```yaml
 apiVersion: v1
@@ -59,9 +60,9 @@ spec:
   storageClassName: ceph-block
 ```
 
-### Esempio 2 : Volume condiviso `ceph-filesystem`
+### Esempio 2: Volume condiviso `ceph-filesystem`
 
-Per un volume che può essere montato da più Pod contemporaneamente, utilizzare `ceph-filesystem` con la modalità di accesso `ReadWriteMany`.
+Per un volume che può essere montato da più Pod contemporaneamente, utilizzate `ceph-filesystem` con la modalità di accesso `ReadWriteMany`.
 
 ```yaml
 apiVersion: v1
@@ -77,23 +78,7 @@ spec:
   storageClassName: ceph-filesystem
 ```
 
-### Esempio 3 : Volume `ceph-block-norepl`
-
-```yaml
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: pvc-ceph-block-norepl
-spec:
-  accessModes:
-    - ReadWriteOnce
-  resources:
-    requests:
-      storage: 10Gi
-  storageClassName: ceph-block-norepl
-```
-
-### Esempio 4: Volume locale con `topolvm`
+### Esempio 3: Volume locale non replicato con `topolvm-ssd`
 
 ```yaml
 apiVersion: v1
@@ -109,13 +94,13 @@ spec:
   storageClassName: topolvm-ssd
 ```
 
-Applicate il manifesto di vostra scelta con il seguente comando:
+Applicate il manifest di vostra scelta con il seguente comando:
 
 ```bash
 kubectl apply -f mon-pvc.yaml
 ```
 
-È possibile verificare lo stato del PVC:
+Potete verificare lo stato del vostro PVC:
 
 ```bash
 kubectl get pvc
@@ -125,11 +110,11 @@ Lo stato passerà a `Bound` una volta allocato il volume.
 
 ---
 
-## Fase 2: Utilizzare l'archiviazione in un Pod
+## Passo 2: Utilizzare lo storage in un Pod
 
-Una volta creato il PVC, è possibile montarlo in un Pod aggiungendolo nelle sezioni `volumes` e `volumeMounts`.
+Una volta creato il PVC, potete montarlo in un Pod aggiungendolo nella sezione `volumes` e `volumeMounts`.
 
-Ecco un esempio di Pod che utilizza il PVC `pvc-ceph-block` creato in precedenza:
+Ecco un esempio di Pod che utilizza il PVC `pvc-ceph-block` creato precedentemente:
 
 ```yaml
 apiVersion: v1
@@ -149,7 +134,7 @@ spec:
       claimName: pvc-ceph-block
 ```
 
-Applicate il manifesto:
+Applicate il manifest:
 
 ```bash
 kubectl apply -f pod.yaml
@@ -165,7 +150,7 @@ kubectl get pods
 
 ## Pulizia
 
-Per liberare le risorse di archiviazione, eliminare prima il Pod, quindi il PVC :
+Per liberare le risorse di storage, eliminate prima il Pod, poi il PVC:
 
 ```bash
 kubectl delete pod app-storage-demo

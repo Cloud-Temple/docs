@@ -81,10 +81,7 @@ Per ogni adattatore di rete :
 
 - **Rete** : Selezionate la rete virtuale (con indicazione VPC o Private Backbone)
 - **Indirizzo MAC** : Opzionale, generato automaticamente se non specificato
-
-:::info[VPC]
-La configurazione delle reti VPC è disponibile solo dalla scheda Rete della macchina virtuale una volta terminata l'operazione.
-:::
+- **Static IP address** : Obbligatorio per una rete VPC, da scegliere tra gli indirizzi disponibili della rete privata
 
 Fate clic su **Aggiungi adattatore di rete** per creare una nuova interfaccia.
 

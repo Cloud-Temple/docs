@@ -297,13 +297,13 @@ Der Eigentümer eines Tenants ist eine vom [Eigentümer der Organisation](#verwa
 
 - Diese Propagationszeit ist normal und stellt sicher, dass die Zugriffsrechte auf alle zugehörigen Dienste und Ressourcen korrekt angewendet werden.
 
-#### 2. Berechtigungen eines Besitzers
+#### 3. Berechtigungen eines Besitzers
 
 - Einem Besitzer werden alle Berechtigungen zugewiesen, die mit den auf seinem Tenant aktivierten Produkten verknüpft sind.
 
 - Es ist nicht möglich, die Berechtigungen eines Besitzers zu ändern.
 
-#### 3. Entfernen eines Eigentümers
+#### 4. Entfernen eines Eigentümers
 
 - Um einen Eigentümer aus dem Tenant zu entfernen, muss der Benutzer eine Anfrage an den Support stellen.
 
@@ -327,86 +327,100 @@ Im Menü **Kostenmanager** öffnen Sie den Tab "Verbrauchsbericht" und wählen S
 
 Die Konsole ermöglicht eine feingranulare Rechteverwaltung für die Benutzer einer Organisation mit einer __Trennung je Tenant__.
 Anfangs ermöglicht das Hauptkonto des Sponsors die Erstkonfiguration der Konten und der zugehörigen Berechtigungen.
-Im weiteren Verlauf ermöglicht die Berechtigung __'iam_write'__ einem Konto, die Berechtigungen anderer Benutzer zu verwalten, und zwar in dem Tenant, in dem ihm dieses Recht erteilt wurde.
+Im weiteren Verlauf ermöglicht die Berechtigung `iam_write` einem Konto, die Berechtigungen anderer Benutzer zu verwalten, und zwar in dem Tenant, in dem sie ihm erteilt wurde.
 
 ### Verfügbare Berechtigungen für Benutzer Ihrer Organisation
 
-Wenn ein Benutzer erstellt wird, hat er standardmäßig keine Berechtigungen. Jede Berechtigung wird einzeln zugewiesen und funktioniert isoliert, ohne Überschneidungen mit anderen Berechtigungen. Sie werden kombiniert angewendet, was bedeutet, dass ein Benutzer über alle erforderlichen Berechtigungen verfügen muss, um eine bestimmte Aktion auszuführen.
+Wenn ein Benutzer erstellt wird, besitzt er keine Berechtigung. Berechtigungen werden einzeln zugewiesen, für jeden Benutzer und für jeden Tenant Ihrer Organisation.
 
-Die folgenden Berechtigungen können für jeden Benutzer und für jeden Tenant Ihrer Organisation konfiguriert werden:
+Sie werden kombiniert angewendet: Um eine Aktion auszuführen, muss ein Benutzer über alle Berechtigungen verfügen, die sie erfordert. Jede Berechtigung deckt ihre eigenen Aktionen ab, ohne Überschneidung mit den anderen, sofern keine Ausnahme angegeben ist. So werden zum Beispiel die Aktionen auf den Snapshots einer virtuellen Maschine sowohl durch die Berechtigung vom Typ `snapshot` als auch durch die Berechtigung vom Typ `management` desselben Angebots freigegeben.
 
-- Berechtigungen vom Typ „read“: Ermöglichen ausschließlich die Anzeige von Ressourcen ohne Änderungsmöglichkeit.
-- Berechtigungen vom Typ „write“: Ermöglichen die Änderung von Konfigurationen.
-- Berechtigungen vom Typ „management“: Ermöglichen das erweiterte Ressourcenmanagement.
-- Berechtigungen vom Typ „console_access“: Ermöglichen PMAD-ähnliche Verbindungen zu Ressourcen.
-- Berechtigungen vom Typ „virtual_machine_power“: Ermöglichen die Stromverwaltung einer virtuellen Maschine.
+__Dies sind Berechtigungen, keine Rollen.__ Um eine Konfiguration zu ändern, sind daher sowohl die entsprechende Berechtigung vom Typ `read` als auch die vom Typ `write` erforderlich.
 
-- __Dies sind Berechtigungen, keine Rollen.__ In diesem Zusammenhang ist es erforderlich, sowohl die READ- als auch die WRITE-Berechtigung zu besitzen, um eine Konfiguration zu ändern.
+Die wichtigsten Berechtigungstypen sind am Suffix ihres Namens erkennbar:
 
-Zuletzt aktualisiert am: 20.04.2026
+| Typ                     | Was die Berechtigung erlaubt                                                                                                                                                       |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `read`                  | Anzeige der Ressourcen, ohne Änderungsmöglichkeit                                                                                                                                  |
+| `write`                 | Änderung der Konfigurationen                                                                                                                                                       |
+| `management`            | Erweitertes Management der Ressourcen                                                                                                                                              |
+| `console_access`        | Verbindung zur Konsole der Ressourcen (Zugriff vom Typ PMAD)                                                                                                                       |
+| `virtual_machine_power` | Stromverwaltung einer virtuellen Maschine                                                                                                                                          |
+| `snapshot`              | Erstellung, Löschung und Wiederherstellung der Snapshots einer virtuellen Maschine sowie Änderung ihres Namens und ihrer Beschreibung bei den Angeboten IaaS VMware und OpenIaaS   |
 
-| Berechtigungsname                           | Beschreibung der Berechtigung                                                                                                 |
-| --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| activity_read                                 | Anzeige von Protokollen und Aktivitäten                                                                                   |
-| activity_write                                | Verwaltung von Protokollen und Aktivitäten                                                                                        |
-| backup_iaas_opensource_read                   | OpenIaaS-Angebot - Verwaltung von Backup-Ressourcen - consultation                                                         |
-| backup_iaas_opensource_write                  | OpenIaaS-Angebot - Verwaltung von Backup-Ressourcen - Änderung                                                         |
-| backup_iaas_spp_read                          | VMware-Angebot - Verwaltung von Backup-Ressourcen - Anzeige                                                           |
-| backup_iaas_spp_write                         | VMware-Angebot - Verwaltung von Backup-Ressourcen - Änderung                                                           |
-| bastion_read                                  | Anzeige von Bastion-Ressourcen                                                                                   |
-| bastion_write                                 | Verwaltung von Bastion-Ressourcen (Appliances, Sitzungen, ...) de type Bastion                                                             |
-| bastion_console_access                        | Berechtigung zum Zugriff auf die Konsole (SSH/RDP) einer durch eine Bastion-Appliance geschützten Ressource                               |
-| compute_iaas_opensource_console_access        | OpenIaaS-Angebot - Öffnen der Konsole einer virtuellen Maschine                                                              |
-| compute_iaas_opensource_infrastructure_read   | OpenIaaS-Angebot - Anzeige erweiterter Daten der Xen Orchestra-Ressourcen                                                |
-| compute_iaas_opensource_infrastructure_write  | OpenIaaS-Angebot - Erweitertes Management der Xen Orchestra-Ressourcen                                                                 |
-| compute_iaas_opensource_read                  | OpenIaaS-Angebot - Anzeige von Ressourcen vom Typ Virtuelle Maschinen                                                      |
-| compute_iaas_opensource_management            | OpenIaaS-Angebot - Verwaltung von Ressourcen vom Typ Virtuelle Maschinen                                                           |
-| compute_iaas_opensource_virtual_machine_power | OpenIaaS-Angebot - Stromverwaltung einer virtuellen Maschine                                                            |
-| compute_iaas_opensource_replication_recover   | OpenIaaS-Angebot - Verwaltung der Replikation                                                                                    |
-| compute_iaas_vmware_console_access            | VMware-Angebot - Öffnen der Konsole einer virtuellen Maschine                                                                |
-| compute_iaas_vmware_infrastructure_read       | VMware-Angebot - Anzeige erweiterter Daten der VMware-Ressourcen (Affinitäts-/Anti-Affinitätsregeln, DRS-Konfiguration, usw.) |
-| compute_iaas_vmware_infrastructure_write      | VMware-Angebot - Erweitertes Management der VMware-Ressourcen                                                                          |
-| compute_iaas_vmware_read                      | VMware-Angebot - Anzeige von Ressourcen vom Typ Virtuelle Maschinen                                                        |
-| compute_iaas_vmware_management                | VMware-Angebot - Verwaltung von Ressourcen vom Typ Virtuelle Maschinen (ermöglicht die Verschlüsselung einer virtuellen Maschine)             |
-| compute_iaas_vmware_virtual_machine_power     | VMware-Angebot - Stromverwaltung einer virtuellen Maschine                                                              |
-| baremetal_management                          | Bare-Metal-Angebot - Verwaltung von Bare-Metal-Ressourcen                                                                  |
-| baremetal_read                                | Bare-Metal-Angebot - Anzeige von Bare-Metal-Ressourcen                                                             |
-| baremetal_console_access                      | Bare-Metal-Angebot - Öffnen der Konsole eines Bare-Metal-Systems                                                                    |
-| console_public_access_read                    | Anzeige der für den Konsolenzugriff zugelassenen IPs                                                                        |
-| console_public_access_write                   | Hinzufügen von IPs für den Konsolenzugriff                                                                                 |
-| documentation_read                            | Anzeige von Confluence-Dokumentationsressourcen                                                                       |
-| housing_read                                  | Anzeige von Colocation-Ressourcen                                                                                |
-| iam_offline_access                            | Erstellung und Löschung persönlicher Zugriffstoken (PAT)                                                                       |
-| iam_read                                      | Anzeige von Benutzerrechten                                                                                          |
-| iam_write                                     | Verwaltung von Benutzerrechten                                                                                               |
-| intervention_read                             | Anzeige von geplanten Änderungen und Produktivsetzungen auf der Plattform                                                 |
-| inventory_read                                | Anzeige von Inventar-Ressourcen                                                                                |
-| inventory_write                               | Verwaltung von Inventar-Ressourcen                                                                                     |
-| monitoring_read                               | Anzeige des Monitorings                                                                                                    |
-| monitoring_write                              | Verwaltung des Monitorings                                                                                                         |
-| metric_read                                   | Anzeige von Gesundheitsdaten zu virtuellen Maschinen und Hosts                                                        |
-| network_read                                  | Anzeige von Netzwerkressourcen                                                                                            |
-| network_write                                 | Verwaltung von Netzwerkressourcen                                                                                                 |
-| order_read                                    | Anzeige von Infrastrukturbestellungen                                                                                    |
-| order_write                                   | Erstellung von Infrastrukturbestellungen                                                                                           |
-| object-storage_iam_management                 | Ermöglicht die Verwaltung von Speicherkonten im S3-Produkt                                                                      |
-| object-storage_read                           | Ermöglicht das Anzeigen von Buckets und deren Konfigurationen                                                                  |
-| object-storage_write                          | Ermöglicht das Bearbeiten von Buckets und deren Konfigurationen                                                                 |
-| openshift_management                          | Ermöglicht die Anmeldung auf OpenShift-Plattformen (auf den Tenant beschränkt)                                                         |
-| support_management                            | Anzeige aller Support-Tickets des Tenants                                                                      |
-| support_read                                  | Anzeige der eigenen Support-Tickets des Tenants                                                                                 |
-| support_write                                 | Erstellung eines Support-Tickets für den Tenant                                                                                    |
-| tag_read                                      | Anzeige von Tags, außer RTMS-Tags                                                                                  |
-| tag_write                                     | Verwaltung von Tags, außer RTMS-Tags                                                                                       |
-| ticket_comment_read                           | Anzeige von Kommentaren                                                                                                 |
-| ticket_comment_write                          | Verwaltung von Kommentaren                                                                                                      |
-| ticket_read                                   | Anzeige von Tickets                                                                                                      |
-| ticket_write                                  | Verwaltung von Tickets                                                                                                           |
-| incident_management                           | Verwaltung von Incidents                                                                                                         |
-| incident_read                                 | Anzeige von Incidents                                                                                                    |
-| billing_read                                  | Anzeige von Verbrauchsdashboards                                                                                  |
-| vpc_read                                      | VPC-Angebot - Anzeige von Netzwerkressourcen vom Typ VPC                                                                      |
-| vpc_write                                     | VPC-Angebot - Verwaltung von Netzwerkressourcen vom Typ VPC                                                                           |
-| public_cloud_vm_instances_management          | VM-Instances-Angebot - Verwaltung von virtuellen Maschinen                                                                          |
-| public_cloud_vm_instances_read                | VM-Instances-Angebot - Anzeige von virtuellen Maschinen                                                                     |
-| public_cloud_vm_instances_console_access      | VM-Instances-Angebot - Öffnen der Konsole von virtuellen Maschinen                                                          |
+Eine Berechtigung vom Typ `snapshot` gewährt keinerlei Recht auf die virtuelle Maschine selbst. Die Anzeige der Snapshots fällt unter die Berechtigung vom Typ `read`.
+
+:::warning[Wiederherstellung eines Snapshots]
+Die Wiederherstellung eines Snapshots setzt die virtuelle Maschine auf den Zustand des Snapshots zurück: Seitdem geschriebene Daten gehen verloren. Eine Berechtigung vom Typ `snapshot` bleibt daher ein sensibles Recht.
+:::
+
+Zuletzt aktualisiert am: 01.12.2026
+
+| Berechtigungsname                             | Beschreibung der Berechtigung                                                                                                        |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| activity_read                                 | Anzeige der Protokolle und Aktivitäten                                                                                               |
+| activity_write                                | Verwaltung der Protokolle und Aktivitäten                                                                                            |
+| backup_iaas_opensource_read                   | OpenIaaS-Angebot - Anzeige der Backup-Ressourcen                                                                                     |
+| backup_iaas_opensource_write                  | OpenIaaS-Angebot - Änderung der Backup-Ressourcen                                                                                    |
+| backup_iaas_spp_read                          | VMware-Angebot - Anzeige der Backup-Ressourcen                                                                                       |
+| backup_iaas_spp_write                         | VMware-Angebot - Änderung der Backup-Ressourcen                                                                                      |
+| baremetal_console_access                      | Bare-Metal-Angebot - Öffnen der Konsole eines Bare-Metal-Servers                                                                     |
+| baremetal_management                          | Bare-Metal-Angebot - Verwaltung der Bare-Metal-Server                                                                                |
+| baremetal_read                                | Bare-Metal-Angebot - Anzeige der Bare-Metal-Server                                                                                   |
+| bastion_console_access                        | Bastion-Angebot - Zugriff auf die Konsole (SSH, RDP) einer durch eine Bastion-Appliance geschützten Ressource                        |
+| bastion_read                                  | Bastion-Angebot - Anzeige der Bastion-Ressourcen                                                                                     |
+| bastion_write                                 | Bastion-Angebot - Verwaltung der Bastion-Ressourcen (Appliances, Sitzungen usw.)                                                     |
+| billing_read                                  | Anzeige der Verbrauchs-Dashboards                                                                                                    |
+| compute_iaas_opensource_console_access        | OpenIaaS-Angebot - Öffnen der Konsole einer virtuellen Maschine                                                                      |
+| compute_iaas_opensource_infrastructure_read   | OpenIaaS-Angebot - Anzeige der erweiterten Daten der Xen Orchestra-Ressourcen                                                        |
+| compute_iaas_opensource_infrastructure_write  | OpenIaaS-Angebot - Erweitertes Management der Xen Orchestra-Ressourcen                                                               |
+| compute_iaas_opensource_management            | OpenIaaS-Angebot - Verwaltung der virtuellen Maschinen, einschließlich ihrer Snapshots                                               |
+| compute_iaas_opensource_read                  | OpenIaaS-Angebot - Anzeige der virtuellen Maschinen                                                                                  |
+| compute_iaas_opensource_replication_recover   | OpenIaaS-Angebot - Verwaltung der Replikation                                                                                        |
+| compute_iaas_opensource_snapshot              | OpenIaaS-Angebot - Erstellung, Änderung, Löschung und Wiederherstellung der Snapshots einer virtuellen Maschine                      |
+| compute_iaas_opensource_virtual_machine_power | OpenIaaS-Angebot - Stromverwaltung einer virtuellen Maschine                                                                         |
+| compute_iaas_vmware_console_access            | VMware-Angebot - Öffnen der Konsole einer virtuellen Maschine                                                                        |
+| compute_iaas_vmware_infrastructure_read       | VMware-Angebot - Anzeige der erweiterten Daten der VMware-Ressourcen (Affinitäts- und Anti-Affinitätsregeln, DRS-Konfiguration usw.) |
+| compute_iaas_vmware_infrastructure_write      | VMware-Angebot - Erweitertes Management der VMware-Ressourcen                                                                        |
+| compute_iaas_vmware_management                | VMware-Angebot - Verwaltung der virtuellen Maschinen, einschließlich ihrer Snapshots und ihrer Verschlüsselung                       |
+| compute_iaas_vmware_read                      | VMware-Angebot - Anzeige der virtuellen Maschinen                                                                                    |
+| compute_iaas_vmware_snapshot                  | VMware-Angebot - Erstellung, Änderung, Löschung und Wiederherstellung der Snapshots einer virtuellen Maschine                        |
+| compute_iaas_vmware_virtual_machine_power     | VMware-Angebot - Stromverwaltung einer virtuellen Maschine                                                                           |
+| console_public_access_read                    | Anzeige der für den Zugriff auf die Konsole zugelassenen IP-Adressen                                                                 |
+| console_public_access_write                   | Hinzufügen von für den Zugriff auf die Konsole zugelassenen IP-Adressen                                                              |
+| documentation_read                            | Anzeige der auf Confluence gehosteten Dokumentation                                                                                  |
+| housing_read                                  | Anzeige der Colocation-Ressourcen                                                                                                    |
+| iam_offline_access                            | Erstellung und Löschung der persönlichen Zugriffstoken (PAT)                                                                         |
+| iam_read                                      | Anzeige der Benutzerrechte                                                                                                           |
+| iam_write                                     | Verwaltung der Benutzerrechte                                                                                                        |
+| incident_management                           | Verwaltung der Incidents                                                                                                             |
+| incident_read                                 | Anzeige der Incidents                                                                                                                |
+| intervention_read                             | Anzeige der geplanten Änderungen und Produktivsetzungen auf der Plattform                                                            |
+| inventory_read                                | Anzeige des Inventars                                                                                                                |
+| inventory_write                               | Verwaltung des Inventars                                                                                                             |
+| metric_read                                   | Anzeige der Gesundheitsdaten der virtuellen Maschinen und Hosts                                                                      |
+| monitoring_read                               | Anzeige des Monitorings                                                                                                              |
+| monitoring_write                              | Verwaltung des Monitorings                                                                                                           |
+| network_read                                  | Anzeige der Netzwerkressourcen                                                                                                       |
+| network_write                                 | Verwaltung der Netzwerkressourcen                                                                                                    |
+| object-storage_iam_management                 | Object Storage-Angebot - Verwaltung der S3-Speicherkonten                                                                            |
+| object-storage_read                           | Object Storage-Angebot - Anzeige der Buckets und ihrer Konfiguration                                                                 |
+| object-storage_write                          | Object Storage-Angebot - Änderung der Buckets und ihrer Konfiguration                                                                |
+| openshift_management                          | OpenShift-Angebot - Anmeldung an den OpenShift-Plattformen des Tenants                                                               |
+| order_read                                    | Anzeige der Infrastrukturbestellungen                                                                                                |
+| order_write                                   | Erstellung von Infrastrukturbestellungen                                                                                             |
+| public_cloud_vm_instances_console_access      | VM-Instances-Angebot - Öffnen der Konsole einer virtuellen Maschine                                                                  |
+| public_cloud_vm_instances_management          | VM-Instances-Angebot - Verwaltung der virtuellen Maschinen, einschließlich ihrer Snapshots                                           |
+| public_cloud_vm_instances_read                | VM-Instances-Angebot - Anzeige der virtuellen Maschinen                                                                              |
+| public_cloud_vm_instances_snapshot            | VM-Instances-Angebot - Erstellung, Löschung und Wiederherstellung der Snapshots einer virtuellen Maschine                            |
+| support_management                            | Anzeige aller Support-Tickets des Tenants                                                                                            |
+| support_read                                  | Anzeige der eigenen Support-Tickets auf dem Tenant                                                                                   |
+| support_write                                 | Erstellung eines Support-Tickets auf dem Tenant                                                                                      |
+| tag_read                                      | Anzeige der Tags, ausgenommen RTMS-Tags                                                                                              |
+| tag_write                                     | Verwaltung der Tags, ausgenommen RTMS-Tags                                                                                           |
+| ticket_comment_read                           | Anzeige der Ticket-Kommentare                                                                                                        |
+| ticket_comment_write                          | Verwaltung der Ticket-Kommentare                                                                                                     |
+| ticket_read                                   | Anzeige der Tickets                                                                                                                  |
+| ticket_write                                  | Verwaltung der Tickets                                                                                                               |
+| vpc_read                                      | VPC-Angebot - Anzeige der VPC-Netzwerkressourcen                                                                                     |
+| vpc_write                                     | VPC-Angebot - Verwaltung der VPC-Netzwerkressourcen                                                                                  |

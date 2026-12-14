@@ -133,6 +133,31 @@ Ein Reiter __'Erweitert'__ ermöglicht den Zugriff auf spezifischere Information
 
 <img src={shivaVmInfosAvancees} />
 
+### Snapshots einer virtuellen Maschine
+
+Ein Snapshot erfasst den Zustand einer virtuellen Maschine zu einem bestimmten Zeitpunkt. Er dient als Wiederherstellungspunkt vor einem Eingriff, etwa einem Update oder einer Migration.
+
+Folgende Operationen sind an den Snapshots einer virtuellen Maschine möglich:
+
+- einen Snapshot erstellen;
+- seinen Namen und seine Beschreibung ändern;
+- ihn löschen;
+- die virtuelle Maschine auf den Zustand des Snapshots zurücksetzen.
+
+Die erforderlichen Berechtigungen sind folgende:
+
+| Operation | Berechtigung |
+|---|---|
+| Snapshots anzeigen | `compute_iaas_vmware_read` |
+| Einen Snapshot erstellen, ändern, löschen oder wiederherstellen | `compute_iaas_vmware_snapshot` **oder** `compute_iaas_vmware_management` |
+| Eine virtuelle Maschine wiederherstellen, die an ein VPC-Netzwerk angebunden ist | Zusätzlich zur vorherigen Zeile: `vpc_write` |
+
+Die Konsolidierung der Festplatten und die übrigen Verwaltungsoperationen der virtuellen Maschine (Änderung, Löschung usw.) bleiben der Berechtigung `compute_iaas_vmware_management` vorbehalten. Um ausschließlich die Snapshots zu delegieren, zum Beispiel an ein Skript, siehe den [auf Snapshots beschränkten PAT](../console/api.md#auf-snapshots-beschränkter-pat).
+
+:::warning[Wiederherstellung eines Snapshots]
+Die Wiederherstellung eines Snapshots setzt die virtuelle Maschine auf den Zustand des Snapshots zurück: Seitdem geschriebene Daten gehen verloren. Eine Berechtigung `compute_iaas_vmware_snapshot` bleibt daher ein sensibles Recht.
+:::
+
 ### Ändern des RAM oder der CPU einer virtuellen Maschine
 
 Gehen Sie zum Reiter __'Virtuelle Maschinen'__, zeigen Sie die Details einer virtuellen Maschine an,

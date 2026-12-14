@@ -1,5 +1,5 @@
 ---
-title: le réseau dans Kubernetes Managé
+title: Le réseau dans Managed Kubernetes
 ---
 import cillium from '@site/docs/managed_kubernetes/tutorials/images/cillium.png'
 
@@ -15,16 +15,19 @@ Ce tutoriel a pour objectif de vous familiariser avec les concepts réseau fonda
 
 Nous prendrons comme **exemple** un cluster **"ctodev"**, dont le range attribué est **10.20.0.0/22**
 
-> ⚠[définition des ranges]
-> Ce range d'IP privées X.Y.Z.0/22 (RFC 1918) est défini avec le client lors de la mise en place du cluster. Il ne peut pas être modifié plus tard.
+:::warning[définition des ranges]
+
+Ce range d'IP privées (RFC 1918) est défini avec le client lors de la mise en place du cluster. Il ne peut pas être modifié plus tard.
+
+:::
 
 ## Plan d'adressage IP
 
-Votre cluster Kubernetes Managé dispose d'un VLAN multi-zonal avec un range d'adresses IPv4 en /22.
+Votre cluster Managed Kubernetes dispose d'un VLAN multi-zonal avec une plage d'adresses IPv4 privées : un /22 par défaut. Un /23 convient aussi, sans perte de capacité ; un /24 est réservé aux petits clusters.
 
 Le range de notre **exemple** 10.20.0.0/22 est découpé de manière logique en sous-ranges.
 
-    - 10.20.0.0/24 est attribué aux Noeuds du cluster:
+    - 10.20.0.0/24 est attribué aux nœuds du cluster:
 
     - 10.20.0.10 : ctodev-gitrunner (la machine qui pilote l'infrastructure)
 
@@ -45,19 +48,22 @@ Le range de notre **exemple** 10.20.0.0/22 est découpé de manière logique en 
 
     - MetalLB interne : 10.20.1.1 – 10.20.1.127
 
-    - 10.20.1.1 : ingress`nginx-internal`
+    - 10.20.1.1 : ingress `nginx-internal`
 
     - MetalLB externe : 10.20.1.128 – 10.20.1.254
 
-    - 10.20.1.128 : ingress`nginx-external`
-      - 10.20.1.129 : ingress `nginx-external-secure`
+    - 10.20.1.128 : ingress `nginx-external`
+      - 10.20.1.129 : ingress `nginx-external-secured`
 
     - Pods: 10.241.0.0/16
 
     - Services: 10.95.0.0/12
 
-> ⚠[Ranges Pods et Services]
-> Les ranges Pods et Services sont définis avec le client lors de la mise en place du cluster. Ils ne peuvent pas être modifiés plus tard.
+:::warning[Ranges Pods et Services]
+
+Les ranges Pods et Services sont définis avec le client lors de la mise en place du cluster. Ils ne peuvent pas être modifiés plus tard.
+
+:::
 
 ## Utilisation de MetalLB
 
@@ -111,7 +117,7 @@ spec:
 
 ## IP Publiques
 
-Votre cluster Kubernetes Managé a été livré d'origine avec 2 adresses IPv4 publiques.
+Votre cluster Managed Kubernetes a été livré d'origine avec 2 adresses IPv4 publiques.
 
 La 1ère IP est utilisée sur le port 6443 pour l'API Kubernetes (dans notre exemple ctodev.mk.ms-cloud-temple.com:6443)
 
@@ -140,7 +146,7 @@ Par exemple, un service nommé `api-backend` dans le namespace `production` sera
 
 ---
 
-La zone DNS publique utilisée pour les clusters Kubernetes Managé est `.mk.ms-cloud-temple.com`
+La zone DNS publique utilisée pour les clusters Managed Kubernetes est `.mk.ms-cloud-temple.com`
 
 L'ingress *"nginx-external"* (mappé sur l'IP publique n°2) est accessible sur `"*.external.<votre identifiant de cluster>.mk.ms-cloud-temple.com"`.
 Si vous publiez une application avec cet ingress-class, vous pourrez y accéder directement via ce nom de domaine. Voir le tutoriel : [Déployer votre première application](./firstdeploy)
@@ -185,13 +191,13 @@ En vous basant sur les URLs fournies dans le guide de démarrage, vous pouvez co
 
    - **Pour l'API Kubernetes :**
 
-     - `. -> 10.20.0.20` (IP virtuelle de l'API)
+     - `@` (racine de la zone) `-> 10.20.0.20` (IP virtuelle de l'API)
    - **Pour les services internes (via l'Ingress `nginx-internal`) :**
 
      - `hubble.internal -> 10.20.1.1`
      - `argocd.internal -> 10.20.1.1`
      - `ceph.internal -> 10.20.1.1`
-   - **Pour les services sécurisés (via l'Ingress `nginx-external-secure`) :**
+   - **Pour les services sécurisés (via l'Ingress `nginx-external-secured`) :**
 
      - `k10.external-secured -> 10.20.1.129`
      - `grafana.external-secured -> 10.20.1.129`

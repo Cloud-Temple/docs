@@ -2,7 +2,6 @@
 title: Vue d'ensemble de Managed Kubernetes
 ---
 
-import archiOverview1az from '@site/docs/managed_kubernetes/images/archi_overview_1az.png'
 import archiOverview from '@site/docs/managed_kubernetes/images/archi_overview.png'
 
 # Vue d'ensemble de Managed Kubernetes
@@ -18,16 +17,17 @@ Afin de répondre au mieux aux besoins de vos équipes, nous proposons deux déc
 ### 1. Managed Core Kubernetes (Le socle minimaliste)
 Cette offre est conçue pour les équipes ayant une **excellente maîtrise de Kubernetes** et des outils Cloud Native, qui souhaitent construire leur propre plateforme sur des fondations minimalistes et robustes. Elle s'adresse aux adeptes de l'open source qui recherchent une solution épurée, portable, sans surcouche constructeur, sur un OS minimaliste et immuable conçu pour l’automatisation et la sécurité.
 
-- **OS et Réseau inclus** : Talos OS, Rook-Ceph (stockage), Cilium (CNI), MetalLB (Load Balancer).
+- **Géré par Cloud Temple** : Talos OS, plan de contrôle Kubernetes et sauvegarde d'etcd, Cilium (CNI), MetalLB (Load Balancer).
+- **Installés à la livraison, puis exploités par vos équipes** : Rook-Ceph (stockage distribué, optionnel) et TopoLVM (stockage local).
 - **Philosophie** : À partir de ce socle performant et standardisé, vous êtes libre d'intégrer vos propres outils de déploiement continu, d'observabilité, de sauvegarde ou de sécurité.
 - **En savoir plus** : [Concepts Managed Core Kubernetes](../managed_core_kubernetes/concepts.md).
 
 ### 2. Managed Kubernetes (La plateforme complète)
 Cette offre clé en main est conçue pour les équipes souhaitant une solution **native, prête à l'emploi et tout-en-un**, intégrant les meilleurs standards open source pour couvrir tous les besoins du cycle de vie applicatif sans avoir à assembler et maintenir les composants soi-même.
 
-En plus du socle "Core" (Talos, Ceph, Cilium, MetalLB), elle intègre nativement :
-- **Réseau et Sécurité** : Hubble, Ingress Nginx, Kyverno, Capsule, Cert-Manager.
-- **Déploiement Continu (GitOps)** : ArgoCD, Container registry Harbor, Keda
+En plus du socle (Talos, Cilium, MetalLB), dont le stockage distribué Rook-Ceph est ici obligatoire et géré par Cloud Temple, elle intègre nativement :
+- **Réseau et Sécurité** : Hubble, Ingress Nginx, Cert-Manager, protection de la plateforme par contrôle d'admission natif, isolation et quotas par tenant avec Capsule.
+- **Déploiement Continu (GitOps)** : registre de conteneurs Harbor ; ArgoCD et KEDA, désactivés par défaut et activés sur demande.
 - **Observabilité** : Stack complète (Prometheus, Grafana, Loki, Pyroscope).
 - **Gestion des Coûts (FinOps)** : OpenCost.
 - **Sauvegarde et Réversibilité** : Veeam Kasten.
@@ -47,21 +47,7 @@ Quelle que soit l'offre choisie, nos clusters Kubernetes partagent ces bénéfic
 
 ## Architectures de Déploiement
 
-Nous proposons deux architectures distinctes pour répondre à vos besoins, que ce soit pour des environnements de développement ou de production critiques. Ces architectures s'appliquent aux deux offres (Core et Full).
-
-### Architecture "Dev/Test"
-
-Idéale pour les environnements de POC, cette architecture compacte déploie toutes les ressources au sein d'une seule zone de disponibilité (AZ).
-
-- **Cas d'usage** : Développement, tests, proof-of-concept (POC).
-- **Points clés** :
-  - 1 nœud Control Plane.
-  - 3 nœuds Workers (ou plus).
-  - Le stockage distribué (Ceph) est co-localisé sur les nœuds workers.
-  - Ne bénéficie pas de SLA de haute disponibilité.
-  - Aucune restriction de sécurité spécifique à l'architecture.
-
-<img src={archiOverview1az} alt="Architecture Mono-AZ" />
+Les deux offres reposent sur la même architecture de production, répartie sur trois zones de disponibilité.
 
 ### Architecture Production (Multi-AZ)
 
@@ -73,7 +59,7 @@ Conçue pour la production et les applications critiques, cette architecture dis
   - **Stockage Dédié** : 3 nœuds de stockage dédiés et répartis pour la performance et la résilience.
   - **Workers Répartis** : Au minimum 3 nœuds workers, un par AZ.
   - **Nœuds Bare Metal (Optionnel)** : Intégration possible de nœuds workers de type **"Bare Metal"** pour des besoins de performance spécifiques, notamment le **support des GPU**.
-  - **SLA de 99.95%**, mesuré mensuellement.
+  - **SLA de 99,95 %**, mesuré mensuellement.
 
 <img src={archiOverview} alt="Architecture Multi-AZ" />
 
