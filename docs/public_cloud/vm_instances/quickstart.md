@@ -174,6 +174,8 @@ Des icônes d'actions permettent de **démarrer**, **arrêter**, **redémarrer**
 
 Consultez les disques attachés et ajoutez des volumes supplémentaires via le bouton **+ Ajouter un disque**.
 
+Depuis ce même bouton, vous pouvez également [importer une image VHD ou VMDK depuis le stockage objet](tutorials/import_disks.md) pour l'attacher comme nouveau disque de données.
+
 ### Onglet Adaptateurs Réseaux
 
 ![Détail VM - Réseau](@site/docs/public_cloud/vm_instances/images/vm_instances_detail_reseau.png)

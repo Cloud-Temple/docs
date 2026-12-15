@@ -5,6 +5,10 @@ displayed_sidebar: docSidebar
 
 # Historique de la documentation
 
+### 15 Décembre 2026 : Importer un disque dans VM Instances
+
+- **VM Instances** : Le tutoriel [Importer un disque depuis le stockage objet](./public_cloud/vm_instances/tutorials/import_disks.md) décrit la préparation des images VHD et VMDK, les autorisations du bucket, l'import dans la Console et la vérification du disque obtenu.
+
 ### 11 Décembre 2026 : DNS inverse des IP publiques du VPC
 
 - **VPC** : Le tutoriel [Configuration réseau de la VM](./network/vpc/tutorials/vm_configuration.md) explique comment définir l'enregistrement PTR d'une IP publique dans la Console. La page [Concepts](./network/vpc/concepts.md) et la [FAQ](./network/vpc/faq.md) le mentionnent.

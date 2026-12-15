@@ -10,7 +10,7 @@ sidebar_position: 4
 **Quotas** define the maximum amount of resources that your tenant
 can use for its VM Instances. Three limits are defined:
 
-| Quota | Tracked resource |
+| Quota | Resource counted |
 |---|---|
 | **vCPU** | Total number of virtual processors allocated to the tenant's instances. |
 | **RAM** | Total amount of memory allocated to the tenant's instances. |
@@ -18,7 +18,7 @@ can use for its VM Instances. Three limits are defined:
 
 These limits are shared across the tenant's instances. They apply to
 configured resources: a VM with **4 vCPU** counts as 4 vCPU in the
-tally, even if its applications use very little processing power. Storage
+tally, even if its applications use little processor. Storage
 is counted based on the provisioned capacity of the disks, regardless
 of the space actually occupied by files.
 
@@ -29,13 +29,13 @@ For example, with a quota of **20 vCPU**, if your instances already account
 for **16**, you can request **4 additional vCPU**, subject to
 memory and storage quotas and available capacity.
 
-When an operation would cause a quota to be exceeded, it is rejected.
-This is notably the case when creating a VM, increasing its
+When an operation would result in exceeding a quota, it is rejected.
+This is particularly the case when creating a VM, increasing its
 resources, or adding storage.
 
 You can view your limits and their usage in the **Cloud Temple
-Console**. A quota sets a consumption ceiling. Creating or
-restarting an instance remains subject to available capacity.
+Console**. A quota sets a consumption ceiling. The creation or
+restart of an instance remains subject to available capacity.
 
 ## How to increase your quotas?
 
@@ -49,34 +49,34 @@ Quotas define your **authorized limits**. Billing depends on
 the resources used and the services subscribed to: the quota limit does
 not correspond to the amount of resources billed.
 
-For an on-demand VM, the **configured vCPU and RAM are billed while the
-VM is running**, regardless of the actual load of its applications.
-Compute billing is hourly, **and any started hour is billable**.
+For a pay-as-you-go VM, the **configured vCPU and RAM are billed when the
+VM is powered on**, regardless of the actual load of its applications.
+Compute billing is hourly, **with any started hour being due**.
 
-| Resource | VM running | VM stopped |
+| Resource | VM powered on | VM powered off |
 |---|---|---|
 | **Configured vCPU and RAM** | Billed hourly. | Billing suspended. |
-| **System disk and additional disks** | Billed per GB allocated. | Still billed as long as they are retained. |
+| **System disk and additional disks** | Billed per allocated GB. | Always billed as long as they are retained. |
 | **Backup storage** | Billed based on storage consumed. | Still billed if backups are retained. |
 | **Network, tenant, and support** | Based on subscribed services and subscriptions. | Based on subscribed services and subscriptions. |
 
-## What remains billed when the VM is stopped?
+## What remains billed when the VM is powered off?
 
-Stopping the VM **suspends billing for vCPU and RAM**. It does
+Powering off the VM **suspends billing for vCPU and RAM**. It does
 not delete the VM or its persistent volumes: the OS, software, and
 data stored on these volumes are retained.
 
 Other retained resources and subscriptions remain billed according to their
-respective rules: notably the system disk, additional volumes, retained
-backup storage, subscribed network services, the tenant, and support.
+rules: notably the system disk, additional volumes, retained backup
+storage, subscribed network services, the tenant, and support.
 The suspension of compute billing does not describe the technical mechanism
 of physical resource release or reservation.
 
-## Is capacity guaranteed upon restart or creation?
+## Is capacity guaranteed at restart or creation?
 
-Restarting after a stop and creating a new VM are subject to
+Restart after a shutdown and the creation of a new VM are subject to
 available capacity. There is no
-guarantee of recovering a given size, even if that size had been
+commitment to recover a given size, even if that size had been
 used in a previous campaign. Destroying and then recreating the VM does
 not constitute a capacity reservation.
 
@@ -87,12 +87,12 @@ not, in themselves, constitute a reservation.
 
 ## Do you need to subscribe to an availability zone activation for VMI?
 
-No. Subscribing to a billed AZ activation concerns the **IaaS**
-offering; it is not required to use **VM Instances**. You do, however,
+No. The subscription to a billed AZ activation concerns the **IaaS**
+offer; it is not required to use **VM Instances**. You do, however,
 choose the hosting AZ when deploying the VM.
 
-The tenant is a recurring subscription. The AZ activation of the IaaS offering is
-also recurring; choosing an AZ for a VMI does not trigger this
+The tenant is a recurring subscription. The AZ activation of the IaaS offer is
+also recurring; the choice of an AZ for a VMI does not trigger this
 IaaS subscription.
 
 ## What support is required for a direct client or one accompanied by a partner?
@@ -103,18 +103,18 @@ even if they administer the OS and applications themselves.
 **Basic Support** is intended for clients accompanied by a **trained
 partner**. It does not constitute an alternative to Standard Support for a
 direct client. The partner's scope and support conditions are
-to be defined in the subscription. See the [support levels](https://www.cloud-temple.com/produits/niveaux-de-support/) for time windows and response times.
+to be defined in the subscription. See [support levels](https://www.cloud-temple.com/produits/niveaux-de-support/) for time windows and response times.
 
 ## Can you administer an instance over SSH without a Bastion?
 
 Yes. An instance exposed on a **public IP** can be reached over SSH if
-the SSH service is configured in the OS and if the network rules allow
-the traffic. The client is responsible for filtering, notably restricting
-to authorized source IPs, and for configuring SSH access.
+the SSH service is configured in the OS and if network rules allow
+the traffic. The client is responsible for filtering, notably the restriction
+to authorized source IPs, and the SSH access configuration.
 
 The Bastion is not a systematic prerequisite of VM Instances. It provides
-an alternative administration path from the console, without direct exposure
-of the VM to the Internet. See the [network concepts](./concepts#network) and the
+another administration path from the console, without direct exposure
+of the VM to the Internet. See [network concepts](./concepts#network) and
 [Bastion concepts](../../bastion/concepts).
 
 ## How to run a test before choosing the configuration?
@@ -124,31 +124,31 @@ your own software and datasets, before choosing your sizing.
 
 **Compute is billed hourly, with no monthly commitment.** This
 flexibility facilitates short trials: for a test of a few hours, the
-compute portion is calculated on those hours, at the standard rate of the service. Any started compute hour is billable. With
-an identical configuration, you thus adapt the compute budget to the duration of
-your trial, from a few hours to several days.
+compute portion is calculated on those hours, at the service's usual rate. Any started compute hour is due. With
+an identical configuration, you thus adapt the compute budget to the duration
+of your trial, from a few hours to several days.
 
 Other resources and subscriptions required for the test, notably storage,
 network, tenant, and support, remain subject to their own pricing
-conditions. The total cost of the trial is therefore not limited to compute.
+conditions. The total cost of the trial therefore does not limit to compute.
 
 Compare the compute time and RAM peak on your dataset, then
-stop the VM at the end of the trial to suspend CPU/RAM billing.
+power off the VM at the end of the trial to suspend CPU/RAM billing.
 Persistent volumes allow you to retain your environment for later use.
 
-## Is a monthly PERF3 blade a VMI?
+## Is a monthly-subscribed PERF3 blade a VMI?
 
-No. A dedicated PERF3 blade from the **IaaS Open Source** offering falls under a
+No. A dedicated PERF3 blade from the **IaaS Open Source** offer falls under a
 separate IaaS subscription from VM Instances. The one-month commitment of this
 reference should not be confused with the hourly consumption of VMI.
 Consult the [IaaS Open Source concepts](../../iaas_opensource/concepts)
-and the applicable pricing catalog before comparing offerings.
+and the applicable pricing catalog before comparing offers.
 
 ## What is a custom flavor?
 
 A **custom flavor** is a customized resource template for a VM. It
 allows you to define the number of **vCPU** and the amount of **RAM** according to
-the workload requirements.
+the workload's requirements.
 
 The limits and combinations actually available are those exposed in
 the Cloud Temple Console.
@@ -166,7 +166,7 @@ During deployment, the template and the flavor are selected separately.
 ## Can you modify the resources of an existing VM?
 
 The documentation confirms that **CPU** and **RAM** parameters can be
-modified when the VM is stopped.
+modified when the VM is powered off.
 
 The exact conditions applicable to switching from a predefined flavor to a custom
 flavor, as well as to changing the instance family, must be verified
@@ -176,13 +176,15 @@ See the [quick start guide](./quickstart).
 
 ## Can you migrate a VM with an OS that is not available in the Marketplace?
 
-Yes, a migration can be considered using **Veeam Bare Metal Recovery**. This procedure notably allows handling an OS that is not offered in the standard catalog.
+Yes, a migration can be considered through **Veeam Bare Metal Recovery** restoration. This procedure notably allows handling an OS that is not offered in the standard catalog.
 
 For a VM restored from a client environment, support covers the VM infrastructure. The proper functioning of the guest OS, applications, and required agents is not guaranteed if they are not installed or configured correctly. Guest OS support is then limited.
 
 ## Can you import a VHD or VMDK disk into VM Instances?
 
-Yes. You can import a **VHD** or **VMDK** data disk from the Object Storage service of your tenant and track the import progress in the Console. This operation adds a data disk to a VM Instance. A full VM migration, including its operating system, requires a separate migration procedure. A VMDK export from an Amazon EC2 instance is therefore not sufficient to recreate that instance in VM Instances.
+Yes. You can import a **VHD** or **VMDK** data disk from the Object Storage service of your tenant and track the import progress in the Console. This operation adds a data disk to a VM Instance. The migration of a complete VM, including its operating system, requires a separate migration procedure. A VMDK export from an Amazon EC2 instance is therefore not sufficient to recreate that instance in VM Instances.
+
+The tutorial [Import a disk from object storage](tutorials/import_disks.md) details the accepted formats, bucket permissions, and steps in the Console.
 
 ## Is the system disk included for free?
 
@@ -190,7 +192,7 @@ No. A system disk is automatically created with each VM to host the OS, but it i
 
 ## Are Stormshield and FortiVM compatible with VM Instances?
 
-Yes, Stormshield and FortiVM virtual appliances are compatible with the **Enterprise family**, subject to compliance with technical prerequisites and the applicable support scope.
+Yes, Stormshield and FortiVM virtual appliances are compatible with the **Enterprise** family, subject to compliance with technical prerequisites and the applicable support scope.
 
 ## Can you increase the frequency of automatic backups?
 
@@ -206,7 +208,7 @@ Immutability via S3 Object Lock is not available for VM Instances backups.
 
 ## Can you restore a file from a backup?
 
-File-level restore is not available for VM Instances backups.
+File-by-file restoration is not available for VM Instances backups.
 
 ## Where are backups stored?
 
@@ -216,5 +218,5 @@ Backups are stored in dedicated buckets of the Cloud Temple S3 service. Clients 
 
 No. VM replication is not included by default in VM Instances.
 
-The selection of an availability zone at deployment therefore does not constitute
+The choice of an availability zone at deployment therefore does not constitute
 automatic replication of the VM.

@@ -7,34 +7,34 @@ title: Getting Started Guide
 Before you begin, make sure you have the following:
 
 - An active **Cloud Temple Tenant**
-- At least a **Standard Support** subscription for a direct client; **Basic Support** is intended for clients accompanied by a trained partner (see the [FAQ](./faq))
+- At minimum a **Standard Support** subscription for a direct client; **Basic Support** is intended for clients accompanied by a trained partner (see the [FAQ](./faq))
 - The necessary permissions in your Cloud Temple organization
 
 ## Accessing the VM Instances Service
 
 Log in to the **Cloud Temple Console** and navigate to **VM Instances** from the main menu.
 
-![Cloud Temple Console Dashboard](@site/docs/public_cloud/vm_instances/images/vm_instances_dashboard_overview.png)
+![Dashboard Console Cloud Temple](@site/docs/public_cloud/vm_instances/images/vm_instances_dashboard_overview.png)
 
-The dashboard provides an overview of consumed VM Instances resources (storage, CPU, RAM) as well as the number of active virtual machines.
+The dashboard provides an overview of the consumed VM Instances resources (storage, CPU, RAM) as well as the number of active virtual machines.
 
 Select **VM Instances** in the left sidebar.
 
 ![Navigation to VM Instances](@site/docs/public_cloud/vm_instances/images/vm_instances_navigation_cloud_public.png)
 
-You arrive at your VM Instances list:
+You arrive at the list of your VM Instances:
 
-![VM Instances List](@site/docs/public_cloud/vm_instances/images/vm_instances_liste.png)
+![List of VM Instances](@site/docs/public_cloud/vm_instances/images/vm_instances_liste.png)
 
 The table displays for each VM: its name, its status (On / Off), the availability zone, the instance family, the model, as well as the allocated resources (CPU, RAM, Disk size).
 
 ## Deploying a Virtual Machine
 
-Click the **+ New virtual machine** button in the top right corner to open the creation wizard. This wizard is completed in **9 steps**.
+Click the **+ New virtual machine** button in the top right to open the creation wizard. This wizard is completed in **9 steps**.
 
 ### Step 1 — Instance Family
 
-![Étape 1 : Famille d'instance](@site/docs/public_cloud/vm_instances/images/vm_instances_creation_etape1_famille.png)
+![Step 1: Instance Family](@site/docs/public_cloud/vm_instances/images/vm_instances_creation_etape1_famille.png)
 
 Choose the **instance family** suited to your workload:
 
@@ -58,7 +58,7 @@ IaaS offer: this subscription is not a prerequisite for VM Instances.
 
 ### Step 3 — Choose an Image
 
-![Step 3: Choose an image](@site/docs/public_cloud/vm_instances/images/vm_instances_creation_etape3_template.png)
+![Step 3: Choose an Image](@site/docs/public_cloud/vm_instances/images/vm_instances_creation_etape3_template.png)
 
 Browse the catalog of available images via the **OS** and **Appliances** tabs:
 
@@ -70,30 +70,30 @@ Select the desired operating system and choose the version from the associated d
 
 ### Step 4 — Template
 
-![Étape 4 : Gabarit](@site/docs/public_cloud/vm_instances/images/vm_instances_creation_etape4_gabarit.png)
+![Step 4: Template](@site/docs/public_cloud/vm_instances/images/vm_instances_creation_etape4_gabarit.png)
 
 Choose a **predefined template** or create a **Custom template**:
 
 - `dev-1`: 1 vCPU
 - `dev-2`: 2 vCPU / 8 GB RAM (selected by default)
-- **Custom**: freely specify the number of vCPU and the amount of RAM
+- **Custom**: freely enter the number of vCPU and the amount of RAM
 
 ### Step 5 — Name and Backup Policy
 
-![Step 5: Name and backup policy](@site/docs/public_cloud/vm_instances/images/vm_instances_creation_etape5_nom_sauvegarde.png)
+![Step 5: Name and Backup Policy](@site/docs/public_cloud/vm_instances/images/vm_instances_creation_etape5_nom_sauvegarde.png)
 
 Fill in:
 
 | Parameter | Description |
 |-----------|-------------|
 | **Name** | Unique name of your VM in the tenant |
-| **Backup policy** | `No Backup` by default, or a retention policy if the backup option is subscribed |
+| **Backup Policy** | `No Backup` by default, or a retention policy if the backup option is subscribed |
 
 This step also displays a summary of the selected operating system and the system disk size.
 
 ### Step 6 — Cloud Init
 
-![Étape 6 : Cloud Init](@site/docs/public_cloud/vm_instances/images/vm_instances_creation_etape6_cloudinit.png)
+![Step 6: Cloud Init](@site/docs/public_cloud/vm_instances/images/vm_instances_creation_etape6_cloudinit.png)
 
 This step is **optional**. It allows you to pre-configure your VM at first boot via two editors:
 
@@ -120,7 +120,7 @@ A checkbox allows you to **delete the Cloud Init configuration disk** after the 
 Configure the disk(s) of your VM:
 
 - **System disk**: created automatically (`system-disk-1`), size determined by the OS
-- **Additional disks**: add additional volumes with the desired name, capacity, and storage type
+- **Additional disks**: add extra volumes with the desired name, capacity, and storage type
 
 Two storage types are available:
 
@@ -131,7 +131,7 @@ Two storage types are available:
 
 ### Step 8 — Network Adapters
 
-![Étape 8 : Adaptateurs Réseaux](@site/docs/public_cloud/vm_instances/images/vm_instances_creation_etape8_reseau.png)
+![Step 8: Network Adapters](@site/docs/public_cloud/vm_instances/images/vm_instances_creation_etape8_reseau.png)
 
 Associate your VM with a network from the dropdown menu. Two types of networks are available:
 
@@ -140,9 +140,9 @@ Associate your VM with a network from the dropdown menu. Two types of networks a
 
 ### Step 9 — Summary
 
-![Étape 9 : Sommaire](@site/docs/public_cloud/vm_instances/images/vm_instances_creation_etape9_sommaire.png)
+![Step 9: Summary](@site/docs/public_cloud/vm_instances/images/vm_instances_creation_etape9_sommaire.png)
 
-Review the full summary before launching provisioning:
+Review the full summary before launching the provisioning:
 
 - General information (family, AZ, model, name, backup)
 - Template (CPU, RAM)
@@ -158,12 +158,12 @@ From the list, click on a VM to open its detail panel.
 
 ### Information Tab
 
-![Détail VM - Informations](@site/docs/public_cloud/vm_instances/images/vm_instances_detail_informations.png)
+![VM Detail - Information](@site/docs/public_cloud/vm_instances/images/vm_instances_detail_informations.png)
 
-View and modify your VM's settings:
+View and modify your VM parameters:
 - Name, UUID, availability zone
 - Instance family, OS model
-- CPU, RAM (modifiable when VM is powered off)
+- CPU, RAM (modifiable when VM is off)
 - Backup policy
 
 Action icons allow you to **start**, **stop**, **restart**, or **open the console** of the VM.
@@ -172,19 +172,21 @@ Action icons allow you to **start**, **stop**, **restart**, or **open the consol
 
 ![VM Detail - Disks](@site/docs/public_cloud/vm_instances/images/vm_instances_detail_disques.png)
 
-View attached disks and add additional volumes via the **+ Add a disk** button.
+View attached disks and add extra volumes via the **+ Add a disk** button.
+
+From this same button, you can also [import a VHD or VMDK image from object storage](tutorials/import_disks.md) to attach it as a new data disk.
 
 ### Network Adapters Tab
 
-![Détail VM - Réseau](@site/docs/public_cloud/vm_instances/images/vm_instances_detail_reseau.png)
+![VM Detail - Network](@site/docs/public_cloud/vm_instances/images/vm_instances_detail_reseau.png)
 
 View the VM's network interfaces (network name, MAC address, IPv4/IPv6 address).
 
 ### Snapshots Tab
 
-![Détail VM - Snapshots](@site/docs/public_cloud/vm_instances/images/vm_instances_detail_snapshots.png)
+![VM Detail - Snapshots](@site/docs/public_cloud/vm_instances/images/vm_instances_detail_snapshots.png)
 
-Create and manage snapshots of your VM via the **+ Create a snapshot** button. The required permissions are detailed in the [Take and Manage Snapshots](./tutorials/snapshots.md#prerequisites) tutorial.
+Create and manage snapshots of your VM via the **+ Create a snapshot** button. The required permissions are detailed in the tutorial [Taking and managing snapshots](./tutorials/snapshots.md#prerequisites).
 
 ### Health Tab
 
@@ -200,9 +202,9 @@ The VM Instances service is fully automatable:
 
 ### Via the REST API
 
-The Cloud Temple REST API allows full programmatic control of the virtual machines' lifecycle.
+The Cloud Temple REST API allows full programmatic control of the virtual machine lifecycle.
 
-API Reference: [https://shiva.cloud-temple.com/api/](https://shiva.cloud-temple.com/api/)
+API reference: [https://shiva.cloud-temple.com/api/](https://shiva.cloud-temple.com/api/)
 
 ### Via Terraform
 
@@ -220,7 +222,7 @@ See the [Terraform documentation](/terraform) for provider installation and conf
 
 ## Useful Resources
 
-- [Cloud Temple Public Documentation](https://docs.cloud-temple.com/home)
-- [API Reference](https://shiva.cloud-temple.com/api/)
-- [Terraform Documentation](/terraform)
-- [Availability Zone Concepts](../../additional_content/concepts_regional.md#availability-zones)
+- [Cloud Temple public documentation](https://docs.cloud-temple.com/home)
+- [API reference](https://shiva.cloud-temple.com/api/)
+- [Terraform documentation](/terraform)
+- [Availability zones concepts](../../additional_content/concepts_regional.md#availability-zones)

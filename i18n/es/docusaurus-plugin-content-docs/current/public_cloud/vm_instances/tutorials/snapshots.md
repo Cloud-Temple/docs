@@ -1,54 +1,71 @@
 ---
-title: Tomar y gestionar snapshots
+title: Capturar y gestionar instantáneas
 ---
 
-Los snapshots permiten capturar el estado de una VM en un momento determinado. Son útiles antes de una actualización importante, una migración o cualquier operación de riesgo.
+Las instantáneas permiten capturar el estado de una VM en un instante T. Son útiles antes de una actualización mayor, una migración o cualquier operación de riesgo.
 
-## Requisitos previos
+## Prerrequisitos
 
 - Una VM Instance en su tenant
-- Para consultar los snapshots: el permiso `public_cloud_vm_instances_read`
-- Para crear, eliminar o restaurar un snapshot: el permiso `public_cloud_vm_instances_snapshot` **o** el permiso `public_cloud_vm_instances_management`
+- Para consultar las instantáneas: el permiso `public_cloud_vm_instances_read`
+- Para crear, eliminar o restaurar una instantánea: el permiso `public_cloud_vm_instances_snapshot` **o** el permiso `public_cloud_vm_instances_management`
 
-:::info[Delegar únicamente los snapshots]
-El permiso `public_cloud_vm_instances_snapshot` da acceso a los snapshots sin derecho de modificación ni de eliminación sobre la propia VM. Permite crear un usuario o un token de acceso personal (PAT) dedicado, por ejemplo para un script que toma un snapshot antes de una intervención. Consulte el [PAT limitado a los snapshots](../../../console/api.md#pat-limitado-a-los-snapshots).
+:::info[Delegar únicamente las instantáneas]
+El permiso `public_cloud_vm_instances_snapshot` da acceso a las instantáneas sin derecho de modificación ni de supresión sobre la VM en sí. Permite crear un usuario o un token de acceso personal (PAT) dedicado, por ejemplo para un script que toma una instantánea antes de una intervención. Ver el [PAT limitado a las instantáneas](../../../console/api.md#pat-limitado-a-los-snapshots).
 :::
 
-## Paso 1 — Acceder a los snapshots
+## Paso 1 — Acceder a las instantáneas
 
-Haga clic en su VM y navegue a la pestaña **Snapshots**.
+Desde la lista de VM Instances, haga clic en la línea de su VM para abrir su panel de detalle, luego navegue a la pestaña **Snapshots**.
 
-![Detalle VM - Snapshots](@site/docs/public_cloud/vm_instances/images/vm_instances_detail_snapshots.png)
+![Détail VM - Snapshots](@site/docs/public_cloud/vm_instances/images/vm_instances_detail_snapshots.png)
 
-## Paso 2 — Crear un snapshot
+Ve la lista de instantáneas existentes con, para cada entrada: el nombre, el estado y la fecha de creación.
 
-Haga clic en **+ Crear un snapshot** e introduzca un nombre descriptivo, por ejemplo:
-- `antes-actualizacion-nginx`
-- `prod-2026-04-17-antes-migracion`
+## Paso 2 — Crear una instantánea
 
-Haga clic en **Crear**.
+Haga clic en **+ Créer un snapshot**.
 
-:::tip[Buenas prácticas de nomenclatura]
-- Incluya la **fecha** en el nombre
-- Especifique el **motivo** del snapshot
+Introduzca un nombre explícito para identificar esta instantánea, por ejemplo:
+- `avant-mise-a-jour-nginx`
+- `prod-2026-04-17-avant-migration`
+
+Haga clic en **Créer**. La instantánea pasa al estado **Disponible** una vez finalizada la captura.
+
+:::tip[Buenas prácticas de nombrado]
+- Incluya la **fecha** en el nombre para facilitar la identificación
+- Precise el **motivo** de la instantánea (ej: avant-upgrade, avant-migration)
+- Ejemplos: `web01-2026-04-17-avant-nginx-upgrade`, `db-prod-avant-migration-v2`
 :::
 
-## Paso 3 — Restaurar desde un snapshot
+## Paso 3 — Restaurar desde una instantánea
 
-Haga clic en el menú **Acciones** (⋮) junto al snapshot y seleccione **Restaurar**.
+Para restaurar su VM al estado capturado por una instantánea, haga clic en el menú **Actions** (icono ⋮) a la derecha de la instantánea correspondiente, luego seleccione **Restaurer**.
 
 :::caution
-La restauración **sobrescribe el estado actual** de la VM. Todos los cambios realizados después del snapshot se perderán.
+La restauración desde una instantánea **sobrescribe el estado actual** de la VM. Todas las modificaciones realizadas después de la toma de la instantánea se perderán. Asegúrese de que todos los datos importantes estén respaldados antes de proceder.
 :::
 
-## Paso 4 — Eliminar un snapshot obsoleto
+## Paso 4 — Eliminar una instantánea obsoleta
 
-Haga clic en el menú **Acciones** (⋮) y seleccione **Eliminar**.
+Las instantáneas consumen espacio de almacenamiento y se facturan en consecuencia. Elimine las instantáneas que se han vuelto innecesarias para optimizar sus costos.
 
-## Diferencia entre snapshot y copia de seguridad
+Haga clic en el menú **Actions** (icono ⋮) a la derecha de la instantánea, luego seleccione **Supprimer**.
 
-| | Snapshot | Copia de seguridad |
-|--|----------|-------------------|
-| **Uso** | Punto de restauración rápido | Protección de datos a largo plazo |
-| **Retención** | Manual | Configurable |
-| **Coste** | Por GB utilizado | Opción de pago adicional |
+## Buenas prácticas generales
+
+| Buena práctica | Razón |
+|----------------|--------|
+| Tomar una instantánea **antes de cualquier operación crítica** | Permite un retorno rápido en caso de problema |
+| **Nombrar explícitamente** las instantáneas | Facilita la identificación en caso de urgencia |
+| **Eliminar las instantáneas obsoletas** regularmente | Reduce los costos de almacenamiento |
+| No utilizar las instantáneas como **copia de seguridad a largo plazo** | Las instantáneas están ligadas al ciclo de vida de la VM; utilice la política de copia de seguridad dedicada para la retención a largo plazo |
+
+## Diferencia entre instantánea y copia de seguridad
+
+| | Instantánea | Copia de seguridad |
+|--|----------|------------|
+| **Uso** | Punto de retorno rápido (operaciones cortas) | Protección a largo plazo de los datos |
+| **Retención** | Manual | Configurable (política de retención) |
+| **Costo** | Por Go ocupado | Opción de pago adicional |
+| **Configuración** | Pestaña Snapshots de la VM | Pestaña Informations → Politique de sauvegarde |
