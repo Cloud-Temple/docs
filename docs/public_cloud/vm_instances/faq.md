@@ -184,6 +184,8 @@ Pour une VM restaurée depuis un environnement client, le support porte sur l'in
 
 Oui. Vous pouvez importer un disque de données **VHD** ou **VMDK** depuis le service Stockage Objet de votre tenant et suivre la progression de l'import dans la Console. Cette opération ajoute un disque de données à une VM Instance. La migration d'une VM complète, y compris son système d'exploitation, nécessite une procédure de migration distincte. Un export VMDK d'une instance Amazon EC2 ne suffit donc pas à recréer cette instance dans VM Instances.
 
+Le tutoriel [Importer un disque depuis le stockage objet](tutorials/import_disks.md) détaille les formats acceptés, les autorisations du bucket et les étapes dans la Console.
+
 ## Le disque système est-il inclus gratuitement ?
 
 Non. Un disque système est créé automatiquement avec chaque VM pour héberger l'OS, mais il s'agit d'une ressource de stockage facturée au **Go** selon le [catalogue tarifaire officiel Cloud Temple](https://www.cloud-temple.com/nos-tarifs-publics/). Les ressources vCPU, RAM et stockage sont facturées séparément. Les volumes additionnels et les sauvegardes activées sont également facturés selon le catalogue applicable.

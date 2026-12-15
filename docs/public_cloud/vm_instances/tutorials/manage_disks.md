@@ -4,6 +4,8 @@ title: Gérer les disques d'une VM
 
 Ce tutoriel explique comment ajouter un disque de stockage supplémentaire à une VM déjà déployée et le préparer depuis le système d'exploitation.
 
+Pour reprendre le contenu d'une image VHD ou VMDK existante, consultez plutôt le tutoriel [Importer un disque depuis le stockage objet](import_disks.md). Les étapes de partitionnement et de formatage ci-dessous concernent uniquement un **nouveau disque vide**.
+
 ## Prérequis
 
 - Une VM Instance active dans votre tenant
@@ -19,6 +21,8 @@ Naviguez vers l'onglet **Disques** (icône disque dans le panneau latéral gauch
 ## Étape 2 — Ouvrir le formulaire d'ajout
 
 Cliquez sur le bouton **+ Ajouter un disque** en haut à droite du tableau des disques.
+
+Si l'assistant affiche une étape **Type**, choisissez **Créer un disque**, puis cliquez sur **Suivant**. L'autre option, **Importer depuis le stockage objet**, permet de reprendre une image existante.
 
 ![Modal ajout de disque](@site/docs/public_cloud/vm_instances/images/vm_instances_ajout_disque_modal.png)
 
@@ -38,7 +42,7 @@ Renseignez les paramètres :
    - Choisissez **Standard** pour des données générales (logs, fichiers, backups)
    - Choisissez **Enterprise** pour des bases de données ou charges I/O intensives
 
-Cliquez sur **Ajouter**. Le disque est attaché à la VM en temps réel, sans nécessité de redémarrage.
+Si l'assistant comporte plusieurs étapes, cliquez sur **Suivant** pour vérifier le **Sommaire**, puis sur **Ajouter**. Dans le formulaire simple, cliquez directement sur **Ajouter**. Le disque est attaché à la VM en temps réel, sans nécessité de redémarrage.
 
 ## Étape 4 — Partitionner et monter le disque (dans la VM)
 
