@@ -2,6 +2,11 @@
 title: Importer un disque depuis le stockage objet
 ---
 
+import importChoixType from '@site/docs/public_cloud/vm_instances/images/vm_instances_import_02_choix_type.jpg'
+import importChoixFichier from '@site/docs/public_cloud/vm_instances/images/vm_instances_import_05_choix_fichier.jpg'
+import importConfiguration from '@site/docs/public_cloud/vm_instances/images/vm_instances_import_06_configuration.jpg'
+import importSommaire from '@site/docs/public_cloud/vm_instances/images/vm_instances_import_07_sommaire.jpg'
+
 Ce tutoriel explique comment importer une image **VHD ou VMDK** depuis le service **Stockage Objet Cloud Temple** et l'attacher comme **nouveau disque de données** à une VM Instance existante, depuis la Console Cloud Temple.
 
 L'import conserve le contenu de l'image. Il ne remplace pas le disque système et ne crée pas une nouvelle machine virtuelle.
@@ -62,7 +67,7 @@ Ne modifiez, ne remplacez et ne supprimez pas l'objet source pendant l'import. C
 
 À l'étape **Type**, choisissez **Importer depuis le stockage objet**, puis cliquez sur **Suivant**.
 
-{/* CAPTURE 02 — Étape Type, option Importer depuis le stockage objet sélectionnée. */}
+<img src={importChoixType} alt="Étape Type : importer une image depuis le stockage objet." style={{maxWidth: 1200, width: '100%'}} />
 
 Si seul le formulaire de création d’un disque vide apparaît, vérifiez la famille de la VM, l’activation du service Stockage Objet et votre permission `object-storage_read`. L’import n’est pas proposé pour une VM de famille **Enterprise**.
 
@@ -92,7 +97,7 @@ Si vous ne disposez pas de `object-storage_write`, demandez à un utilisateur ha
 
 Parcourez l'arborescence du bucket, ouvrez le dossier contenant l'image et sélectionnez le fichier `.vhd` ou `.vmdk` à importer. Le nom du fichier sélectionné apparaît au-dessus de l'arborescence. Cliquez sur **Suivant**.
 
-{/* CAPTURE 05 — Arborescence du bucket, dossier ouvert et image sélectionnée. */}
+<img src={importChoixFichier} alt="Étape Fichier image : sélection d’une image VHD dans le bucket de démonstration." style={{maxWidth: 1200, width: '100%'}} />
 
 Les fichiers non admissibles sont désactivés ; leur indication explique le blocage. Vérifiez le format, le chemin du fichier et le quota disponible. Si la liste ne peut pas être chargée, consultez la section [Résoudre un problème](#résoudre-un-problème).
 
@@ -105,7 +110,7 @@ Les fichiers non admissibles sont désactivés ; leur indication explique le blo
 | **Nom** | Vérifiez le nom proposé à partir du fichier ou saisissez un nom explicite, par exemple `donnees-archive`. Le nom est limité à 128 caractères ; le préfixe `ctpub-` est réservé. |
 | **Type de stockage** | Sélectionnez un type disponible pour la VM, sa famille d'instance et sa zone de disponibilité. |
 
-{/* CAPTURE 06 — Configuration du disque, nom et type de stockage renseignés. */}
+<img src={importConfiguration} alt="Configuration du disque : nom, type de stockage et information sur la capacité." style={{maxWidth: 1200, width: '100%'}} />
 
 Il n'y a pas de champ de capacité pour un import : la taille est calculée à partir de l'image. Cliquez sur **Suivant**.
 
@@ -122,7 +127,7 @@ L'étape **Sommaire** récapitule :
 
 Vérifiez en particulier la VM de destination et le chemin complet du fichier. La taille affichée dans la partie **Source** est celle du fichier, pas nécessairement la capacité du disque qui sera créé.
 
-{/* CAPTURE 07 — Sommaire complet avec source, destination et bouton Importer. */}
+<img src={importSommaire} alt="Source dans le sommaire : bucket, fichier image et taille du fichier." style={{maxWidth: 1200, width: '100%'}} />
 
 Cliquez sur **Importer**. L'assistant se ferme et l'opération est lancée de manière asynchrone. La fermeture de l'assistant ne signifie pas que le disque est prêt : attendez la fin de l'activité d'import.
 
