@@ -7,24 +7,24 @@ title: Guía de inicio
 Antes de comenzar, asegúrese de contar con los siguientes elementos:
 
 - Un **Tenant Cloud Temple** activo
-- Una suscripción al **Soporte Standard** como mínimo para un cliente directo; el **Soporte Basic** está destinado a clientes acompañados por un socio formado (ver la [FAQ](./faq))
+- Una suscripción al **Soporte Standard** como mínimo para un cliente directo; el **Soporte Basic** está destinado a clientes acompañados por un partner formado (ver la [FAQ](./faq))
 - Los permisos necesarios en su organización Cloud Temple
 
 ## Acceder al servicio VM Instances
 
 Conéctese a la **Consola Cloud Temple** y navegue hacia **VM Instances** desde el menú principal.
 
-![Panel de control Consola Cloud Temple](@site/docs/public_cloud/vm_instances/images/vm_instances_dashboard_overview.png)
+![Dashboard Console Cloud Temple](@site/docs/public_cloud/vm_instances/images/vm_instances_dashboard_overview.png)
 
 El panel de control le presenta un resumen de los recursos VM Instances consumidos (almacenamiento, CPU, RAM) así como el número de máquinas virtuales activas.
 
 Seleccione **VM Instances** en la barra lateral izquierda.
 
-![Navegación hacia VM Instances](@site/docs/public_cloud/vm_instances/images/vm_instances_navigation_cloud_public.png)
+![Navigation vers VM Instances](@site/docs/public_cloud/vm_instances/images/vm_instances_navigation_cloud_public.png)
 
 Llega a la lista de sus VM Instances:
 
-![Lista de VM Instances](@site/docs/public_cloud/vm_instances/images/vm_instances_liste.png)
+![Liste des VM Instances](@site/docs/public_cloud/vm_instances/images/vm_instances_liste.png)
 
 La tabla muestra para cada VM: su nombre, su estado (Encendida / Apagada), la zona de disponibilidad, la familia de instancia, el modelo, así como los recursos asignados (CPU, RAM, Tamaño de disco).
 
@@ -34,7 +34,7 @@ Haga clic en el botón **+ Nueva máquina virtual** en la parte superior derecha
 
 ### Paso 1 — Familia de instancia
 
-![Paso 1: Familia de instancia](@site/docs/public_cloud/vm_instances/images/vm_instances_creation_etape1_famille.png)
+![Étape 1 : Famille d'instance](@site/docs/public_cloud/vm_instances/images/vm_instances_creation_etape1_famille.png)
 
 Elija la **familia de instancia** adecuada para su carga de trabajo:
 
@@ -49,7 +49,7 @@ La familia **Performance** (vCPU dedicados) está disponible mediante la plantil
 
 ### Paso 2 — Zona de disponibilidad
 
-![Paso 2: Zona de disponibilidad](@site/docs/public_cloud/vm_instances/images/vm_instances_creation_etape2_az.png)
+![Étape 2 : Zone de disponibilité](@site/docs/public_cloud/vm_instances/images/vm_instances_creation_etape2_az.png)
 
 Seleccione la **zona de disponibilidad (AZ)** en la que su VM será alojada (ej: `fr1-az01`).
 
@@ -58,9 +58,9 @@ IaaS: esta suscripción no es un prerrequisito de VM Instances.
 
 ### Paso 3 — Elegir una imagen
 
-![Paso 3: Elegir una imagen](@site/docs/public_cloud/vm_instances/images/vm_instances_creation_etape3_template.png)
+![Étape 3 : Choisir une image](@site/docs/public_cloud/vm_instances/images/vm_instances_creation_etape3_template.png)
 
-Explore el catálogo de imágenes disponibles a través de las pestañas **OS** y **Appliances**:
+Explore el catálogo de imágenes disponibles mediante las pestañas **OS** y **Appliances**:
 
 - **Debian 13** (Trixie)
 - **Rocky Linux**
@@ -70,7 +70,7 @@ Seleccione el sistema operativo deseado y elija la versión en el menú desplega
 
 ### Paso 4 — Plantilla
 
-![Paso 4: Plantilla](@site/docs/public_cloud/vm_instances/images/vm_instances_creation_etape4_gabarit.png)
+![Étape 4 : Gabarit](@site/docs/public_cloud/vm_instances/images/vm_instances_creation_etape4_gabarit.png)
 
 Elija una **plantilla predefinida** o cree una **plantilla Custom**:
 
@@ -80,9 +80,9 @@ Elija una **plantilla predefinida** o cree una **plantilla Custom**:
 
 ### Paso 5 — Nombre y política de copia de seguridad
 
-![Paso 5: Nombre y política de copia de seguridad](@site/docs/public_cloud/vm_instances/images/vm_instances_creation_etape5_nom_sauvegarde.png)
+![Étape 5 : Nom et politique de sauvegarde](@site/docs/public_cloud/vm_instances/images/vm_instances_creation_etape5_nom_sauvegarde.png)
 
-Rellene:
+Complete:
 
 | Parámetro | Descripción |
 |-----------|-------------|
@@ -93,7 +93,7 @@ Este paso muestra también un resumen del sistema operativo seleccionado y del t
 
 ### Paso 6 — Cloud Init
 
-![Paso 6: Cloud Init](@site/docs/public_cloud/vm_instances/images/vm_instances_creation_etape6_cloudinit.png)
+![Étape 6 : Cloud Init](@site/docs/public_cloud/vm_instances/images/vm_instances_creation_etape6_cloudinit.png)
 
 Este paso es **opcional**. Permite preconfigurar su VM en el primer arranque mediante dos editores:
 
@@ -115,7 +115,7 @@ Una casilla de verificación permite **eliminar el disco de configuración Cloud
 
 ### Paso 7 — Discos
 
-![Paso 7: Discos](@site/docs/public_cloud/vm_instances/images/vm_instances_creation_etape7_disques.png)
+![Étape 7 : Disques](@site/docs/public_cloud/vm_instances/images/vm_instances_creation_etape7_disques.png)
 
 Configure el o los discos de su VM:
 
@@ -131,7 +131,7 @@ Dos tipos de almacenamiento están disponibles:
 
 ### Paso 8 — Adaptadores de red
 
-![Paso 8: Adaptadores de red](@site/docs/public_cloud/vm_instances/images/vm_instances_creation_etape8_reseau.png)
+![Étape 8 : Adaptateurs Réseaux](@site/docs/public_cloud/vm_instances/images/vm_instances_creation_etape8_reseau.png)
 
 Asocie su VM a una red desde el menú desplegable. Dos tipos de red están disponibles:
 
@@ -140,7 +140,7 @@ Asocie su VM a una red desde el menú desplegable. Dos tipos de red están dispo
 
 ### Paso 9 — Resumen
 
-![Paso 9: Resumen](@site/docs/public_cloud/vm_instances/images/vm_instances_creation_etape9_sommaire.png)
+![Étape 9 : Sommaire](@site/docs/public_cloud/vm_instances/images/vm_instances_creation_etape9_sommaire.png)
 
 Verifique el resumen completo antes de iniciar el aprovisionamiento:
 
@@ -158,33 +158,35 @@ Desde la lista, haga clic en una VM para abrir su panel de detalle.
 
 ### Pestaña Información
 
-![Detalle VM - Información](@site/docs/public_cloud/vm_instances/images/vm_instances_detail_informations.png)
+![Détail VM - Informations](@site/docs/public_cloud/vm_instances/images/vm_instances_detail_informations.png)
 
 Consulte y modifique los parámetros de su VM:
 - Nombre, UUID, zona de disponibilidad
 - Familia de instancia, modelo de SO
-- CPU, RAM (modificables con VM apagada)
+- CPU, RAM (modificables con la VM apagada)
 - Política de copia de seguridad
 
 Iconos de acciones permiten **iniciar**, **detener**, **reiniciar** o **abrir la consola** de la VM.
 
 ### Pestaña Discos
 
-![Detalle VM - Discos](@site/docs/public_cloud/vm_instances/images/vm_instances_detail_disques.png)
+![Détail VM - Disques](@site/docs/public_cloud/vm_instances/images/vm_instances_detail_disques.png)
 
 Consulte los discos adjuntos y añada volúmenes suplementarios mediante el botón **+ Añadir un disco**.
 
+Desde este mismo botón, también puede [importar una imagen VHD o VMDK desde el almacenamiento de objetos](tutorials/import_disks.md) para adjuntarla como nuevo disco de datos.
+
 ### Pestaña Adaptadores de red
 
-![Detalle VM - Red](@site/docs/public_cloud/vm_instances/images/vm_instances_detail_reseau.png)
+![Détail VM - Réseau](@site/docs/public_cloud/vm_instances/images/vm_instances_detail_reseau.png)
 
 Consulte las interfaces de red de la VM (nombre de la red, dirección MAC, dirección IPv4/IPv6).
 
 ### Pestaña Snapshots
 
-![Detalle VM - Snapshots](@site/docs/public_cloud/vm_instances/images/vm_instances_detail_snapshots.png)
+![Détail VM - Snapshots](@site/docs/public_cloud/vm_instances/images/vm_instances_detail_snapshots.png)
 
-Cree y gestione snapshots de su VM mediante el botón **+ Crear un snapshot**. Los permisos requeridos se detallan en el tutorial [Tomar y gestionar snapshots](./tutorials/snapshots.md#requisitos-previos).
+Cree y gestione snapshots de su VM mediante el botón **+ Crear un snapshot**. Los permisos requeridos están detallados en el tutorial [Tomar y gestionar snapshots](./tutorials/snapshots.md#prerrequisitos).
 
 ### Pestaña Salud
 
@@ -216,11 +218,11 @@ resource "cloudtemple_compute_vm_instance" "example" {
 }
 ```
 
-Consulte la [documentación Terraform](/terraform) para la instalación y la configuración del provider.
+Consulte la [documentación de Terraform](/terraform) para la instalación y configuración del provider.
 
 ## Recursos útiles
 
 - [Documentación pública Cloud Temple](https://docs.cloud-temple.com/home)
 - [Referencia API](https://shiva.cloud-temple.com/api/)
 - [Documentación Terraform](/terraform)
-- [Conceptos de las zonas de disponibilidad](../../additional_content/concepts_regional.md#zonas-de-disponibilidad)
+- [Conceptos de zonas de disponibilidad](../../additional_content/concepts_regional.md#zonas-de-disponibilidad)
