@@ -480,6 +480,39 @@
     "5.1.0|AI|7ee3e27d94b9": {
       "exclude": true
     },
+    "5.2.0|GEN|85afad8e6450": {
+      "exclude": true
+    },
+    "5.2.0|MET|2d5aea2ea402": {
+      "exclude": true
+    },
+    "5.2.0|SUPPORT|a85607c14e60": {
+      "exclude": true
+    },
+    "5.3.0|GEN|df1d09209211": {
+      "exclude": true
+    },
+    "5.3.0|VMI|d0cc684f3e6f": {
+      "exclude": true
+    },
+    "5.5.0|MP|3ca5e556df1c": {
+      "exclude": true
+    },
+    "5.5.0|MP|007a8df79090": {
+      "exclude": true
+    },
+    "5.6.0|OpenIaasCMP|94b8c026aaf2": {
+      "exclude": true
+    },
+    "5.6.0|INF|5f6c9043b089": {
+      "exclude": true
+    },
+    "5.6.0|OpenIaasBACK|61c42d0d5fa6": {
+      "exclude": true
+    },
+    "5.6.0|OpenIaasBACK|50bc947a8513": {
+      "exclude": true
+    },
     "4.51.0|SUPPORT|3050385fcc1f": {
       "exclude": true
     }

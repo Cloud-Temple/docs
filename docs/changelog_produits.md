@@ -8,6 +8,198 @@ sidebar_position: 999
 > Ce changelog liste uniquement les nouvelles fonctionnalités et évolutions significatives de la plateforme Cloud Temple.
 > Les corrections de bugs sont volontairement exclues.
 
+## v5.6.0 — 2026-12-09
+
+### [Console](/console)
+- Pages Calcul et Stockage (VMware, OpenIaaS) : nouveau menu latéral avec filtre, une carte repliable par zone et accès direct aux ressources de chaque cluster ou pool
+- Snapshots (VMware, OpenIaaS, VM Instances) : actions proposées aux utilisateurs disposant de la nouvelle permission dédiée aux snapshots, sans la gestion complète de la machine virtuelle
+- Dates affichées au format de la langue de la console sur l'ensemble des écrans et exports : JJ/MM/AAAA en français, MM/JJ/AAAA en anglais
+- Profil : une notification confirme l'envoi de l'e-mail de mise à jour du profil, de réinitialisation du mot de passe ou du MFA
+
+### [Console — Organisation](/console/iam/concepts)
+- Liste des tenants : une seule notification de succès après la modification des produits d'un tenant
+
+### [Console — Activités](/console)
+- Chronologie d'une activité : date de l'activité affichée dans l'en-tête
+
+### Étiquettes
+- Fiche d'une machine virtuelle (VMware, OpenIaaS) : tags affichés en puces clé / valeur, ajout dans une bulle proposant les clés existantes et leurs valeurs connues
+- Gestion groupée des tags (machines virtuelles VMware et OpenIaaS, équipements Bastion) : présence de chaque clé sur la sélection et alerte avant de remplacer une valeur existante
+- Listes des machines virtuelles et des équipements Bastion : deux premiers tags visibles sur chaque ligne, liste complète en un clic et filtre par tag au clic sur une puce
+
+### [Commandes](/console/orders)
+- Commandes : dates de la liste, de l'export CSV et du détail d'une commande au format de la langue de la console
+
+### [Métriques](/console/metrics/concepts)
+- Fiches hôte, datastore et Block Storage (VMware, OpenIaaS) : graphiques de métriques affichés directement sur la fiche ; le détail d'un Block Storage est réparti en onglets Métriques et Disques
+
+### [IaaS VMware — Machines virtuelles](/iaas_vmware)
+- Choix du stockage (création et déploiement de machine virtuelle, ajout de disque, migration, réplication, clonage) : un cluster de stockage (SDRS) de capacité nulle est grisé et n'est plus sélectionnable
+- Ajout de disque : le récapitulatif affiche le stockage finalement choisi
+- Clonage d'une machine virtuelle : présélection du cluster de stockage de la machine source
+
+### [IaaS OpenSource — Machines virtuelles](/iaas_opensource)
+- Ajout de disque : présélection du Block Storage hébergeant tous les disques de la machine virtuelle
+- Machine virtuelle éteinte ou suspendue : une aide explique qu'elle n'est rattachée à aucun hôte, dans le filtre par hôte de la liste et dans l'onglet Informations
+
+### [VM Instances](/public_cloud/vm_instances)
+- Taille des disques : la taille maximale est celle du type de stockage et n'est plus plafonnée à 2048 GiB
+
+### [Réseau](/network/network_overview)
+- Propagation d'un réseau depuis l'onglet Réseaux de la page Calcul (VMware, OpenIaaS) : les réseaux déjà propagés sont grisés et ne peuvent plus être sélectionnés
+
+### [VPC](/network/vpc)
+- Nouveau pare-feu VPC, en bêta : activation depuis le détail d'un VPC, avec son état affiché dans la liste des VPC et dans l'en-tête du VPC
+- Pare-feu VPC : création de groupes, de services et de politiques autorisant les flux, tout étant refusé par défaut, avec une vue topologique des règles et des visites guidées
+- Pare-feu VPC : statut de joignabilité de chaque IP statique et de chaque adaptateur réseau, avec signalement des IP publiques facturées mais injoignables
+- Pare-feu VPC : permissions dédiées de lecture et d'écriture, distinctes de celles du VPC
+- Configuration de l'enregistrement PTR (DNS inverse) des IP publiques
+- Affichage du PTR de l'IP publique associée dans la liste des IP statiques d'un réseau privé
+- Possibilité d'effacer la description d'une IP publique
+
+### [Object Storage](/storage/oss)
+- Fiche d'un bucket : aides et boutons accessibles au clavier et nommés pour les lecteurs d'écran
+- Expiration des anciennes versions : la FAQ précise le comportement lorsque le versioning est suspendu
+
+### [Bases de données managées](/databases_overview)
+- Restauration d'une instance dans une nouvelle instance, à une date et une heure de sa période de restauration, depuis la carte Sauvegarde de l'onglet Informations ; l'onglet Sauvegardes est retiré
+
+## v5.5.0 — 2026-11-30
+
+### [Console — Organisation](/console/iam/concepts)
+- Liste des tenants : ouverture de la console depuis un lien explicite vers un nouvel onglet
+- Liste des tenants : accès à la modification des produits en cliquant sur la ligne d'un tenant actif
+- Liste des tenants : réorganisation du menu d'actions avec Copier l'UUID, Modifier les produits puis Se connecter au tenant
+
+### [Gestionnaire des coûts](/console/billing/concepts)
+- Rapport de consommation : sélection d'un mois parmi les 24 derniers mois pour éviter les erreurs sur les périodes chevauchant deux mois ; le premier jour du mois, le rapport s'ouvre sur le mois précédent
+
+### [IaaS VMware — Infrastructure](/iaas_vmware)
+- Blocage de la suppression du dernier hôte ESX d'un cluster encore associé à un cluster de stockage, avec indication des éléments à traiter
+
+### [IaaS OpenSource — Infrastructure](/iaas_opensource)
+- Possibilité de commander la suppression d'un pool, avec vérification des prérequis et protection des ressources pendant la suppression
+- Signalement des opérations nécessitant de déplacer préalablement les nœuds VPC hébergés sur un pool
+
+### [IaaS OpenSource — Sauvegarde](/iaas_opensource)
+- Restauration d'un réplica : préremplissage des réseaux à partir des cartes réseau de la machine source
+- Restauration PRA : possibilité de conserver l'IP statique VPC de la machine source, avec avertissement sur le risque de conflit si les deux machines fonctionnent simultanément
+
+### [VM Instances](/public_cloud/vm_instances)
+- Distinction entre une zone temporairement indisponible pour maintenance et une rupture de stock
+- Import de disque : possibilité d'accorder les accès Console et VM Instances au bucket en une seule étape
+- Import de disque : remplacement de l'estimation du coût de stockage par une information expliquant que la capacité réelle du disque ne sera connue qu'après l'import
+
+### [Bare Metal](/iaas_bare-metal)
+- Action Copier l'UUID accessible même sans permission de gestion ou d'ouverture de console du serveur
+
+### [Réseau](/network/network_overview)
+- Affichage des serveurs DNS et NTP des accès Internet Private Backbone, avec possibilité de copier leurs valeurs
+
+### [VPC](/network/vpc)
+- Affichage de l'emplacement des nœuds des VPC dédiés, avec leur zone de disponibilité et leur pool
+- Possibilité de commander la migration d'un nœud VPC vers un autre pool éligible
+- Identification des IP statiques partagées entre une machine OpenIaaS et sa copie PRA
+
+### [Object Storage](/storage/oss)
+- Consultation et configuration de l'expiration automatique des anciennes versions d'un bucket
+- Accès aux éléments supprimés et à l'historique des versions lorsque le versioning du bucket est suspendu
+
+### [Marketplace](/marketplace)
+- Déploiement VMware : conservation de l'image sélectionnée et des associations réseau lors des allers-retours dans l'assistant
+- Déploiement OpenIaaS : affichage d'une erreur avec possibilité de réessayer lorsque les détails d'une image ne peuvent pas être chargés
+
+## v5.4.0 — 2026-11-24
+
+### [Métriques](/console/metrics/concepts)
+- Graphiques de métriques : les seuils d'alerte sont désormais tracés en pointillés
+
+### [Bases de données managées](/databases_overview)
+- Nouveau produit Bases de données, en bêta et disponible sur activation : instances managées avec leurs bases, comptes SQL, sources réseau autorisées, sauvegardes, restauration et métriques
+
+## v5.3.1 — 2026-11-23
+
+### [VM Instances](/public_cloud/vm_instances)
+- Mise à jour de l'import de disque selon la famille d'instances
+
+## v5.3.0 — 2026-11-23
+
+### [Console](/console)
+- Refonte : finitions visuelles des modales, des assistants de création de machine virtuelle et du tunnel de commande
+- Sélecteurs de ressources : effacer la recherche avec la croix réaffiche toute la liste
+- Guest tools : leur état est actualisé automatiquement après le démarrage ou le redémarrage d'une machine virtuelle (VMware, OpenIaaS, VM Instances)
+
+### [Console — Activités](/console)
+- Activités : chronologie plus précise des actions réalisées, désormais consultable depuis le détail d'une activité
+- Chaque utilisateur peut désormais consulter ses propres activités et suivre leur mise à jour en temps réel, sans permission particulière ; la permission activity_read permet de consulter toutes les activités du tenant
+
+### [Gestionnaire des coûts](/console/billing/concepts)
+- Rapport de consommation : nouvelle présentation en tableau, avec groupes repliables par produit, recherche et export CSV
+
+### [Commandes](/console/orders)
+- Export CSV de la liste des commandes, avec en option les adresses IP publiques livrées
+
+### [Support](/console)
+- Interventions : nouvelle présentation regroupée par jour, avec des filtres par catégorie et par statut, et le choix de la période
+
+### [Métriques](/console/metrics/concepts)
+- Onglet Machines virtuelles : nouveau sous-onglet Graphiques (une courbe par machine virtuelle), avec filtre de dates et filtres par machine virtuelle, host, cluster ou pool (VMware, OpenIaaS)
+
+### [IaaS VMware — Machines virtuelles](/iaas_vmware)
+- Ajout d'un disque : le cluster de datastores (SDRS) de la machine virtuelle est présélectionné
+- Tableau de bord : le compteur « VM avec des adresses MAC dupliquées » compte les machines virtuelles et non plus leurs cartes réseau
+
+### [IaaS OpenSource — Machines virtuelles](/iaas_opensource)
+- Tableau de bord : le compteur « VM avec des adresses MAC dupliquées » compte les machines virtuelles et non plus leurs cartes réseau
+
+### [IaaS OpenSource — Infrastructure](/iaas_opensource)
+- Calcul : la liste des hosts peut être triée par zone de disponibilité
+- Suppression d'un Block Storage : la console exige qu'il soit en maintenance et qu'un autre Block Storage du pool reste actif
+- Suppression d'un Block Storage : le bouton Supprimer s'active dès que le nom saisi correspond, sans quitter le champ
+
+### [VM Instances](/public_cloud/vm_instances)
+- Possibilité d'importer un disque depuis l'Object Storage ; si le bucket n'autorise pas encore l'accès de VM Instances, l'assistant permet de l'accorder
+- Onglet Informations : affichage de l'état des guest tools
+- Quotas : les libellés précisent que le quota s'applique dans la limite du stock disponible, et qu'une rupture de stock peut survenir indépendamment de votre quota
+- Les onglets d'une machine virtuelle sont dans le même ordre dans la liste et dans le détail
+- Actualiser une machine virtuelle recharge l'onglet affiché (cartes réseau ou snapshots)
+
+### [VPC](/network/vpc)
+- Commande de VPC : l'offre « Mutualisé » est toujours disponible, l'offre « Dédié » nécessite un environnement OpenIaaS
+
+### [Object Storage](/storage/oss)
+- Buckets privés ou personnalisés : possibilité d'accorder l'accès à la Console et à VM Instances sans saisir leurs adresses IP
+- Liste blanche d'un bucket : les adresses ajoutées par la plateforme (accès Cloud Temple, adresses gérées) sont regroupées par origine, à part de celles que vous avez saisies
+
+### [Marketplace](/marketplace)
+- Création d'une machine virtuelle depuis le Marketplace : un message rappelle de changer le mot de passe de l'éventuel compte par défaut de l'image, avec un lien vers sa fiche
+
+## v5.2.0 — 2026-11-06
+
+### [Console](/console)
+- Liste des machines virtuelles : le bouton d'ouverture de la console revient directement sur chaque ligne, hors du menu d'actions
+- Console des machines virtuelles : les actions de la barre d'outils sont regroupées derrière un bouton flottant, que l'on peut déplacer dans la fenêtre
+- Cartes réseau (OpenIaaS, VM Instances) : le message d'écart d'adresse IP nomme le réseau privé et, pour une machine éteinte, indique que l'adresse configurée sera attribuée par DHCP au premier démarrage
+- Pages Calcul et Stockage (VMware, OpenIaaS) : l'état replié ou déplié du menu des clusters et des pools est mémorisé pour chaque page, et le menu replié indique la sélection courante au survol
+- Sortie de maintenance d'un datastore VMware ou d'un Block Storage OpenIaaS : bloquée tant qu'une suppression est en cours sur la ressource ou l'un de ses parents (cluster, pool, zone de disponibilité)
+- Filtre de dates : une plage peut tenir sur une seule journée, en réglant les heures de début et de fin
+- Sélecteur de tenant : le tenant courant est désormais listé et marqué « Actuel »
+
+### [Console — Activités](/console)
+- Logs : le filtre « Date de création » est désormais identique dans les onglets Récents et Archivés et permet de choisir les heures
+
+### [Console — Notifications](/console)
+- Possibilité de masquer les notifications de succès, depuis la notification elle-même ou depuis le profil utilisateur
+
+### [Support](/console)
+- Incidents : ajout de la pagination
+
+### [IaaS VMware — Machines virtuelles](/iaas_vmware)
+- Export CSV des machines virtuelles : nouvelle colonne VLAN dans les informations détaillées
+
+### [IaaS OpenSource — Machines virtuelles](/iaas_opensource)
+- Modification des vCPU : le nombre de vCPU ne peut plus dépasser le nombre de cœurs du plus petit hôte du pool, et seules les valeurs de cœurs par socket compatibles sont proposées
+
 ## v5.1.0 — 2026-10-30
 
 ### [Console](/console)

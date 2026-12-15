@@ -44,7 +44,7 @@ MIN_VERSION = "4.0.0"
 # Plafond : dernière version RÉELLEMENT déployée en production. À relever à chaque
 # mise en production, sinon la documentation annoncerait des fonctionnalités
 # que le client ne voit pas encore. None = aucune limite.
-MAX_VERSION = "5.1.0"
+MAX_VERSION = "5.6.0"
 
 # Langues cibles (hors FR qui est la source)
 TARGET_LANGUAGES = ["en", "de", "es", "it"]
@@ -86,8 +86,8 @@ OUTPUTS = [
     (
         "en",
         I18N / "en/docusaurus-plugin-content-docs/current/changelog_produits.md",
-        "Product Updates",
-        "Product Updates & Evolutions",
+        "Product updates",
+        "Product updates",
         "This changelog lists only new features and significant enhancements to the Cloud Temple platform.\nBug fixes are intentionally excluded.",
         ":::info[Earlier history]\n\n"
         "The full history of versions prior to v{floor} (v{first} to v{last}, "
@@ -108,8 +108,8 @@ OUTPUTS = [
     (
         "es",
         I18N / "es/docusaurus-plugin-content-docs/current/changelog_produits.md",
-        "Novedades del producto",
-        "Novedades del producto & Evoluciones",
+        "Novedades de productos",
+        "Novedades de productos & evoluciones",
         "Este changelog enumera únicamente las nuevas funcionalidades y actualizaciones significativas de la plataforma Cloud Temple.\nLas correcciones de errores se excluyen intencionadamente.",
         ":::info[Historial anterior]\n\n"
         "El historial completo de las versiones anteriores a v{floor} (v{first} a v{last}, "
@@ -119,8 +119,8 @@ OUTPUTS = [
     (
         "it",
         I18N / "it/docusaurus-plugin-content-docs/current/changelog_produits.md",
-        "Novità del prodotto",
-        "Novità del prodotto & Evoluzioni",
+        "Novità sui prodotti",
+        "Novità sui prodotti",
         "Questo changelog elenca esclusivamente le nuove funzionalità e le evoluzioni significative della piattaforma Cloud Temple.\nLe correzioni dei bug sono volutamente escluse.",
         ":::info[Cronologia precedente]\n\n"
         "La cronologia completa delle versioni precedenti alla v{floor} (da v{first} a v{last}, "
@@ -438,6 +438,9 @@ TAG_MAP: dict[str, tuple[dict[str, str], str | None]] = {
                   "de": "Managed Kubernetes", "es": "Managed Kubernetes",
                   "it": "Managed Kubernetes"},
                  "/managed_kubernetes"),
+    "DBAAS":    ({"fr": "Bases de données managées", "en": "Managed databases",
+                  "de": "Verwaltete Datenbanken", "es": "Bases de datos gestionadas",
+                  "it": "Database gestiti"}, "/databases_overview"),
     "MDB":      ({"fr": "MariaDB Managé", "en": "Managed MariaDB",
                   "de": "Managed MariaDB", "es": "MariaDB gestionado",
                   "it": "MariaDB gestito"}, "/managed_mariadb"),
