@@ -14,7 +14,7 @@ L'import conserve le contenu de l'image. Il ne remplace pas le disque système e
 - Une image compatible déjà déposée dans un bucket du tenant. Pour la transférer, consultez le [guide de démarrage du stockage objet](/storage/oss/quickstart.md).
 - Un type de stockage disponible pour la VM et un quota suffisant pour la **capacité virtuelle** de l'image, qui peut être supérieure à la taille du fichier stocké dans le bucket.
 
-Pour un bucket privé ou personnalisé, l'accès de VM Instances doit être autorisé. L'assistant permet d'accorder cet accès avec la permission `object-storage_write`, comme décrit à l'étape 3.
+Pour un bucket privé ou personnalisé, l'accès de VM Instances doit être autorisé. L'assistant permet d'accorder cet accès avec la permission `object-storage_write`, comme décrit à l’[étape 3](#étape-3--autoriser-laccès-et-choisir-le-fichier).
 
 ## Préparer l'image disque
 
