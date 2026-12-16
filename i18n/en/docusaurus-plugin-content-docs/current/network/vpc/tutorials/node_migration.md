@@ -9,12 +9,15 @@ import vpcNodeMigrationOrder from '@site/docs/network/vpc/images/vpc_node_migrat
 
 With the **Dedicated** type, the VPC instances (routers, gateway), called nodes in the Console, are deployed on your IaaS OpenSource pools. This tutorial moves a node to another of your pools: preparation, order, tracking, then checks after the migration.
 
+:::info[Dedicated VPCs only]
+Migration only applies to VPCs of the **Dedicated** type. The nodes of a VPC of the **Mutualized** type are hosted on Cloud Temple's shared infrastructure: they cannot be migrated, and the Console does not offer the **Migrate a VPC node** action.
+:::
+
 ## When to migrate a node
 
 Some operations on a pool fail as long as it hosts a VPC node. The Console flags them and offers to migrate the node:
 
 * restarting or updating the pool's master host: the operation is blocked;
-* updating another host of the pool: the Console warns that the operation will fail if this host is the one carrying the node;
 * putting the pool's last available Block Storage into maintenance: the operation is blocked;
 * deleting a pool or an availability zone: the prior check requires that no dedicated VPC node be located in the availability zone concerned. Move each node concerned to a pool in another availability zone.
 
@@ -22,7 +25,7 @@ If none of your other pools can host the node, the Console says so: the operatio
 
 ## Prerequisites
 
-* A VPC of the **Dedicated** type. The nodes of a VPC of the **Mutualized** type are hosted on Cloud Temple's shared infrastructure: they cannot be migrated.
+* A VPC of the **Dedicated** type.
 * Another IaaS OpenSource pool, in the availability zone of your choice.
 * The `vpc_read`, `vpc_write` and `order_write` permissions to order the migration, and `compute_iaas_opensource_read` to list your pools.
 * No order in progress on the VPC, on the node, on its current pool or on the target pool: the migration would be refused.
@@ -64,7 +67,7 @@ Without the required permissions, the warning says so instead of showing the but
 
 ## Track the migration
 
-The migration is an order, validated before it is processed. It is tracked in the **Marketplace** > **Orders** menu, under the name **Migrate a VPC node**, which the **Order type** filter lets you find: see [Deploy resources](../../../console/orders.md).
+The migration is an order, processed automatically. It is tracked in the **Marketplace** > **Orders** menu, under the name **Migrate a VPC node**, which the **Order type** filter lets you find: see [Deploy resources](../../../console/orders.md).
 
 The order detail shows its status and its dates. Under **Order details**, it recalls the VPC and the node's **Current location** and **Target location**. Once the migration is complete, the order changes to the **Delivered** status.  
 <img src={vpcNodeMigrationOrder} alt="Detail of a delivered node migration order" />

@@ -9,12 +9,15 @@ import vpcNodeMigrationOrder from '@site/docs/network/vpc/images/vpc_node_migrat
 
 Avec le type **Dédié**, les instances du VPC (routeurs, passerelle), appelées nœuds dans la Console, sont déployées sur vos pools IaaS OpenSource. Ce tutoriel déplace un nœud vers un autre de vos pools : préparation, commande, suivi, puis contrôles après la migration.
 
+:::info[VPC de type Dédié uniquement]
+La migration ne s'applique qu'aux VPC de type **Dédié**. Les nœuds d'un VPC de type **Mutualisé** sont hébergés sur l'infrastructure mutualisée de Cloud Temple : ils ne se migrent pas, et la Console ne propose pas l'action **Migrer un nœud VPC**.
+:::
+
 ## Quand migrer un nœud
 
 Certaines opérations sur un pool échouent tant qu'il héberge un nœud du VPC. La Console les signale et propose de migrer le nœud :
 
 * le redémarrage ou la mise à jour de l'hôte master du pool : l'opération est bloquée ;
-* la mise à jour d'un autre hôte du pool : la Console prévient que l'opération échouera si c'est cet hôte qui porte le nœud ;
 * la mise en maintenance du dernier Block Storage disponible du pool : l'opération est bloquée ;
 * la suppression d'un pool ou d'une zone de disponibilité : la vérification préalable exige qu'aucun nœud de VPC dédié ne se trouve dans la zone de disponibilité concernée. Déplacez chaque nœud concerné vers un pool d'une autre zone de disponibilité.
 
@@ -22,7 +25,7 @@ Si aucun autre de vos pools ne peut accueillir le nœud, la Console l'indique : 
 
 ## Prérequis
 
-* Un VPC de type **Dédié**. Les nœuds d'un VPC de type **Mutualisé** sont hébergés sur l'infrastructure mutualisée de Cloud Temple : ils ne se migrent pas.
+* Un VPC de type **Dédié**.
 * Un autre pool IaaS OpenSource, dans la zone de disponibilité de votre choix.
 * Les droits `vpc_read`, `vpc_write` et `order_write` pour commander la migration, et `compute_iaas_opensource_read` pour lister vos pools.
 * Aucune commande en cours sur le VPC, sur le nœud, sur son pool actuel ou sur le pool cible : la migration serait refusée.
@@ -64,7 +67,7 @@ Sans les droits nécessaires, l'avertissement le signale à la place du bouton :
 
 ## Suivre la migration
 
-La migration est une commande, validée avant d'être traitée. Elle se suit dans le menu **Marketplace** > **Commandes**, sous le nom **Migrer un nœud VPC**, que le filtre **Type de commande** permet de retrouver : voir [Déployer des ressources](../../../console/orders.md).
+La migration est une commande, traitée automatiquement. Elle se suit dans le menu **Marketplace** > **Commandes**, sous le nom **Migrer un nœud VPC**, que le filtre **Type de commande** permet de retrouver : voir [Déployer des ressources](../../../console/orders.md).
 
 Le détail de la commande indique son statut et ses dates. Sous **Détails de la commande**, il rappelle le VPC, l'**Emplacement actuel** et l'**Emplacement cible** du nœud. Une fois la migration terminée, la commande passe au statut **Livrée**.  
 <img src={vpcNodeMigrationOrder} alt="Détail d'une commande de migration de nœud livrée" />

@@ -9,12 +9,15 @@ import vpcNodeMigrationOrder from '@site/docs/network/vpc/images/vpc_node_migrat
 
 Beim Typ **Dedicated** werden die Instanzen des VPC (Router, Gateway), die in der Konsole Knoten genannt werden, auf Ihren IaaS OpenSource-Pools bereitgestellt. Dieses Tutorial verschiebt einen Knoten auf einen anderen Ihrer Pools: Vorbereitung, Bestellung, Nachverfolgung und anschließend Kontrollen nach der Migration.
 
+:::info[Nur VPC vom Typ Dedicated]
+Die Migration gilt nur für VPC vom Typ **Dedicated**. Die Knoten eines VPC vom Typ **Mutualized** werden auf der gemeinsam genutzten Infrastruktur von Cloud Temple gehostet: Sie lassen sich nicht migrieren, und die Konsole bietet die Aktion **Migrate a VPC node** nicht an.
+:::
+
 ## Wann Sie einen Knoten migrieren
 
 Bestimmte Vorgänge an einem Pool schlagen fehl, solange er einen Knoten des VPC hostet. Die Konsole weist auf sie hin und bietet an, den Knoten zu migrieren:
 
 * der Neustart oder die Aktualisierung des Master-Hosts des Pools: Der Vorgang wird blockiert;
-* die Aktualisierung eines anderen Hosts des Pools: Die Konsole warnt, dass der Vorgang fehlschlagen wird, wenn dieser Host den Knoten trägt;
 * das Versetzen des letzten verfügbaren Block Storage des Pools in den Wartungsmodus: Der Vorgang wird blockiert;
 * das Löschen eines Pools oder einer Verfügbarkeitszone: Die vorherige Prüfung verlangt, dass sich kein Knoten eines VPC vom Typ Dedicated in der betreffenden Verfügbarkeitszone befindet. Verschieben Sie jeden betroffenen Knoten auf einen Pool einer anderen Verfügbarkeitszone.
 
@@ -22,7 +25,7 @@ Wenn keiner Ihrer anderen Pools den Knoten aufnehmen kann, zeigt die Konsole die
 
 ## Voraussetzungen
 
-* Ein VPC vom Typ **Dedicated**. Die Knoten eines VPC vom Typ **Mutualized** werden auf der gemeinsam genutzten Infrastruktur von Cloud Temple gehostet: Sie lassen sich nicht migrieren.
+* Ein VPC vom Typ **Dedicated**.
 * Ein anderer IaaS OpenSource-Pool, in der Verfügbarkeitszone Ihrer Wahl.
 * Die Rechte `vpc_read`, `vpc_write` und `order_write`, um die Migration zu bestellen, und `compute_iaas_opensource_read`, um Ihre Pools aufzulisten.
 * Keine laufende Bestellung für den VPC, den Knoten, seinen aktuellen Pool oder den Ziel-Pool: Die Migration würde sonst abgelehnt.
@@ -64,7 +67,7 @@ Ohne die erforderlichen Rechte weist die Warnung anstelle der Schaltfläche dara
 
 ## Migration verfolgen
 
-Die Migration ist eine Bestellung, die vor ihrer Bearbeitung validiert wird. Sie lässt sich im Menü **Marketplace** > **Orders** unter dem Namen **Migrate a VPC node** verfolgen, den Sie mit dem Filter **Order type** wiederfinden: siehe [Ressourcen bereitstellen](../../../console/orders.md).
+Die Migration ist eine Bestellung, die automatisch bearbeitet wird. Sie lässt sich im Menü **Marketplace** > **Orders** unter dem Namen **Migrate a VPC node** verfolgen, den Sie mit dem Filter **Order type** wiederfinden: siehe [Ressourcen bereitstellen](../../../console/orders.md).
 
 Die Detailansicht der Bestellung zeigt ihren Status und ihre Datumsangaben an. Unter **Order details** nennt sie den VPC sowie die **Current location** und die **Target location** des Knotens. Nach Abschluss der Migration wechselt die Bestellung in den Status **Delivered**.  
 <img src={vpcNodeMigrationOrder} alt="Detailansicht einer gelieferten Bestellung zur Migration eines Knotens" />

@@ -9,12 +9,15 @@ import vpcNodeMigrationOrder from '@site/docs/network/vpc/images/vpc_node_migrat
 
 Con el tipo **Dedicated**, las instancias del VPC (routers, pasarela), denominadas nodos en la Consola, se despliegan en sus pools IaaS OpenSource. Este tutorial traslada un nodo a otro de sus pools: preparación, pedido, seguimiento y, por último, comprobaciones tras la migración.
 
+:::info[Solo VPC de tipo Dedicated]
+La migración solo se aplica a los VPC de tipo **Dedicated**. Los nodos de un VPC de tipo **Mutualized** se alojan en la infraestructura compartida de Cloud Temple: no se migran y la Consola no ofrece la acción **Migrate a VPC node**.
+:::
+
 ## Cuándo migrar un nodo
 
 Algunas operaciones en un pool fallan mientras este aloje un nodo del VPC. La Consola las señala y propone migrar el nodo:
 
 * el reinicio o la actualización del host maestro del pool: la operación queda bloqueada;
-* la actualización de otro host del pool: la Consola advierte de que la operación fallará si es ese host el que aloja el nodo;
 * la puesta en mantenimiento del último Block Storage disponible del pool: la operación queda bloqueada;
 * la eliminación de un pool o de una zona de disponibilidad: la comprobación previa exige que no haya ningún nodo de VPC dedicado en la zona de disponibilidad afectada. Traslade cada nodo afectado a un pool de otra zona de disponibilidad.
 
@@ -22,7 +25,7 @@ Si ningún otro de sus pools puede acoger el nodo, la Consola lo indica: en ese 
 
 ## Requisitos previos
 
-* Un VPC de tipo **Dedicated**. Los nodos de un VPC de tipo **Mutualized** se alojan en la infraestructura compartida de Cloud Temple: no se migran.
+* Un VPC de tipo **Dedicated**.
 * Otro pool IaaS OpenSource, en la zona de disponibilidad que usted elija.
 * Los permisos `vpc_read`, `vpc_write` y `order_write` para solicitar la migración, y `compute_iaas_opensource_read` para listar sus pools.
 * Ningún pedido en curso sobre el VPC, sobre el nodo, sobre su pool actual ni sobre el pool de destino: la migración sería rechazada.
@@ -64,7 +67,7 @@ Sin los permisos necesarios, la advertencia lo indica en lugar del botón: un us
 
 ## Seguir la migración
 
-La migración es un pedido, que se valida antes de procesarse. Se sigue en el menú **Marketplace** > **Orders**, con el nombre **Migrate a VPC node**, que el filtro **Order type** permite encontrar: consulte [Desplegar recursos](../../../console/orders.md).
+La migración es un pedido, que se procesa automáticamente. Se sigue en el menú **Marketplace** > **Orders**, con el nombre **Migrate a VPC node**, que el filtro **Order type** permite encontrar: consulte [Desplegar recursos](../../../console/orders.md).
 
 El detalle del pedido indica su estado y sus fechas. En **Order details**, recuerda el VPC, la **Current location** y la **Target location** del nodo. Una vez finalizada la migración, el pedido pasa al estado **Delivered**.  
 <img src={vpcNodeMigrationOrder} alt="Detalle de un pedido de migración de nodo entregado" />

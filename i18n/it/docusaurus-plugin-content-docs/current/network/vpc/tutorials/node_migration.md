@@ -9,12 +9,15 @@ import vpcNodeMigrationOrder from '@site/docs/network/vpc/images/vpc_node_migrat
 
 Con il tipo **Dedicated**, le istanze del VPC (router, gateway), chiamate nodi nella Console, sono distribuite sui vostri pool IaaS OpenSource. Questo tutorial sposta un nodo verso un altro dei vostri pool: preparazione, ordine, monitoraggio, poi controlli dopo la migrazione.
 
+:::info[Solo VPC di tipo Dedicated]
+La migrazione si applica solo ai VPC di tipo **Dedicated**. I nodi di un VPC di tipo **Mutualized** sono ospitati sull'infrastruttura condivisa di Cloud Temple: non possono essere migrati e la Console non propone l'azione **Migrate a VPC node**.
+:::
+
 ## Quando migrare un nodo
 
 Alcune operazioni su un pool falliscono finché questo ospita un nodo del VPC. La Console le segnala e propone di migrare il nodo:
 
 * il riavvio o l'aggiornamento dell'host master del pool: l'operazione è bloccata;
-* l'aggiornamento di un altro host del pool: la Console avvisa che l'operazione fallirà se è questo host a ospitare il nodo;
 * la messa in manutenzione dell'ultimo Block Storage disponibile del pool: l'operazione è bloccata;
 * l'eliminazione di un pool o di una zona di disponibilità: la verifica preliminare richiede che nessun nodo di VPC dedicato si trovi nella zona di disponibilità interessata. Spostate ogni nodo interessato verso un pool di un'altra zona di disponibilità.
 
@@ -22,7 +25,7 @@ Se nessun altro dei vostri pool può accogliere il nodo, la Console lo indica: l
 
 ## Prerequisiti
 
-* Un VPC di tipo **Dedicated**. I nodi di un VPC di tipo **Mutualized** sono ospitati sull'infrastruttura condivisa di Cloud Temple: non possono essere migrati.
+* Un VPC di tipo **Dedicated**.
 * Un altro pool IaaS OpenSource, nella zona di disponibilità di vostra scelta.
 * I diritti `vpc_read`, `vpc_write` e `order_write` per ordinare la migrazione, e `compute_iaas_opensource_read` per elencare i vostri pool.
 * Nessun ordine in corso sul VPC, sul nodo, sul suo pool attuale o sul pool di destinazione: la migrazione verrebbe rifiutata.
@@ -64,7 +67,7 @@ Senza i diritti necessari, l'avviso lo segnala al posto del pulsante: un utente 
 
 ## Monitorare la migrazione
 
-La migrazione è un ordine, convalidato prima di essere elaborato. Si segue nel menu **Marketplace** > **Orders**, con il nome **Migrate a VPC node**, che il filtro **Order type** permette di ritrovare: vedete [Distribuire le risorse](../../../console/orders.md).
+La migrazione è un ordine, elaborato automaticamente. Si segue nel menu **Marketplace** > **Orders**, con il nome **Migrate a VPC node**, che il filtro **Order type** permette di ritrovare: vedete [Distribuire le risorse](../../../console/orders.md).
 
 Il dettaglio dell'ordine indica il suo stato e le sue date. In **Order details**, riporta il VPC, la **Current location** e la **Target location** del nodo. Una volta terminata la migrazione, l'ordine passa allo stato **Delivered**.  
 <img src={vpcNodeMigrationOrder} alt="Dettaglio di un ordine di migrazione di nodo consegnato" />
