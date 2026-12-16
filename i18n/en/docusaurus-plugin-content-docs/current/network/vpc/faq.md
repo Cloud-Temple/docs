@@ -50,6 +50,10 @@ Activate the VPC gateway, then associate a public IP (floating IP) with the mach
 
 In the VPC's **Public IPs** tab, choose **Edit** in the IP's actions menu, then fill in the **PTR record** field. A public IP that is not associated is in the **Public IPs** list at the root of the VPC menu. Cloud Temple does not check that this name points to the address: also create the matching A record in your DNS zone. Publication of the PTR can take up to an hour: check it with `dig -x <public IP>`. See [PTR record of a public IP](./tutorials/vm_configuration.md#3-ptr-record-of-a-public-ip-optional).
 
+## How do I free up a pool that hosts a VPC node?
+
+With the **Dedicated** type, the VPC nodes (its routers and its gateway) are deployed on your IaaS OpenSource pools. Some operations on a pool, such as restarting its master host or putting its last available Block Storage into maintenance, fail as long as it hosts one: first migrate the node to another pool. See [Migrate a VPC node](./tutorials/node_migration.md).
+
 ## How do I configure the VPC firewall?
 
 In the VPC's **Firewall** tab in the Console, or through the API: you define IP address groups, services and the policies that allow flows between these groups. See [Firewall](./firewall.md) and the [Filter traffic with the firewall](./tutorials/firewall_configuration.md) tutorial.

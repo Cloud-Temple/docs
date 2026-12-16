@@ -5,6 +5,10 @@ displayed_sidebar: docSidebar
 
 # Dokumentationshistorie
 
+### 16. Dezember 2026: Migration der VPC-Knoten
+
+- **VPC**: Neues Tutorial [Einen Knoten des VPC migrieren](./network/vpc/tutorials/node_migration.md): wann Sie einen Knoten eines VPC vom Typ Dedicated migrieren, Voraussetzungen, Bestellung von der VPC-Liste oder von IaaS OpenSource aus, Nachverfolgung der Bestellung und Kontrollen nach der Migration. Die [FAQ](./network/vpc/faq.md) erklärt, wie Sie einen Pool freigeben, der einen Knoten hostet.
+
 ### 15. Dezember 2026: Import einer Disk in VM Instances
 
 - **VM Instances**: Das Tutorial [Eine Disk aus dem Objektspeicher importieren](./public_cloud/vm_instances/tutorials/import_disks.md) beschreibt die Vorbereitung von VHD- und VMDK-Images, die Berechtigungen des Buckets, den Import in der Konsole und die Überprüfung der erhaltenen Disk.

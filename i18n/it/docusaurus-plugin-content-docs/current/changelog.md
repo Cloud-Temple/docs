@@ -5,6 +5,10 @@ displayed_sidebar: docSidebar
 
 # Cronologia della documentazione
 
+### 16 Dicembre 2026 : Migrazione dei nodi del VPC
+
+- **VPC** : Nuovo tutorial [Migrare un nodo del VPC](./network/vpc/tutorials/node_migration.md) : quando migrare un nodo di un VPC dedicato, prerequisiti, ordine dall'elenco dei VPC o da IaaS OpenSource, monitoraggio dell'ordine e controlli dopo la migrazione. Le [domande frequenti](./network/vpc/faq.md) spiegano come liberare un pool che ospita un nodo.
+
 ### 15 Dicembre 2026 : Importare un disco in VM Instances
 
 - **VM Instances** : Il tutorial [Importare un disco dall'object storage](./public_cloud/vm_instances/tutorials/import_disks.md) descrive la preparazione delle immagini VHD e VMDK, le autorizzazioni del bucket, l'import nella Console e la verifica del disco ottenuto.

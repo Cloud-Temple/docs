@@ -5,6 +5,10 @@ displayed_sidebar: docSidebar
 
 # Historique de la documentation
 
+### 16 Décembre 2026 : Migration des nœuds du VPC
+
+- **VPC** : Nouveau tutoriel [Migrer un nœud du VPC](./network/vpc/tutorials/node_migration.md) : quand migrer un nœud d'un VPC dédié, prérequis, commande depuis la liste des VPC ou depuis IaaS OpenSource, suivi de la commande et contrôles après la migration. La [FAQ](./network/vpc/faq.md) explique comment libérer un pool qui héberge un nœud.
+
 ### 15 Décembre 2026 : Importer un disque dans VM Instances
 
 - **VM Instances** : Le tutoriel [Importer un disque depuis le stockage objet](./public_cloud/vm_instances/tutorials/import_disks.md) décrit la préparation des images VHD et VMDK, les autorisations du bucket, l'import dans la Console et la vérification du disque obtenu.
