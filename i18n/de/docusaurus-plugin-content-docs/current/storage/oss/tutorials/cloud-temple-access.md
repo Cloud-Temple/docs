@@ -11,7 +11,7 @@ Diese Seite beschreibt, was jede Einwilligung öffnet, wie Sie sie über die Kon
 | Dienst | Warum er auf den Bucket zugreift | Was die Einwilligung öffnet |
 |---|---|---|
 | **Cloud-Temple-Konsole** | In der Konsole die Dateien und Ordner des Buckets durchsuchen, ihre Versionen und die unvollständigen Uploads anzeigen | Die Ausgangsadressen der Konsole werden den zugelassenen Adressen des Buckets hinzugefügt |
-| **VM Instances** | Einen Datenträger aus einer Datei des Buckets importieren | Die Ausgangsadressen von VM Instances werden den zugelassenen Adressen hinzugefügt, und VM Instances kann die Objekte des Buckets **lesen**, nur lesend, mit einem eigenen Dienstkonto |
+| **VM Instances** | [Einen Datenträger](../../../public_cloud/vm_instances/tutorials/import_disks.md) aus einer Datei des Buckets importieren | Die Ausgangsadressen von VM Instances werden den zugelassenen Adressen hinzugefügt, und VM Instances kann die Objekte des Buckets **lesen**, nur lesend, mit einem eigenen Dienstkonto |
 
 VM Instances liest Ihre Objekte nur von seinen eigenen Ausgangsadressen, unabhängig vom Zugriffstyp des Buckets. Sein Dienstkonto erscheint nicht unter Ihren Speicherkonten und kann nur die Objekte der Buckets lesen, die es zugelassen haben.
 

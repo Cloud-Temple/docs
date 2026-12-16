@@ -11,7 +11,7 @@ This page describes what each consent opens, how to give or withdraw it from the
 | Service | Why it accesses the bucket | What the consent opens |
 |---|---|---|
 | **Cloud Temple Console** | From the Console, browse the files and folders of the bucket, display their versions and the incomplete uploads | The egress addresses of the Console are added to the allowed addresses of the bucket |
-| **VM Instances** | Import a disk from a file in the bucket | The egress addresses of VM Instances are added to the allowed addresses, and VM Instances can **read** the objects of the bucket, read-only, with a dedicated service account |
+| **VM Instances** | [Import a disk](../../../public_cloud/vm_instances/tutorials/import_disks.md) from a file in the bucket | The egress addresses of VM Instances are added to the allowed addresses, and VM Instances can **read** the objects of the bucket, read-only, with a dedicated service account |
 
 VM Instances only reads your objects from its own egress addresses, whatever the access type of the bucket. Its service account does not appear among your storage accounts, and it can only read the objects of the buckets that allowed it.
 

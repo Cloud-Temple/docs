@@ -11,7 +11,7 @@ Questa pagina descrive cosa apre ciascun consenso, come darlo o revocarlo dalla 
 | Servizio | Perché accede al bucket | Cosa apre il consenso |
 |---|---|---|
 | **Console Cloud Temple** | Dalla Console, sfogliare i file e le cartelle del bucket, visualizzarne le versioni e i caricamenti incompleti | Gli indirizzi di uscita della Console vengono aggiunti agli indirizzi autorizzati del bucket |
-| **VM Instances** | Importare un disco da un file del bucket | Gli indirizzi di uscita di VM Instances vengono aggiunti agli indirizzi autorizzati, e VM Instances può **leggere** gli oggetti del bucket, in sola lettura, con un account di servizio dedicato |
+| **VM Instances** | [Importare un disco](../../../public_cloud/vm_instances/tutorials/import_disks.md) da un file del bucket | Gli indirizzi di uscita di VM Instances vengono aggiunti agli indirizzi autorizzati, e VM Instances può **leggere** gli oggetti del bucket, in sola lettura, con un account di servizio dedicato |
 
 VM Instances legge i vostri oggetti solo dai propri indirizzi di uscita, qualunque sia il tipo di accesso del bucket. Il suo account di servizio non compare tra i vostri account di archiviazione, e può solo leggere gli oggetti dei bucket che lo hanno autorizzato.
 
