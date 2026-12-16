@@ -427,6 +427,27 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
+      label: 'Bases de données',
+      key: 'databases_products',
+      className: 'sidebar-cat-databases',
+      link: { type: 'doc', id: 'dbaas/dbaas' },
+      items: [
+        {
+          type: 'category',
+          label: 'PostgreSQL',
+          link: { type: 'doc', id: 'dbaas/dbaas' },
+          items: [
+            page('dbaas', 'overview', 'dbaas/dbaas'),
+            page('dbaas', 'concepts', 'dbaas/concepts'),
+            page('dbaas', 'quickstart', 'dbaas/quickstart'),
+            page('dbaas', 'tutorials', 'dbaas/tutorials'),
+            page('dbaas', 'faq', 'dbaas/faq'),
+          ],
+        },
+      ],
+    },
+    {
+      type: 'category',
       label: 'Supervision',
       className: 'sidebar-cat-monitoring',
       link: { type: 'doc', id: 'console/metrics/metrics' },
@@ -594,18 +615,6 @@ const sidebars: SidebarsConfig = {
       className: 'sidebar-cat-databases',
       link: { type: 'doc', id: 'databases_overview' },
       items: [
-        {
-          type: 'category',
-          label: 'DBaaS PostgreSQL',
-          link: { type: 'doc', id: 'dbaas/dbaas' },
-          items: [
-            page('dbaas', 'overview', 'dbaas/dbaas'),
-            page('dbaas', 'concepts', 'dbaas/concepts'),
-            page('dbaas', 'quickstart', 'dbaas/quickstart'),
-            page('dbaas', 'tutorials', 'dbaas/tutorials'),
-            page('dbaas', 'faq', 'dbaas/faq'),
-          ],
-        },
         {
           type: 'category',
           label: 'MariaDB Managé',

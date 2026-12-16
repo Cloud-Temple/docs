@@ -238,7 +238,7 @@ La page [Régions et zones de disponibilité](./additional_content/concepts_regi
   <a class="book-card book-card--orange" href="./dbaas/faq">
     <div class="book-card-spine"></div>
     <div class="book-card-body">
-      <div class="book-card-title">DBaaS PostgreSQL</div>
+      <div class="book-card-title">PostgreSQL</div>
       <div class="book-card-desc">Connexion, comptes SQL et restauration d’une instance Solo.</div>
       <div class="book-card-cta">Consulter la FAQ →</div>
     </div>
