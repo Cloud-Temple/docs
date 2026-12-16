@@ -3,20 +3,51 @@ title: Tutoriels
 description: Gérez les comptes SQL et le réseau, suivez les métriques et restaurez une instance PostgreSQL Solo à un instant précis.
 ---
 
+import base from '@site/docs/dbaas/images/dbaas_base_001.png';
+import bases from '@site/docs/dbaas/images/dbaas_bases_001.png';
+import compte from '@site/docs/dbaas/images/dbaas_compte_001.png';
+import comptes from '@site/docs/dbaas/images/dbaas_comptes_001.png';
+import rotation from '@site/docs/dbaas/images/dbaas_rotation_001.png';
+import metriques from '@site/docs/dbaas/images/dbaas_metriques_001.png';
+
 # Administrer une instance PostgreSQL Solo
 
-Dans **Bases de données → Instances**, ouvrez une instance **Prête**. Sur une même instance, attendez la fin de chaque opération avant de lancer la suivante. L’onglet **Informations** permet de consulter les **Activités de la console** si vous disposez des droits correspondants.
+Dans **Bases de données → Instances**, ouvrez une instance dont le statut est **En fonctionnement**. Sur une même instance, attendez la fin de chaque opération avant de lancer la suivante. L’onglet **Informations** permet de consulter les **Activités de la console** si vous disposez des droits correspondants.
+
+Pour essayer le service avec des données fictives, suivez ces deux tutoriels dans l’ordre.
+
+1. [Créer une table et enregistrer des commandes](./tutorials/commandes.md).
+2. [Restaurer une instance et vérifier les commandes récupérées](./tutorials/restauration.md).
 
 ## Créer une base et un compte applicatif {/* #compte */}
 
 Dans cet exemple, une application doit lire et modifier les données de la base `commandes`. Elle utilise le compte `service_commandes`. Le compte principal reste réservé à la création des objets SQL.
 
-1. Dans **Bases**, cliquez sur **Nouvelle base**, saisissez `commandes` et confirmez. Attendez la fin de l’activité et vérifiez que la base apparaît dans la liste.
-2. Connectez-vous à `commandes` avec `app_owner` pour créer les schémas et les tables dont votre application a besoin.
-3. Dans **Comptes**, cliquez sur **Nouveau compte** et saisissez `service_commandes`.
-4. Sélectionnez la base `commandes` et le profil **Lecture/écriture**. Pour un outil de consultation, choisissez **Lecture**. Cliquez sur **Créer**.
-5. Une fois la création terminée, sélectionnez **Renouveler le mot de passe** sur la ligne de `service_commandes`. Conservez le mot de passe dès son affichage.
-6. Dans la configuration de l’application, reprenez l’hôte, le port et les [paramètres TLS](./quickstart.md#connexion) de l’instance. Remplacez la base `app` par `commandes` et le compte `app_owner` par `service_commandes`. Vérifiez l’accès à une table depuis l’application.
+### Ajouter une base
+
+Dans **Bases**, cliquez sur **Nouvelle base**, saisissez `commandes` et confirmez. Attendez la fin de l’activité et vérifiez que la base apparaît dans la liste.
+
+<img src={base} alt="Création de la base commandes" loading="lazy" />
+
+Vérifiez que la base affiche **Prête**. Connectez-vous à `commandes` avec `app_owner` pour créer les schémas et les tables dont votre application a besoin.
+
+<img src={bases} alt="Bases app et commandes prêtes sur la même instance" loading="lazy" />
+
+### Donner accès à la base
+
+Dans **Comptes**, cliquez sur **Nouveau compte** et saisissez `service_commandes`. Sélectionnez la base `commandes` et le profil **Lecture/écriture**. Pour un outil de consultation, choisissez **Lecture**. Cliquez sur **Créer**.
+
+<img src={compte} alt="Attribution du profil Lecture/écriture au compte service_commandes sur la base commandes" loading="lazy" />
+
+Vérifiez que le compte est **Activé** et que seule la base voulue apparaît dans ses droits.
+
+<img src={comptes} alt="Compte principal et compte applicatif avec leurs droits respectifs" loading="lazy" />
+
+Dans le menu **Actions**, sélectionnez **Renouveler le mot de passe** sur la ligne de `service_commandes`. Conservez le mot de passe dès son affichage.
+
+<img src={rotation} alt="Menu Actions du compte applicatif et option de renouvellement du mot de passe" loading="lazy" />
+
+Dans la configuration de l’application, reprenez l’hôte, le port et les [paramètres TLS](./quickstart.md#connexion) de l’instance. Remplacez la base `app` par `commandes` et le compte `app_owner` par `service_commandes`. Vérifiez l’accès à une table depuis l’application. Le [tutoriel SQL](./tutorials/commandes.md) donne un exemple complet.
 
 Pour les noms de bases et de comptes, commencez par une lettre minuscule. Utilisez ensuite des lettres minuscules, des chiffres ou le caractère `_`, dans la limite de 63 caractères.
 
@@ -46,7 +77,9 @@ La liste enregistrée remplace la liste précédente. Le retrait d’une source 
 
 ## Suivre l’utilisation de l’instance
 
-Ouvrez **Métriques** et consultez la date de la mesure. Une valeur indisponible ne signifie pas que la consommation est nulle.
+Ouvrez **Métriques** et consultez la date de la mesure. Sur une instance récente, certaines courbes peuvent être vides en attendant les premiers relevés. Une mesure absente ne signifie pas que la consommation est nulle.
+
+<img src={metriques} alt="Sélection de la période et premiers indicateurs sur une nouvelle instance" loading="lazy" />
 
 | Observation | Vérification à effectuer |
 | --- | --- |
@@ -54,34 +87,6 @@ Ouvrez **Métriques** et consultez la date de la mesure. Une valeur indisponible
 | Le nombre de connexions approche de la limite | Comparez le nombre de sessions actives avec la taille des pools de connexions de vos applications. |
 | Des sessions attendent un verrou | Recherchez les transactions longues et les opérations concurrentes dans l’application. |
 | L’archivage WAL est en échec | Contrôlez la période de restauration dans **Informations**. Si l’alerte persiste, contactez le support. |
-
-## Restaurer à une date et une heure {/* #restaurer */}
-
-La restauration crée une **nouvelle instance** avec toutes les bases dans leur état à l’instant choisi. L’instance source reste disponible et continue de recevoir les écritures de vos applications.
-
-:::warning[Avant de valider]
-La nouvelle instance reprend le gabarit et le volume de la source. Elle est facturée séparément jusqu’à sa suppression. Si vous souhaitez uniquement récupérer une base, prévoyez un export depuis cette nouvelle instance.
-:::
-
-1. Sur l’instance source, ouvrez **Informations → Sauvegarde**. Vérifiez la **Période de restauration** et le fuseau horaire affiché.
-2. Cliquez sur **Restaurer**. Sélectionnez une date et une heure dans la période proposée. Si vos journaux sont en UTC, convertissez l’heure de l’incident dans le fuseau du navigateur.
-3. Donnez un nom inédit à la nouvelle instance. Vérifiez les sources autorisées proposées, en particulier si vous réservez la restauration à une équipe de récupération.
-4. Relisez la date, l’heure et le fuseau dans le récapitulatif. Confirmez et suivez l’activité de restauration.
-5. Lorsque la nouvelle instance est **Prête**, ouvrez sa fiche. Utilisez ses propres paramètres de connexion et obtenez le mot de passe de son compte principal depuis **Comptes**.
-6. Sur **la nouvelle instance**, renouvelez le mot de passe de chaque compte SQL secondaire avant de le réutiliser. Vérifiez les données attendues avant de modifier la configuration de vos applications.
-
-Si le service ne peut pas restaurer l’instant choisi, il supprime automatiquement la nouvelle instance. Son nom reste réservé.
-
-### Récupérer une seule base {/* #une-base */}
-
-Supposons que l’instance héberge `commandes` et `facturation`. Seule la base `commandes` doit revenir à un état antérieur.
-
-1. Restaurez l’instance à l’instant voulu et vérifiez le contenu de `commandes` sur la copie.
-2. Exportez uniquement cette base avec [pg_dump](https://www.postgresql.org/docs/current/app-pgdump.html) au format personnalisé.
-3. Sur l’instance de destination, créez une base vide sous un autre nom, par exemple `commandes_recuperees`. Importez-y l’archive avec [pg_restore](https://www.postgresql.org/docs/current/app-pgrestore.html) en utilisant le compte principal. Si les rôles d’origine sont absents, utilisez les options `--no-owner` et `--no-acl`, puis attribuez les droits depuis la Console.
-4. Vérifiez les données et les droits. Décidez du traitement des écritures intervenues depuis l’instant restauré avant de rediriger l’application.
-
-La base `facturation` d’origine reste à jour. Lorsque vous n’avez plus besoin de la copie temporaire, supprimez-la.
 
 ## Supprimer une instance {/* #suppression */}
 

@@ -46,7 +46,7 @@ import suivi from '@site/docs/dbaas/images/dbaas_suivi_001.png';
 
 <img src={recap} alt="Sommaire de la commande avant validation" loading="lazy" />
 
-Dans la liste, repérez le nom que vous avez choisi. Suivez l’activité de création et attendez que l’instance soit **Prête**. Si la demande est en cours de vérification, consultez son état avant de créer une autre instance.
+Dans la liste, repérez le nom que vous avez choisi. Suivez l’activité de création et attendez que son statut passe à **En fonctionnement**. Si la demande est en cours de vérification, consultez son état avant de créer une autre instance.
 
 <img src={suivi} alt="Liste des instances pendant la création d’une instance de test" loading="lazy" />
 
@@ -80,6 +80,14 @@ Conservez la vérification du nom du serveur. Consultez la [documentation TLS de
 
 ## 4. Vérifier la connexion
 
-Depuis la machine autorisée, ouvrez la connexion et saisissez le mot de passe à l’invite du client. Vérifiez dans les propriétés de la session que la base est `app`, le compte `app_owner` et la connexion chiffrée.
+Depuis la machine autorisée, ouvrez un terminal. Remplacez les valeurs entre chevrons par les paramètres de l’instance. Pour une instance utilisant l’autorité DBaaS, utilisez le chemin du fichier téléchargé à l’étape précédente.
+
+```bash
+psql "host=<hôte> port=<port> dbname=app user=app_owner sslmode=verify-full sslrootcert=<chemin-du-certificat> channel_binding=require" -W
+```
+
+Pour une autorité publique avec libpq 16 ou plus récent, remplacez `sslrootcert=<chemin-du-certificat>` par `sslrootcert=system`. Saisissez le mot de passe à l’invite du client. Évitez de le placer dans la commande ou dans l’URI.
+
+Dans `psql`, saisissez `\conninfo`. Vérifiez que la connexion utilise TLS, que la base est `app` et que le compte est `app_owner`. Pour changer de base ou de compte, quittez avec `\q` et reprenez la commande en adaptant `dbname` et `user`.
 
 Vous pouvez maintenant [créer une base et un compte dédié à votre application](./tutorials.md#compte). Si vous avez créé l’instance uniquement pour cet essai, pensez à [la supprimer](./tutorials.md#suppression) après vos vérifications.

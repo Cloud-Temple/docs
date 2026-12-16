@@ -41,7 +41,7 @@ Seulement si l’instant recherché figure dans la période affichée. La réten
 
 ## Comment restaurer une base sans toucher aux autres ?
 
-La restauration crée une copie de toute l’instance. Vous pouvez ensuite [extraire la seule base nécessaire](./tutorials.md#une-base) et l’importer séparément. Les applications restent connectées à la source tant que vous ne modifiez pas leur configuration.
+La restauration crée une copie de toute l’instance. Vous pouvez ensuite [extraire la seule base nécessaire](./tutorials/restauration.md#une-base) et l’importer séparément. Les applications restent connectées à la source tant que vous ne modifiez pas leur configuration.
 
 ## Pourquoi la suppression d’une base ou d’un compte est-elle refusée ?
 

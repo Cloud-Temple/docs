@@ -47,4 +47,4 @@ La **période de restauration** affichée dans la Console indique les instants q
 Une suppression accidentelle a été validée à 14 h 12. Si la période proposée couvre 14 h 11, vous pouvez restaurer l’instance à 14 h 11, même si la sauvegarde quotidienne a été effectuée plusieurs heures auparavant. La nouvelle instance ne contient pas non plus les autres changements intervenus après 14 h 11.
 :::
 
-Consultez le [tutoriel de restauration](./tutorials.md#restaurer).
+Consultez le [tutoriel de restauration](./tutorials/restauration.md).
