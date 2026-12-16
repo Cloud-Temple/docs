@@ -596,6 +596,18 @@ const sidebars: SidebarsConfig = {
       items: [
         {
           type: 'category',
+          label: 'DBaaS PostgreSQL',
+          link: { type: 'doc', id: 'dbaas/dbaas' },
+          items: [
+            page('dbaas', 'overview', 'dbaas/dbaas'),
+            page('dbaas', 'concepts', 'dbaas/concepts'),
+            page('dbaas', 'quickstart', 'dbaas/quickstart'),
+            page('dbaas', 'tutorials', 'dbaas/tutorials'),
+            page('dbaas', 'faq', 'dbaas/faq'),
+          ],
+        },
+        {
+          type: 'category',
           label: 'MariaDB Managé',
           link: { type: 'doc', id: 'managed_mariadb/managed_mariadb' },
           items: [

@@ -5,6 +5,10 @@ displayed_sidebar: docSidebar
 
 # Historique de la documentation
 
+### 16 Décembre 2026 : DBaaS PostgreSQL
+
+- Le [guide de démarrage](./dbaas/quickstart.md) vous accompagne de la création d’une instance Solo à la première connexion PostgreSQL. Les [tutoriels](./dbaas/tutorials.md) expliquent comment accorder des droits, modifier les sources autorisées et récupérer une base à partir d’une restauration.
+
 ### 16 Décembre 2026 : Migration des nœuds du VPC
 
 - **VPC** : Nouveau tutoriel [Migrer un nœud du VPC](./network/vpc/tutorials/node_migration.md) : quand migrer un nœud d'un VPC dédié, prérequis, commande depuis la liste des VPC ou depuis IaaS OpenSource, suivi de la commande et contrôles après la migration. La [FAQ](./network/vpc/faq.md) explique comment libérer un pool qui héberge un nœud.
