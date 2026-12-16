@@ -50,6 +50,10 @@ Activez la passerelle du VPC, puis associez une IP publique (IP flottante) à l'
 
 Dans l'onglet **IPs publiques** du VPC, choisissez **Modifier** dans le menu d'actions de l'IP, puis renseignez le champ **Enregistrement PTR**. Une IP publique non associée se trouve dans la liste **IPs publiques** à la racine du menu VPC. Cloud Temple ne vérifie pas que ce nom désigne l'adresse : créez aussi l'enregistrement A correspondant dans votre zone DNS. La publication du PTR peut prendre jusqu'à une heure : vérifiez-la avec `dig -x <IP publique>`. Voir [Enregistrement PTR d'une IP publique](./tutorials/vm_configuration.md#3-enregistrement-ptr-dune-ip-publique-optionnel).
 
+## Comment libérer un pool qui héberge un nœud du VPC ?
+
+Avec le type **Dédié**, les nœuds du VPC (ses routeurs et sa passerelle) sont déployés sur vos pools IaaS OpenSource. Certaines opérations sur un pool, comme le redémarrage de son hôte master ou la mise en maintenance de son dernier Block Storage disponible, échouent tant qu'il en héberge un : migrez d'abord le nœud vers un autre pool. Voir [Migrer un nœud du VPC](./tutorials/node_migration.md).
+
 ## Comment configurer le pare-feu du VPC ?
 
 Dans l'onglet **Pare-feu** du VPC, dans la Console, ou par l'API : vous y définissez des groupes d'adresses IP, des services et les politiques qui autorisent les flux entre ces groupes. Voir [Pare-feu](./firewall.md) et le tutoriel [Filtrer les flux avec le pare-feu](./tutorials/firewall_configuration.md).

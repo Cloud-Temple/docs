@@ -5,6 +5,10 @@ displayed_sidebar: docSidebar
 
 # Documentation changelog
 
+### December 16, 2026: VPC node migration
+
+- **VPC**: New [Migrate a VPC node](./network/vpc/tutorials/node_migration.md) tutorial: when to migrate a node of a dedicated VPC, prerequisites, ordering from the VPC list or from IaaS OpenSource, order tracking and checks after the migration. The [FAQ](./network/vpc/faq.md) explains how to free up a pool that hosts a node.
+
 ### December 11, 2026: Reverse DNS for VPC public IPs
 
 - **VPC**: The [Network Configuration of the VM](./network/vpc/tutorials/vm_configuration.md) tutorial explains how to set the PTR record of a public IP in the Console. The [Concepts](./network/vpc/concepts.md) page and the [FAQ](./network/vpc/faq.md) mention it.

@@ -5,6 +5,10 @@ displayed_sidebar: docSidebar
 
 # Änderungsprotokoll der Dokumentation
 
+### 16. Dezember 2026 : Migration der VPC-Knoten
+
+- **VPC**: Neues Tutorial [Einen Knoten des VPC migrieren](./network/vpc/tutorials/node_migration.md): wann Sie einen Knoten eines VPC vom Typ Dedicated migrieren, Voraussetzungen, Bestellung von der VPC-Liste oder von IaaS OpenSource aus, Nachverfolgung der Bestellung und Kontrollen nach der Migration. Die [FAQ](./network/vpc/faq.md) erklärt, wie Sie einen Pool freigeben, der einen Knoten hostet.
+
 ### 11. Dezember 2026 : Reverse DNS der öffentlichen IP-Adressen des VPC
 
 - **VPC**: Das Tutorial [Netzwerkkonfiguration der VM](./network/vpc/tutorials/vm_configuration.md) erklärt, wie Sie den PTR-Eintrag einer öffentlichen IP-Adresse in der Konsole festlegen. Die Seite [Konzepte](./network/vpc/concepts.md) und die [FAQ](./network/vpc/faq.md) erwähnen ihn.

@@ -50,6 +50,10 @@ Aktivieren Sie das Gateway des VPC und ordnen Sie anschließend der privaten IP-
 
 Wählen Sie im Tab **Public IPs** des VPC im Aktionsmenü der IP **Edit** und füllen Sie dann das Feld **PTR record** aus. Eine nicht zugeordnete öffentliche IP finden Sie in der Liste **Public IPs** an der Wurzel des VPC-Menüs. Cloud Temple prüft nicht, ob dieser Name auf die Adresse verweist: Legen Sie auch den passenden A-Eintrag in Ihrer DNS-Zone an. Die Veröffentlichung des PTR-Eintrags kann bis zu einer Stunde dauern: Prüfen Sie sie mit `dig -x <öffentliche IP>`. Siehe [PTR-Eintrag einer öffentlichen IP-Adresse](./tutorials/vm_configuration.md#3-ptr-eintrag-einer-öffentlichen-ip-adresse-optional).
 
+## Wie gebe ich einen Pool frei, der einen Knoten des VPC hostet?
+
+Beim Typ **Dedicated** werden die Knoten des VPC (seine Router und sein Gateway) auf Ihren IaaS OpenSource-Pools bereitgestellt. Bestimmte Vorgänge an einem Pool, etwa der Neustart seines Master-Hosts oder das Versetzen seines letzten verfügbaren Block Storage in den Wartungsmodus, schlagen fehl, solange er einen davon hostet: Migrieren Sie den Knoten zuerst auf einen anderen Pool. Siehe [Einen Knoten des VPC migrieren](./tutorials/node_migration.md).
+
 ## Wie konfiguriere ich die Firewall des VPC?
 
 Im Tab **Firewall** des VPC in der Konsole oder über die API: Dort definieren Sie IP-Adressgruppen, Dienste und die Policies, die die Datenflüsse zwischen diesen Gruppen zulassen. Siehe [Firewall](./firewall.md) und das Tutorial [Datenflüsse mit der Firewall filtern](./tutorials/firewall_configuration.md).

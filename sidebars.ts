@@ -324,6 +324,7 @@ const sidebars: SidebarsConfig = {
             tutorials('vpc', { type: 'generated-index', slug: '/network/vpc/tutorials' }, [
               'network/vpc/tutorials/vm_configuration',
               'network/vpc/tutorials/firewall_configuration',
+              'network/vpc/tutorials/node_migration',
             ]),
             page('vpc', 'faq', 'network/vpc/faq'),
           ],

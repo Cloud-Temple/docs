@@ -5,6 +5,10 @@ displayed_sidebar: docSidebar
 
 # Historial de la documentación
 
+### 16 de diciembre de 2026 : Migración de los nodos del VPC
+
+- **VPC**: Nuevo tutorial [Migrar un nodo del VPC](./network/vpc/tutorials/node_migration.md): cuándo migrar un nodo de un VPC dedicado, requisitos previos, pedido desde la lista de VPC o desde IaaS OpenSource, seguimiento del pedido y comprobaciones tras la migración. Las [preguntas frecuentes](./network/vpc/faq.md) explican cómo liberar un pool que aloja un nodo.
+
 ### 11 de diciembre de 2026 : DNS inverso de las IP públicas del VPC
 
 - **VPC**: El tutorial [Configuración de Red de la VM](./network/vpc/tutorials/vm_configuration.md) explica cómo definir el registro PTR de una IP pública en la Consola. La página [Conceptos](./network/vpc/concepts.md) y las [preguntas frecuentes](./network/vpc/faq.md) lo mencionan.
