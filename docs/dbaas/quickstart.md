@@ -5,6 +5,13 @@ description: Déployez PostgreSQL Solo dans la Console et vérifiez une premièr
 
 import Link from '@docusaurus/Link';
 
+import creation from '@site/docs/dbaas/images/dbaas_creation_001.png';
+import placement from '@site/docs/dbaas/images/dbaas_placement_001.png';
+import configuration from '@site/docs/dbaas/images/dbaas_configuration_001.png';
+import acces from '@site/docs/dbaas/images/dbaas_acces_001.png';
+import recap from '@site/docs/dbaas/images/dbaas_recap_001.png';
+import suivi from '@site/docs/dbaas/images/dbaas_suivi_001.png';
+
 # Créer une instance et se connecter à PostgreSQL
 
 À la fin de ce guide, vous aurez ouvert une session sur la base initiale `app` depuis une machine autorisée.
@@ -17,14 +24,31 @@ import Link from '@docusaurus/Link';
 
 ## 1. Créer l’instance
 
-1. Dans la Console, ouvrez **Bases de données → Instances**, puis **Nouvelle instance**.
-2. Donnez un nom à l’instance, par exemple `commandes-test`. Sélectionnez **PostgreSQL** et une version proposée. Le nom d’une instance supprimée reste réservé.
-3. Laissez **Automatique** pour la zone de disponibilité ou sélectionnez une zone proposée.
-4. Dans **Configuration**, sélectionnez **Solo** si plusieurs offres sont proposées. Choisissez un gabarit et indiquez le stockage souhaité. Le formulaire précise les limites applicables au gabarit.
-5. Dans **Accès**, ajoutez au moins une source autorisée au format CIDR. Pour une seule adresse, utilisez le suffixe `/32`. L’exemple fictif `203.0.113.42/32` doit être remplacé par votre adresse de sortie.
-6. Vérifiez le récapitulatif et l’estimation, puis cliquez sur **Créer**.
+**Étape 1.** Dans la Console, ouvrez **Bases de données → Instances**, puis **Nouvelle instance**.
 
-Suivez l’activité de création et attendez que l’instance soit **Prête**. Si la demande est en cours de vérification, consultez son état avant de créer une autre instance.
+**Étape 2.** Donnez un nom à l’instance, par exemple `commandes-test`. Sélectionnez **PostgreSQL** et une version proposée. Le nom d’une instance supprimée reste réservé.
+
+<img src={creation} alt="Nom de la nouvelle instance et choix de PostgreSQL dans la Console" loading="lazy" />
+
+**Étape 3.** Laissez **Automatique** pour la zone de disponibilité ou sélectionnez une zone proposée.
+
+<img src={placement} alt="Placement automatique et zones de disponibilité proposées" loading="lazy" />
+
+**Étape 4.** Dans **Configuration**, sélectionnez **Solo** si plusieurs offres sont proposées. Choisissez un gabarit et indiquez le stockage souhaité. Le formulaire précise les limites applicables au gabarit.
+
+<img src={configuration} alt="Configuration de PostgreSQL Solo avec un gabarit S et 5 Gio de stockage" loading="lazy" />
+
+**Étape 5.** Dans **Accès**, ajoutez au moins une source autorisée au format CIDR. Pour une seule adresse, utilisez le suffixe `/32`. L’exemple fictif `203.0.113.42/32` doit être remplacé par votre adresse de sortie.
+
+<img src={acces} alt="Ajout d’une seule adresse IPv4 fictive avec le suffixe /32" loading="lazy" />
+
+**Étape 6.** Dans **Sommaire**, vérifiez le gabarit, le stockage, les sources et le coût estimé. Cliquez ensuite sur **Créer**.
+
+<img src={recap} alt="Sommaire de la commande avant validation" loading="lazy" />
+
+Dans la liste, repérez le nom que vous avez choisi. Suivez l’activité de création et attendez que l’instance soit **Prête**. Si la demande est en cours de vérification, consultez son état avant de créer une autre instance.
+
+<img src={suivi} alt="Liste des instances pendant la création d’une instance de test" loading="lazy" />
 
 ## 2. Obtenir le mot de passe du compte principal
 
