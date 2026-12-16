@@ -21,6 +21,7 @@ This section gathers a set of tutorials to help you get started and use the Clou
 ### Gestione degli accessi
 
 * [Gestire l'accesso al mio bucket](./tutorials/bucket-access.md)
+* [Autorizzare l'accesso della Console e di VM Instances a un bucket](./tutorials/cloud-temple-access.md)
 * [Configurare il CORS di un bucket S3](./tutorials/cors.md)
 * [Cifrare i vostri oggetti con la vostra chiave (SSE-C)](./tutorials/sse-c.md)
 

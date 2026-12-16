@@ -73,6 +73,12 @@ Una solicitud que lleva una cabecera `Origin` (navegador, o proxy que la reenví
 
 Al crear cada bucket, Cloud Temple aplica una configuración que acepta la Consola y todos los orígenes. Si la ha modificado o eliminado, es su configuración la que se aplica. Consulte [Configurar CORS en un bucket S3](./tutorials/cors.md).
 
+## ¿Por qué la Consola no muestra los archivos de mi bucket?
+
+En un bucket **Private** o **Custom**, la Consola Cloud Temple accede al bucket desde sus propias direcciones, que son rechazadas mientras usted no la haya autorizado. La Consola propone entonces autorizar su acceso. Lo mismo ocurre con VM Instances al importar un disco desde un bucket. Consulte [Autorizar el acceso de la Consola y de VM Instances a un bucket](./tutorials/cloud-temple-access.md).
+
+En un bucket Private o Custom, la carga y la descarga de archivos exigen además que la dirección IP pública de su puesto esté autorizada en el bucket.
+
 ## Escenarios de uso recomendados
 
 - **Archivado interno del cliente**: buckets privados accesibles únicamente desde las IP públicas dedicadas del cliente (gestión mediante lista blanca).

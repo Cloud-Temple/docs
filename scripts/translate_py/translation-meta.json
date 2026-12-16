@@ -985,10 +985,10 @@
       "it": "bd4839e8c4279b2492b138572fa6f0e736f43b576ea07250cc6c0af7d9b67781"
     },
     "storage/oss/faq.md": {
-      "en": "97294ee0a88bb9c12b9442e61492f22bd88f27ddf1b22d7a96634a2361861f36",
-      "de": "97294ee0a88bb9c12b9442e61492f22bd88f27ddf1b22d7a96634a2361861f36",
-      "es": "97294ee0a88bb9c12b9442e61492f22bd88f27ddf1b22d7a96634a2361861f36",
-      "it": "97294ee0a88bb9c12b9442e61492f22bd88f27ddf1b22d7a96634a2361861f36"
+      "en": "b27554541ee27cc781bb024786fbddb3cd869fec01cb73c7ec86df5378a84b30",
+      "de": "b27554541ee27cc781bb024786fbddb3cd869fec01cb73c7ec86df5378a84b30",
+      "es": "b27554541ee27cc781bb024786fbddb3cd869fec01cb73c7ec86df5378a84b30",
+      "it": "b27554541ee27cc781bb024786fbddb3cd869fec01cb73c7ec86df5378a84b30"
     },
     "storage/oss/oss.md": {
       "en": "09dccb1d563c90c73cdc6ded5e9880de5a5d6befdbda9f17038539791d57e06c",
@@ -1003,10 +1003,10 @@
       "it": "80c8e5c749fb6eb2ac25762fed4021058976e50c15a418d5c49714737e36e090"
     },
     "storage/oss/tutorials.md": {
-      "en": "cde58eeb6c1836c143bf6ccec72b00ca8d90270c8a9cb8996c127fb061e9c5d3",
-      "de": "cde58eeb6c1836c143bf6ccec72b00ca8d90270c8a9cb8996c127fb061e9c5d3",
-      "es": "cde58eeb6c1836c143bf6ccec72b00ca8d90270c8a9cb8996c127fb061e9c5d3",
-      "it": "cde58eeb6c1836c143bf6ccec72b00ca8d90270c8a9cb8996c127fb061e9c5d3"
+      "en": "733a5f4ebf6874635271025eb17894b67b98c94a7fce0eb426c0eb8743da15b4",
+      "de": "733a5f4ebf6874635271025eb17894b67b98c94a7fce0eb426c0eb8743da15b4",
+      "es": "733a5f4ebf6874635271025eb17894b67b98c94a7fce0eb426c0eb8743da15b4",
+      "it": "733a5f4ebf6874635271025eb17894b67b98c94a7fce0eb426c0eb8743da15b4"
     },
     "storage/oss/tutorials/aws-s3-sync.md": {
       "en": "8c54d7ea0452ed77c1efece340817ccc7701b608abfe0965826398a056e525d1",
@@ -1015,10 +1015,10 @@
       "it": "8c54d7ea0452ed77c1efece340817ccc7701b608abfe0965826398a056e525d1"
     },
     "storage/oss/tutorials/bucket-access.md": {
-      "en": "1fdfb78cd3a6c47a7ee138bedfa49e1be1b13097ab2e317cd1b5c176d201ef9b",
-      "de": "1fdfb78cd3a6c47a7ee138bedfa49e1be1b13097ab2e317cd1b5c176d201ef9b",
-      "es": "1fdfb78cd3a6c47a7ee138bedfa49e1be1b13097ab2e317cd1b5c176d201ef9b",
-      "it": "1fdfb78cd3a6c47a7ee138bedfa49e1be1b13097ab2e317cd1b5c176d201ef9b"
+      "en": "1fb9ac46d6d0b7e231ef2635a869607397a1a4c41a8b7656b57513a7acb840c9",
+      "de": "1fb9ac46d6d0b7e231ef2635a869607397a1a4c41a8b7656b57513a7acb840c9",
+      "es": "1fb9ac46d6d0b7e231ef2635a869607397a1a4c41a8b7656b57513a7acb840c9",
+      "it": "1fb9ac46d6d0b7e231ef2635a869607397a1a4c41a8b7656b57513a7acb840c9"
     },
     "storage/oss/tutorials/cloudberry-explorer.md": {
       "en": "2348b776db3934a391e691c405b5b5f4eabe0b19c854eff8edc9c398bf9abe30",
@@ -1247,6 +1247,12 @@
       "de": "615323818470df4039c88577e8d48ba8d440c0153a143cd288d4ac878c1beb8b",
       "it": "615323818470df4039c88577e8d48ba8d440c0153a143cd288d4ac878c1beb8b",
       "es": "615323818470df4039c88577e8d48ba8d440c0153a143cd288d4ac878c1beb8b"
+    },
+    "storage/oss/tutorials/cloud-temple-access.md": {
+      "en": "a883c37250c93945737074f2862d7658a5b96217e5110835f556d4df1ad806bd",
+      "de": "a883c37250c93945737074f2862d7658a5b96217e5110835f556d4df1ad806bd",
+      "es": "a883c37250c93945737074f2862d7658a5b96217e5110835f556d4df1ad806bd",
+      "it": "a883c37250c93945737074f2862d7658a5b96217e5110835f556d4df1ad806bd"
     }
   },
   "last_update": "2026-12-15T17:29:35.457100",

@@ -30,6 +30,10 @@ L'interface de configuration des buckets propose trois modes de gestion des acc�
 - Exemple : Si vous souhaitez autoriser le préfixe `80.75.153.200/29`, vous devez ajouter aussi les adresses `80.75.153.200/32` (adresse réseau) et `80.75.153.207/32` (adresse broadcast) explicitement pour que ces dernières soient incluses dans la politique d’accès.
 - Conséquence : Offre une liberté totale, mais impose une configuration complète et rigoureuse.
 
+:::tip[Accès de la Console et de VM Instances]
+Sur un bucket Private ou Custom, la Console Cloud Temple et VM Instances accèdent au bucket depuis leurs propres adresses. Vous n'avez pas à les saisir : autorisez le service, et Cloud Temple gère ses adresses. Voir [Autoriser l'accès de la Console et de VM Instances à un bucket](./cloud-temple-access.md).
+:::
+
 :::info
 
 ### Nature des préfixes CIDR fournis par Cloud Temple

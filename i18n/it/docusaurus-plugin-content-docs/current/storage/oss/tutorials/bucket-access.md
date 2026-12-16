@@ -30,6 +30,10 @@ L'interfaccia di configurazione dei bucket propone tre modalità di gestione deg
 - Esempio: Se si desidera autorizzare il prefisso `80.75.153.200/29`, è necessario aggiungere anche gli indirizzi `80.75.153.200/32` (indirizzo di rete) e `80.75.153.207/32` (indirizzo di broadcast) in modo esplicito, affinché questi ultimi siano inclusi nella politica di accesso.
 - Conseguenza: Offre una libertà totale, ma impone una configurazione completa e rigorosa.
 
+:::tip[Accesso della Console e di VM Instances]
+Su un bucket Private o Custom, la Console Cloud Temple e VM Instances accedono al bucket dai propri indirizzi. Non dovete inserirli: autorizzate il servizio, e Cloud Temple ne gestisce gli indirizzi. Vedere [Autorizzare l'accesso della Console e di VM Instances a un bucket](./cloud-temple-access.md).
+:::
+
 :::info
 
 ### Nature dei prefissi CIDR forniti da Cloud Temple
