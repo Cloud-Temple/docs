@@ -2,53 +2,70 @@
 title: Creare e gestire gli snapshot
 ---
 
-Gli snapshot consentono di acquisire lo stato di una VM in un dato momento. Sono utili prima di aggiornamenti importanti, migrazioni o operazioni rischiose.
+Gli snapshot consentono di catturare lo stato di una VM in un istante T. Sono utili prima di un aggiornamento maggiore, una migrazione o qualsiasi operazione rischiosa.
 
 ## Prerequisiti
 
-- Una VM Instance nel proprio tenant
+- Un'istanza VM nel vostro tenant
 - Per consultare gli snapshot: il permesso `public_cloud_vm_instances_read`
 - Per creare, eliminare o ripristinare uno snapshot: il permesso `public_cloud_vm_instances_snapshot` **o** il permesso `public_cloud_vm_instances_management`
 
 :::info[Delegare solo gli snapshot]
-Il permesso `public_cloud_vm_instances_snapshot` consente di accedere agli snapshot senza diritti di modifica né di eliminazione sulla VM stessa. Consente di creare un utente o un token di accesso personale (PAT) dedicato, ad esempio per uno script che esegue uno snapshot prima di un intervento. Vedere il [PAT limitato agli snapshot](../../../console/api.md#pat-limitato-agli-snapshot).
+Il permesso `public_cloud_vm_instances_snapshot` consente l'accesso agli snapshot senza diritto di modifica né di eliminazione sulla VM stessa. Permette di creare un utente o un token di accesso personale (PAT) dedicato, ad esempio per uno script che effettua uno snapshot prima di un intervento. Vedere [PAT limité aux snapshots](../../../console/api.md#pat-limitato-agli-snapshot).
 :::
 
-## Passaggio 1 — Accedere agli snapshot
+## Fase 1 — Accedere agli snapshot
 
-Fare clic sulla propria VM e navigare alla scheda **Snapshot**.
+Dall'elenco delle istanze VM, fate clic sulla riga della vostra VM per aprire il pannello di dettaglio, quindi navigate alla scheda **Snapshot**.
 
-![Dettaglio VM - Snapshot](@site/docs/public_cloud/vm_instances/images/vm_instances_detail_snapshots.png)
+![Détail VM - Snapshots](@site/docs/public_cloud/vm_instances/images/vm_instances_detail_snapshots.png)
 
-## Passaggio 2 — Creare uno snapshot
+Vedete l'elenco degli snapshot esistenti con, per ogni voce: il nome, lo stato e la data di creazione.
 
-Fare clic su **+ Crea uno snapshot** e inserire un nome descrittivo, ad esempio:
-- `prima-aggiornamento-nginx`
-- `prod-2026-04-17-prima-migrazione`
+## Fase 2 — Creare uno snapshot
 
-Fare clic su **Crea**.
+Fate clic su **+ Creare un snapshot**.
 
-:::tip[Buone pratiche di denominazione]
-- Includere la **data** nel nome
-- Specificare il **motivo** dello snapshot
+Inserite un nome esplicito per identificare questo snapshot, ad esempio:
+- `avant-mise-a-jour-nginx`
+- `prod-2026-04-17-avant-migration`
+
+Fate clic su **Creare**. Lo snapshot passa allo stato **Disponibile** una volta completata la cattura.
+
+:::tip[Best practice di denominazione]
+- Includete la **data** nel nome per facilitare l'identificazione
+- Specificate il **motivo** dello snapshot (es: avant-upgrade, avant-migration)
+- Esempi: `web01-2026-04-17-avant-nginx-upgrade`, `db-prod-avant-migration-v2`
 :::
 
-## Passaggio 3 — Ripristinare da uno snapshot
+## Fase 3 — Ripristinare da uno snapshot
 
-Fare clic sul menu **Azioni** (⋮) accanto allo snapshot e selezionare **Ripristina**.
+Per ripristinare la vostra VM allo stato catturato da uno snapshot, fate clic sul menu **Azioni** (icona ⋮) a destra dello snapshot interessato, quindi selezionate **Ripristinare**.
 
 :::caution
-Il ripristino **sovrascrive lo stato attuale** della VM. Tutte le modifiche apportate dopo lo snapshot verranno perse.
+Il ripristino da uno snapshot **sovrascrive lo stato attuale** della VM. Tutte le modifiche effettuate dopo la creazione dello snapshot andranno perse. Assicuratevi che tutti i dati importanti siano stati salvati prima di procedere.
 :::
 
-## Passaggio 4 — Eliminare uno snapshot obsoleto
+## Fase 4 — Eliminare uno snapshot obsoleto
 
-Fare clic sul menu **Azioni** (⋮) e selezionare **Elimina**.
+Gli snapshot consumano spazio di archiviazione e sono fatturati di conseguenza. Eliminate gli snapshot diventati inutili per ottimizzare i costi.
+
+Fate clic sul menu **Azioni** (icona ⋮) a destra dello snapshot, quindi selezionate **Eliminare**.
+
+## Best practice generali
+
+| Best practice | Motivo |
+|----------------|--------|
+| Effettuare uno snapshot **prima di qualsiasi operazione critica** | Consente un rollback rapido in caso di problema |
+| **Denominare esplicitamente** gli snapshot | Facilita l'identificazione in caso di emergenza |
+| **Eliminare regolarmente gli snapshot obsoleti** | Riduce i costi di archiviazione |
+| Non utilizzare gli snapshot come **backup a lungo termine** | Gli snapshot sono legati al ciclo di vita della VM; utilizzate la politica di backup dedicata per la ritenzione a lungo termine |
 
 ## Differenza tra snapshot e backup
 
 | | Snapshot | Backup |
-|--|----------|--------|
-| **Utilizzo** | Punto di ripristino rapido | Protezione dati a lungo termine |
-| **Conservazione** | Manuale | Configurabile |
-| **Costo** | Per GB utilizzato | Opzione a pagamento aggiuntiva |
+|--|----------|------------|
+| **Uso** | Punto di rollback rapido (operazioni brevi) | Protezione a lungo termine dei dati |
+| **Ritenzione** | Manuale | Configurabile (politica di ritenzione) |
+| **Costo** | A Go occupato | Opzione a pagamento aggiuntiva |
+| **Configurazione** | Scheda Snapshot della VM | Scheda Informazioni → Politica di backup |

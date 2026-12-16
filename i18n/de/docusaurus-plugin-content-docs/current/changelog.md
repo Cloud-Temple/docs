@@ -1,215 +1,219 @@
 ---
-title: Änderungsprotokoll der Dokumentation
+title: Dokumentationshistorie
 displayed_sidebar: docSidebar
 ---
 
-# Änderungsprotokoll der Dokumentation
+# Dokumentationshistorie
 
-### 16. Dezember 2026 : Migration der VPC-Knoten
+### 16. Dezember 2026: Migration der VPC-Knoten
 
 - **VPC**: Neues Tutorial [Einen Knoten des VPC migrieren](./network/vpc/tutorials/node_migration.md): wann Sie einen Knoten eines VPC vom Typ Dedicated migrieren, Voraussetzungen, Bestellung von der VPC-Liste oder von IaaS OpenSource aus, Nachverfolgung der Bestellung und Kontrollen nach der Migration. Die [FAQ](./network/vpc/faq.md) erklärt, wie Sie einen Pool freigeben, der einen Knoten hostet.
 
-### 11. Dezember 2026 : Reverse DNS der öffentlichen IP-Adressen des VPC
+### 15. Dezember 2026: Import einer Disk in VM Instances
 
-- **VPC**: Das Tutorial [Netzwerkkonfiguration der VM](./network/vpc/tutorials/vm_configuration.md) erklärt, wie Sie den PTR-Eintrag einer öffentlichen IP-Adresse in der Konsole festlegen. Die Seite [Konzepte](./network/vpc/concepts.md) und die [FAQ](./network/vpc/faq.md) erwähnen ihn.
+- **VM Instances**: Das Tutorial [Eine Disk aus dem Objektspeicher importieren](./public_cloud/vm_instances/tutorials/import_disks.md) beschreibt die Vorbereitung von VHD- und VMDK-Images, die Berechtigungen des Buckets, den Import in der Konsole und die Überprüfung der erhaltenen Disk.
 
-### 10. Dezember 2026 : VPC-Firewall
+### 11. Dezember 2026: Reverse-DNS der öffentlichen IPs des VPC
 
-- **VPC**: Neue Seite [Firewall](./network/vpc/firewall.md): Filterprinzip, Dienste, Gruppen und Policies, Aktivierung und Status. Das Tutorial [Datenflüsse mit der Firewall filtern](./network/vpc/tutorials/firewall_configuration.md) richtet die Firewall in der Konsole ein, und die [FAQ](./network/vpc/faq.md) erklärt, warum die Maschinen nach der Aktivierung nicht mehr auf das Internet zugreifen.
+- **VPC**: Das Tutorial [Netzwerk-Konfiguration der VM](./network/vpc/tutorials/vm_configuration.md) erklärt, wie man den PTR-Eintrag einer öffentlichen IP in der Konsole definiert. Die Seite [Konzepte](./network/vpc/concepts.md) und die [FAQ](./network/vpc/faq.md) erwähnen dies.
 
-### 10. November 2026 : Neues Erscheinungsbild und vereinheitlichte Dokumentation
+### 10. Dezember 2026: Firewall des VPC
 
-- **Erscheinungsbild**: Die Dokumentation übernimmt die visuelle Identität der Website cloud-temple.com: Farben, Schriftart Montserrat, standardmäßig dunkler Modus, eine neu gestaltete Startseite und eine in alle fünf Sprachen übersetzte Suche.
-- **Navigation**: Jedes Produkt bietet dieselben Rubriken (Übersicht, Konzepte, Schnellstart, Tutorials, Häufige Fragen), und seine Übersicht verweist auf jede davon. Die verwalteten Produkte sind wie die anderen Produkte nach Familien geordnet.
-- **Konzeptseiten**: Die meisten Konzeptseiten der Produkte folgen nun einer gemeinsamen Vorlage und sind auf die Produktseiten der Website cloud-temple.com abgestimmt.
-- **Neue Dokumentationen**: [Anti-DDoS](./network/anti_ddos/anti_ddos.md), [Sovereign SOC](./sovereign_soc/sovereign_soc.md) und [AIOps](./aiops/aiops.md). Ein Hinweis kennzeichnet verwaltete Dienste, die nicht über die Konsole bestellt werden.
-- **GPU**: GPUs werden innerhalb der Angebote dokumentiert, die sie enthalten: IaaS VMware, IaaS OpenSource und Bare Metal. PaaS OpenShift bietet einen GPU-Worker H100.
-- **Konsole**: Ein einheitlicher Einstieg, das [Onboarding](./console/onboarding.md), an die Konsole 5.1 angepasste Bezeichnungen und Screenshots der neuen Oberfläche.
-- **Gemeinsame Seiten**: Neue Seite [Blockspeicher](./storage/block/block_storage.md); die Seite [Regionen und Verfügbarkeitszonen](./additional_content/concepts_regional.md) ist neu gegliedert und beschreibt die Verfügbarkeitszonen.
-- **API**: Der [API-Leitfaden](./console/api.md) korrigiert die Authentifizierung: Der API-Schlüssel (Personal Access Token) wird gegen ein JWT getauscht, das anschließend als Bearer-Token verwendet wird; Netzwerkvoraussetzungen und Fehlerbehebung werden erläutert.
-- **VM Instances**: Die [FAQ](./public_cloud/vm_instances/faq.md) erklärt die Kontingente (vCPU, RAM, Speicher), die abgelehnten Vorgänge bei deren Erreichen, die Beantragung einer Erhöhung und den Unterschied zwischen Kontingenten und Abrechnung.
-- **Produktentwicklungen**: Sie werden in der nach Produkt gefilterten [Roadmap](https://github.com/orgs/Cloud-Temple/projects/2) verfolgt und nicht mehr auf den Seiten angekündigt.
-- **Übersetzungen**: Die englische, deutsche, spanische und italienische Fassung sind wieder mit der französischen Quelle synchronisiert.
+- **VPC**: Neue Seite [Firewall](./network/vpc/firewall.md): Filterprinzip, Dienste, Gruppen und Richtlinien, Aktivierung und Status. Das Tutorial [Datenströme mit der Firewall filtern](./network/vpc/tutorials/firewall_configuration.md) richtet dies in der Konsole ein, und die [FAQ](./network/vpc/faq.md) erklärt, warum die Maschinen nach der Aktivierung keinen Internetzugang mehr haben.
 
-### 30. Oktober 2026 : Konsole v5.1.0
+### 10. November 2026: Neue Präsentation und harmonisierte Dokumentation
 
-- **Konsole** : Die [Produkt-Versionshinweise](./changelog_produits.md) präsentieren die Versionen 4.53.2 und 5.1.0: neues Theme „System“, das dem hellen oder dunklen Modus des Betriebssystems folgt, in den Kostenmanager integrierter Verbrauchsbericht mit Filtern nach Produkt, SKU und Tenant sowie Menü „Orders“ unter den Marketplace verschoben.
+- **Präsentation**: Die Dokumentation übernimmt das Corporate Design der Website cloud-temple.com: Farben, Schriftart Montserrat, dunkler Modus als Standard, überarbeitete Startseite und in fünf Sprachen übersuchte Suche.
+- **Navigation**: Jedes Produkt präsentiert dieselben Rubriken (Übersicht, Konzepte, Schnellstart, Tutorials, Häufig gestellte Fragen) und seine Übersicht verweist auf jede davon. Verwaltete Produkte sind nach Familien gruppiert, wie die anderen Produkte.
+- **Konzeptseiten**: Die meisten Konzeptseiten der Produkte folgen nun einem gemeinsamen Aufbau und sind mit den Produktseiten der Website cloud-temple.com abgestimmt.
+- **Neue Dokumentationen**: [Anti-DDoS](./network/anti_ddos/anti_ddos.md), [Sovereign SOC](./sovereign_soc/sovereign_soc.md) und [AIOps](./aiops/aiops.md). Ein Hinweisfeld kennzeichnet verwaltete Dienste, die nicht über die Konsole bestellt werden können.
+- **GPU**: GPUs werden innerhalb der Angebote dokumentiert, die sie enthalten: IaaS VMware, IaaS OpenSource und Bare Metal. PaaS OpenShift bietet einen GPU-Worker H100 an.
+- **Konsole**: Ein einheitlicher Einstiegspfad, das [Onboarding](./console/onboarding.md), Beschriftungen, die mit der Konsole 5.1 abgestimmt sind, und Screenshots der neuen Oberfläche.
+- **Gemeinsame Seiten**: Neue Seite [Block-Speicher](./storage/block/block_storage.md); die Seite [Regionen und Verfügbarkeitszonen](./additional_content/concepts_regional.md) wird neu strukturiert und beschreibt die Verfügbarkeitszonen.
+- **API**: Der [API-Guide](./console/api.md) korrigiert die Authentifizierung: Der API-Schlüssel (Personal Access Token) wird gegen ein JWT-Token eingetauscht, das anschließend als Bearer-Token verwendet wird; Netzwerk-Voraussetzungen und Fehlerbehebung präzisiert.
+- **VM Instances**: Die [FAQ](./public_cloud/vm_instances/faq.md) erklärt die Quotas (vCPU, RAM, Speicher), die abgelehnten Operationen bei Erreichen der Quotas, die Erhöhungsaufforderung und den Unterschied zwischen Quotas und Abrechnung.
+- **Produktentwicklungen**: Sie werden auf der [Roadmap](https://github.com/orgs/Cloud-Temple/projects/2) nachverfolgt, nach Produkt gefiltert, und werden nicht mehr in den Seiten angekündigt.
+- **Übersetzungen**: Die englische, deutsche, spanische und italienische Versionen werden mit dem Französischen neu synchronisiert.
 
-### 21. Oktober 2026 : Neue Cloud Temple Konsole (v5.0.0)
+### 30. Oktober 2026: Konsole v5.1.0
 
-- **Konsole** : Die [notes de version produits](./changelog_produits.md) präsentieren die Versionen 4.52.2 bis 5.0.0, darunter die neue Konsole : vollständiges Redesign der Oberfläche mit dunklem Theme, vereinfachte Navigation, neue Detailseite für virtuelle Maschinen, überarbeitete Seiten für Compute und Storage sowie ein Dateibrowser für Object Storage. Die alte Version der Konsole bleibt bis Anfang Dezember 2026 über das Fenster « Nouveautés » zugänglich.
+- **Konsole**: Die [Versionshinweise der Produkte](./changelog_produits.md) präsentieren die Versionen 4.53.2 und 5.1.0: neues Thema „System", das den hellen oder dunklen Modus des Betriebssystems folgt, integrierter Verbrauchsbericht im Kostenmanager mit Filtern nach Produkt, SKU und Tenant, und das Menü Bestellungen unter den Marketplace verschoben.
 
-### 12. Oktober 2026 : Versionshinweise der Konsole bis v4.52.0
+### 21. Oktober 2026: Neue Cloud Temple Konsole (v5.0.0)
 
-- **Konsole** : Die [notes de version produits](./changelog_produits.md) präsentieren die Neuheiten der Versionen 4.50.0, 4.51.0 und 4.52.0, insbesondere die Weiterentwicklungen des VPC-Netzwerks, des cloud-init-Deployments und der Wiederherstellung virtueller Maschinen.
+- **Konsole**: Die [Versionshinweise der Produkte](./changelog_produits.md) präsentieren die Versionen 4.52.2 bis 5.0.0, darunter die neue Konsole: vollständiges Redesign der Oberfläche mit dunklem Thema, vereinfachte Navigation, neue Detailseite der virtuellen Maschinen, überarbeitete Seiten Compute und Storage sowie Dateibrowser für Object Storage. Die alte Version der Konsole bleibt bis Anfang Dezember 2026 über das Fenster „Neuigkeiten" zugänglich.
 
-### 10. September 2026 : Aktualisierte LLMaaS-Dokumentation
+### 12. Oktober 2026: Versionshinweise der Konsole bis v4.52.0
 
-- **Choisir et suivre ses modèles** : Direkter Zugriff auf den [catalogue et cycle de vie](https://llmaas.status.cloud-temple.app/lifecycle) zur Einsicht in verfügbare Modelle, Support-Fristen und empfohlene Migrationen.
-- **Prendre en main le service** : Aktualisierte Einstiegsguides und Integrationsbeispiele zur Erleichterung der ersten Nutzung und der Integration in Ihre Anwendungen.
-- **Comprendre les usages et la facturation** : Klarere Dokumentation zu Batch-Verarbeitungen, Dokumentensuche und den Abrechnungsmodalitäten des Rerankings.
+- **Konsole**: Die [Versionshinweise der Produkte](./changelog_produits.md) präsentieren die Neuigkeiten der Versionen 4.50.0, 4.51.0 und 4.52.0, insbesondere die Entwicklungen des VPC-Netzwerks, des cloud-init-Deployments und der Wiederherstellung virtueller Maschinen.
 
-### 20. August 2026 : Harmonisierung des Reifegrad-Labels für verwaltete Datenbanken
+### 10. September 2026: Aktualisierte LLMaaS-Dokumentation
 
-- **Navigation — Databases** : Entfernung des Badges **Beta** von den Einträgen **MariaDB Managé** und **PostgreSQL Managé** im Seitenmenü und auf den Karten der Databases-Seite. Beide Dienste zeigten gleichzeitig zwei widersprüchliche Reifegrad-Labels : *Beta* in der Navigation, *Preview* im Titel ihrer Produktseiten. Nur das Badge **Preview** wird beibehalten, als einzige Quelle der Wahrheit für den Reifegrad dieser Dienste. Übersetzungen verfügbar EN/DE/ES/IT.
+- **Modelle auswählen und verfolgen**: Direktzugriff auf [Katalog und Lebenszyklus](https://llmaas.status.cloud-temple.app/lifecycle) zur Einsicht der verfügbaren Modelle, der Support-Fristen und der empfohlenen Migrationen.
+- **Den Dienst in die Hand nehmen**: Aktualisierte Schnellstart-Anleitungen und Integrationsbeispiele, um die ersten Anwendungen und die Integration in Ihre Anwendungen zu erleichtern.
+- **Verwendungen und Abrechnung verstehen**: Klarere Dokumentation zu Batch-Verarbeitungen, Dokumentensuche und den Abrechnungsmodalitäten des Rerankings.
 
-### 17. August 2026 : Aktualisierung der Sicherheitswarnungen
+### 20. August 2026: Harmonisierung des Reifegrad-Labels der verwalteten Datenbanken
 
-- **Sicherheit** : Neue [avis de sécurité](./console/security/security_alarms.md) sind für die Umgebungen VMware, OpenShift, XCP-ng und Dell verfügbar, um Ihnen bei der Identifizierung der betroffenen Produkte und der empfohlenen Maßnahmen zu helfen.
+- **Navigation — Databases**: Entfernung des Badges **Beta** von den Einträgen **MariaDB Managé** und **PostgreSQL Managé** im Seitenmenü und auf den Karten der Databases-Seite. Beide Dienste zeigten gleichzeitig zwei widersprüchliche Reifegrad-Labels: *Beta* in der Navigation, *Preview* im Titel ihrer Produktseiten. Nur das Badge **Preview** wird beibehalten, als einzige Quelle der Wahrheit für den Reifegrad dieser Dienste. Übersetzungen verfügbar EN/DE/ES/IT.
 
-### 14. August 2026 : Klarstellung der Zugriffsverwaltung
+### 17. August 2026: Aktualisierung der Sicherheitswarnungen
 
-- **Konsole — Zugriffsverwaltung** : Der [guide des identités et permissions](./console/iam/concepts.md) unterscheidet die auf Organisationsebene und auf Ebene jedes Tenants durchzuführenden Aktionen, um die Zugriffsvergabe und die Verwaltung der Eigentümer zu erleichtern.
+- **Sicherheit**: Neue [Sicherheitsmeldungen](./console/security/security_alarms.md) sind für die Umgebungen VMware, OpenShift, XCP-ng und Dell verfügbar, um Ihnen zu helfen, die betroffenen Produkte und die empfohlenen Maßnahmen zu identifizieren.
 
-### 7. August 2026 : Guide zur Organisationsansicht
+### 14. August 2026: Klarstellung der Zugriffsverwaltung
 
-- **Konsole — Organisation** : Der [guide de démarrage](./console/console_quickstart.md) stellt die Organisationsansicht und die Tenant-Verwaltung vor. Die Dokumentation präzisiert ebenfalls die Rolle der Eigentümer und die Schritte zur Anpassung ihrer Zugriffe.
+- **Konsole — Zugriffsverwaltung**: Der [Guide für Identitäten und Berechtigungen](./console/iam/concepts.md) unterscheidet die Aktionen, die auf Organisationsebene und auf Ebene jedes Tenants durchzuführen sind, um die Zuweisung von Zugriffen und die Verwaltung der Eigentümer zu erleichtern.
 
-### 15. Juli 2026 : Präzisierung zur Verschlüsselung von Object Storage
+### 7. August 2026: Guide der Organisationsansicht
 
-- **Object Storage (Sécurité)** : Der Abschnitt zur Verschlüsselung von Daten im Ruhezustand (D@RE) präzisiert nun, dass der Dienst eine AES-256-Bit-Verschlüsselung mit FIPS 140-3-Zertifizierung verwendet, über die Softwarebibliothek RSA BSAFE Crypto-J in Version 7.x.
+- **Konsole — Organisation**: Der [Schnellstart-Guide](./console/console_quickstart.md) präsentiert die Organisationsansicht und die Tenant-Verwaltung. Die Dokumentation präzisiert ebenfalls die Rolle der Eigentümer und die Schritte zur Erweiterung ihrer Zugriffe.
 
-### 30. April 2026 : Präzisierungen zu den Speicherleistungen
+### 15. Juli 2026: Präzisierung zur Verschlüsselung von Object Storage
 
-- **Storage (IaaS VMware, OpenSource, Bare Metal)** : Hinzufügen der absoluten Obergrenzen für IOPS und maximale Bandbreite für alle Speicherklassen. Diese Informationen ermöglichen eine bessere Dimensionierung der Umgebungen anhand der Leistungsanforderungen.
+- **Object Storage (Sicherheit)**: Der Abschnitt zur Verschlüsselung der Daten im Ruhezustand (D@RE) präzisiert nun, dass der Dienst eine AES-256-Bit-Verschlüsselung mit FIPS 140-3-Zertifizierung verwendet, über die Softwarebibliothek RSA BSAFE Crypto-J in Version 7.x.
 
-### 24. April 2026 : Erweiterung der IaaS OpenSource Backup-Dokumentation
+### 30. April 2026: Präzisierungen zu den Speicherleistungen
 
-- **IaaS OpenSource (Sauvegarde)** : Erweiterung des Backup-Abschnitts mit Präzisierungen zur technischen Architektur (inkrementelle Sicherung, Auswirkung des Thick Provisioning auf den Speicher), Sicherheit (AES-256-Verschlüsselung, Netzwerkisolation), Monitoring und Planungsbeschränkungen. Übersetzungen verfügbar EN/DE/ES/IT.
+- **Speicher (IaaS VMware, OpenSource, Bare Metal)**: Hinzufügen der absoluten Obergrenzen für IOPS und maximale Bandbreite für alle Speicherklassen. Diese Informationen ermöglichen eine bessere Dimensionierung der Umgebungen anhand der Leistungsanforderungen.
 
-### 20. April 2026 : Aktualisierung der Dimensionierung Managed Database
+### 24. April 2026: Anreicherung der IaaS OpenSource Backup-Dokumentation
 
-- **Managed MariaDB & PostgreSQL** : Aktualisierung der maximal verfügbaren Dimensionierungsvorlagen für die verwalteten Datenbankdienste.
+- **IaaS OpenSource (Backup)**: Anreicherung des Backup-Abschnitts mit Präzisierungen zur technischen Architektur (inkrementelles Backup, Auswirkung des Thick Provisioning auf den Speicher), Sicherheit (AES-256-Verschlüsselung, Netzwerkisolation), Monitoring und Planungsbeschränkungen. Übersetzungen verfügbar EN/DE/ES/IT.
 
-### 17. April 2026 : VM Instances — illustrierte Dokumentation, Tutorials und Übersetzungen
+### 20. April 2026: Aktualisierung der Dimensionierung Managed Database
 
-- **VM Instances — Enrichissement documentaire** : Vollständiges Redesign und Illustration der VM-Instances-Dokumentation. Der Einstiegsguide (`quickstart.md`) deckt nun den gesamten illustrierten Benutzerpfad ab : Zugriff auf den Abschnitt, VM-Liste, 9-Schritte-Erstellungsassistent (Instanzfamilie, Verfügbarkeitszone, OS-Template, Vorlage, Name/Backup, Cloud Init, Disks, Netzwerk, Zusammenfassung) und Verwaltung der 4 Tabs (Informations, Disks, Netzwerk, Snapshots).
-- **VM Instances — Tutoriels** : Erstellung von 3 dedizierten Tutorials in einem Ordner `tutorials/` : (1) **Créer sa première VM** (vollständiger illustrierter Assistent + Cloud Init + zusätzliche Disk), (2) **Gérer les disques** (Hinzufügen über die Konsole + Linux-Partitionierung), (3) **Prendre et gérer les snapshots** (Erstellung, Wiederherstellung, Löschung + Best Practices und Vergleich Snapshot/Backup). Die Seitennavigation wird mit 3 individuellen Einträgen in der Kategorie Tutoriels aktualisiert.
+- **Managed MariaDB & PostgreSQL**: Aktualisierung der maximal verfügbaren Dimensionierungsvorlagen für die verwalteten Datenbankdienste.
 
-### 17. April 2026 : Vertragliche Dokumente, Übersetzungen und terminologische Harmonisierung
+### 17. April 2026: VM Instances — illustrierte Dokumentation, Tutorials und Übersetzungen
 
-- **Documents contractuels — Restructuration** : Die Seite `contracts.md` wird mit der Hierarchie der vertraglichen Dokumente am Seitenanfang neu organisiert, einschließlich der Prioritätsliste der 6 Dokumente (CGVU, Convention SecNumCloud, Convention spécifique ¹, PAS ², CPU, DPA) und einem Kasten mit vertraglichen Präzisierungen.
+- **VM Instances — Dokumentarische Anreicherung**: Vollständiges Redesign und Illustration der VM-Instances-Dokumentation. Der Schnellstart-Guide (`quickstart.md`) deckt nun den gesamten illustrierten Benutzerpfad ab: Zugriff auf den Abschnitt, VM-Liste, Erstellungswizard in 9 Schritten (Instanzfamilie, Verfügbarkeitszone, OS-Template, Vorlage, Name/Backup, Cloud Init, Disks, Netzwerk, Zusammenfassung) und Verwaltung der 4 Tabs (Informationen, Disks, Netzwerk, Snapshots).
+- **VM Instances — Tutorials**: Erstellung von 3 dedizierten Tutorials in einem Ordner `tutorials/`: (1) **Erste VM erstellen** (vollständiger illustrierter Wizard + Cloud Init + zusätzliche Disk), (2) **Disks verwalten** (Hinzufügen aus der Konsole + Linux-Partitionierung), (3) **Snapshots erstellen und verwalten** (Erstellung, Wiederherstellung, Löschung + Best Practices und Vergleich Snapshot/Backup). Die Seitennavigation wird mit 3 individuellen Einträgen in der Kategorie Tutorials aktualisiert.
 
-### 16. April 2026 : Redesign der Navigation, vertragliche Dokumente und Aktualisierungen
+### 17. April 2026: Vertragliche Dokumente, Übersetzungen und terminologische Harmonisierung
 
-- **Navigation — Compute** : Zusammenführung von VM Instances (preview), IaaS OpenSource und IaaS VMware unter einer einzigen Kategorie **Compute** in der Navigation (PR #277).
-- **Navigation — Network** : Zusammenführung von VPC (preview) und Private Backbone unter einer einzigen Kategorie **Network** in der Navigation.
-- **Documents contractuels** : Vollständige Neustrukturierung der Vertragsdokumentation — Erstellung einer Hub-Seite `/contracts` (Allgemeine Geschäftsbedingungen, Besondere Bedingungen, SecNumCloud-Servicevereinbarungen, SLA VM Instances) und einer Hub-Seite `/shared-responsibility` (RACI-Matrizen pro Dienst : IaaS, S3, PaaS, Kubernetes, LLMaaS, Netzwerk). Das vertragliche Seitenmenü wird durch eine dedizierte Spalte **Contractuel** im Footer ersetzt. Übersetzungen verfügbar EN/DE/ES/IT.
-- **VM Instances** : Aktualisierung des Service-Level-Engagements (SLA) von 99,9 % auf 99,95 %.
-- **IaaS OpenSource** : Hinzufügen eines Hinweises zur maximalen Aufbewahrungsdauer der Backups (maximal 24 Monate).
+- **Vertragliche Dokumente — Umstrukturierung**: Die Seite `contracts.md` wird mit der Hierarchie der vertraglichen Dokumente oben auf der Seite neu organisiert, einschließlich der Prioritätsliste der 6 Dokumente (AGB, SecNumCloud-Vereinbarung, Spezifische Vereinbarung ¹, PAS ², CPU, DPA) und einem Kasten mit vertraglichen Präzisierungen.
 
-### 15. April 2026 : Neue VM-Instances-Dokumentation (Cloud Public)
+### 16. April 2026: Redesign der Navigation, vertragliche Dokumente und Aktualisierungen
 
-- **VM instances** : Veröffentlichung der initialen Dokumentation des VM-Instances-Dienstes (in Preview), neues Angebot an gemeinsam genutzten virtuellen Maschinen von Cloud Temple. Die Dokumentation umfasst den Gesamtüberblick des Dienstes, die technischen Konzepte (Service-Klassen Development/General Purpose/Performance, vordefinierte und benutzerdefinierte Vorlagen, Storage, VPC-Netzwerk, Backup) sowie einen vollständigen Einstiegsguide. Der Dienst wird unter einer neuen Kategorie **Cloud Public** in der Navigation organisiert.
+- **Navigation — Compute**: Gruppierung von VM Instances (Preview), IaaS OpenSource und IaaS VMware unter einer einzigen Kategorie **Compute** in der Navigation (PR #277).
+- **Navigation — Network**: Gruppierung von VPC (Preview) und Private Backbone unter einer einzigen Kategorie **Network** in der Navigation.
+- **Vertragliche Dokumente**: Vollständige Umstrukturierung der Vertragsdokumentation — Erstellung einer Hub-Seite `/contracts` (Allgemeine Geschäftsbedingungen, Besondere Bedingungen, SecNumCloud-Servicevereinbarungen, SLA VM Instances) und einer Hub-Seite `/shared-responsibility` (RACI-Matrizen pro Dienst: IaaS, S3, PaaS, Kubernetes, LLMaaS, Netzwerk). Das vertragliche Seitenmenü wird durch eine dedizierte Spalte **Vertraglich** im Footer ersetzt. Übersetzungen verfügbar EN/DE/ES/IT.
+- **VM Instances**: Aktualisierung des Service-Level-Engagements (SLA) von 99,9 % auf 99,95 %.
+- **IaaS OpenSource**: Hinzufügen eines Hinweises zur maximalen Aufbewahrungsdauer der Backups (maximal 24 Monate).
 
-### 15. April 2026 : Verbesserung der IaaS VMware-Dokumentation — Cluster-Metriken
+### 15. April 2026: Neue Dokumentation VM Instances (Cloud Public)
 
-- **IaaS VMware** : Hinzufügen einer detaillierten Dokumentation zu den in der Cluster-Ansicht von VMware in der Cloud Temple Konsole angezeigten Metriken. Deckt die drei Speichergraphiken des Clusters ab : **Mémoire allouée** (gesamte den VMs zugewiesene Menge), **Mémoire consommée** (physisch tatsächlich von den VMs genutzter Speicher) und **Allocation dans le pire des cas** (Projektion der maximalen gleichzeitigen Auslastung), mit der genauen Beschreibung dessen, was jeder Indikator für die Ressourcenplanung darstellt.
+- **VM Instances**: Veröffentlichung der initialen Dokumentation des VM-Instances-Dienstes (in Preview), neues Angebot an gemuteten virtuellen Maschinen von Cloud Temple. Die Dokumentation umfasst die Gesamtübersicht des Dienstes, die technischen Konzepte (Service-Klassen Development/General Purpose/Performance, vordefinierte und benutzerdefinierte Vorlagen, Speicher, VPC-Netzwerk, Backup) sowie einen vollständigen Schnellstart-Guide. Der Dienst ist unter einer neuen Kategorie **Cloud Public** in der Navigation organisiert.
 
-### 15. April 2026 : Dokumentation Managed MariaDB, Managed PostgreSQL
+### 15. April 2026: Verbesserung der IaaS VMware-Dokumentation — Cluster-Metriken
 
-- **Managed MariaDB** : Veröffentlichung der initialen Dokumentation des Managed-MariaDB-Dienstes (in Preview) : Vorstellung des Dienstes, technische Konzepte (StandAlone- und Distributed-Architekturen), Einstiegsguide.
-- **Managed PostgreSQL** : Veröffentlichung der initialen Dokumentation des Managed-PostgreSQL-Dienstes (in Preview) : Vorstellung des Dienstes, technische Konzepte, Einstiegsguide.
+- **IaaS VMware**: Hinzufügen einer detaillierten Dokumentation zu den Metriken, die in der Ansicht eines VMware-Clusters aus der Cloud Temple Konsole angezeigt werden. Deckt die drei Speicherdiagramme des Clusters ab: **Zugewiesener Speicher** (Gesamtmenge, die den VMs zugewiesen ist), **Verbrauchter Speicher** (physischer Speicher, der tatsächlich von den VMs verwendet wird) und **Zuweisung im Worst Case** (Projektion der maximalen gleichzeitigen Verbrauchsmenge), mit der präzisen Beschreibung dessen, was jeder Indikator für die Antizipation der Ressourcenbedarfe darstellt.
 
-### 15. April 2026 : Neues Modul Kostenmanager
+### 15. April 2026: Dokumentation Managed MariaDB, Managed PostgreSQL
 
-- **Konsole (Gestionnaire des coûts)** : Hinzufügen der vollständigen Dokumentation des neuen Verbrauchsverfolgungsmoduls, das über die Cloud Temple Konsole zugänglich ist. Umfasst das Dashboard, den Gesamtverbrauch (mit Monatsend-Projektion), die Aufteilung nach Produkt und nach Dienst, die zeilenweisen Abrechnungsdetails und den Preis-Katalog.
+- **Managed MariaDB**: Veröffentlichung der initialen Dokumentation des Managed-MariaDB-Dienstes (in Preview): Vorstellung des Dienstes, technische Konzepte (Architekturen StandAlone und Distributed), Schnellstart-Guide.
+- **Managed PostgreSQL**: Veröffentlichung der initialen Dokumentation des Managed-PostgreSQL-Dienstes (in Preview): Vorstellung des Dienstes, technische Konzepte, Schnellstart-Guide.
 
-### 26. März 2026 : Aktualisierung der Auftragsverarbeiterliste (DPA)
+### 15. April 2026: Neues Modul Kostenmanager
 
-- **Contractuel** : Aktualisierung der Vertraglichen Anlage zu Persönlichen Daten (DPA) - Überarbeitung der Auftragsverarbeiterliste (Entfernung von Microsoft Azure und Amazon Web Services, Änderung der Tätigkeit für Iron Mountain) und Hinzufügen des Genehmigungsdatums.
+- **Konsole (Kostenmanager)**: Hinzufügen der vollständigen Dokumentation des neuen Verbrauchsverfolgungsmoduls, das aus der Cloud Temple Konsole zugänglich ist. Umfasst das Dashboard, den globalen Verbrauch (mit Monatsendeprojektion), die Aufteilung nach Produkt und nach Dienst, die zeilenweisen Abrechnungsdetails und den Preis-Katalog.
 
-### 19. März 2026 : Verbesserungen der IaaS- und Terraform-Dokumentation
+### 26. März 2026: Aktualisierung der Liste der Subunternehmer (DPA)
 
-- **IaaS OpenSource** : Hinzufügen eines vollständigen Guides zur Erstellung einer virtuellen Maschine. Das Tutorial deckt die drei verfügbaren Deployment-Methoden ab (Modell, XVA-Import, Marketplace) mit Schritt-für-Schritt-Anweisungen und Best-Practice-Empfehlungen.
-- **IaaS VMware** : Hinzufügen einer Seite, die alle verfügbaren Tutorials zusammenfasst, um die Navigation und Entdeckung der Guides zu erleichtern.
-- **Terraform** : Neuer Abschnitt, der erklärt, wie man automatisch Benachrichtigungen über neue Versionen des Terraform-Providers über GitHub erhält.
+- **Vertraglich**: Aktualisierung der Vertraglichen Anlage zu den Personendaten (DPA) — Überarbeitung der Liste der Subunternehmer (Entfernung von Microsoft Azure und Amazon Web Services, Änderung der Tätigkeit für Iron Mountain) und Hinzufügen des Genehmigungsdatums.
 
-### 19. März 2026 : DPA-Aktualisierung und HDS-Konformität
+### 19. März 2026: Verbesserungen der IaaS- und Terraform-Dokumentation
 
-- **Contractuel** : Aktualisierung der Vertraglichen Anlage zu Persönlichen Daten (DPA) auf Version 1.0. Integration der letzten Anforderungen der HDS-Zertifizierung (Hébergeur de Données de Santé) und Aktualisierung der Liste der genehmigten Auftragsverarbeiter. Vollständige Übersetzung in Englisch, Deutsch, Spanisch und Italienisch.
+- **IaaS OpenSource**: Hinzufügen eines vollständigen Guides zur Erstellung einer virtuellen Maschine. Das Tutorial deckt die drei verfügbaren Bereitstellungsmethoden ab (Modell, XVA-Import, Marketplace) mit Schritt-für-Schritt-Anweisungen und Empfehlungen für Best Practices.
+- **IaaS VMware**: Hinzufügen einer Seite, die alle verfügbaren Tutorials zusammenfasst, um die Navigation und Entdeckung der Guides zu erleichtern.
+- **Terraform**: Neuer Abschnitt, der erklärt, wie man automatisch Benachrichtigungen über neue Versionen des Terraform-Providers über GitHub erhält.
 
-### 21. Februar 2026 : Fortgeschrittene Netzwerk-Konzepte
+### 19. März 2026: DPA-Aktualisierung und HDS-Konformität
 
-- **Réseau (Internet)** : Neue Seite mit **concepts avancés**, die BGP-Communities und die Steuerung der Local Preference auf dem Cloud Temple Internet-Backbone (AS33930) dokumentiert. Enthält einen Konfigurationsguide mit Bird-Beispiel.
-- **LLMaaS** : Aktualisierung des Modell-Katalogs und Hinzufügen des Modell-Lebenszyklus. Hinzufügen der LTS-Modelle (Long Term Support).
-- **IaaS Bare Metal** : Hinzufügen von Präzisierungen zum BFS-Volumen (Boot from SAN) im Einstiegsguide : Volume 1 ist der OS-Installation gewidmet, nicht innerhalb derselben AZ teilbar, mit Empfehlung, Daten auf einem zusätzlichen LUN-Volumen zu speichern.
-- **Stockage Objet (OSS)** : Hinzufügen einer **FAQ**-Seite, die S3-Zugriff, IP-Whitelists, vor-signierte Links und empfohlene Nutzungsszenarien abdeckt.
+- **Vertraglich**: Aktualisierung der Vertraglichen Anlage zu den Personendaten (DPA) auf Version 1.0. Integration der letzten Anforderungen der HDS-Zertifizierung (Hébergeur de Données de Santé) und Aktualisierung der Liste der genehmigten Subunternehmer. Vollständige Übersetzung in Englisch, Deutsch, Spanisch und Italienisch.
 
-### 10. Februar 2026 : Aktualisierung der LLMaaS-Tarife
+### 21. Februar 2026: Fortgeschrittene Netzwerk-Konzepte
 
-- **LLMaaS** : Aktualisierung der Tarifbedingungen der API. Die geltenden Tarife sind im [catalogue tarifaire officiel Cloud Temple](https://www.cloud-temple.com/nos-tarifs-publics/) verfügbar.
+- **Netzwerk (Internet)**: Neue Seite mit **fortgeschrittenen Konzepten**, die BGP-Communities und die Steuerung der Local Preference auf dem Cloud Temple Internet-Backbone (AS33930) dokumentiert. Enthält einen Konfigurationsguide mit Bird-Beispiel.
+- **LLMaaS**: Aktualisierung des Modellkatalogs und Hinzufügen des Modell-Lebenszyklus. Hinzufügen der LTS-Modelle (Long Term Support).
+- **IaaS Bare Metal**: Hinzufügen von Präzisierungen zum BFS-Volumen (Boot from SAN) im Schnellstart-Guide: Das Volume 1 ist der OS-Installation gewidmet, nicht innerhalb derselben AZ teilbar, mit Empfehlung, die Daten auf einem zusätzlichen LUN-Volumen zu speichern.
+- **Objektspeicher (OSS)**: Hinzufügen einer **FAQ**-Seite, die S3-Zugriff, IP-Whitelists, vor-signierte Links und empfohlene Anwendungsszenarien abdeckt.
 
-### 5. Februar 2026 : Präzisierungen zu den Service-Level-Engagements (SLA)
+### 10. Februar 2026: Aktualisierung der LLMaaS-Tarife
 
-- **Managed Kubernetes** : Vollständige Aktualisierung und Finalisierung der Service-Level-Engagements (SLA) für das Managed-Kubernetes-Angebot.
+- **LLMaaS**: Aktualisierung der Tarifbedingungen der API. Die geltenden Tarife sind im [offiziellen Tarifkatalog von Cloud Temple](https://www.cloud-temple.com/nos-tarifs-publics/) verfügbar.
 
-### 19. Januar 2026 : Erweiterung Managed Kubernetes und VPC
+### 5. Februar 2026: Präzisierungen zu den Service-Engagements (SLA)
 
-- **Managed Kubernetes** : Hinzufügen der Unterstützung für **Bare Metal**-Knoten und **GPUs** (NVIDIA).
-- **Managed Kubernetes** : Neues Tutorial zur Nutzung von GPUs in einem Kubernetes-Cluster.
-- **Managed Kubernetes** : Ersetzung von KubeCost durch einen aktuelleren Guide zu **OpenCost**.
-- **Network (VPC)** : Vollständige Dokumentation des Virtual Private Cloud (VPC)-Dienstes, einschließlich der Hochverfügbarkeits-Konzepte (HA), der Einstiegsguides und der Tutorials.
+- **Managed Kubernetes**: Vollständige Aktualisierung und Finalisierung der Service-Level-Engagements (SLA) für das Managed-Kubernetes-Angebot.
 
-### 11. Dezember 2025 : Neuheiten Managed Kubernetes
+### 19. Januar 2026: Erweiterung Managed Kubernetes und VPC
 
-- **Managed Kubernetes** : Hinzufügen eines neuen Tutorials zur Nutzung von **Gateway API** für die erweiterte Verkehrssteuerung.
-- **Managed Kubernetes** : Aktualisierung der Dokumentation zur Quotenverwaltung (Ceph) und Optimierung der Kostenmanagement-Tools (OpenCost).
+- **Managed Kubernetes**: Hinzufügen der Unterstützung für **Bare Metal**-Knoten und **GPUs** (NVIDIA).
+- **Managed Kubernetes**: Neues Tutorial zur Verwendung von GPUs in einem Kubernetes-Cluster.
+- **Managed Kubernetes**: Ersetzung von KubeCost durch einen aktuelleren Guide zu **OpenCost**.
+- **Network (VPC)**: Vollständige Dokumentation des Virtual Private Cloud (VPC)-Dienstes, einschließlich der Hochverfügbarkeits-Konzepte (HA), der Schnellstart-Guides und der Tutorials.
 
-### 22. November 2025 : Neuheiten LLMaaS und globale Verbesserungen
+### 11. Dezember 2025: Neuerungen Managed Kubernetes
 
-- **LLMaaS (OCR)** : Hinzufügen einer vollständigen Dokumentation für **DeepSeek-OCR**, unser neues Modell, das auf Dokumentenanalyse spezialisiert ist (PDF, Bilder), in der Lage, strukturierten Text, Tabellen und mathematische Formeln zu extrahieren.
+- **Managed Kubernetes**: Hinzufügung eines neuen Tutorials zur Nutzung der **Gateway API** für die erweiterte Traffic-Steuerung.
+- **Managed Kubernetes**: Aktualisierung der Dokumentation zur Quota-Verwaltung (Ceph) und Optimierung der Kostenverwaltungs-Tools (OpenCost).
 
-### 20. November 2025 : Major Update PaaS OpenShift
+### 22. November 2025: Neuerungen LLMaaS und globale Verbesserungen
 
-- **PaaS OpenShift (PR #194)** : Redesign und vollständige Aktualisierung der OpenShift-Dokumentation, einschließlich neuer Screenshots und einer vollständigen Übersetzung in Englisch, Spanisch, Deutsch und Italienisch zur Unterstützung unserer internationalen Expansion.
+- **LLMaaS (OCR)**: Hinzufügung einer vollständigen Dokumentation für **DeepSeek-OCR**, unser neues Modell, das auf Dokumentenanalyse (PDF, Bilder) spezialisiert ist und in der Lage ist, strukturierten Text, Tabellen und mathematische Formeln zu extrahieren.
 
-### 3. November 2025 : Verbesserung der Kubernetes-Tutorials
+### 20. November 2025: Major Update PaaS OpenShift
 
-- **Managed Kubernetes** : Hinzufügen eines neuen Tutorials zum Continuous Deployment mit **ArgoCD** und dem GitOps-Ansatz.
-- **Managed Kubernetes** : Überprüfung und Verbesserung der bestehenden Tutorials. Die Guides zu Deployment, Netzwerk, Berechtigungsverwaltung (Capsule) und Backup (Kasten) wurden erweitert, um die Fragen der Sicherheit, Governance und Kosten besser zu adressieren, als Antwort auf die Erwartungen der Profile RSSI und Einkauf.
+- **PaaS OpenShift (PR #194)**: Überarbeitung und vollständige Aktualisierung der OpenShift-Dokumentation, einschließlich neuer Screenshots und einer vollständigen Übersetzung in Englisch, Spanisch, Deutsch und Italienisch zur Unterstützung unserer internationalen Expansion.
 
-### 28. Oktober 2025 : Neue Managed-Kubernetes-Dokumentation und verschiedene Verbesserungen
+### 3. November 2025: Verbesserung der Kubernetes-Tutorials
 
-- **Managed Kubernetes (PR #193 & améliorations)**: Hinzufügen einer vollständigen Dokumentation für den neuen Managed-Kubernetes-Dienst. Der Abschnitt umfasst eine presentazione del service, i concetti tecnici, un guide di démarrage, un primo tutoriel, e la matrice di responsabilités (RACI). Der Inhalt wurde erweitert, um den Erwartungen der verschiedenen Nutzerprofile besser zu entsprechen.
-- **Stockage Objet (PR #190, #189)**: Hinzufügen von zwei neuen Tutorials für den Object-Storage-Dienst : eines zur Zugriffsverwaltung auf S3-Buckets und eines zur Nutzung von Restic für Backups.
-- **Contractuel (PR #191)**: Korrektur und Aktualisierung des Dokuments "Data Processing Agreement" (DPA).
+- **Managed Kubernetes**: Hinzufügung eines neuen Tutorials zur kontinuierlichen Bereitstellung mit **ArgoCD** und dem GitOps-Ansatz.
+- **Managed Kubernetes**: Überarbeitung und Verbesserung der bestehenden Tutorials. Die Guides zur Bereitstellung, zum Netzwerk, zur Berechtigungsverwaltung (Capsule) und zum Backup (Kasten) wurden erweitert, um die Themen Sicherheit, Governance und Kosten besser abzudecken, als Antwort auf die Erwartungen der Profile CISO und Einkäufer.
 
-### 18. Oktober 2025 : Wartung und neue Dokumentationen
+### 28. Oktober 2025: Neue Dokumentation Managed Kubernetes und diverse Verbesserungen
 
-- **LLMaaS** : Hinzufügen einer neuen Frage zur FAQ zur Vorstellung der öffentlichen Statusseite ([llmaas.status.cloud-temple.app](https://llmaas.status.cloud-temple.app/)), um die Verfügbarkeit und Leistung jedes Modells in Echtzeit zu verfolgen.
-- **Contractuel** : Major Update des Data Processing Agreement (DPA v2), um die letzten gesetzlichen und Konformitätsanforderungen widerzuspiegeln.
-- **Konsole** : Verbesserung und Klarstellung der Dokumentation zur Bestellverwaltung.
-- **Marketplace** : Hinzufügen eines detaillierten Tutorials zur Anpassung von VM-Images zur Erstellung wiederverwendbarer Templates.
-- **LLMaaS** : Hinzufügen eines Guides zur Konfiguration der VSCode-Erweiterung CLINE, um die Sprachmodelle von Cloud Temple direkt aus dem Editor zu nutzen.
-- **Stockage Objet (OSS)** : Hinzufügen von Präzisierungen zur Lifecycle-Policy für die Datenlöschung.
-- **Stockage Objet (OSS)** : Hinzufügen eines Fehlersuchguides für Checksum-Fehler (`XAmzContentSHA256Mismatch`) mit AWS CLI und Terraform.
-- **LLMaaS** : Aktualisierung der Liste der verfügbaren Modelle und Neuübersetzung von über 50 Dokumenten zur Sicherstellung der Kohärenz.
+- **Managed Kubernetes (PR #193 & Verbesserungen)**: Hinzufügung einer vollständigen Dokumentation für den neuen Service Managed Kubernetes. Die Sektion umfasst eine Service-Präsentation, technische Konzepte, einen Getting-Guide, ein erstes Tutorial und die Verantwortungsmatrix (RACI). Der Inhalt wurde angereichert, um den Erwartungen der verschiedenen Nutzerprofile besser gerecht zu werden.
+- **Objektspeicher (PR #190, #189)**: Hinzufügung von zwei neuen Tutorials für den Objektspeicher-Service: eines zur Zugriffsverwaltung auf S3-Buckets und ein weiteres zur Nutzung von Restic für Backups.
+- **Vertraglich (PR #191)**: Korrektur und Aktualisierung des Dokuments „Data Processing Agreement" (DPA).
 
-### 14. August 2025 : Verbesserungen und Korrekturen
+### 18. Oktober 2025: Wartung und neue Dokumentationen
 
-- **LLMaaS** : Aktualisierung und Klarstellung der FAQ-Antworten, um technische und strategische Fragen besser zu adressieren. Hinzufügen der FAQ zur Navigation.
+- **LLMaaS**: Hinzufügung einer neuen Frage zur FAQ zur Vorstellung der öffentlichen Statusseite ([llmaas.status.cloud-temple.app](https://llmaas.status.cloud-temple.app/)), die es ermöglicht, die Verfügbarkeit und die Leistung jedes Modells in Echtzeit zu verfolgen.
+- **Vertraglich**: Major Update des Data Processing Agreement (DPA v2), um die neuesten rechtlichen Anforderungen und Compliance-Vorgaben widerzuspiegeln.
+- **Konsole**: Verbesserung und Klärung der Dokumentation zur Bestellverwaltung.
+- **Marketplace**: Hinzufügung eines detaillierten Tutorials zur Anpassung von virtuellen Maschinen-Images (VM), um wiederverwendbare Vorlagen zu erstellen.
+- **LLMaaS**: Hinzufügung eines Guides zur Konfiguration der VSCode-Erweiterung CLINE, um die Sprachmodelle von Cloud Temple direkt aus dem Editor zu nutzen.
+- **Objektspeicher (OSS)**: Hinzufügung von Präzisierungen zur Lifecycle-Policy für die Löschung von Daten.
+- **Objektspeicher (OSS)**: Hinzufügung eines Troubleshooting-Guides für Checksum-Fehler (`XAmzContentSHA256Mismatch`) mit AWS CLI und Terraform.
+- **LLMaaS**: Aktualisierung der Liste der verfügbaren Modelle und Neuübersetzung von über 50 Dokumenten zur Sicherstellung der Konsistenz.
 
-### Juli 2025: Neuheiten und wichtige Updates
+### 14. August 2025: Verbesserungen und Korrekturen
 
-- **Objektspeicher (OSS)** :
-  - Vollständige Überarbeitung der Tutorials-Sektion mit dedizierten Anleitungen für beliebte Tools: AWS CLI, Minio Client (`mc mirror`), Cloudberry Explorer und das Python-SDK Boto3.
-  - Hinzufügung von Details zu den Konzepten von Speicherkonten und der Objektverriegelung (Object Lock).
-- **IaaS OpenSource** :
-  - Hinzufügung einer detaillierten Dokumentation zur Verwaltung der Hochverfügbarkeit (HA) für Ressourcenpools und virtuelle Maschinen.
-- **Konsole** :
-  - Aktualisierung der Seite für Sicherheitswarnungen mit den neuesten Schwachstellen.
-- **Netzwerk** :
-  - Hinzufügung neuer Screenshots zur Veranschaulichung der IPv6-Connectivity-Konfiguration.
+- **LLMaaS**: Aktualisierung und Klärung der FAQ-Antworten, um technische und strategische Fragen besser zu adressieren. Hinzufügung der FAQ zur Navigation.
+
+### Juli 2025: Neuerungen und Major Updates
+
+- **Objektspeicher (OSS)**:
+  - Vollständige Überarbeitung der Tutorials-Sektion mit dedizierten Guides für beliebte Tools: AWS CLI, Minio Client (`mc mirror`), Cloudberry Explorer und das Python-SDK Boto3.
+  - Hinzufügung von Präzisierungen zu den Konzepten von Speicherkonten und Object Lock.
+- **IaaS OpenSource**:
+  - Hinzufügung einer detaillierten Dokumentation zur Verwaltung der High Availability (HA) für Ressourcenpools und virtuelle Maschinen.
+- **Konsole**:
+  - Aktualisierung der Seite zu Sicherheitswarnungen mit den neuesten Schwachstellen.
+- **Netzwerk**:
+  - Hinzufügung neuer Screenshots zur Veranschaulichung der Konfiguration der IPv6-Konnektivität.
 
 ### 29. Juni 2025: Abschluss der LLMaaS-Dokumentation
 
-- Validierung der vollständigen Testsuite.
-- Korrektur und Validierung der RAG-Pipelines mit FAISS und Qdrant.
+- Validierung des vollständigen Testlaufs.
+- Korrektur und Validierung der Pipelines RAG with FAISS und Qdrant.
 - Anreicherung der Tutorials mit detaillierteren technischen Erklärungen.
-- Hinzufügung eines Abschnitts zur Prompt-Sicherheit und zum Lebenszyklus der Modelle in den Konzepten.
-- Verbesserung der RAG-Erklärungsseite mit Schemata und Details zu Embedding-Modellen.
-- Aktualisierung der API-Dokumentation, des Schnellstartguides und der Service-Präsentation.
-- Hinzufügung der Preisgestaltung für den Endpoint Transcription Audio.
-- Hinzufügung des vorausschauenden Plans für den Lebenszyklus der Modelle.
-- Hinzufügung der Verantwortlichkeitsmatrix für das LLMaaS-Angebot.
+- Hinzufügung einer Sektion zur Prompt-Sicherheit und zum Lebenszyklus der Modelle in den Konzepten.
+- Verbesserung der Erklärungsseite zum RAG mit Schemata und Details zu den Embedding-Modellen.
+- Aktualisierung der API-Dokumentation, des Getting-Guides und der Service-Präsentation.
+- Hinzufügung der Preise für den Endpoint Audio-Transkription.
+- Hinzufügung des geplanten Zeitplans für den Lebenszyklus der Modelle.
+- Hinzufügung der Verantwortungsmatrix für das LLMaaS-Angebot.

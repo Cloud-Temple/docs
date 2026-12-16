@@ -237,6 +237,7 @@ const sidebars: SidebarsConfig = {
             tutorials('vm_instances', { type: 'generated-index', slug: '/public_cloud/vm_instances/tutorials' }, [
               'public_cloud/vm_instances/tutorials/create_vm',
               'public_cloud/vm_instances/tutorials/manage_disks',
+              'public_cloud/vm_instances/tutorials/import_disks',
               'public_cloud/vm_instances/tutorials/snapshots',
             ]),
             page('vm_instances', 'faq', 'public_cloud/vm_instances/faq'),
