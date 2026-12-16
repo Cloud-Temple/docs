@@ -12,7 +12,7 @@ La restauration crée une **nouvelle instance** avec toutes les bases dans leur 
 
 Les identifiants, les adresses et les paramètres de connexion visibles dans les captures sont fictifs. Utilisez ceux de vos instances.
 
-Pour reproduire cet exercice, utilisez la [table de commandes du tutoriel SQL](./commandes.md). Vous allez récupérer la commande 101 telle qu’elle était avant son expédition. Si vous travaillez sur vos propres données, choisissez un instant après la dernière écriture à conserver et avant la première écriture à annuler.
+Pour reproduire cet exercice, utilisez la table créée avec [psql](./commandes.md) ou [SQLAlchemy](./sqlalchemy.md). Vous allez récupérer la commande 101 telle qu’elle était avant son expédition. Si vous travaillez sur vos propres données, choisissez un instant après la dernière écriture à conserver et avant la première écriture à annuler.
 
 :::warning[Avant de valider]
 La nouvelle instance reprend le gabarit et le volume de la source. Elle est facturée séparément jusqu’à sa suppression. Si vous souhaitez uniquement récupérer une base, prévoyez un export depuis cette nouvelle instance.
@@ -40,6 +40,8 @@ Si le service ne peut pas restaurer l’instant choisi, il supprime automatiquem
 
 ## Comparer la source et la copie
 
+### Avec psql
+
 Ouvrez deux sessions distinctes sur la base `commandes`, une par instance. Utilisez l’hôte et le port affichés sur chaque fiche et les [paramètres TLS du guide de démarrage](../quickstart.md#connexion). Contrôlez la destination de chaque session avec `\conninfo` dans `psql`.
 
 Exécutez cette requête dans les deux sessions.
@@ -49,6 +51,16 @@ SELECT numero, statut
 FROM public.commandes_demo
 ORDER BY numero;
 ```
+
+### Avec SQLAlchemy
+
+Dans deux terminaux, activez l’environnement virtuel du [tutoriel Python](./sqlalchemy.md). Configurez les variables de connexion de la source dans le premier terminal et celles de la copie dans le second. Utilisez le mot de passe du compte `service_commandes` correspondant à chaque instance.
+
+```bash
+python boutique.py lire
+```
+
+### Résultat attendu
 
 Si vous avez choisi un instant entre l’insertion et la modification, vous devez obtenir les états suivants.
 

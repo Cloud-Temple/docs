@@ -1,9 +1,11 @@
 ---
-title: Manipuler des données avec SQL
+title: Utiliser psql
 description: Créez une table PostgreSQL, insérez deux commandes avec un compte applicatif et préparez un test de restauration.
 ---
 
 # Enregistrer et modifier des commandes avec PostgreSQL
+
+Ce tutoriel utilise `psql`. Si vous préférez Python, choisissez le [parcours SQLAlchemy](./sqlalchemy.md) sur une base vide.
 
 Vous allez enregistrer deux commandes fictives, calculer le montant de chacune et modifier le statut de la première. Vous pourrez ensuite vérifier qu’une restauration permet de retrouver son statut initial.
 

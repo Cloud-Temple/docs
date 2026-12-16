@@ -14,10 +14,12 @@ import metriques from '@site/docs/dbaas/images/dbaas_metriques_001.png';
 
 Dans **Bases de données → Instances**, ouvrez une instance dont le statut est **En fonctionnement**. Sur une même instance, attendez la fin de chaque opération avant de lancer la suivante. L’onglet **Informations** permet de consulter les **Activités de la console** si vous disposez des droits correspondants.
 
-Pour essayer le service avec des données fictives, suivez ces deux tutoriels dans l’ordre.
+Pour tester la restauration avec deux commandes fictives, choisissez une méthode pour créer les données.
 
-1. [Créer une table et enregistrer des commandes](./tutorials/commandes.md).
-2. [Restaurer une instance et vérifier les commandes récupérées](./tutorials/restauration.md).
+- [Utiliser psql](./tutorials/commandes.md) pour exécuter les requêtes une par une.
+- [Utiliser Python et SQLAlchemy](./tutorials/sqlalchemy.md) pour réaliser le même exercice avec un ORM.
+
+Les deux parcours se terminent par la [restauration et la comparaison des commandes](./tutorials/restauration.md).
 
 ## Créer une base et un compte applicatif {/* #compte */}
 
