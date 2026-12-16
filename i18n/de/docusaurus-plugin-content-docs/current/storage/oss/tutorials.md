@@ -21,6 +21,7 @@ This section contains a set of tutorials to help you get started with and use th
 ### Zugriffsverwaltung
 
 * [Zugriff auf meinen Bucket verwalten](./tutorials/bucket-access.md)
+* [Der Konsole und VM Instances den Zugriff auf einen Bucket erlauben](./tutorials/cloud-temple-access.md)
 * [CORS für einen S3-Bucket konfigurieren](./tutorials/cors.md)
 * [Ihre Objekte mit Ihrem eigenen Schlüssel verschlüsseln (SSE-C)](./tutorials/sse-c.md)
 

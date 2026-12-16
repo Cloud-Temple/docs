@@ -89,7 +89,7 @@ Se gli accessi della **Console** e di **VM Instances** sono entrambi assenti, fa
 
 {/* CAPTURE 04 — Demande des accès Console et VM Instances, bouton Accepter les deux. */}
 
-L'autorizzazione è concessa a livello del bucket. Può essere revocata dalla sua scheda **Parametro bucket**; attendete la fine delle importazioni che utilizzano questo bucket prima di rimuoverla.
+L'autorizzazione è concessa a livello del bucket. Può essere revocata dalla sua scheda **Parametro bucket**; attendete la fine delle importazioni che utilizzano questo bucket prima di rimuoverla. Per le regole di questa autorizzazione, vedere [Autorizzare l'accesso della Console e di VM Instances a un bucket](../../../storage/oss/tutorials/cloud-temple-access.md).
 
 Se non disponete di `object-storage_write`, chiedete a un utente abilitato di concedere questo accesso. I pulsanti di accettazione non vengono quindi proposti. Se l'accesso è già autorizzato, questa richiesta non appare.
 

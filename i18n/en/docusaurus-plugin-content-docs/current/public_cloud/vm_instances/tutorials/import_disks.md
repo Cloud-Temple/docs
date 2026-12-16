@@ -89,7 +89,7 @@ If both the **Console** and **VM Instances** accesses are missing, click on **Ac
 
 {/* CAPTURE 04 — Demande des accès Console et VM Instances, bouton Accepter les deux. */}
 
-The authorization is granted at the bucket level. It can be revoked from its **Bucket settings** tab; wait for the end of imports using this bucket before removing it.
+The authorization is granted at the bucket level. It can be revoked from its **Bucket settings** tab; wait for the end of imports using this bucket before removing it. For the rules of this authorization, see [Allowing the Console and VM Instances to access a bucket](../../../storage/oss/tutorials/cloud-temple-access.md).
 
 If you do not have `object-storage_write`, ask an authorized user to grant this access. The accept buttons are then not offered. If the access is already authorized, this request does not appear.
 

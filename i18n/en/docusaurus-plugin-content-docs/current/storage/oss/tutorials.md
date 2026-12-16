@@ -21,6 +21,7 @@ This section gathers a set of tutorials to help you get started with and use the
 ### Access Management
 
 * [Manage access to my bucket](./tutorials/bucket-access.md)
+* [Allowing the Console and VM Instances to access a bucket](./tutorials/cloud-temple-access.md)
 * [Configuring CORS on an S3 bucket](./tutorials/cors.md)
 * [Encrypt Your Objects with Your Own Key (SSE-C)](./tutorials/sse-c.md)
 

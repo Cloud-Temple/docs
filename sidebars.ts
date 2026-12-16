@@ -402,6 +402,7 @@ const sidebars: SidebarsConfig = {
             page('oss', 'quickstart', 'storage/oss/quickstart'),
             tutorials('oss', { type: 'doc', id: 'storage/oss/tutorials' }, [
               'storage/oss/tutorials/bucket-access',
+              'storage/oss/tutorials/cloud-temple-access',
               'storage/oss/tutorials/cors',
               'storage/oss/tutorials/sse-c',
               'storage/oss/tutorials/cloudberry-explorer',
