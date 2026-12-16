@@ -7,10 +7,10 @@ import vpcNodeMigrationSummary from '@site/docs/network/vpc/images/vpc_node_migr
 import vpcNodeMigrationOpeniaasAlert from '@site/docs/network/vpc/images/vpc_node_migration_openiaas_alert.png'
 import vpcNodeMigrationOrder from '@site/docs/network/vpc/images/vpc_node_migration_order.png'
 
-Avec le type **Dédié**, les instances du VPC (routeurs, passerelle), appelées nœuds dans la Console, sont déployées sur vos pools IaaS OpenSource. Ce tutoriel déplace un nœud vers un autre de vos pools : préparation, commande, suivi, puis contrôles après la migration.
+Les instances du VPC (routeurs, passerelle) sont appelées nœuds dans la Console. Ce tutoriel déplace un nœud vers un autre de vos pools : préparation, commande, suivi, puis contrôles après la migration.
 
 :::info[VPC de type Dédié uniquement]
-La migration ne s'applique qu'aux VPC de type **Dédié**. Les nœuds d'un VPC de type **Mutualisé** sont hébergés sur l'infrastructure mutualisée de Cloud Temple : ils ne se migrent pas, et la Console ne propose pas l'action **Migrer un nœud VPC**.
+La migration ne s'applique qu'aux VPC de type **Dédié**, dont les nœuds sont déployés sur vos pools IaaS OpenSource. Ceux d'un VPC de type **Mutualisé** sont hébergés sur l'infrastructure mutualisée de Cloud Temple : ils ne se migrent pas, et la Console ne propose pas l'action **Migrer un nœud VPC**.
 :::
 
 ## Quand migrer un nœud

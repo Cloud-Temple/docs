@@ -7,10 +7,10 @@ import vpcNodeMigrationSummary from '@site/docs/network/vpc/images/vpc_node_migr
 import vpcNodeMigrationOpeniaasAlert from '@site/docs/network/vpc/images/vpc_node_migration_openiaas_alert.png'
 import vpcNodeMigrationOrder from '@site/docs/network/vpc/images/vpc_node_migration_order.png'
 
-Con il tipo **Dedicated**, le istanze del VPC (router, gateway), chiamate nodi nella Console, sono distribuite sui vostri pool IaaS OpenSource. Questo tutorial sposta un nodo verso un altro dei vostri pool: preparazione, ordine, monitoraggio, poi controlli dopo la migrazione.
+Le istanze del VPC (router, gateway) sono chiamate nodi nella Console. Questo tutorial sposta un nodo verso un altro dei vostri pool: preparazione, ordine, monitoraggio, poi controlli dopo la migrazione.
 
 :::info[Solo VPC di tipo Dedicated]
-La migrazione si applica solo ai VPC di tipo **Dedicated**. I nodi di un VPC di tipo **Mutualized** sono ospitati sull'infrastruttura condivisa di Cloud Temple: non possono essere migrati e la Console non propone l'azione **Migrate a VPC node**.
+La migrazione si applica solo ai VPC di tipo **Dedicated**, i cui nodi sono distribuiti sui vostri pool IaaS OpenSource. I nodi di un VPC di tipo **Mutualized** sono ospitati sull'infrastruttura condivisa di Cloud Temple: non possono essere migrati e la Console non propone l'azione **Migrate a VPC node**.
 :::
 
 ## Quando migrare un nodo

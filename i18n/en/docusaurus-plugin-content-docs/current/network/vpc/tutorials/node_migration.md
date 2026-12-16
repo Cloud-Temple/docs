@@ -7,10 +7,10 @@ import vpcNodeMigrationSummary from '@site/docs/network/vpc/images/vpc_node_migr
 import vpcNodeMigrationOpeniaasAlert from '@site/docs/network/vpc/images/vpc_node_migration_openiaas_alert.png'
 import vpcNodeMigrationOrder from '@site/docs/network/vpc/images/vpc_node_migration_order.png'
 
-With the **Dedicated** type, the VPC instances (routers, gateway), called nodes in the Console, are deployed on your IaaS OpenSource pools. This tutorial moves a node to another of your pools: preparation, order, tracking, then checks after the migration.
+The VPC instances (routers, gateway) are called nodes in the Console. This tutorial moves a node to another of your pools: preparation, order, tracking, then checks after the migration.
 
 :::info[Dedicated VPCs only]
-Migration only applies to VPCs of the **Dedicated** type. The nodes of a VPC of the **Mutualized** type are hosted on Cloud Temple's shared infrastructure: they cannot be migrated, and the Console does not offer the **Migrate a VPC node** action.
+Migration only applies to VPCs of the **Dedicated** type, whose nodes are deployed on your IaaS OpenSource pools. The nodes of a VPC of the **Mutualized** type are hosted on Cloud Temple's shared infrastructure: they cannot be migrated, and the Console does not offer the **Migrate a VPC node** action.
 :::
 
 ## When to migrate a node

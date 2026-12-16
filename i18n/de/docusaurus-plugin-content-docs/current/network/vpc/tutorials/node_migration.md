@@ -7,10 +7,10 @@ import vpcNodeMigrationSummary from '@site/docs/network/vpc/images/vpc_node_migr
 import vpcNodeMigrationOpeniaasAlert from '@site/docs/network/vpc/images/vpc_node_migration_openiaas_alert.png'
 import vpcNodeMigrationOrder from '@site/docs/network/vpc/images/vpc_node_migration_order.png'
 
-Beim Typ **Dedicated** werden die Instanzen des VPC (Router, Gateway), die in der Konsole Knoten genannt werden, auf Ihren IaaS OpenSource-Pools bereitgestellt. Dieses Tutorial verschiebt einen Knoten auf einen anderen Ihrer Pools: Vorbereitung, Bestellung, Nachverfolgung und anschließend Kontrollen nach der Migration.
+Die Instanzen des VPC (Router, Gateway) werden in der Konsole Knoten genannt. Dieses Tutorial verschiebt einen Knoten auf einen anderen Ihrer Pools: Vorbereitung, Bestellung, Nachverfolgung und anschließend Kontrollen nach der Migration.
 
 :::info[Nur VPC vom Typ Dedicated]
-Die Migration gilt nur für VPC vom Typ **Dedicated**. Die Knoten eines VPC vom Typ **Mutualized** werden auf der gemeinsam genutzten Infrastruktur von Cloud Temple gehostet: Sie lassen sich nicht migrieren, und die Konsole bietet die Aktion **Migrate a VPC node** nicht an.
+Die Migration gilt nur für VPC vom Typ **Dedicated**, deren Knoten auf Ihren IaaS OpenSource-Pools bereitgestellt werden. Die Knoten eines VPC vom Typ **Mutualized** werden auf der gemeinsam genutzten Infrastruktur von Cloud Temple gehostet: Sie lassen sich nicht migrieren, und die Konsole bietet die Aktion **Migrate a VPC node** nicht an.
 :::
 
 ## Wann Sie einen Knoten migrieren

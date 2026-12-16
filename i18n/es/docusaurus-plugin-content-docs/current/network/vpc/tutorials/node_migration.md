@@ -7,10 +7,10 @@ import vpcNodeMigrationSummary from '@site/docs/network/vpc/images/vpc_node_migr
 import vpcNodeMigrationOpeniaasAlert from '@site/docs/network/vpc/images/vpc_node_migration_openiaas_alert.png'
 import vpcNodeMigrationOrder from '@site/docs/network/vpc/images/vpc_node_migration_order.png'
 
-Con el tipo **Dedicated**, las instancias del VPC (routers, pasarela), denominadas nodos en la Consola, se despliegan en sus pools IaaS OpenSource. Este tutorial traslada un nodo a otro de sus pools: preparación, pedido, seguimiento y, por último, comprobaciones tras la migración.
+Las instancias del VPC (routers, pasarela) se denominan nodos en la Consola. Este tutorial traslada un nodo a otro de sus pools: preparación, pedido, seguimiento y, por último, comprobaciones tras la migración.
 
 :::info[Solo VPC de tipo Dedicated]
-La migración solo se aplica a los VPC de tipo **Dedicated**. Los nodos de un VPC de tipo **Mutualized** se alojan en la infraestructura compartida de Cloud Temple: no se migran y la Consola no ofrece la acción **Migrate a VPC node**.
+La migración solo se aplica a los VPC de tipo **Dedicated**, cuyos nodos se despliegan en sus pools IaaS OpenSource. Los nodos de un VPC de tipo **Mutualized** se alojan en la infraestructura compartida de Cloud Temple: no se migran y la Consola no ofrece la acción **Migrate a VPC node**.
 :::
 
 ## Cuándo migrar un nodo
