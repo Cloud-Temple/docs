@@ -15,12 +15,12 @@ import metriques from '@site/docs/dbaas/images/dbaas_metriques_001.png';
 In **Database → Istanze** apri un’istanza **In funzione**. Attendi la fine di ogni operazione prima di avviarne un’altra sulla stessa istanza. Con i permessi necessari consulta **Attività della Console** in **Informazioni**.
 
 - [Creare un’istanza e connettersi](./quickstart.md)
-- [Registrare ordini con psql e SQLAlchemy](./tutorials/commandes.md)
+- [Verificare l’accesso con psql e Sequelize](./tutorials/connexion.md)
 - [Ripristinare un’istanza a un istante preciso](./tutorials/restauration.md)
 
 ## Creare un database e un account applicativo {/* #compte */}
 
-Il negozio legge e modifica `commandes` con `service_commandes`. Riserva l’account principale alla creazione di oggetti SQL.
+L’applicazione legge e modifica `commandes` con `service_commandes`. Riserva l’account principale alla creazione di oggetti SQL.
 
 ### Aggiungere un database
 
@@ -46,7 +46,7 @@ In **Azioni** per `service_commandes` scegli **Rinnova password**. Salvala appen
 
 <img src={rotation} alt="Menu di rinnovo della password" loading="lazy" />
 
-Usa host, porta e [impostazioni TLS](./quickstart.md#connexion) dell’istanza. Sostituisci `app` con `commandes` e `app_owner` con `service_commandes` nell’applicazione. Verifica l’accesso con il [tutorial del negozio](./tutorials/commandes.md).
+Usa host, porta e [impostazioni TLS](./quickstart.md#connexion) dell’istanza. Sostituisci `app` con `commandes` e `app_owner` con `service_commandes` nell’applicazione. Verifica l’accesso con il [tutorial di psql e Sequelize](./tutorials/connexion.md).
 
 I nomi di database e account iniziano con una minuscola. Usa minuscole, cifre o `_` fino a 63 caratteri.
 

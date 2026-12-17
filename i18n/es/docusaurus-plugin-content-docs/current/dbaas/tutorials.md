@@ -15,12 +15,12 @@ import metriques from '@site/docs/dbaas/images/dbaas_metriques_001.png';
 En **Bases de datos → Instancias**, abra una instancia **En funcionamiento**. Espere a que termine cada operación antes de iniciar otra en la misma instancia. Con los permisos adecuados, consulte **Actividades de la consola** en **Información**.
 
 - [Desplegar una instancia y conectarse](./quickstart.md)
-- [Registrar pedidos con psql y SQLAlchemy](./tutorials/commandes.md)
+- [Probar el acceso con psql y Sequelize](./tutorials/connexion.md)
 - [Restaurar una instancia a un momento concreto](./tutorials/restauration.md)
 
 ## Crear una base y una cuenta de aplicación {/* #compte */}
 
-La tienda lee y modifica `commandes` con `service_commandes`. Reserve la cuenta principal para crear objetos SQL.
+La aplicación lee y modifica `commandes` con `service_commandes`. Reserve la cuenta principal para crear objetos SQL.
 
 ### Añadir una base
 
@@ -46,7 +46,7 @@ En **Acciones** de `service_commandes`, elija **Renovar contraseña**. Guárdela
 
 <img src={rotation} alt="Menú de renovación de contraseña" loading="lazy" />
 
-Use el host, puerto y [ajustes TLS](./quickstart.md#connexion) de la instancia. Sustituya `app` por `commandes` y `app_owner` por `service_commandes` en la aplicación. Compruebe el acceso con el [tutorial de la tienda](./tutorials/commandes.md).
+Use el host, puerto y [ajustes TLS](./quickstart.md#connexion) de la instancia. Sustituya `app` por `commandes` y `app_owner` por `service_commandes` en la aplicación. Compruebe el acceso con el [tutorial de psql y Sequelize](./tutorials/connexion.md).
 
 Los nombres de bases y cuentas empiezan por minúscula. Use minúsculas, dígitos o `_` hasta 63 caracteres.
 

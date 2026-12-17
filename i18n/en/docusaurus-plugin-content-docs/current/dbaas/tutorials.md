@@ -15,12 +15,12 @@ import metriques from '@site/docs/dbaas/images/dbaas_metriques_001.png';
 Under **Databases → Instances**, open a **Running** instance. Wait for each operation to finish before starting another on that instance. With the appropriate permissions, check **Console activities** under **Information**.
 
 - [Deploy an instance and connect](./quickstart.md)
-- [Record orders with psql and SQLAlchemy](./tutorials/commandes.md)
+- [Test access with psql and Sequelize](./tutorials/connexion.md)
 - [Restore an instance to a point in time](./tutorials/restauration.md)
 
 ## Create a database and application account {/* #compte */}
 
-The shop reads and updates `commandes` using `service_commandes`. Reserve the primary account for creating SQL objects.
+The application reads and updates `commandes` using `service_commandes`. Reserve the primary account for creating SQL objects.
 
 ### Add a database
 
@@ -46,7 +46,7 @@ Under **Actions** for `service_commandes`, select **Rotate password**. Save it a
 
 <img src={rotation} alt="Application account password rotation menu" loading="lazy" />
 
-Use the instance host, port and [TLS settings](./quickstart.md#connexion). Replace `app` with `commandes` and `app_owner` with `service_commandes` in the application. Check access with the [shop tutorial](./tutorials/commandes.md).
+Use the instance host, port and [TLS settings](./quickstart.md#connexion). Replace `app` with `commandes` and `app_owner` with `service_commandes` in the application. Check access with the [psql and Sequelize tutorial](./tutorials/connexion.md).
 
 Database and account names start with a lowercase letter. Use lowercase letters, digits or `_`, up to 63 characters.
 

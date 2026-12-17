@@ -90,4 +90,4 @@ Pour une autorité publique avec libpq 16 ou plus récent, remplacez `sslrootcer
 
 Dans `psql`, saisissez `\conninfo`. Vérifiez que la connexion utilise TLS, que la base est `app` et que le compte est `app_owner`. Pour changer de base ou de compte, quittez avec `\q` et reprenez la commande en adaptant `dbname` et `user`.
 
-Vous pouvez maintenant [enregistrer les commandes d’une boutique avec psql et Python](./tutorials/commandes.md). Si vous avez créé l’instance uniquement pour cet essai, pensez à [la supprimer](./tutorials.md#suppression) après vos vérifications.
+Vous pouvez maintenant [tester les accès avec psql et Sequelize](./tutorials/connexion.md). Si vous avez créé l’instance uniquement pour cet essai, pensez à [la supprimer](./tutorials.md#suppression) après vos vérifications.

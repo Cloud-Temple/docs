@@ -7,7 +7,7 @@ displayed_sidebar: docSidebar
 
 ### 16 de diciembre de 2026 – DBaaS PostgreSQL
 
-- La [guía de inicio](./dbaas/quickstart.md) explica el despliegue de Solo y la primera conexión. Los [tutoriales](./dbaas/tutorials.md) cubren permisos, acceso de red, pedidos y restauración.
+- La [guía de inicio](./dbaas/quickstart.md) explica el despliegue de Solo y la primera conexión. Los [tutoriales](./dbaas/tutorials.md) cubren permisos, acceso de red, acceso SQL y restauración.
 
 ### 16 de diciembre de 2026 : Migración de los nodos del VPC
 

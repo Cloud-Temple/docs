@@ -7,7 +7,7 @@ displayed_sidebar: docSidebar
 
 ### December 16, 2026 – DBaaS PostgreSQL
 
-- The [quickstart](./dbaas/quickstart.md) covers Solo deployment and your first connection. The [tutorials](./dbaas/tutorials.md) cover permissions, network access, shop orders and recovery.
+- The [quickstart](./dbaas/quickstart.md) covers Solo deployment and your first connection. The [tutorials](./dbaas/tutorials.md) cover permissions, network access, SQL access and recovery.
 
 ### December 16, 2026: VPC node migration
 

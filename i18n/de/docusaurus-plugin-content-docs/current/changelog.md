@@ -7,7 +7,7 @@ displayed_sidebar: docSidebar
 
 ### 16. Dezember 2026 – DBaaS PostgreSQL
 
-- Der [Schnellstart](./dbaas/quickstart.md) erklärt die Bereitstellung von Solo und die erste Verbindung. Die [Tutorials](./dbaas/tutorials.md) behandeln Rechte, Netzwerkzugriff, Bestellungen und Wiederherstellung.
+- Der [Schnellstart](./dbaas/quickstart.md) erklärt die Bereitstellung von Solo und die erste Verbindung. Die [Tutorials](./dbaas/tutorials.md) behandeln Rechte, Netzwerkzugriff, SQL-Zugriff und Wiederherstellung.
 
 ### 16. Dezember 2026: Migration der VPC-Knoten
 

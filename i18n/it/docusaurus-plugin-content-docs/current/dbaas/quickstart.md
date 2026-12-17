@@ -90,4 +90,4 @@ Per una CA pubblica con libpq 16 o successiva sostituisci `sslrootcert=<chemin-d
 
 In `psql` esegui `\conninfo`. Verifica TLS, database `app` e account `app_owner`. Per cambiare esci con `\q` e ripeti il comando adattando `dbname` e `user`.
 
-Ora puoi [registrare ordini con psql e Python](./tutorials/commandes.md). Se l’istanza serve solo per il test, [eliminala](./tutorials.md#suppression) al termine.
+Ora puoi [verificare l’accesso con psql e Sequelize](./tutorials/connexion.md). Se l’istanza serve solo per il test, [eliminala](./tutorials.md#suppression) al termine.

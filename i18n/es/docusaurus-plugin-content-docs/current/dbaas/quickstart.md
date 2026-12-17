@@ -90,4 +90,4 @@ Para una autoridad pública con libpq 16 o superior sustituya `sslrootcert=<chem
 
 En `psql` ejecute `\conninfo`. Verifique TLS, la base `app` y la cuenta `app_owner`. Para cambiar, salga con `\q` y ajuste `dbname` y `user` al repetir el comando.
 
-Ahora puede [registrar pedidos con psql y Python](./tutorials/commandes.md). Si solo quería probar la instancia, [elimínela](./tutorials.md#suppression) al terminar.
+Ya puede [comprobar el acceso con psql y Sequelize](./tutorials/connexion.md). Si solo quería probar la instancia, [elimínela](./tutorials.md#suppression) al terminar.

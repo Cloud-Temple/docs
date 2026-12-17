@@ -90,4 +90,4 @@ For a public CA with libpq 16+, replace `sslrootcert=<chemin-du-certificat>` wit
 
 In `psql`, run `\conninfo`. Check TLS, database `app` and account `app_owner`. To switch, exit with `\q` and rerun with the desired `dbname` and `user`.
 
-Next, [record shop orders with psql and Python](./tutorials/commandes.md). If you only needed a test instance, [delete it](./tutorials.md#suppression) after testing.
+Next, [test access with psql and Sequelize](./tutorials/connexion.md). If this was a temporary instance, [delete it](./tutorials.md#suppression) after testing.
