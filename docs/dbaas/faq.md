@@ -5,6 +5,10 @@ description: Résolvez les problèmes courants de création, de connexion, de dr
 
 # Questions fréquentes sur DBaaS PostgreSQL
 
+## Que se passe-t-il si je choisis « Automatique » pour la zone de disponibilité ?
+
+Le service choisit une zone pour votre instance au moment de la création. Vous pouvez ensuite consulter la zone retenue dans l’onglet **Informations**. Une instance Solo reste hébergée dans une seule zone. Le choix **Automatique** ne met pas en place de réplication entre plusieurs zones.
+
 ## Pourquoi un gabarit est-il indisponible ?
 
 La disponibilité dépend de votre organisation, de la version PostgreSQL et de la zone sélectionnée. Consultez les choix proposés dans le formulaire. Si la création est refusée faute de capacité, aucune instance n’est créée. Vous pouvez choisir une autre zone ou un autre gabarit.

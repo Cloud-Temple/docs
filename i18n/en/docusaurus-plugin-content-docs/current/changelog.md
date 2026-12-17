@@ -5,6 +5,10 @@ displayed_sidebar: docSidebar
 
 # Documentation Changelog
 
+### December 16, 2026 – DBaaS PostgreSQL
+
+- The [quickstart](./dbaas/quickstart.md) covers Solo deployment and your first connection. The [tutorials](./dbaas/tutorials.md) cover permissions, network access, shop orders and recovery.
+
 ### December 16, 2026: VPC node migration
 
 - **VPC**: New [Migrate a VPC node](./network/vpc/tutorials/node_migration.md) tutorial: when to migrate a node of a dedicated VPC, prerequisites, ordering from the VPC list or from IaaS OpenSource, order tracking and checks after the migration. The [FAQ](./network/vpc/faq.md) explains how to free up a pool that hosts a node.

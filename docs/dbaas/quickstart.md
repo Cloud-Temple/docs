@@ -1,5 +1,5 @@
 ---
-title: Guide de démarrage
+title: Déployer une instance
 description: Déployez PostgreSQL Solo dans la Console et vérifiez une première connexion TLS à la base app.
 ---
 
@@ -26,11 +26,11 @@ import suivi from '@site/docs/dbaas/images/dbaas_suivi_001.png';
 
 **Étape 1.** Dans la Console, ouvrez **Bases de données → Instances**, puis **Nouvelle instance**.
 
-**Étape 2.** Donnez un nom à l’instance, par exemple `commandes-test`. Sélectionnez **PostgreSQL** et une version proposée. Le nom d’une instance supprimée reste réservé.
+**Étape 2.** Donnez un nom à l’instance, par exemple `commandes-exemple`. Sélectionnez **PostgreSQL** et une version proposée. Le nom d’une instance supprimée reste réservé.
 
 <img src={creation} alt="Nom de la nouvelle instance et choix de PostgreSQL dans la Console" loading="lazy" />
 
-**Étape 3.** Laissez **Automatique** pour la zone de disponibilité ou sélectionnez une zone proposée.
+**Étape 3.** Si votre application ne dépend pas d’une zone précise, laissez **Automatique**. Le service choisit pour vous une zone de disponibilité parmi celles proposées lors de la création. Si votre application doit se trouver dans la même zone que la base, sélectionnez cette zone dans la liste.
 
 <img src={placement} alt="Placement automatique et zones de disponibilité proposées" loading="lazy" />
 
@@ -90,4 +90,4 @@ Pour une autorité publique avec libpq 16 ou plus récent, remplacez `sslrootcer
 
 Dans `psql`, saisissez `\conninfo`. Vérifiez que la connexion utilise TLS, que la base est `app` et que le compte est `app_owner`. Pour changer de base ou de compte, quittez avec `\q` et reprenez la commande en adaptant `dbname` et `user`.
 
-Vous pouvez maintenant [créer une base et un compte dédié à votre application](./tutorials.md#compte). Si vous avez créé l’instance uniquement pour cet essai, pensez à [la supprimer](./tutorials.md#suppression) après vos vérifications.
+Vous pouvez maintenant [enregistrer les commandes d’une boutique avec psql et Python](./tutorials/commandes.md). Si vous avez créé l’instance uniquement pour cet essai, pensez à [la supprimer](./tutorials.md#suppression) après vos vérifications.

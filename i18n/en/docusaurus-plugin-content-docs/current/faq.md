@@ -235,6 +235,14 @@ The [Regions and availability zones](./additional_content/concepts_regional.md) 
 ## Databases
 
 <div class="book-grid">
+  <a class="book-card book-card--orange" href="./dbaas/faq">
+    <div class="book-card-spine"></div>
+    <div class="book-card-body">
+      <div class="book-card-title">PostgreSQL</div>
+      <div class="book-card-desc">Connections, SQL accounts and Solo recovery.</div>
+      <div class="book-card-cta">Read the FAQ →</div>
+    </div>
+  </a>
   <a class="book-card book-card--orange" href="./managed_mariadb/faq">
     <div class="book-card-spine"></div>
     <div class="book-card-body">

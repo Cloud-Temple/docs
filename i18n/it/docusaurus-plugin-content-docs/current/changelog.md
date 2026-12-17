@@ -5,6 +5,10 @@ displayed_sidebar: docSidebar
 
 # Cronologia della documentazione
 
+### 16 dicembre 2026 – DBaaS PostgreSQL
+
+- La [guida rapida](./dbaas/quickstart.md) illustra la creazione di Solo e la prima connessione. I [tutorial](./dbaas/tutorials.md) trattano privilegi, rete, ordini e ripristino.
+
 ### 16 Dicembre 2026 : Migrazione dei nodi del VPC
 
 - **VPC** : Nuovo tutorial [Migrare un nodo del VPC](./network/vpc/tutorials/node_migration.md) : quando migrare un nodo di un VPC dedicato, prerequisiti, ordine dall'elenco dei VPC o da IaaS OpenSource, monitoraggio dell'ordine e controlli dopo la migrazione. Le [domande frequenti](./network/vpc/faq.md) spiegano come liberare un pool che ospita un nodo.

@@ -1,0 +1,52 @@
+---
+title: Frequently asked questions
+description: Troubleshoot PostgreSQL Solo creation, connectivity, SQL privileges and recovery.
+---
+
+# DBaaS PostgreSQL FAQ
+
+## What happens if I select Automatic for the availability zone?
+
+The service selects a zone at creation. Check **Information** to see which one. Solo stays in one zone. **Automatic** does not enable replication across zones.
+
+## Why is a size unavailable?
+
+Options depend on your organization, PostgreSQL version and zone. Check the form. If capacity is insufficient and the request is rejected, no instance is created. Try another zone or size.
+
+If the result is **being verified**, check the instance list and activity first. A new request could create a second instance.
+
+## Why can’t I select 32 GiB?
+
+The catalog can exclude sizes within a range, such as 32 GiB within 5–1,024 GiB. If you need at least 32 GiB, select 33 GiB if available.
+
+## Why does my connection time out on a ready instance?
+
+Check the SQL client machine’s public egress IP, **Allowed sources** and outbound firewall rules. Use the port on the instance page. It may differ from the PostgreSQL default.
+
+## Why is the certificate rejected?
+
+Use the DNS name under **Connection**. An IP or alias may not match the certificate. Check the [certificate authority](./quickstart.md#connexion). If the client treats `system` as a file, check its version and configure a trust store supported by the driver. Keep `verify-full` enabled.
+
+## Can I view a password again?
+
+Passwords appear once. If you closed the window without saving yours, rotate it and update all applications that use it.
+
+## Why can’t a read/write account create tables?
+
+**Read/write** applies to data. Check the selected database in your SQL client and use `app_owner` to create tables and schemas.
+
+## Why is recovery unavailable after a successful backup?
+
+A backup confirms a copy exists. Recovery also needs the transaction log. Check the **Recovery window** and WAL archiving alerts. Contact support if the window remains unavailable.
+
+## Can I go back exactly one week?
+
+Only if the time is within the window. Seven-day retention does not guarantee seven full days. The start depends on instance creation and retained backups.
+
+## How do I restore just one database?
+
+Restore the entire instance to a copy, then [export the database you need](./tutorials/restauration.md#une-base) and import it separately. Applications stay on the source until you reconfigure them.
+
+## Why can’t I delete a database or account?
+
+Close related sessions and wait for pending operations. For databases, revoke secondary accounts’ privileges. For accounts, check owned objects and dependencies. You cannot delete the initial database or primary account individually.

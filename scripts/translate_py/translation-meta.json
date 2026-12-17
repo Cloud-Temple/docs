@@ -49,10 +49,10 @@
       "it": "b737063da4fc7f7cf539d14c21fdd7259e1cc1ec1c9fdee4545c623232f2a46b"
     },
     "changelog.md": {
-      "en": "60e88158aab514534a0b4157d9ca5abefe2a3121b777bb62b07e4b32b51d7cc7",
-      "de": "60e88158aab514534a0b4157d9ca5abefe2a3121b777bb62b07e4b32b51d7cc7",
-      "es": "60e88158aab514534a0b4157d9ca5abefe2a3121b777bb62b07e4b32b51d7cc7",
-      "it": "60e88158aab514534a0b4157d9ca5abefe2a3121b777bb62b07e4b32b51d7cc7"
+      "en": "23417d1c9b6e7bc167988fa1a2b02f22e4154c2e89ef6db1bff2152f345e6776",
+      "de": "23417d1c9b6e7bc167988fa1a2b02f22e4154c2e89ef6db1bff2152f345e6776",
+      "es": "23417d1c9b6e7bc167988fa1a2b02f22e4154c2e89ef6db1bff2152f345e6776",
+      "it": "23417d1c9b6e7bc167988fa1a2b02f22e4154c2e89ef6db1bff2152f345e6776"
     },
     "changelog_produits.md": {
       "en": "afdee0742418f5999c9553d1e2d83d53ba37fe55f320aecdc97d79893223a78d",
@@ -253,16 +253,16 @@
       "it": "19dbeb25814a9acfeb48df7928b428731d28b62af334c6540eda40967d580a5d"
     },
     "faq.md": {
-      "en": "e58157ab2f0f3b52f73a3cd96d17c716329bbd17596d2dc5a0b254ab90be158c",
-      "de": "e58157ab2f0f3b52f73a3cd96d17c716329bbd17596d2dc5a0b254ab90be158c",
-      "es": "e58157ab2f0f3b52f73a3cd96d17c716329bbd17596d2dc5a0b254ab90be158c",
-      "it": "e58157ab2f0f3b52f73a3cd96d17c716329bbd17596d2dc5a0b254ab90be158c"
+      "en": "159ec3169c3f568ab363f81f550be9b54004d9767565c7e74419ecd323495187",
+      "de": "159ec3169c3f568ab363f81f550be9b54004d9767565c7e74419ecd323495187",
+      "es": "159ec3169c3f568ab363f81f550be9b54004d9767565c7e74419ecd323495187",
+      "it": "159ec3169c3f568ab363f81f550be9b54004d9767565c7e74419ecd323495187"
     },
     "home.md": {
-      "en": "699b0006989db216f58ecd49c9ab3ad0047d73dd2f68feeafa75adddbcdc71f4",
-      "de": "699b0006989db216f58ecd49c9ab3ad0047d73dd2f68feeafa75adddbcdc71f4",
-      "es": "699b0006989db216f58ecd49c9ab3ad0047d73dd2f68feeafa75adddbcdc71f4",
-      "it": "699b0006989db216f58ecd49c9ab3ad0047d73dd2f68feeafa75adddbcdc71f4"
+      "en": "7c6e6c8d75d5fe2c8f0bb5e3385d05fd4abb8d21b62820488f37d0be8750099b",
+      "de": "7c6e6c8d75d5fe2c8f0bb5e3385d05fd4abb8d21b62820488f37d0be8750099b",
+      "es": "7c6e6c8d75d5fe2c8f0bb5e3385d05fd4abb8d21b62820488f37d0be8750099b",
+      "it": "7c6e6c8d75d5fe2c8f0bb5e3385d05fd4abb8d21b62820488f37d0be8750099b"
     },
     "housing/concepts.md": {
       "en": "58a314c702ff46ae9d84932a2bb26b8006dfd7df0172c1f83b8754c35f63a380",
@@ -1247,8 +1247,50 @@
       "de": "615323818470df4039c88577e8d48ba8d440c0153a143cd288d4ac878c1beb8b",
       "it": "615323818470df4039c88577e8d48ba8d440c0153a143cd288d4ac878c1beb8b",
       "es": "615323818470df4039c88577e8d48ba8d440c0153a143cd288d4ac878c1beb8b"
+    },
+    "dbaas/concepts.md": {
+      "en": "d59b2d84a6013a559e5afa6eaf1b86ffd53e708203acb75ede547b4c0ee371d8",
+      "de": "d59b2d84a6013a559e5afa6eaf1b86ffd53e708203acb75ede547b4c0ee371d8",
+      "es": "d59b2d84a6013a559e5afa6eaf1b86ffd53e708203acb75ede547b4c0ee371d8",
+      "it": "d59b2d84a6013a559e5afa6eaf1b86ffd53e708203acb75ede547b4c0ee371d8"
+    },
+    "dbaas/dbaas.md": {
+      "en": "15d39c5e11cf8e376da95e649e137af165d5a881b4d828c86864c4b56bb7bec4",
+      "de": "15d39c5e11cf8e376da95e649e137af165d5a881b4d828c86864c4b56bb7bec4",
+      "es": "15d39c5e11cf8e376da95e649e137af165d5a881b4d828c86864c4b56bb7bec4",
+      "it": "15d39c5e11cf8e376da95e649e137af165d5a881b4d828c86864c4b56bb7bec4"
+    },
+    "dbaas/faq.md": {
+      "en": "dbb7febf29d2ccaf44bfdd68175446facba38756f8750f57a53622d8b6ac1106",
+      "de": "dbb7febf29d2ccaf44bfdd68175446facba38756f8750f57a53622d8b6ac1106",
+      "es": "dbb7febf29d2ccaf44bfdd68175446facba38756f8750f57a53622d8b6ac1106",
+      "it": "dbb7febf29d2ccaf44bfdd68175446facba38756f8750f57a53622d8b6ac1106"
+    },
+    "dbaas/quickstart.md": {
+      "en": "9197e04ac9de82c6bab66bb3471d6448cd2e00bc9b7c64710a24d9c8bb87c91e",
+      "de": "9197e04ac9de82c6bab66bb3471d6448cd2e00bc9b7c64710a24d9c8bb87c91e",
+      "es": "9197e04ac9de82c6bab66bb3471d6448cd2e00bc9b7c64710a24d9c8bb87c91e",
+      "it": "9197e04ac9de82c6bab66bb3471d6448cd2e00bc9b7c64710a24d9c8bb87c91e"
+    },
+    "dbaas/tutorials/commandes.md": {
+      "en": "ba5df31affda175d1f25a2278ef044e874e01ce5b956c746ab4aa77829add3af",
+      "de": "ba5df31affda175d1f25a2278ef044e874e01ce5b956c746ab4aa77829add3af",
+      "es": "ba5df31affda175d1f25a2278ef044e874e01ce5b956c746ab4aa77829add3af",
+      "it": "ba5df31affda175d1f25a2278ef044e874e01ce5b956c746ab4aa77829add3af"
+    },
+    "dbaas/tutorials/restauration.md": {
+      "en": "eac4c025aaf4348d14fc2fbaee470c8a68d702145a55a0932ebd47b806615d91",
+      "de": "eac4c025aaf4348d14fc2fbaee470c8a68d702145a55a0932ebd47b806615d91",
+      "es": "eac4c025aaf4348d14fc2fbaee470c8a68d702145a55a0932ebd47b806615d91",
+      "it": "eac4c025aaf4348d14fc2fbaee470c8a68d702145a55a0932ebd47b806615d91"
+    },
+    "dbaas/tutorials.md": {
+      "en": "9d2fefc47e8d65c40f20bf2a1f3c8b0b733a8209cfc4fb5f130df9744d219d6d",
+      "de": "9d2fefc47e8d65c40f20bf2a1f3c8b0b733a8209cfc4fb5f130df9744d219d6d",
+      "es": "9d2fefc47e8d65c40f20bf2a1f3c8b0b733a8209cfc4fb5f130df9744d219d6d",
+      "it": "9d2fefc47e8d65c40f20bf2a1f3c8b0b733a8209cfc4fb5f130df9744d219d6d"
     }
   },
-  "last_update": "2026-12-15T17:29:35.457100",
+  "last_update": "2026-12-17T09:53:26.502028",
   "version": "2.0"
 }

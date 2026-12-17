@@ -439,10 +439,9 @@ const sidebars: SidebarsConfig = {
           items: [
             page('dbaas', 'overview', 'dbaas/dbaas'),
             page('dbaas', 'concepts', 'dbaas/concepts'),
-            page('dbaas', 'quickstart', 'dbaas/quickstart'),
             tutorials('dbaas', { type: 'doc', id: 'dbaas/tutorials' }, [
+              'dbaas/quickstart',
               'dbaas/tutorials/commandes',
-              'dbaas/tutorials/sqlalchemy',
               'dbaas/tutorials/restauration',
             ]),
             page('dbaas', 'faq', 'dbaas/faq'),

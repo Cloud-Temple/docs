@@ -14,12 +14,9 @@ import metriques from '@site/docs/dbaas/images/dbaas_metriques_001.png';
 
 Dans **Bases de données → Instances**, ouvrez une instance dont le statut est **En fonctionnement**. Sur une même instance, attendez la fin de chaque opération avant de lancer la suivante. L’onglet **Informations** permet de consulter les **Activités de la console** si vous disposez des droits correspondants.
 
-Pour tester la restauration avec deux commandes fictives, choisissez une méthode pour créer les données.
-
-- [Utiliser psql](./tutorials/commandes.md) pour exécuter les requêtes une par une.
-- [Utiliser Python et SQLAlchemy](./tutorials/sqlalchemy.md) pour réaliser le même exercice avec un ORM.
-
-Les deux parcours se terminent par la [restauration et la comparaison des commandes](./tutorials/restauration.md).
+- [Déployer une instance et se connecter](./quickstart.md)
+- [Enregistrer des commandes avec psql et SQLAlchemy](./tutorials/commandes.md)
+- [Restaurer une instance à un instant choisi](./tutorials/restauration.md)
 
 ## Créer une base et un compte applicatif {/* #compte */}
 
@@ -49,7 +46,7 @@ Dans le menu **Actions**, sélectionnez **Renouveler le mot de passe** sur la li
 
 <img src={rotation} alt="Menu Actions du compte applicatif et option de renouvellement du mot de passe" loading="lazy" />
 
-Dans la configuration de l’application, reprenez l’hôte, le port et les [paramètres TLS](./quickstart.md#connexion) de l’instance. Remplacez la base `app` par `commandes` et le compte `app_owner` par `service_commandes`. Vérifiez l’accès à une table depuis l’application. Le [tutoriel SQL](./tutorials/commandes.md) donne un exemple complet.
+Dans la configuration de l’application, reprenez l’hôte, le port et les [paramètres TLS](./quickstart.md#connexion) de l’instance. Remplacez la base `app` par `commandes` et le compte `app_owner` par `service_commandes`. Le [tutoriel de la boutique](./tutorials/commandes.md) montre comment vérifier cet accès.
 
 Pour les noms de bases et de comptes, commencez par une lettre minuscule. Utilisez ensuite des lettres minuscules, des chiffres ou le caractère `_`, dans la limite de 63 caractères.
 

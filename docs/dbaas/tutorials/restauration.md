@@ -12,7 +12,7 @@ La restauration crée une **nouvelle instance** avec toutes les bases dans leur 
 
 Les identifiants, les adresses et les paramètres de connexion visibles dans les captures sont fictifs. Utilisez ceux de vos instances.
 
-Pour reproduire cet exercice, utilisez la table créée avec [psql](./commandes.md) ou [SQLAlchemy](./sqlalchemy.md). Vous allez récupérer la commande 101 telle qu’elle était avant son expédition. Si vous travaillez sur vos propres données, choisissez un instant après la dernière écriture à conserver et avant la première écriture à annuler.
+Un import a écrasé votre catalogue de produits à 16 h 59 UTC. Vous voulez retrouver les prix précédents sans interrompre les ventes. Il vous suffit d’une instance existante avec une période de restauration qui couvre l’instant voulu. Choisissez un instant après la dernière modification à conserver et avant l’import.
 
 :::warning[Avant de valider]
 La nouvelle instance reprend le gabarit et le volume de la source. Elle est facturée séparément jusqu’à sa suppression. Si vous souhaitez uniquement récupérer une base, prévoyez un export depuis cette nouvelle instance.
@@ -38,40 +38,13 @@ Sur **la nouvelle instance**, renouvelez le mot de passe de chaque compte SQL se
 
 Si le service ne peut pas restaurer l’instant choisi, il supprime automatiquement la nouvelle instance. Son nom reste réservé.
 
-## Comparer la source et la copie
+## Vérifier la copie
 
-### Avec psql
+Ouvrez une connexion en lecture sur la copie avec les [paramètres TLS de cette instance](../quickstart.md#connexion). Dans `psql`, utilisez `\conninfo` pour vérifier l’hôte, le port et la base avant toute manipulation.
 
-Ouvrez deux sessions distinctes sur la base `commandes`, une par instance. Utilisez l’hôte et le port affichés sur chaque fiche et les [paramètres TLS du guide de démarrage](../quickstart.md#connexion). Contrôlez la destination de chaque session avec `\conninfo` dans `psql`.
+Dans notre exemple, comparez le prix d’un produit modifié par l’import sur la source et sur la copie. La copie doit afficher l’ancien prix. Vérifiez aussi qu’une modification antérieure à l’instant choisi est présente.
 
-Exécutez cette requête dans les deux sessions.
-
-```sql
-SELECT numero, statut
-FROM public.commandes_demo
-ORDER BY numero;
-```
-
-### Avec SQLAlchemy
-
-Dans deux terminaux, activez l’environnement virtuel du [tutoriel Python](./sqlalchemy.md). Configurez les variables de connexion de la source dans le premier terminal et celles de la copie dans le second. Utilisez le mot de passe du compte `service_commandes` correspondant à chaque instance.
-
-```bash
-python boutique.py lire
-```
-
-### Résultat attendu
-
-Si vous avez choisi un instant entre l’insertion et la modification, vous devez obtenir les états suivants.
-
-| Commande | Instance source | Instance restaurée |
-| --- | --- | --- |
-| 101 | expédiée | en attente |
-| 102 | en attente | en attente |
-
-Si la commande 101 est déjà expédiée sur la copie, vérifiez l’instant choisi et le fuseau horaire. Si les deux commandes sont absentes, vérifiez la base de connexion et la date de validation de l’insertion.
-
-Pour terminer l’exercice sans conserver les données, [supprimez la copie et l’instance de test](../tutorials.md#suppression). Si vous devez récupérer une seule base, gardez la copie le temps de l’export.
+Si vous voulez corriger uniquement les prix, exportez les références et les prix depuis la copie. Vérifiez les changements intervenus depuis l’import avant d’appliquer la correction sur la source. [Supprimez la copie](../tutorials.md#suppression) après validation.
 
 ## Récupérer une seule base {/* #une-base */}
 
