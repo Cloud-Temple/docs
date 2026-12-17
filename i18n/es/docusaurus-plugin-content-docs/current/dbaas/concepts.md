@@ -21,6 +21,24 @@ Solo utiliza un único servidor sin servidor de reserva. Una interrupción puede
 | Permisos SQL | Cuenta y base de datos | Dar acceso de lectura a una base y de lectura y escritura a otra |
 | Restauración | Instancia completa | Recuperar todas las bases en el mismo instante en una instancia nueva |
 
+## Tamaños de PostgreSQL Solo {/* #gabarits */}
+
+El almacenamiento se elige por separado en los siete tamaños. Consulte en el formulario de creación los tamaños disponibles para su organización en la zona elegida.
+
+| Tamaño | vCPU | Memoria |
+| --- | --- | --- |
+| Solo S | 1 | 2 GiB |
+| Solo M | 2 | 4 GiB |
+| Solo L | 2 | 8 GiB |
+| Solo XL | 4 | 16 GiB |
+| Solo 2XL | 8 | 32 GiB |
+| Solo 4XL | 16 | 64 GiB |
+| Solo 8XL | 32 | 128 GiB |
+
+Cada tamaño admite de 5 a 1024 GiB de almacenamiento, excepto 32 GiB.
+
+Si necesita más memoria, al elegir L en lugar de M obtiene el doble de memoria con las mismas vCPU. XL es el primer tamaño con más de dos vCPU.
+
 ## Tres requisitos para acceder a los datos
 
 1. **Red.** La IPv4 pública de salida del cliente SQL debe pertenecer a un rango autorizado. Si utiliza una puerta de enlace, indique la dirección tras la traducción de direcciones (NAT).
@@ -44,7 +62,7 @@ Entre copias, PostgreSQL registra los cambios en el registro de transacciones (W
 El **periodo de restauración** de la Console indica qué instantes puede elegir. El inicio depende de las copias conservadas y el final del archivado del WAL. Una instancia reciente puede tener menos de siete días de historial.
 
 :::tip[Ejemplo]
-Si confirmó una eliminación accidental a las 14:12 y el periodo incluye las 14:11, puede restaurar a las 14:11 aunque la copia diaria se realizara horas antes. La nueva instancia tampoco incluye los demás cambios posteriores a las 14:11.
+Si confirmó una eliminación accidental a las 14:12 y el periodo incluye las 14:11, puede restaurar a las 14:11 aunque la copia diaria se realizara horas antes. La copia conserva los datos eliminados y excluye todos los cambios posteriores a las 14:11.
 :::
 
 Consulte el [tutorial de restauración](./tutorials/restauration.md).

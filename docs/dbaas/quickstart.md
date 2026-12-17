@@ -34,7 +34,7 @@ import suivi from '@site/docs/dbaas/images/dbaas_suivi_001.png';
 
 <img src={placement} alt="Placement automatique et zones de disponibilité proposées" loading="lazy" />
 
-**Étape 4.** Dans **Configuration**, sélectionnez **Solo** si plusieurs offres sont proposées. Choisissez un gabarit et indiquez le stockage souhaité. Le formulaire précise les limites applicables au gabarit.
+**Étape 4.** Dans **Configuration**, sélectionnez **Solo** si plusieurs offres sont proposées. Choisissez un gabarit et indiquez le stockage souhaité. Le formulaire précise les limites applicables au gabarit. [Comparer les gabarits](./concepts.md#gabarits).
 
 <img src={configuration} alt="Configuration de PostgreSQL Solo avec un gabarit S et 5 Gio de stockage" loading="lazy" />
 

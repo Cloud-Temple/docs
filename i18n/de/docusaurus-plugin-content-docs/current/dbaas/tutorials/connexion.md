@@ -14,8 +14,8 @@ Prüfen Sie vor der Anbindung die Lese- und Schreibrechte des Anwendungskontos i
 Übernehmen Sie in einem macOS- oder Linux-Terminal mit `psql` Host und Port aus **Informationen → Verbindung**. Setzen Sie `PGSSLROOTCERT` auf den Pfad zum [DBaaS-Stammzertifikat](../quickstart.md#connexion) oder bei öffentlicher CA ab libpq 16 auf `system`. Lassen Sie das Terminal geöffnet.
 
 ```bash
-export PGHOST="db.example.com"
-export PGPORT="5432"
+export PGHOST="<host>"
+export PGPORT="<port>"
 export PGDATABASE="commandes"
 export PGSSLMODE="verify-full"
 export PGCHANNELBINDING="require"
@@ -72,7 +72,7 @@ npm init -y
 npm install sequelize@6 pg@8 pg-hstore@2 @inquirer/prompts@7
 ```
 
-Erstellen Sie `mesures.mjs`. Das Modell nutzt die bestehende Tabelle. Der Client aktiviert die Kanalbindung, wenn der Server sie anbietet. Bei `system` nutzt Node.js seine Standardzertifizierungsstellen. Geben Sie das Passwort beim Start ein.
+Erstellen Sie `mesures.mjs`. Das Modell nutzt die bestehende Tabelle. Hier verlangt `psql` eine TLS-Kanalbindung. Der Node.js-Treiber nutzt sie, wenn verfügbar, erzwingt sie aber nicht. Bei `system` nutzt Node.js seine Standardzertifizierungsstellen. Geben Sie das Passwort beim Start ein.
 
 ```js
 import { readFileSync } from 'node:fs';

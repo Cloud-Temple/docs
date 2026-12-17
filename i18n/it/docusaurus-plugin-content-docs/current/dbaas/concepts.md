@@ -21,6 +21,24 @@ Solo usa un unico server senza server di riserva. Un’interruzione può rendere
 | Permessi SQL | Account e database | Concedi la lettura su un database e la lettura e scrittura su un altro |
 | Ripristino | Intera istanza | Ripristina tutti i database allo stesso istante su una nuova istanza |
 
+## Configurazioni PostgreSQL Solo {/* #gabarits */}
+
+Lo spazio di archiviazione si sceglie separatamente per tutte e sette le configurazioni. Verifica nel modulo di creazione quali sono disponibili per la tua organizzazione nella zona scelta.
+
+| Configurazione | vCPU | Memoria |
+| --- | --- | --- |
+| Solo S | 1 | 2 GiB |
+| Solo M | 2 | 4 GiB |
+| Solo L | 2 | 8 GiB |
+| Solo XL | 4 | 16 GiB |
+| Solo 2XL | 8 | 32 GiB |
+| Solo 4XL | 16 | 64 GiB |
+| Solo 8XL | 32 | 128 GiB |
+
+Ogni configurazione supporta da 5 a 1024 GiB di spazio, esclusi 32 GiB.
+
+Se serve più memoria, scegliendo L invece di M ottieni il doppio della memoria a parità di vCPU. XL è la prima configurazione con più di due vCPU.
+
 ## Tre requisiti per accedere ai dati
 
 1. **Rete.** L’IPv4 pubblico in uscita del client SQL deve rientrare in un intervallo autorizzato. Se usi un gateway, indica l’indirizzo dopo la traduzione degli indirizzi (NAT).
@@ -44,7 +62,7 @@ Tra un backup e l’altro, PostgreSQL registra le modifiche nel log delle transa
 Il **periodo di ripristino** nella Console indica gli istanti selezionabili. L’inizio dipende dai backup conservati e la fine dall’archiviazione del WAL. Per un’istanza recente la cronologia può coprire meno di sette giorni.
 
 :::tip[Esempio]
-Se hai confermato per errore un’eliminazione alle 14:12 e il periodo include le 14:11, puoi ripristinare alle 14:11 anche se il backup risale a diverse ore prima. Anche le altre modifiche successive alle 14:11 saranno assenti dalla nuova istanza.
+Se hai confermato per errore un’eliminazione alle 14:12 e il periodo include le 14:11, puoi ripristinare alle 14:11 anche se il backup risale a diverse ore prima. La copia conserva i dati eliminati ed esclude tutte le modifiche successive alle 14:11.
 :::
 
 Consulta il [tutorial sul ripristino](./tutorials/restauration.md).

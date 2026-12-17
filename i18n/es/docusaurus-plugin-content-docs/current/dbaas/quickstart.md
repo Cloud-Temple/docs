@@ -34,7 +34,7 @@ Se conectará a la base inicial `app` desde un equipo autorizado.
 
 <img src={placement} alt="Ubicación automática y zonas disponibles" loading="lazy" />
 
-**Paso 4.** En **Configuración**, elija **Solo** si hay varias ofertas. Seleccione el tamaño e indique el almacenamiento dentro de los límites mostrados.
+**Paso 4.** En **Configuración**, elija **Solo** si hay varias ofertas. Seleccione el tamaño e indique el almacenamiento dentro de los límites mostrados. [Comparar tamaños](./concepts.md#gabarits).
 
 <img src={configuration} alt="PostgreSQL Solo S con 5 GiB de almacenamiento" loading="lazy" />
 
@@ -83,10 +83,10 @@ Mantenga activa la verificación del nombre del servidor. Consulte la [documenta
 Abra un terminal en el equipo autorizado. Sustituya los valores entre signos angulares por los de la instancia. Para la autoridad DBaaS use la ruta del archivo descargado.
 
 ```bash
-psql "host=<hôte> port=<port> dbname=app user=app_owner sslmode=verify-full sslrootcert=<chemin-du-certificat> channel_binding=require" -W
+psql "host=<host> port=<port> dbname=app user=app_owner sslmode=verify-full sslrootcert=<root-ca-path> channel_binding=require" -W
 ```
 
-Para una autoridad pública con libpq 16 o superior sustituya `sslrootcert=<chemin-du-certificat>` por `sslrootcert=system`. Introduzca la contraseña cuando se solicite. Evite incluirla en comandos o URI.
+Para una autoridad pública con libpq 16 o superior sustituya `sslrootcert=<root-ca-path>` por `sslrootcert=system`. Introduzca la contraseña cuando se solicite. Evite incluirla en comandos o URI.
 
 En `psql` ejecute `\conninfo`. Verifique TLS, la base `app` y la cuenta `app_owner`. Para cambiar, salga con `\q` y ajuste `dbname` y `user` al repetir el comando.
 

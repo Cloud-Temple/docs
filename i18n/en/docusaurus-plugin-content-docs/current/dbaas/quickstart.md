@@ -34,7 +34,7 @@ This guide connects you to the initial `app` database from an allowed machine.
 
 <img src={placement} alt="Automatic placement and available zones" loading="lazy" />
 
-**Step 4.** Under **Configuration**, select **Solo** if several offers appear. Choose a size and enter storage within the limits shown.
+**Step 4.** Under **Configuration**, select **Solo** if several offers appear. Choose a size and enter storage within the limits shown. [Compare sizes](./concepts.md#gabarits).
 
 <img src={configuration} alt="PostgreSQL Solo S with 5 GiB of storage" loading="lazy" />
 
@@ -83,10 +83,10 @@ Keep hostname verification enabled. See the [PostgreSQL TLS documentation](https
 Open a terminal on the allowed machine. Replace the placeholders in angle brackets with the instance settings. For the DBaaS CA, use the downloaded file path.
 
 ```bash
-psql "host=<hôte> port=<port> dbname=app user=app_owner sslmode=verify-full sslrootcert=<chemin-du-certificat> channel_binding=require" -W
+psql "host=<host> port=<port> dbname=app user=app_owner sslmode=verify-full sslrootcert=<root-ca-path> channel_binding=require" -W
 ```
 
-For a public CA with libpq 16+, replace `sslrootcert=<chemin-du-certificat>` with `sslrootcert=system`. Enter the password at the prompt. Keep it out of commands and URIs.
+For a public CA with libpq 16+, replace `sslrootcert=<root-ca-path>` with `sslrootcert=system`. Enter the password at the prompt. Keep it out of commands and URIs.
 
 In `psql`, run `\conninfo`. Check TLS, database `app` and account `app_owner`. To switch, exit with `\q` and rerun with the desired `dbname` and `user`.
 

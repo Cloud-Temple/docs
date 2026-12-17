@@ -14,8 +14,8 @@ En una [instancia de prueba](../quickstart.md), [cree una base y una cuenta dedi
 En un terminal macOS o Linux con `psql`, use el host y puerto de **Información → Conexión**. En `PGSSLROOTCERT` indique la ruta del [certificado raíz DBaaS](../quickstart.md#connexion) o `system` para una autoridad pública con libpq 16 o posterior. Mantenga el terminal abierto.
 
 ```bash
-export PGHOST="db.example.com"
-export PGPORT="5432"
+export PGHOST="<host>"
+export PGPORT="<port>"
 export PGDATABASE="commandes"
 export PGSSLMODE="verify-full"
 export PGCHANNELBINDING="require"
@@ -72,7 +72,7 @@ npm init -y
 npm install sequelize@6 pg@8 pg-hstore@2 @inquirer/prompts@7
 ```
 
-Cree `mesures.mjs`. El modelo usa la tabla existente. El cliente activa la vinculación de canal cuando el servidor la ofrece. Con `system`, Node.js usa sus autoridades de confianza predeterminadas. Se solicita la contraseña al inicio.
+Cree `mesures.mjs`. El modelo usa la tabla existente. Aquí `psql` exige la vinculación de canal TLS. El controlador Node.js la utiliza si está disponible, pero no la exige. Con `system`, Node.js usa sus autoridades de confianza predeterminadas. Se solicita la contraseña al inicio.
 
 ```js
 import { readFileSync } from 'node:fs';

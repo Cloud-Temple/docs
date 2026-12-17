@@ -34,7 +34,7 @@ Sie verbinden sich von einem zugelassenen Rechner mit der initialen Datenbank `a
 
 <img src={placement} alt="Automatische Platzierung und verfügbare Zonen" loading="lazy" />
 
-**Schritt 4.** Wählen Sie unter **Konfiguration** bei mehreren Angeboten **Solo**. Wählen Sie die Größe und geben Sie den Speicher innerhalb der angezeigten Grenzen an.
+**Schritt 4.** Wählen Sie unter **Konfiguration** bei mehreren Angeboten **Solo**. Wählen Sie die Größe und geben Sie den Speicher innerhalb der angezeigten Grenzen an. [Größen vergleichen](./concepts.md#gabarits).
 
 <img src={configuration} alt="PostgreSQL Solo S mit 5 GiB Speicher" loading="lazy" />
 
@@ -83,11 +83,11 @@ Lassen Sie die Hostnamenprüfung aktiviert. Siehe [PostgreSQL-TLS-Dokumentation]
 Öffnen Sie ein Terminal auf dem zugelassenen Rechner. Ersetzen Sie die Platzhalter in spitzen Klammern durch die Instanzwerte. Verwenden Sie für die DBaaS-CA den Pfad zur heruntergeladenen Datei.
 
 ```bash
-psql "host=<hôte> port=<port> dbname=app user=app_owner sslmode=verify-full sslrootcert=<chemin-du-certificat> channel_binding=require" -W
+psql "host=<host> port=<port> dbname=app user=app_owner sslmode=verify-full sslrootcert=<root-ca-path> channel_binding=require" -W
 ```
 
-Bei öffentlicher CA und libpq ab 16 ersetzen Sie `sslrootcert=<chemin-du-certificat>` durch `sslrootcert=system`. Geben Sie das Passwort nur auf Nachfrage ein. Vermeiden Sie es in Befehlen und URIs.
+Bei öffentlicher CA und libpq ab 16 ersetzen Sie `sslrootcert=<root-ca-path>` durch `sslrootcert=system`. Geben Sie das Passwort nur auf Nachfrage ein. Vermeiden Sie es in Befehlen und URIs.
 
 Führen Sie in `psql` den Befehl `\conninfo` aus. Prüfen Sie TLS, Datenbank `app` und Konto `app_owner`. Zum Wechsel mit `\q` beenden und `dbname` und `user` anpassen.
 
-Jetzt können Sie [den Zugriff mit psql und Sequelize prüfen](./tutorials/connexion.md). [Löschen Sie die Testinstanz](./tutorials.md#suppression) nach der Prüfung.
+Jetzt können Sie [den Zugriff mit psql und Sequelize prüfen](./tutorials/connexion.md). [Löschen Sie die Testinstanz](./tutorials.md#suppression) nach der Prüfung, wenn sie nur für diesen Test bestimmt war.

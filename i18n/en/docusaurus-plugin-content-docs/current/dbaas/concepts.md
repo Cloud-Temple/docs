@@ -21,6 +21,24 @@ Solo runs on one server with no standby server. An outage can make all its datab
 | SQL privileges | Account and database | Grant read access on one database and read/write access on another |
 | Restore | Entire instance | Recover all databases at the same point in time on a new instance |
 
+## PostgreSQL Solo sizes {/* #gabarits */}
+
+Choose storage separately for any of the seven sizes. Check the creation form for the sizes offered to your organization in the selected zone.
+
+| Size | vCPU | Memory |
+| --- | --- | --- |
+| Solo S | 1 | 2 GiB |
+| Solo M | 2 | 4 GiB |
+| Solo L | 2 | 8 GiB |
+| Solo XL | 4 | 16 GiB |
+| Solo 2XL | 8 | 32 GiB |
+| Solo 4XL | 16 | 64 GiB |
+| Solo 8XL | 32 | 128 GiB |
+
+Each size supports 5 to 1,024 GiB of storage, excluding 32 GiB.
+
+For memory-intensive workloads, choosing L instead of M doubles the memory with the same vCPU count. XL is the smallest size with more than two vCPUs.
+
 ## Three requirements for data access
 
 1. **Network.** The SQL client’s public egress IPv4 address must be in an allowed range. If you use a gateway, use the address after network address translation (NAT).
@@ -44,7 +62,7 @@ Between backups, PostgreSQL records changes in its write-ahead log (WAL). For po
 The **recovery window** in the Console shows which times you can select. Its start depends on retained backups and its end on WAL archiving. A new instance may have less than seven days of history.
 
 :::tip[Example]
-An accidental deletion was committed at 14:12. If the window includes 14:11, you can restore to 14:11 even if the daily backup ran hours earlier. The new instance also excludes all other changes made after 14:11.
+An accidental deletion was committed at 14:12. If the window includes 14:11, you can restore to 14:11 even if the daily backup ran hours earlier. The copy retains the deleted data and excludes all changes made after 14:11.
 :::
 
 See the [restore tutorial](./tutorials/restauration.md).

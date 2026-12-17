@@ -34,7 +34,7 @@ Ti collegherai al database iniziale `app` da un computer autorizzato.
 
 <img src={placement} alt="Posizionamento automatico e zone disponibili" loading="lazy" />
 
-**Passaggio 4.** In **Configurazione**, scegli **Solo** se ci sono più offerte. Seleziona la configurazione e indica lo spazio entro i limiti mostrati.
+**Passaggio 4.** In **Configurazione**, scegli **Solo** se ci sono più offerte. Seleziona la configurazione e indica lo spazio entro i limiti mostrati. [Confronta le configurazioni](./concepts.md#gabarits).
 
 <img src={configuration} alt="PostgreSQL Solo S con 5 GiB di spazio" loading="lazy" />
 
@@ -83,10 +83,10 @@ Mantieni attiva la verifica del nome host. Consulta la [documentazione TLS di Po
 Apri un terminale sul computer autorizzato. Sostituisci i segnaposto tra parentesi angolari con i valori dell’istanza. Per la CA DBaaS usa il percorso del file scaricato.
 
 ```bash
-psql "host=<hôte> port=<port> dbname=app user=app_owner sslmode=verify-full sslrootcert=<chemin-du-certificat> channel_binding=require" -W
+psql "host=<host> port=<port> dbname=app user=app_owner sslmode=verify-full sslrootcert=<root-ca-path> channel_binding=require" -W
 ```
 
-Per una CA pubblica con libpq 16 o successiva sostituisci `sslrootcert=<chemin-du-certificat>` con `sslrootcert=system`. Inserisci la password al prompt. Evita di includerla nei comandi o negli URI.
+Per una CA pubblica con libpq 16 o successiva sostituisci `sslrootcert=<root-ca-path>` con `sslrootcert=system`. Inserisci la password al prompt. Evita di includerla nei comandi o negli URI.
 
 In `psql` esegui `\conninfo`. Verifica TLS, database `app` e account `app_owner`. Per cambiare esci con `\q` e ripeti il comando adattando `dbname` e `user`.
 
