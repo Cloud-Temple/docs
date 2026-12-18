@@ -235,6 +235,14 @@ La page [Régions et zones de disponibilité](./additional_content/concepts_regi
 ## Bases de données
 
 <div class="book-grid">
+  <a class="book-card book-card--orange" href="./dbaas/faq">
+    <div class="book-card-spine"></div>
+    <div class="book-card-body">
+      <div class="book-card-title">PostgreSQL</div>
+      <div class="book-card-desc">Connexion, comptes SQL et restauration d’une instance Solo.</div>
+      <div class="book-card-cta">Consulter la FAQ →</div>
+    </div>
+  </a>
   <a class="book-card book-card--orange" href="./managed_mariadb/faq">
     <div class="book-card-spine"></div>
     <div class="book-card-body">

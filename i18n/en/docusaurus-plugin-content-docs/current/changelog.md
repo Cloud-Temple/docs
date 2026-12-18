@@ -5,6 +5,11 @@ displayed_sidebar: docSidebar
 
 # Documentation Changelog
 
+### December 16, 2026 – DBaaS PostgreSQL
+
+- Compare the seven [PostgreSQL Solo sizes](./dbaas/concepts.md#gabarits), from S to 8XL, then [deploy an instance](./dbaas/quickstart.md) and connect over TLS.
+- Learn how to [manage SQL privileges and allowed sources](./dbaas/tutorials.md), [test reads and writes with psql and Sequelize](./dbaas/tutorials/connexion.md) and [restore an instance to a point in time](./dbaas/tutorials/restauration.md).
+
 ### December 16, 2026: VPC node migration
 
 - **VPC**: New [Migrate a VPC node](./network/vpc/tutorials/node_migration.md) tutorial: when to migrate a node of a dedicated VPC, prerequisites, ordering from the VPC list or from IaaS OpenSource, order tracking and checks after the migration. The [FAQ](./network/vpc/faq.md) explains how to free up a pool that hosts a node.

@@ -1,0 +1,52 @@
+---
+title: Questions fréquentes
+description: Résolvez les problèmes courants de création, de connexion, de droits SQL et de restauration de PostgreSQL Solo.
+---
+
+# Questions fréquentes sur DBaaS PostgreSQL
+
+## Que se passe-t-il si je choisis « Automatique » pour la zone de disponibilité ?
+
+Le service choisit une zone pour votre instance au moment de la création. Vous pouvez ensuite consulter la zone retenue dans l’onglet **Informations**. Une instance Solo reste hébergée dans une seule zone. Le choix **Automatique** ne met pas en place de réplication entre plusieurs zones.
+
+## Pourquoi un gabarit est-il indisponible ?
+
+La disponibilité dépend de votre organisation, de la version PostgreSQL et de la zone sélectionnée. Consultez les choix proposés dans le formulaire. Si la création est refusée faute de capacité, aucune instance n’est créée. Vous pouvez choisir une autre zone ou un autre gabarit.
+
+Si le résultat est **en cours de vérification**, consultez d’abord la liste des instances et l’activité. Une nouvelle demande pourrait créer une seconde instance.
+
+## Pourquoi le formulaire refuse-t-il 32 Gio ?
+
+Le catalogue peut exclure certaines tailles à l’intérieur de la plage autorisée. Ainsi, un gabarit qui accepte de 5 à 1 024 Gio peut exclure 32 Gio. Si vous avez besoin d’au moins 32 Gio, choisissez 33 Gio si le formulaire le permet.
+
+## Pourquoi la connexion expire-t-elle alors que l’instance est prête ?
+
+L’état de l’instance ne garantit pas que votre réseau permet la connexion. Vérifiez l’adresse publique de sortie depuis la machine qui ouvre la session SQL, les **Sources autorisées** et les règles de sortie de votre pare-feu. Utilisez le port affiché sur la fiche de l’instance, qui peut différer du port PostgreSQL habituel.
+
+## Pourquoi mon client refuse-t-il le certificat ?
+
+Conservez le nom DNS indiqué dans **Connexion**. Une adresse IP ou un alias peut ne pas correspondre au nom du certificat. Vérifiez ensuite que le client utilise la [bonne autorité de certification](./quickstart.md#connexion). Si le client interprète `system` comme un nom de fichier, contrôlez sa version et configurez le magasin de confiance pris en charge par votre pilote. Gardez `verify-full` activé.
+
+## Puis-je réafficher un mot de passe ?
+
+Le mot de passe s’affiche une seule fois. Si vous avez fermé la fenêtre sans l’enregistrer, renouvelez celui du compte concerné, puis mettez à jour les applications qui l’utilisent.
+
+## Pourquoi mon compte en lecture/écriture ne peut-il pas créer une table ?
+
+Le profil **Lecture/écriture** porte sur les données. Utilisez `app_owner` pour créer les tables et les schémas dans la base voulue. Vérifiez aussi que vous avez sélectionné la bonne base dans votre client SQL.
+
+## Une sauvegarde a réussi. Pourquoi la restauration est-elle indisponible ?
+
+La dernière sauvegarde indique qu’une copie a été réalisée. Pour proposer un instant de restauration, le service doit aussi disposer du journal de transactions nécessaire. Vérifiez la **Période de restauration** et les alertes d’archivage WAL. Si la période reste indisponible, contactez le support.
+
+## Puis-je revenir exactement une semaine en arrière ?
+
+Seulement si l’instant recherché figure dans la période affichée. La rétention de sept jours ne garantit pas que sept journées complètes sont disponibles. La date de création de l’instance et les sauvegardes conservées déterminent notamment la borne de début.
+
+## Comment restaurer une base sans toucher aux autres ?
+
+La restauration crée une copie de toute l’instance. Vous pouvez ensuite [extraire la seule base nécessaire](./tutorials/restauration.md#une-base) et l’importer séparément. Les applications restent connectées à la source tant que vous ne modifiez pas leur configuration.
+
+## Pourquoi la suppression d’une base ou d’un compte est-elle refusée ?
+
+Fermez les sessions concernées et vérifiez que l’opération précédente est terminée. Pour une base, retirez les droits attribués aux comptes secondaires. Pour un compte, vérifiez les objets qui lui appartiennent et ses dépendances. La Console protège la base initiale et le compte principal contre la suppression individuelle.

@@ -1,0 +1,52 @@
+---
+title: Domande frequenti
+description: Risolvi problemi di creazione, connessione, privilegi SQL e ripristino di PostgreSQL Solo.
+---
+
+# Domande frequenti su DBaaS PostgreSQL
+
+## Cosa succede se scelgo «Automatica» per la zona di disponibilità?
+
+Il servizio sceglie una zona alla creazione. Puoi consultarla in **Informazioni**. Solo rimane in una zona. L’opzione **Automatica** non attiva la replica tra zone.
+
+## Perché una configurazione non è disponibile?
+
+Le opzioni del modulo dipendono da organizzazione, versione PostgreSQL e zona. Se la richiesta viene respinta per capacità insufficiente, l’istanza non viene creata. Prova un’altra zona o configurazione.
+
+Se l’esito è **in verifica**, controlla prima l’elenco delle istanze e l’attività. Una nuova richiesta potrebbe creare una seconda istanza.
+
+## Perché non posso scegliere 32 GiB?
+
+Il catalogo può escludere valori come 32 GiB nell’intervallo da 5 a 1024 GiB. Se ti servono almeno 32 GiB, scegli 33 GiB se disponibile.
+
+## Perché la connessione scade se l’istanza è pronta?
+
+Controlla l’IP pubblico in uscita del client SQL, le **Origini consentite** e le regole del firewall in uscita. Usa la porta della scheda, che può differire da quella standard di PostgreSQL.
+
+## Perché il certificato viene rifiutato?
+
+Usa il nome DNS in **Connessione**. Un IP o alias potrebbe non corrispondere al certificato. Verifica l’[autorità di certificazione](./quickstart.md#connexion). Se il client interpreta `system` come file, controlla la versione e configura un archivio di fiducia supportato dal driver. Mantieni attivo `verify-full`.
+
+## Posso rivedere una password?
+
+La password appare una volta sola. Se hai chiuso la finestra senza salvarla, rinnovala e aggiorna le applicazioni che la usano.
+
+## Perché un account di lettura e scrittura non può creare tabelle?
+
+**Lettura/scrittura** riguarda i dati. Controlla il database selezionato nel client SQL e usa `app_owner` per creare tabelle e schemi.
+
+## Perché non posso ripristinare dopo un backup riuscito?
+
+Il backup conferma l’esistenza di una copia. Serve anche il registro delle transazioni. Controlla il **Periodo di ripristino** e gli avvisi di archiviazione WAL. Se il periodo resta indisponibile, contatta l’assistenza.
+
+## Posso tornare indietro di una settimana esatta?
+
+Solo se l’istante rientra nel periodo. Sette giorni di conservazione non garantiscono sette giorni completi. L’inizio dipende dalla creazione dell’istanza e dai backup conservati.
+
+## Come ripristino un solo database?
+
+Ripristina una copia dell’intera istanza, [esporta il database necessario](./tutorials/restauration.md#une-base) e importalo separatamente. Le applicazioni restano connesse all’origine finché non le riconfiguri.
+
+## Perché non posso eliminare un database o un account?
+
+Chiudi le sessioni e attendi la fine delle operazioni. Per un database revoca i privilegi degli account secondari. Per un account verifica oggetti posseduti e dipendenze. Non puoi eliminare singolarmente il database iniziale o l’account principale.

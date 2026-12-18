@@ -5,6 +5,11 @@ displayed_sidebar: docSidebar
 
 # Historial de la documentación
 
+### 16 de diciembre de 2026 – DBaaS PostgreSQL
+
+- Compare los siete [tamaños de PostgreSQL Solo](./dbaas/concepts.md#gabarits), de S a 8XL. Después, [despliegue una instancia](./dbaas/quickstart.md) y conéctese mediante TLS.
+- Aprenda a [gestionar los permisos SQL y los orígenes permitidos](./dbaas/tutorials.md), [probar lecturas y escrituras con psql y Sequelize](./dbaas/tutorials/connexion.md) y [restaurar una instancia a un momento concreto](./dbaas/tutorials/restauration.md).
+
 ### 16 de diciembre de 2026 : Migración de los nodos del VPC
 
 - **VPC** : Nuevo tutorial [Migrar un nodo del VPC](./network/vpc/tutorials/node_migration.md) : cuándo migrar un nodo de un VPC dedicado, requisitos previos, pedido desde la lista de VPC o desde IaaS OpenSource, seguimiento del pedido y comprobaciones tras la migración. Las [preguntas frecuentes](./network/vpc/faq.md) explican cómo liberar un pool que aloja un nodo.

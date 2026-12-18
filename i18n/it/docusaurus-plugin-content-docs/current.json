@@ -698,5 +698,25 @@
   "sidebar.docSidebar.doc.iam_faq": {
     "message": "Domande frequenti",
     "description": "The label for the doc item 'Questions fréquentes' in sidebar 'docSidebar', linking to the doc console/iam/quickstart"
+  },
+  "sidebar.docSidebar.category.databases_products": {
+    "message": "Database",
+    "description": "The label for category 'Bases de données' in sidebar 'docSidebar'"
+  },
+  "sidebar.docSidebar.category.dbaas_tutorials": {
+    "message": "Tutorial",
+    "description": "The label for category 'Tutoriels' in sidebar 'docSidebar'"
+  },
+  "sidebar.docSidebar.doc.dbaas_overview": {
+    "message": "Panoramica",
+    "description": "The label for the doc item 'Vue d'ensemble' in sidebar 'docSidebar', linking to the doc dbaas/dbaas"
+  },
+  "sidebar.docSidebar.doc.dbaas_concepts": {
+    "message": "Concetti",
+    "description": "The label for the doc item 'Concepts' in sidebar 'docSidebar', linking to the doc dbaas/concepts"
+  },
+  "sidebar.docSidebar.doc.dbaas_faq": {
+    "message": "Domande frequenti",
+    "description": "The label for the doc item 'Questions fréquentes' in sidebar 'docSidebar', linking to the doc dbaas/faq"
   }
 }

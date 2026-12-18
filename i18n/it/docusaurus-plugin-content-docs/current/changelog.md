@@ -5,6 +5,11 @@ displayed_sidebar: docSidebar
 
 # Cronologia della documentazione
 
+### 16 dicembre 2026 – DBaaS PostgreSQL
+
+- Confronta le sette [configurazioni PostgreSQL Solo](./dbaas/concepts.md#gabarits), da S a 8XL, poi [crea un’istanza](./dbaas/quickstart.md) e connettiti tramite TLS.
+- Scopri come [gestire i privilegi SQL e le origini consentite](./dbaas/tutorials.md), [verificare letture e scritture con psql e Sequelize](./dbaas/tutorials/connexion.md) e [ripristinare un’istanza a un istante preciso](./dbaas/tutorials/restauration.md).
+
 ### 16 Dicembre 2026 : Migrazione dei nodi del VPC
 
 - **VPC** : Nuovo tutorial [Migrare un nodo del VPC](./network/vpc/tutorials/node_migration.md) : quando migrare un nodo di un VPC dedicato, prerequisiti, ordine dall'elenco dei VPC o da IaaS OpenSource, monitoraggio dell'ordine e controlli dopo la migrazione. Le [domande frequenti](./network/vpc/faq.md) spiegano come liberare un pool che ospita un nodo.

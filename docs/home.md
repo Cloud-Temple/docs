@@ -60,6 +60,7 @@ hide_table_of_contents: true
   <a class="family-tile" href="./compute_overview"><span class="family-name">Calcul</span><span class="family-desc">VM Instances, IaaS OpenSource, IaaS VMware</span></a>
   <a class="family-tile" href="./iaas_bare-metal"><span class="family-name">Bare Metal</span><span class="family-desc">Serveurs physiques dédiés</span></a>
   <a class="family-tile" href="./storage/oss"><span class="family-name">Stockage</span><span class="family-desc">Stockage objet, stockage bloc</span></a>
+  <a class="family-tile" href="./dbaas"><span class="family-name">Bases de données</span><span class="family-desc">PostgreSQL</span></a>
   <a class="family-tile" href="./network/network_overview"><span class="family-name">Réseau</span><span class="family-desc">VPC, Private Backbone, Internet, Anti-DDoS</span></a>
   <a class="family-tile" href="./paas_openshift"><span class="family-name">Conteneurs</span><span class="family-desc">PaaS OpenShift</span></a>
   <a class="family-tile" href="./ai_overview"><span class="family-name">IA</span><span class="family-desc">LLMaaS</span></a>

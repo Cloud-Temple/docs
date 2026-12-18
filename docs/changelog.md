@@ -5,6 +5,11 @@ displayed_sidebar: docSidebar
 
 # Historique de la documentation
 
+### 16 Décembre 2026 : DBaaS PostgreSQL
+
+- Comparez les sept [gabarits PostgreSQL Solo](./dbaas/concepts.md#gabarits), de S à 8XL, puis [déployez une instance](./dbaas/quickstart.md) et connectez-vous en TLS.
+- Apprenez à [gérer les droits SQL et les sources autorisées](./dbaas/tutorials.md), à [tester les lectures et écritures avec psql et Sequelize](./dbaas/tutorials/connexion.md) et à [restaurer une instance à un instant précis](./dbaas/tutorials/restauration.md).
+
 ### 16 Décembre 2026 : Migration des nœuds du VPC
 
 - **VPC** : Nouveau tutoriel [Migrer un nœud du VPC](./network/vpc/tutorials/node_migration.md) : quand migrer un nœud d'un VPC dédié, prérequis, commande depuis la liste des VPC ou depuis IaaS OpenSource, suivi de la commande et contrôles après la migration. La [FAQ](./network/vpc/faq.md) explique comment libérer un pool qui héberge un nœud.

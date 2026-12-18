@@ -5,6 +5,11 @@ displayed_sidebar: docSidebar
 
 # Dokumentationshistorie
 
+### 16. Dezember 2026 – DBaaS PostgreSQL
+
+- Vergleichen Sie die sieben [PostgreSQL Solo-Größen](./dbaas/concepts.md#gabarits) von S bis 8XL. [Stellen Sie eine Instanz bereit](./dbaas/quickstart.md) und verbinden Sie sich über TLS.
+- Erfahren Sie, wie Sie [SQL-Rechte und zugelassene Quellen verwalten](./dbaas/tutorials.md), [Lese- und Schreibzugriffe mit psql und Sequelize testen](./dbaas/tutorials/connexion.md) und [eine Instanz zu einem bestimmten Zeitpunkt wiederherstellen](./dbaas/tutorials/restauration.md).
+
 ### 16. Dezember 2026: Migration der VPC-Knoten
 
 - **VPC**: Neues Tutorial [Einen Knoten des VPC migrieren](./network/vpc/tutorials/node_migration.md): wann Sie einen Knoten eines VPC vom Typ Dedicated migrieren, Voraussetzungen, Bestellung von der VPC-Liste oder von IaaS OpenSource aus, Nachverfolgung der Bestellung und Kontrollen nach der Migration. Die [FAQ](./network/vpc/faq.md) erklärt, wie Sie einen Pool freigeben, der einen Knoten hostet.
