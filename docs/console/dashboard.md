@@ -2,6 +2,7 @@
 title: Personnaliser le tableau de bord
 ---
 
+import vueEnsemble from '@site/docs/console/images/dashboard_vue_ensemble.png'
 import personnaliser from '@site/docs/console/images/dashboard_personnaliser.jpg'
 import catalogue from '@site/docs/console/images/dashboard_catalogue.jpg'
 import reglages from '@site/docs/console/images/dashboard_reglages_carte.jpg'
@@ -13,6 +14,10 @@ import compteurs from '@site/docs/console/images/dashboard_compteurs.jpg'
 import activite from '@site/docs/console/images/dashboard_activite_options.jpg'
 
 Le tableau de bord de la Console Cloud Temple rassemble les informations de votre tenant sous forme de **cartes** : alertes, consommation, quotas, activité, support et ressources. Vous pouvez choisir les cartes affichées, régler leur contenu et les répartir dans des onglets.
+
+<img src={vueEnsemble} alt="Vue d'ensemble d'un tableau de bord personnalisé en mode clair : onglet Exploitation avec les cartes Quotas, Occupation de l'infrastructure, Support et Incidents ; valeurs masquées" />
+
+*Exemple de disposition personnalisée dans l'onglet Exploitation. Les valeurs des compteurs et des jauges sont masquées pour cette illustration.*
 
 Cette page décrit le tableau de bord d'un **tenant**. La [vue organisation](./console_quickstart.md#vue-organisation) possède son propre tableau de bord.
 

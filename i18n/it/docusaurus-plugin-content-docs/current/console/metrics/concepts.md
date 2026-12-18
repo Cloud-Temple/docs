@@ -66,7 +66,7 @@ Questa card mostra i tassi di occupazione CPU, RAM e storage a partire dalle ult
 
 <img src={dashboardOccupation} alt="Paramètres de la carte Occupation de l'infrastructure, avec sélection de VMware et OpenIaaS" style={{maxWidth: 380}} />
 
-La card **Le mie alerte** completa questa sintesi. Consente di scegliere le alerte monitorate e il livello minimo, quindi di accedere alle pagine delle risorse interessate. I suoi [impostazioni e filtri](../dashboard.md#leggere-le-alert) sono indipendenti da quelli delle metriche.
+La card **Le mie alerte** completa questa sintesi. Consente di scegliere le alerte monitorate e il livello minimo, quindi di accedere alle pagine delle risorse interessate. I suoi [impostazioni e filtri](../dashboard.md#leggere-gli-alert) sono indipendenti da quelli delle metriche.
 
 #### Metriche VMware - Vista globale
 
