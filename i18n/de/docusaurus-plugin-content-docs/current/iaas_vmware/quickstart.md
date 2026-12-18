@@ -1,5 +1,5 @@
 ---
-title: Erste Schritte
+title: Einstiegsguide
 ---
 import shivaVmHome from '@site/docs/iaas_vmware/images/shiva_vm_home.png'
 import shivaVmHomeDesc from '@site/docs/iaas_vmware/images/shiva_vm_home_desc.png'
@@ -34,7 +34,7 @@ import shivaCpool_007 from '@site/docs/iaas_vmware/images/shiva_cpool_007.png'
 import shivaCpool_008Build from '@site/docs/iaas_vmware/images/shiva_cpool_008_build.png'
 import shivaCpool_008Firm from '@site/docs/iaas_vmware/images/shiva_cpool_008_firm.png'
 import shivaCpool_006 from '@site/docs/iaas_vmware/images/shiva_cpool_006.png'
-import shivaSupport from '@site/docs/console/images/shiva_support.png'
+import shivaSupport from '@site/docs/console/images/console_support_acces.jpg'
 import shivaVmPolitiquesBackupAssignMandatory from '@site/docs/iaas_vmware/images/shiva_vm_politiques_backup_assign_mandatory.png'
 import shivaVmPolitiquesBackup from '@site/docs/iaas_vmware/images/shiva_vm_politiques_backup.png'
 import shivaVmDisquesVirtuelsPolitiques from '@site/docs/iaas_vmware/images/shiva_vm_disques_virtuels_politiques.png'
@@ -54,29 +54,29 @@ import iaasVmwareEsxMemory from '@site/docs/iaas_vmware/images/iaas_vmware_esx_m
 
 ## Berechnung
 
-### Verwaltung virtueller Maschinen
+### Steuerung virtueller Maschinen
 
-Die Verwaltungsoberfläche für Ihre virtuellen Maschinen ist in der Konsole im Menü __'IaaS'__ verfügbar, das sich auf dem grünen Banner links auf dem Bildschirm befindet.
+Die Verwaltungsoberfläche für Ihre virtuellen Maschinen ist in der Konsole im Menü __'IaaS'__ im grünen Balken links auf dem Bildschirm verfügbar.
 
 ### Liste der virtuellen Maschinen
 
-Im Bereich __'Virtuelle Maschinen'__ haben Sie Zugriff auf die Liste Ihrer virtuellen Maschinen, die in Ihrer vertrauenswürdigen Cloud gehostet werden.
+Im Abschnitt __'Virtuelle Maschinen'__ haben Sie Zugriff auf die Liste Ihrer virtuellen Maschinen, die in Ihrem vertrauenswürdigen Cloud gehostet werden.
 
 <img src={shivaVmHome} />
 
-Für jede virtuelle Maschine haben Sie Zugriff auf die folgenden Informationen:
+Für jede virtuelle Maschine haben Sie Zugriff auf folgende Informationen:
 
 - ihr Name,
 - die zugewiesenen Tags,
 - ihr Status (ausgeschaltet, eingeschaltet, in Bearbeitung, Host getrennt oder ungültig),
-- ihr Manager (in einer VMware-Umgebung der zugehörige vCenter),
+- ihr Manager (in einer VMware-Umgebung der zugehörige Vcenter),
 - ihr Betriebssystem,
-- die Anzahl der virtuellen CPUs (vCPU),
-- die Menge des virtuellen Arbeitsspeichers (vRAM).
+- die Anzahl virtueller CPUs (vCPU),
+- die Menge virtueller Arbeitsspeicher (vRAM).
 
-### Aktionen für virtuelle Maschinen
+### Aktionen an virtuellen Maschinen
 
-Aus dieser Schnittstelle sind die folgenden Aktionen möglich:
+Folgende Aktionen sind über diese Oberfläche möglich:
 
 - Die Liste der virtuellen Maschinen aktualisieren;
 - Die Liste im CSV-Format exportieren;
@@ -86,20 +86,20 @@ Aus dieser Schnittstelle sind die folgenden Aktionen möglich:
 
 <img src={shivaVmHomeDesc} />
 
-__Ein Warnbalken kann oben in der Liste angezeigt werden__: Er zeigt an, dass kritische Alarme für eine oder mehrere Ihrer virtuellen Maschinen ausgelöst wurden.
-Die Schaltfläche __'Anzeigen'__ ermöglicht es, die virtuellen Maschinen einzusehen, die von dieser Benachrichtigung betroffen sind.
+__Ein Warnbanner kann oben in der Liste angezeigt werden__: Es zeigt an, dass kritische Alarme auf einer oder mehreren Ihrer virtuellen Maschinen ausgelöst wurden.
+Der Button __'Anzeigen'__ ermöglicht es, die virtuellen Maschinen anzuzeigen, die von dieser Benachrichtigung betroffen sind.
 
 <img src={shivaVmHomeAlarme} />
 
-Wenn Sie auf den grünen Dropdown-Pfeil rechts in der Liste für eine virtuelle Maschine klicken:
+Wenn Sie auf den grünen Aufklapp-Pfeil rechts in der Liste für eine virtuelle Maschine klicken:
 
 <img src={shivaVmActions} />
 
-Sie erhalten Zugriff auf alle Informationen dazu:
+Haben Sie Zugriff auf alle Informationen zu dieser Maschine:
 
 <img src={shivaVmInformations} />
 
-Ein Schnellmenü ermöglicht die folgenden Aktionen:
+Ein Schnellbalken ermöglicht die folgenden Aktionen:
 
 <img src={shivaVmBandeauRapide} />
 
@@ -108,159 +108,159 @@ Ein Schnellmenü ermöglicht die folgenden Aktionen:
 - Sie neu starten;
 - Die Stromversorgungsoptionen des Gast-Betriebssystems ändern;
 - Die Konsole öffnen;
-- Ein ISO-Image einbinden;
-- Ein ISO-Image aushängen;
+- Ein ISO einhängen;
+- Ein ISO aushängen;
 - Die virtuelle Maschine klonen;
 - Sie verschieben (vMotion);
 - Sie umbenennen;
 - Sie löschen.
 
-Eine Schnellansicht bietet eine Visualisierung des __Speichers__, der __CPU__ und des __RAMs__ der virtuellen Maschine.
+Eine Schnellansicht bietet eine Visualisierung des __Speichers__, der __CPU__ und des __RAM__ der virtuellen Maschine.
 
 <img src={shivaVmVueRapide} />
 
-Im Reiter __'Allgemeine Informationen'__ finden Sie detaillierte Informationen zu Ihrer virtuellen Maschine, wie z. B. das Betriebssystem, den physischen Standort (Rechenzentrum, Datastore usw.), den RAM, die CPU, die IP-Adressen, die Logs und weitere.
+Im Tab __'Allgemeine Informationen'__ finden Sie detaillierte Informationen zu Ihrer virtuellen Maschine, wie z. B. ihr Betriebssystem, ihren physischen Standort (Datacenter, Datastore usw.), den RAM, die CPU, die IP-Adressen, die Logs und weitere.
 
 <img src={shivaVmInfosGenerales} />
 
-Von dieser Ansicht aus können Sie die folgenden Aktionen durchführen:
+Von dieser Ansicht aus können Sie folgende Aktionen ausführen:
 
 - Das Betriebssystem ändern (die virtuelle Maschine muss ausgeschaltet sein),
 - Die Hardware-Version aktualisieren (die virtuelle Maschine muss ausgeschaltet sein),
 - Den RAM oder die CPU ändern.
 
-Ein Reiter __'Erweitert'__ ermöglicht den Zugriff auf spezifischere Informationen wie „VMware Tools“, die Hardware-Version, den Manager usw.
+Ein Tab __'Erweitert'__ ermöglicht es, spezifischere Informationen wie die „VMware Tools"-Infos, die Hardware-Version, den Manager usw. einzusehen.
 
 <img src={shivaVmInfosAvancees} />
 
 ### Snapshots einer virtuellen Maschine
 
-Ein Snapshot erfasst den Zustand einer virtuellen Maschine zu einem bestimmten Zeitpunkt. Er dient als Wiederherstellungspunkt vor einem Eingriff, etwa einem Update oder einer Migration.
+Ein Snapshot erfasst den Zustand einer virtuellen Maschine zu einem bestimmten Zeitpunkt. Er dient als Rückfallpunkt vor einer Intervention, wie z. B. einem Update oder einer Migration.
 
-Folgende Operationen sind an den Snapshots einer virtuellen Maschine möglich:
+Folgende Operationen sind an Snapshots einer virtuellen Maschine möglich:
 
 - einen Snapshot erstellen;
 - seinen Namen und seine Beschreibung ändern;
 - ihn löschen;
-- die virtuelle Maschine auf den Zustand des Snapshots zurücksetzen.
+- die virtuelle Maschine auf den Zustand des Snapshots wiederherstellen.
 
 Die erforderlichen Berechtigungen sind folgende:
 
 | Operation | Berechtigung |
 |---|---|
-| Snapshots anzeigen | `compute_iaas_vmware_read` |
-| Einen Snapshot erstellen, ändern, löschen oder wiederherstellen | `compute_iaas_vmware_snapshot` **oder** `compute_iaas_vmware_management` |
-| Eine virtuelle Maschine wiederherstellen, die an ein VPC-Netzwerk angebunden ist | Zusätzlich zur vorherigen Zeile: `vpc_write` |
+| Snapshots einsehen | `compute_iaas_vmware_read` |
+| Snapshot erstellen, ändern, löschen oder wiederherstellen | `compute_iaas_vmware_snapshot` **oder** `compute_iaas_vmware_management` |
+| Eine virtuelle Maschine, die einem VPC-Netzwerk zugeordnet ist, wiederherstellen | Zusätzlich zur vorherigen Zeile: `vpc_write` |
 
-Die Konsolidierung der Festplatten und die übrigen Verwaltungsoperationen der virtuellen Maschine (Änderung, Löschung usw.) bleiben der Berechtigung `compute_iaas_vmware_management` vorbehalten. Um ausschließlich die Snapshots zu delegieren, zum Beispiel an ein Skript, siehe den [auf Snapshots beschränkten PAT](../console/api.md#auf-snapshots-beschränkter-pat).
+Die Konsolidierung der Disks und die anderen Verwaltungsoperationen der virtuellen Maschine (Änderung, Löschung usw.) bleiben der Berechtigung `compute_iaas_vmware_management` vorbehalten. Um nur Snapshots zu delegieren, z. B. an ein Skript, siehe [Auf Snapshots beschränkter PAT](../console/api.md#auf-snapshots-beschränkter-pat).
 
 :::warning[Wiederherstellung eines Snapshots]
-Die Wiederherstellung eines Snapshots setzt die virtuelle Maschine auf den Zustand des Snapshots zurück: Seitdem geschriebene Daten gehen verloren. Eine Berechtigung `compute_iaas_vmware_snapshot` bleibt daher ein sensibles Recht.
+Die Wiederherstellung eines Snapshots stellt die virtuelle Maschine auf den Zustand des Snapshots zurück: Die seitdem geschriebenen Daten gehen verloren. Eine Berechtigung `compute_iaas_vmware_snapshot` bleibt daher ein sensibles Recht.
 :::
 
-### Ändern des RAM oder der CPU einer virtuellen Maschine
+### Bearbeitung des RAM oder der CPU einer virtuellen Maschine
 
-Gehen Sie zum Reiter __'Virtuelle Maschinen'__, zeigen Sie die Details einer virtuellen Maschine an,
-wählen Sie den Reiter __'Allgemeine Informationen'__ und klicken Sie auf die Schaltfläche zum Bearbeiten der zu ändernden Variable :
+Gehen Sie in den Tab __'Virtuelle Maschinen'__, zeigen Sie die Details einer virtuellen Maschine an,
+wählen Sie den Tab __'Allgemeine Informationen'__ und klicken Sie auf den Bearbeitungsbutton der zu ändernden Variable:
 
 <img src={shivaEditCpuRam} />
 
-### Festplattenmodi
+### Die Disk-Modi
 
-Sie können verschiedene Festplattenmodi hinzufügen:
+Sie können verschiedene Disk-Modi hinzufügen:
 
-- __Persistent__ : Änderungen werden sofort und dauerhaft auf der virtuellen Festplatte gespeichert. __Dies ist der empfohlene Modus.__
-- __Unabhängig, nicht persistent__ : Änderungen an der virtuellen Festplatte werden in einem neuen Protokoll gespeichert und beim Herunterfahren gelöscht. Nicht von Snapshots betroffen. __Wird nicht von der Sicherung unterstützt.__
-- __Unabhängig, persistent__ : Änderungen werden sofort und dauerhaft auf der virtuellen Festplatte gespeichert. Nicht von Snapshots betroffen. __Wird nicht von der Sicherung unterstützt.__
+- __Persistierend__: Die Änderungen werden sofort und endgültig auf die virtuelle Festplatte geschrieben. __Dies ist der empfohlene Modus.__
+- __Unabhängig nicht-persistierend__: Die Änderungen an der virtuellen Festplatte werden in einem neuen Log festgehalten und beim Herunterfahren gelöscht. Nicht von Snapshots betroffen. __Wird von der Sicherung nicht unterstützt.__
+- __Unabhängig persistierend__: Die Änderungen werden sofort und endgültig auf die virtuelle Festplatte geschrieben. Nicht von Snapshots betroffen. __Wird von der Sicherung nicht unterstützt.__
 
-### Verwaltung von Controllern virtueller Maschinen
+### Verwaltung der Controller einer virtuellen Maschine
 
-Sie können den Typ des Festplatten-Controllers für Ihre virtuelle Maschine ändern.
+Sie können den Typ des Disk-Controllers für Ihre virtuelle Maschine ändern.
 
 <img src={shivaVmDiskctrl_001} />
 
-Virtuelle Maschinen können mit SCSI- und NVME-Controllern ausgestattet werden, wobei maximal 4 Controller jedes Typs zulässig sind. Jeder Controller kann bis zu 15 Festplatten verwalten.
+Virtuelle Maschinen können mit SCSI- und NVME-Controllern ausgestattet werden, mit einer Grenze von 4 Controllern pro Typ. Jeder Controller kann bis zu 15 Disks verwalten.
 
 Ein SCSI-Controller kann mit verschiedenen Untertypen konfiguriert werden: Para Virtual, Bus Logic, LSI Logic oder LSI Logic SAS.
 
-Der Para Virtual-Controller zeichnet sich durch seine erweiterte Kapazität aus. Er kann bis zu 64 Festplatten unterstützen, wenn die Hardware-Version der virtuellen Maschine mit ESXi in Version 6.7 oder höher kompatibel ist.
+Der Para Virtual-Controller zeichnet sich durch seine erweiterte Kapazität aus. Er kann bis zu 64 Disks unterstützen, wenn die Hardware-Version der virtuellen Maschine mit einem ESXi in Version 6.7 oder höher kompatibel ist.
 
-> __Wichtig__ : Wenn Sie den Typ eines Para Virtual-Controllers ändern möchten, der mehr als 15 Festplatten besitzt, müssen Sie zunächst die Festplatten an den betreffenden Slots abtrennen.
+> __Wichtig__: Wenn Sie den Typ eines Para Virtual-Controllers mit mehr als 15 Disks ändern möchten, müssen Sie zuerst die Disks in den betroffenen Slots trennen.
 
 ### Konsole einer virtuellen Maschine
 
-Die Konsole einer virtuellen Maschine ist über die Liste der virtuellen Maschinen aufrufbar, indem Sie auf das Symbol __'Konsole'__ :
+Die Konsole einer virtuellen Maschine ist aus der Liste der virtuellen Maschinen erreichbar, indem Sie auf das Symbol __'Konsole'__ klicken:
 
 <img src={shivaCpool_010} />
 
-Es öffnet sich ein neuer Tab in Ihrem Browser, und die Konsole Ihrer Maschine, die auf einem __VNC__ :
+Ein neuer Tab Ihres Browsers wird geöffnet und die Konsole Ihrer Maschine wird angezeigt, basierend auf einem __VNC__-Client:
 
 <img src={shivaCpool_011} />
 
-Im Menü __VNC__ :
+Im Menü __VNC__ ist es möglich:
 
-- das Senden bestimmter Tasten anzufordern,
-- eine Tastaturzuordnung zu erzwingen (falls Ihre Tastatur nicht korrekt erkannt wurde),
-- ein Textfeld zu öffnen, das an die Maschine gesendet werden kann. Diese Methode ersetzt den alten, nicht funktionierenden Zwischenablage-Modus,
+- das Senden bestimmter Tasten zu verlangen,
+- ein Tastatur-Mapping zu erzwingen (falls wir Ihre Tastatur nicht korrekt identifizieren konnten),
+- ein Textfeld zu öffnen, das an die Maschine übermittelbar ist. Diese Methode ersetzt den alten nicht funktionierenden Zwischenablage,
 - in den Vollbildmodus zu wechseln.
 
-__Hinweis__ :
-Die Skalierung des Fensters erfolgt automatisch.
+__Hinweis__:
+Das Skalieren des Fensters erfolgt automatisch.
 
-#### Unterstützung von Tastatursprachen
+#### Unterstützung der Tastaturbelegung
 
-Die in der Konsole vorgenommene Eingabe hängt von der Tastatursprache Ihres Webbrowsers, der Tastatursprache der virtuellen Maschine sowie von der Aktivierung oder Deaktivierung der Option 'enforce keyboard' links auf dem Bildschirm ab. Nachfolgend eine Übersicht der möglichen Szenarien:
+Die Eingabe in der Konsole hängt von der Sprache der Tastatur Ihres Webbrowsers, der Sprache der Tastatur der virtuellen Maschine und der Aktivierung oder Nichtaktivierung der Option 'enforce keyboard' links auf dem Bildschirm ab. Hier ist eine Übersicht der möglichen Situationen:
 
-| Tastatursprache des physischen Computers (Eingabe) | Tastatursprache der virtuellen Maschine | Option 'enforce keyboard' ausgewählt | Ergebnis (Ausgabe)        |
+| Sprache der Tastatur der physischen Maschine (Eingabe) | Sprache der Tastatur der virtuellen Maschine | Option 'enforce keyboard' ausgewählt | Ergebnis (Ausgabe)        |
 | ------------------------------------------------- | ----------------------------------------- | -------------------------------------- | ------------------------ |
-| Französisch                                         | Französisch                                  | Nein                                    | ✅                       |
-| Französisch                                         | Französisch                                  | Ja                                      | Nicht empfohlen            |
-| Französisch                                         | Englisch                                   | Nein                                    | Englisch                  |
-| Französisch                                         | Englisch                                   | Ja                                      | ✅                       |
-| Englisch                                            | Französisch                                  | Nein                                    | Französisch                 |
-| Englisch                                            | Französisch                                  | Ja                                      | ✅                       |
-| Englisch                                            | Englisch                                   | Nein                                    | ✅                       |
-| Englisch                                            | Englisch                                   | Ja                                      | Nicht empfohlen            |
+| Französisch                                          | Französisch                                  | Nein                                    | ✅                       |
+| Französisch                                          | Französisch                                  | Ja                                    | Nicht empfohlen            |
+| Französisch                                          | Englisch                                   | Nein                                    | Englisch                  |
+| Französisch                                          | Englisch                                   | Ja                                    | ✅                       |
+| Englisch                                           | Französisch                                  | Nein                                    | Französisch                 |
+| Englisch                                           | Französisch                                  | Ja                                    | ✅                       |
+| Englisch                                           | Englisch                                   | Nein                                    | ✅                       |
+| Englisch                                           | Englisch                                   | Ja                                    | Nicht empfohlen            |
 
-__Hinweis__ :
+__Hinweis__:
 
-- Falls einige Zeichen bei der manuellen Eingabe nicht übernommen werden, können Sie es über die Zwischenablage versuchen.
+- Falls bestimmte Zeichen bei der manuellen Eingabe nicht durchkommen, können Sie es über die Zwischenablage versuchen.
 
 #### Funktionsweise der Zwischenablage
 
-Diese Funktion ermöglicht es Ihnen, eine gesamte Zeichenkette an Ihre virtuelle Maschine zu senden. Es ist wichtig zu beachten, dass die Taste "enforce keyboard" beeinflusst, wie diese Zeichenkette
-an Ihre virtuelle Maschine übermittelt wird. Wenn Sie bei der Eingabe in der Konsole feststellen, dass die Option "enforce keyboard" erforderlich ist, denken Sie daran, sie zu aktivieren, bevor Sie die Zwischenablage verwenden.  
-Diese Funktion kann beispielsweise zum Senden eines Passworts, eines Befehls oder des Inhalts einer Konfigurationsdatei verwendet werden:
+Diese Funktion ermöglicht es Ihnen, eine gesamte Zeichenkette an Ihre virtuelle Maschine zu senden. Es ist wichtig zu beachten, dass die Taste „enforce keyboard" darauf Einfluss hat, wie diese Zeichenkette
+an Ihre virtuelle Maschine übermittelt wird. Wenn Sie bei der Eingabe in der Konsole feststellen, dass die Option „enforce keyboard" erforderlich ist, denken Sie daran, sie vor der Verwendung der Zwischenablage zu aktivieren.
+Diese Funktion kann z. B. zum Senden eines Passworts, eines Befehls oder des Inhalts einer Konfigurationsdatei verwendet werden:
 
 <img src={shivaCpool_012} />
 
-Nach einem Klick auf die Schaltfläche "Paste" wird der Inhalt Ihres Textfelds an Ihre virtuelle Maschine gesendet.
+Beim Klick auf den Button „Paste" wird der Inhalt Ihres Textfelds an Ihre virtuelle Maschine gesendet.
 
-### Cloud Temple Kataloge für virtuelle Maschinen
+### Kataloge virtueller Maschinen von Cloud Temple
 
-Cloud Temple stellt Ihnen einen Katalog mit `Templates` zur Verfügung, der regelmäßig von unseren Teams erweitert und aktualisiert wird.
+Cloud Temple stellt Ihnen einen Katalog von `Templates` zur Verfügung, der regelmäßig von unseren Teams erweitert und aktualisiert wird.
 Er umfasst derzeit mehrere Dutzend `Templates` und Images, die auf Ihren virtuellen Maschinen bereitgestellt werden können.
 
 <img src={shivaCatalogs} />
 
-Um ein ISO/OVF zu veröffentlichen, wechseln Sie zur Ansicht __'Katalog'__ und klicken Sie oben auf der Seite auf die Schaltfläche __'Dateien veröffentlichen'__ :
+Um ein ISO/OVF zu veröffentlichen, müssen Sie in die Ansicht __'Katalog'__ gehen und auf den Button __'Dateien veröffentlichen'__ oben auf der Seite klicken:
 
 <img src={shivaCatalogs_002} />
 
-Es ist möglich, eine VM in eine Vorlage umzuwandeln und in den Katalog zu exportieren. Wählen Sie dazu eine virtuelle Maschine aus und verwenden Sie die Aktionsschaltfläche __'Klonen'__ :
+Es ist möglich, eine VM in ein Template zu verwandeln und es in den Katalog zu exportieren. Wählen Sie dazu eine virtuelle Maschine aus und verwenden Sie den Aktionsbutton __'Klonen'__:
 
 <img src={shivaVmTemplate_002} />
 
-Wählen Sie __'Als vm-template exportieren'__ :
+Wählen Sie __'Als vm-template exportieren'__:
 
 <img src={shivaVmTemplate_001} />
 
-Geben Sie anschließend die erforderlichen Informationen ein. Anschließend können Sie eine neue VM basierend auf der Vorlage über die Schaltfläche __'Neue virtuelle Maschine'__ oder über die Seite __'Kataloge'__ bereitstellen. Es ist auch möglich, die VM im OVF-Format zu exportieren.
+Geben Sie anschließend die erforderlichen Informationen ein. Es ist dann möglich, eine neue VM aus dem Template über den Button __'Neue virtuelle Maschine'__ oder von der Seite __'Kataloge'__ aus zu deployen. Es ist auch möglich, die VM im OVF-Format zu exportieren.
 
-__Gut zu wissen__: Es ist möglich, eine OVA-Datei in OVF und umgekehrt zu konvertieren.
-Die am häufigsten verwendete Methode ist der VMware Converter, aber es gibt auch eine einfache Methode mit ```tar```
+__Gut zu wissen__: Es ist möglich, eine OVA-Datei in OVF umzuwandeln und umgekehrt.
+Die am häufigsten verwendete Methode ist VMware Converter, aber es gibt auch eine einfache Methode mit ```tar```
 
-Extrahieren der OVA-Datei:
+Extraktion der OVA-Datei:
 
 ```
 tar -xvf vmName.ova
@@ -272,255 +272,262 @@ Erstellen einer OVA-Datei aus einer OVF-Datei:
 tar -cvf vmName-NEW.ova vmName.ovf vmName-disk1.vmdk vmName.mf
 ```
 
-### Erweiterte Einstellungen für virtuelle Maschinen: Extra Config
+### Erweiterte Konfiguration virtueller Maschinen: Extra Config
 
-Extra Config bietet eine flexible Möglichkeit, Schlüssel-Wert-Paare in die Konfiguration einer virtuellen Maschine aufzunehmen. Schlüssel und Werte werden vom System interpretiert, wenn die virtuelle Maschine bereitgestellt wird.
+Die Extra Config bieten eine flexible Möglichkeit, Schlüssel=Wert-Paare in die Konfiguration einer virtuellen Maschine einzubinden. Die Schlüssel und Werte werden vom System interpretiert, wenn die virtuelle Maschine bereitgestellt wird.
 
-Ab jetzt können Sie direkt die Eigenschaften vom Typ __Extra Config__ in den erweiterten Optionen einer virtuellen Maschine ändern:
+Ab jetzt können Sie die Eigenschaften vom Typ __Extra Config__ in den erweiterten Optionen einer virtuellen Maschine selbst ändern:
 
 <img src={shivaVmAdv_001} />
 
-Sie können eine Eigenschaft aus einer Liste von Schlüsseln hinzufügen. Darüber hinaus können Sie den Wert eines Schlüssels ändern, den Sie selbst hinzugefügt haben. Bereits vorhandene Schlüssel-Wert-Paare können nicht geändert werden.
+Sie können eine Eigenschaft aus einer Liste von Schlüsseln hinzufügen. Darüber hinaus können Sie den Wert eines Schlüssels ändern, den Sie selbst hinzugefügt haben. Bereits vorhandene Schlüssel=Wert-Paare sind nicht änderbar.
 
-Bitte wenden Sie sich an den Support, wenn Sie neue Schlüssel hinzufügen möchten.
+Bitte kontaktieren Sie den Support für jede Anfrage zum Hinzufügen neuer Schlüssel.
 
 <img src={shivaVmAdv_002} />
 
-__Hinweis__: *Für die Nutzung einer GPU durch die virtuelle Maschine ist es zwingend erforderlich, den Schlüssel 'pciPassthru.use64bitMMIO' zu aktivieren und den erforderlichen MMIO-Speicherplatz (Memory-mapped I/O) über 'pciPassthru.64bitMMIOSizeGB' zuzuweisen. Es wird dringend empfohlen, die [offizielle Nvidia-Dokumentation](https://docs.nvidia.com/vgpu/17.0/grid-vgpu-release-notes-vmware-vsphere/index.html#tesla-p40-large-memory-vms) zu konsultieren.*
+__Hinweis__ : *Für die GPU-Nutzung durch die virtuelle Maschine ist es obligatorisch, den Schlüssel 'pciPassthru.use64bitMMIO' zu aktivieren und die erforderliche Menge an MMIO-Speicher (Memory-mapped I/O) über 'pciPassthru.64bitMMIOSizeGB' zuzuweisen. Es wird dringend empfohlen, sich an die [offizielle Nvidia-Dokumentation](https://docs.nvidia.com/vgpu/17.0/grid-vgpu-release-notes-vmware-vsphere/index.html#tesla-p40-large-memory-vms) zu wenden.*
 
-### Erweiterte Einstellungen für virtuelle Maschinen: vApp
+### Erweiterte Konfiguration virtueller Maschinen: vAPP
 
-Sie können außerdem die Eigenschaften vom Typ __vApp__ in den erweiterten Optionen einer virtuellen Maschine ändern:
+Sie können ebenfalls die Eigenschaften vom Typ __vAPP__ in den erweiterten Optionen einer virtuellen Maschine ändern:
 
 <img src={shivaVmAdv_003} />
 
-Sie können eine Eigenschaft hinzufügen, ändern oder löschen. Es werden vier Eigenschaftstypen angeboten: String, Zahl, Boolesch, Passwort:
+Sie können eine Eigenschaft hinzufügen, ändern oder löschen. Vier Eigenschaftstypen werden angeboten: String, Zahl, Boolesch, Passwort:
 
 <img src={shivaVmAdv_004} />
 
-__Hinweis__: *Die virtuelle Maschine muss gestoppt sein, um ihre vApp-Eigenschaften zu ändern.*
+__Hinweis__ : *Die virtuelle Maschine muss gestoppt sein, um ihre vAPP-Eigenschaften zu ändern.*
 
-### Verwaltung der __'Hypervisor'__ und __'Cpool'__ (Hypervisor-Cluster)
+### Steuerung der __'Hypervisors'__ und __'Cpools'__ (Hypervisor-Cluster)
 
-Die Verwaltung Ihrer Hypervisor erfolgt im Untermenü __'Compute'__ des Menüs __'IaaS'__, das sich im grünen Bereich links auf Ihrem Bildschirm befindet.
+Die Steuerung Ihrer Hypervisors erfolgt im Untermenü __'Compute'__ des Menüs __'IaaS'__, das sich im grünen Balken links auf Ihrem Bildschirm befindet.
 
 <img src={shivaCpool_001} />
 
 In diesem Untermenü haben Sie einen Überblick über:
 
-- den Software-Stack der Hypervisor, deren AZ und deren Ressourcen,
-- den Software-Stack für die Sicherung.
+- Die Hypervisor-Software-Stacks, deren AZ und deren Ressourcen,
+- Den Backup-Software-Stack.
 
-Im Januar 2024 basiert die verfügbare Hypervisor-Plattform auf der qualifizierten Cloud-Temple-Infrastruktur auf VMware. Die verwendete Sicherungssoftware ist IBM Spectrum Protect Plus.
+Im Januar 2024 basiert das auf der qualifizierten Cloud Temple-Infrastruktur verfügbare Hypervisor-Angebot auf VMware. Die verwendete Backup-Software ist IBM Spectrum Protect Plus.
 
-### Verwaltung der VMware-Cluster
+### Steuerung der VMware-Cluster
 
-Um auf die Verwaltung der VMware-Cluster zuzugreifen, klicken Sie im Untermenü __'Compute'__ des Menüs __'IaaS'__ :
+Um auf die Steuerung der VMware-Cluster zuzugreifen, klicken Sie im Untermenü __'Compute'__ des Menüs __'IaaS'__:
 
-Standardmäßig listet die erste Registerkarte alle Hypervisor (tous cluster confondus):
+Standardmäßig listet der erste Tab alle Hypervisors (alle Cluster zusammengefasst):
 
 <img src={shivaEsx_001} />
 
-Die Details eines Hypervisors können durch Klicken auf seinen Namen angezeigt werden:
+Es ist möglich, die Details eines Hypervisors anzuzeigen, indem Sie auf seinen Namen klicken:
 
 <img src={shivaEsx_002} />
 
-Für jeden Hypervisor-Cluster steht eine eigene Registerkarte zur Verfügung, um die Details einzeln einzusehen:
+Es gibt einen Tab pro Hypervisor-Cluster, um die Details jedes einzelnen anzuzeigen:
 
 <img src={shivaCpool_003} />
 
-Wenn Sie auf einen Cluster klicken, wird eine Zusammenfassung seiner Zusammensetzung angezeigt :
+Wenn Sie auf einen Cluster klicken, sehen Sie die Zusammenfassung seiner Zusammensetzung:
 
-- Die gesamte Rechenleistung in GHz,
-- Der gesamte verfügbare Arbeitsspeicher und der Nutzungsgrad,
-- Der gesamte Speicherplatz (tous types confondus) sowie der genutzte Anteil,
-- Automatisierungsmechanismen bei Ausfall einer Rechenlame (__'Vsphere DRS'__),
+- Die Gesamtrechenleistung in Ghz ausgedrückt,
+- Der Gesamtbetrag des verfügbaren Speichers und das genutzte Verhältnis,
+- Der Gesamtbetrag des Speicherplatzes (alle Typen zusammengefasst) sowie der genutzte Anteil,
+- Die Automatisierungsmechanismen bei Nichtverfügbarkeit einer Compute-Blade (__'Vsphere DRS'__),
 - Die Anzahl der virtuellen Maschinen,
-- Die Anzahl der Hypervisor.
+- Die Anzahl der Hypervisors.
 
-#### Angezeigte Verbrauchsdaten interpretieren
+#### Interpretation der angezeigten Verbrauchsdaten
 
 <img src={iaasVmwareClusterProvisionedMemory} />
 
-__Zugewiesener Speicher (Cluster) :__ Dieses Diagramm zeigt die dem Cluster insgesamt zugewiesene Speichermenge.
+__Zugewiesener Speicher (Cluster) :__ Dieses Diagramm stellt die Gesamtmenge des dem Cluster zugewiesenen Speichers dar.
 
 <img src={iaasVmwareClusterUsedMemory} />
 
-__Verbrauchter Speicher (Cluster) :__ Diese Ansicht zeigt den Speicher, der aktiv ausschließlich von den virtuellen Maschinen des Clusters verbraucht wird. Dies entspricht dem physischen Speicher, der von den VMs tatsächlich für ihre Operationen genutzt wird, und ist ein Schlüsselindikator für die aktuelle Arbeitslast.
+__Verbrauchter Speicher (Cluster) :__ Diese Ansicht zeigt den Speicher, der aktiv ausschließlich von den virtuellen Maschinen des Clusters verbraucht wird. Dies entspricht dem physischen Speicher, der tatsächlich von den VMs für ihre Operationen verwendet wird, was ein wichtiger Indikator für die aktuelle Arbeitslast ist.
 
 <img src={iaasVmwareClusterWorstCaseAllocationMemory} />
 
-__Worst-Case-Zuweisung (Cluster) :__ Dieses Diagramm veranschaulicht den Speicherbedarf, falls alle virtuellen Maschinen des Clusters gleichzeitig den ihnen zugewiesenen Gesamtspeicher verbrauchen würden (das Szenario des maximalen Verbrauchs). Das Ergebnis berücksichtigt auch den für den Clusterbetrieb erforderlichen Speicher sowie verschiedene VMware-spezifische Parameter (die Berechnung entspricht nicht einfach der Summe des RAM aller virtuellen Maschinen). Dies ermöglicht die Vorhersage kritischer Ressourcenbedarfe und verhindert ein Aufbrauchen des Speichers.
+__Zuweisung im Worst-Case-Szenario (Cluster) :__ Dieses Diagramm illustriert den Speicher, der erforderlich wäre, wenn alle virtuellen Maschinen des Clusters gleichzeitig den gesamten ihnen zugewiesenen Speicher verbrauchen würden (das Szenario des maximalen Verbrauchs). Das Ergebnis integriert ebenfalls den Speicher, der für den Betrieb des Clusters erforderlich ist, sowie verschiedene VMware-spezifische Parameter (die Berechnung entspricht nicht einfach der Summe des RAMs aller virtuellen Maschinen). Dies ermöglicht es, den Bedarf an kritischen Ressourcen vorherzusehen und das Erschöpfen des Speichers zu verhindern.
 
 <img src={iaasVmwareEsxMemory} />
 
-__Verbrauchter Speicher (ESX) :__ Im Gegensatz zu den Cluster-Diagrammen zeigt dieses den gesamten auf einem bestimmten ESX-Host verbrauchten Speicher. Dies umfasst nicht nur den von den auf diesem Host gehosteten virtuellen Maschinen genutzten Speicher, sondern auch den vom Hypervisor-System selbst verbrauchten Speicher (overhead de l'ESXi).
+__Verbrauchter Speicher (ESX) :__ Im Gegensatz zu den Cluster-Diagrammen zeigt dieses Diagramm den gesamten auf einem bestimmten ESX-Host verbrauchten Speicher. Dies umfasst nicht nur den Speicher, der von den auf diesem Host gehosteten virtuellen Maschinen verwendet wird, sondern auch den Speicher, der vom Hypervisor-System selbst verbraucht wird (ESXi-Overhead).
 
 <img src={shivaCpool_004} />
 
-Für jeden Hypervisor im Reiter __'Hosts'__ werden folgende Informationen angezeigt:
+Sie sehen für jeden Hypervisor im Tab __'Hosts'__:
 
-- Die __CPU__- und __Speicher__auslastung,
+- Die __CPU__- und __Speicher__-Auslastung,
 - Die Anzahl der zugewiesenen virtuellen Maschinen,
-- Die Verfügbarkeit eines neuen Builds für das Hypervisor-Betriebssystem, falls vorhanden,
-- Der Status des Hypervisors (in Produktion verbunden, in Wartung, ausgeschaltet, ...),
+- Die Verfügbarkeit eines neuen Builds für das Betriebssystem des Hypervisors, sofern zutreffend,
+- Den Status des Hypervisors (in Produktion verbunden, in Wartung, ausgeschaltet, ...),
 - Ein Aktionsmenü.
 
 <img src={shivaCpool_005} />
 
-Mehrere Aktionen sind über den Reiter __'Hosts'__ möglich :
+Mehrere Aktionen sind über den Tab __'Hosts'__ möglich:
 
-- Neue Hypervisor über die Schaltfläche __'Host hinzufügen'__ bestellen :
+- Bestellen neuer Hypervisors über den Button __'Host hinzufügen'__:
 
 <img src={shivaCpool_009} />
 
-- Möglichkeit, __die Details eines Hypervisors__ einzusehen :
+- Möglichkeit, __die Details eines Hypervisors__ anzuzeigen:
 
 <img src={shivaCpool_007} />
 
-- einen Hypervisor in den __Wartungsmodus__ zu versetzen oder diesen zu verlassen,
-- diesen Hypervisor gegebenenfalls zu __aktualisieren__ ; dazu __muss er sich zwingend im Wartungsmodus befinden__. Es gibt zwei Arten von Updates :
+- Einen Hypervisor in den __Wartungsstatus__ zu versetzen oder daraus zu entfernen,
+- Den Hypervisor __zu aktualisieren__, sofern zutreffend; hierfür __muss er zwingend im Wartungsstatus sein__. Es gibt zwei Arten von Aktualisierungen:
 
-1. VMware-Builds (die neuen Versionen des Hypervisors):
+1. Die VMware-Builds (die neuen Versionen des Hypervisors):
 
 <img src={shivaCpool_008Build} />
 
-1. Das Aktualisieren der Firmware Ihrer Compute-Blade (BIOS und Firmware der Tochterkarten):
+1. Die Aktualisierung des Firmwares Ihrer Compute-Blade (BIOS und Firmware der Tochterkarten):
 
 <img src={shivaCpool_008Firm} />
 
-*__Hinweis__* :
+*__Anmerkung__* :
 
-- *Cloud Temple stellt regelmäßig Builds für Hypervisor zur Verfügung.
-Es ist wichtig, Ihre Hypervisor regelmäßig zu aktualisieren, insbesondere um die Anwendung von Sicherheitspatches zu ermöglichen.
-Allerdings __aktualisieren wir Ihre Hypervisor nicht eigenständig__. Cloud Temple hat keinen Einblick in die Verfügbarkeitsvereinbarungen Ihrer Workloads.
-Wir überlassen es Ihnen daher, Ihr Change-Management durchzuführen und die neuen Builds zum optimalen Zeitpunkt anzuwenden.*
-- *Der Aktualisierungsprozess ist vollständig automatisiert. Sie müssen mindestens zwei Hypervisor in Ihrem Cluster vorhalten, um ein Update ohne Dienstunterbrechung zu ermöglichen.*
+- *Cloud Temple stellt die Builds für die Hypervisors in regelmäßigen Abständen zur Verfügung.
+Es ist wichtig, Ihre Hypervisors regelmäßig zu aktualisieren, insbesondere um die Anwendung von Sicherheitspatches zu ermöglichen.
+Allerdings __aktualisieren wir Ihre Hypervisors nicht von uns aus__. Cloud Temple hat keine Sicht auf die Verfügbarkeitsverpflichtungen Ihrer Workloads.
+Wir überlassen es Ihnen daher, Ihr Change-Management umzusetzen und die neuen Builds zum besten Zeitpunkt anzuwenden.*
+- *Der Aktualisierungsprozess ist vollständig automatisiert. Sie müssen mindestens zwei Hypervisors in Ihrem Cluster haben, um eine Aktualisierung ohne Dienstunterbrechung zu ermöglichen.*
 
 {/*TODO: Add missing page. */}
 {/* -*Il est nécessaire d'avoir les permissions adéquates pour effectuer les différentes actions.**/}
 
-Sie sehen außerdem alle Affinitäts-/Anti-Affinitätsregeln für Ihren Hypervisor-Cluster im Bereich __'Regeln'__.
+Sie sehen auch die gesamten Affinitäts-/Anti-Affinitätsregeln für Ihren Hypervisor-Cluster im Bereich __'Regeln'__.
 
 ### Verwaltung der Affinität Ihrer virtuellen Maschinen
 
-Die __Affinitäts- und Anti-Affinitätsregeln__ ermöglichen die Steuerung des Standorts Ihrer virtuellen Maschinen auf Ihren Hypervisoren.
-Sie können zur Verwaltung der Ressourcennutzung Ihres __'Cpool'__ eingesetzt werden.
-Beispielsweise können sie dabei helfen, die Workloads zwischen den Servern zu verteilen oder ressourcenintensive Workloads zu isolieren.
-In einem __'Cpool'__ VMware werden diese Regeln häufig verwendet, um das Verhalten der virtuellen Maschinen im Zusammenhang mit vMotion zu steuern.
-vMotion ermöglicht das Verschieben virtueller Maschinen von einem Host auf einen anderen ohne Dienstunterbrechung.
+Die __Affinitäts- und Anti-Affinitätsregeln__ ermöglichen es, die Platzierung der virtuellen Maschinen auf Ihren Hypervisors zu steuern.
+Sie können verwendet werden, um die Ressourcennutzung Ihres __'Cpools'__ zu verwalten.
+Zum Beispiel können sie helfen, die Arbeitslast zwischen den Servern auszugleichen oder ressourcenintensive Workloads zu isolieren.
+In einem VMware __'Cpool'__ werden diese Regeln häufig verwendet, um das Verhalten der virtuellen Maschinen mit vMotion zu steuern.
+vMotion ermöglicht es, virtuelle Maschinen von einem Host auf einen anderen zu verschieben, ohne Dienstunterbrechung.
 
-Über die Regelverwaltung können Sie Folgendes konfigurieren:
+Sie können durch die Regelverwaltung konfigurieren:
 
-- __Affinitätsregeln__: Diese Regeln stellen sicher, dass bestimmte virtuelle Maschinen auf demselben physischen Host ausgeführt werden.
-Sie werden zur Leistungsverbesserung eingesetzt, indem häufig kommunizierende virtuelle Maschinen auf demselben Server gehalten werden, um die Netzwerklatenz zu reduzieren. Affinitätsregeln sind in Szenarien nützlich, in denen die Leistung kritisch ist, wie beispielsweise bei Datenbanken oder Anwendungen, die eine schnelle Kommunikation zwischen den Servern erfordern.
+- __Affinitätsregeln__ : Diese Regeln stellen sicher, dass bestimmte virtuelle Maschinen auf demselben physischen Host ausgeführt werden.
+Sie werden verwendet, um die Leistung zu verbessern, indem virtuelle Maschinen, die häufig miteinander kommunizieren,
+auf demselben Server gehalten werden, um die Netzwerklatenz zu reduzieren. Affinitätsregeln sind nützlich in Szenarien,
+in denen die Leistung kritisch ist, wie im Fall von Datenbanken oder Anwendungen, die eine schnelle Kommunikation zwischen den Servern erfordern.
 
-- __Anti-Affinitätsregeln__: Im Gegensatz dazu stellen diese Regeln sicher, dass bestimmte virtuelle Maschinen nicht auf demselben physischen Host ausgeführt werden. Sie sind wichtig für Verfügbarkeit und Resilienz, beispielsweise um zu verhindern, dass kritische Maschinen bei einem einzelnen Serverausfall alle betroffen sind. Anti-Affinitätsregeln sind entscheidend für Anwendungen, die eine hohe Verfügbarkeit erfordern, wie in Produktionsumgebungen, in denen Ausfalltoleranz Priorität hat.
-Beispielsweise möchten Sie nicht, dass sich Ihre beiden Active Directory-Instanzen auf demselben Hypervisor befinden.
+- __Anti-Affinitätsregeln__ : Im Gegensatz dazu garantieren diese Regeln, dass bestimmte virtuelle Maschinen nicht auf demselben
+physischen Host ausgeführt werden. Sie sind wichtig für die Verfügbarkeit und Resilienz, zum Beispiel,
+um zu verhindern, dass kritische Maschinen alle bei einem Ausfall eines einzelnen Servers betroffen sind.
+Anti-Affinitätsregeln sind entscheidend für Anwendungen, die eine hohe Verfügbarkeit erfordern,
+wie in Produktionsumgebungen, in denen die Fehlertoleranz eine Priorität ist.
+Zum Beispiel möchten Sie nicht, dass Ihre beiden Active Directory auf demselben Hypervisor laufen.
 
-Bei der Erstellung einer Regel definieren Sie den Regeltyp (Affinität / Anti-Affinität), den Namen der Regel, ihren Aktivierungszustand (__'Status'__) und die betroffenen Maschinen Ihres Hypervisor-Clusters.
+Bei der Erstellung einer Regel definieren Sie den Regeltyp (Affinität / Anti-Affinität), den Namen der Regel,
+deren Aktivierungsstatus (__'Status'__) und die betroffenen Maschinen Ihres Hypervisor-Clusters.
 
 <img src={shivaCpool_006} />
 
-*Hinweis: Die in der Konsole angebotenen Affinitäts-/Anti-Affinitätsregeln gelten für die Kommunikation zwischen den virtuellen Maschinen untereinander (keine Regeln zwischen Hypervisoren und virtuellen Maschinen).*
+*Anmerkung: Die in der Konsole angebotenen Affinitäts-/Anti-Affinitätsregeln betreffen die virtuellen Maschinen untereinander (keine Regeln zwischen Hypervisors und virtuellen Maschinen).*
 
 ## Backup
 
-### Eine Sicherungsrichtlinie erstellen
+### Erstellen einer Backup-Richtlinie
 
-Um eine neue Sicherungsrichtlinie hinzuzufügen, muss eine Anfrage an den Support gestellt werden. Der Support ist über das Rettungsring-Symbol oben rechts im Fenster erreichbar.
+Um eine neue Backup-Richtlinie hinzuzufügen, muss eine Anfrage beim Support gestellt werden. Der Support ist über das Lebensretter-Symbol oben rechts im Fenster erreichbar.
 
-Die Erstellung einer neuen Sicherungsrichtlinie erfolgt über __eine Serviceanfrage__ mit folgenden Angaben:
+Die Erstellung einer neuen Backup-Richtlinie erfolgt durch __eine Service-Anfrage__, die Folgendes angibt:
 
     Der Name Ihrer Organisation
-    Der Name eines Ansprechpartners mit E-Mail-Adresse und Telefonnummer zur Fertigstellung der Konfiguration
+    Der Name eines Kontakts mit E-Mail und Telefonnummer zur Abschlusskonfiguration
     Der Name des Tenants
-    Der Name der Sicherungsrichtlinie
-    Die Eigenschaften (x Tage, y Wochen, z Monate, ...)
+    Der Name der Backup-Richtlinie
+    Die Merkmale (x Tage, y Wochen, z Monate, ...)
 
-<img src={shivaSupport} />
+<img src={shivaSupport} alt="Icône de bouée donnant accès au support" />
 
-### Sicherungsrichtlinie einer virtuellen Maschine zuweisen
+### Zuweisen einer Backup-Richtlinie an eine virtuelle Maschine
 
-Wenn einer virtuellen Maschine (VM) eine SLA zugewiesen wird, übernehmen alle mit dieser VM zugeordneten Festplatten automatisch dieselbe SLA. Anschließend kann die Sicherung manuell über die Registerkarte "Sicherungsrichtlinien" gestartet werden. Falls keine manuelle Ausführung erfolgt, wird die Sicherung automatisch gemäß dem von der SLA konfigurierten Zeitplan ausgeführt.
+Wenn einer virtuellen Maschine (VM) eine SLA zugewiesen wird, erben alle mit dieser VM verbundenen Datenträger automatisch dieselbe SLA. Anschließend ist es möglich, die Backup-Ausführung manuell über den Tab "Backup-Richtlinien" zu starten. Ohne manuellen Start wird das Backup automatisch gemäß dem durch die SLA konfigurierten Zeitplan ausgeführt.
 
-SecNumCloud macht die Zuweisung einer Sicherungsrichtlinie an eine virtuelle Maschine vor deren Start obligatorisch. Andernfalls erhalten Sie die folgende Meldung:
+SecNumCloud macht die Zuweisung einer Backup-Richtlinie an eine virtuelle Maschine vor deren Start obligatorisch. Andernfalls erhalten Sie die folgende Benachrichtigung:
 
 <img src={shivaVmPolitiquesBackupAssignMandatory} />
 
-Klicken Sie auf die Registerkarte __'Sicherungsrichtlinien'__ im Menü Ihrer virtuellen Maschine. Dort können Sie die dieser Maschine zugewiesenen Sicherungsrichtlinien einsehen.
+Klicken Sie auf den Tab __'Backup-Richtlinien'__ im Menü Ihrer virtuellen Maschine. Dort können Sie die der Maschine zugewiesene(n) Backup-Richtlinie(n) anzeigen.
 
-Um der virtuellen Maschine eine neue Sicherungsrichtlinie zuzuweisen, klicken Sie auf die Schaltfläche __'Richtlinie hinzufügen'__ und wählen Sie die gewünschte Sicherungsrichtlinie aus.
+Um eine neue Backup-Richtlinie an die virtuelle Maschine zu weisen, klicken Sie auf den Button __'Richtlinie hinzufügen'__ und wählen Sie die gewünschte Backup-Richtlinie aus.
 
 <img src={shivaVmPolitiquesBackup} />
 
-### Zuweisen einer Sicherungsrichtlinie an eine virtuelle Festplatte
+### Zuweisen einer Backup-Richtlinie an einen virtuellen Datenträger
 
-Es ist auch möglich, eine SLA direkt einer bestimmten virtuellen Festplatte einer Maschine zuzuweisen. In diesem Fall erbt die virtuelle Maschine diese SLA nicht, die individuell der Festplatte zugewiesen wurde. Allerdings ist es nicht möglich, die Sicherung auf Festplattenebene manuell auszuführen, da diese Funktion in Spectrum Protect Plus nicht unterstützt wird.
+Es ist ebenfalls möglich, eine SLA direkt an einen bestimmten virtuellen Datenträger einer Maschine zu weisen. In diesem Fall erbt die virtuelle Maschine diese SLA nicht, die individuell auf den Datenträger angewendet wird. Allerdings ist es nicht möglich, die Backup-Ausführung auf Datenträger-Ebene manuell zu starten, da diese Funktion in Spectrum Protect Plus nicht unterstützt wird.
 
-Umgekehrt ist es möglich, bestimmte Festplatten von einer oder mehreren Sicherungsrichtlinien (SLA) der VM auszuschließen, wodurch die Zuweisung einer oder mehrerer SLA(s) festplattenweise aufgehoben werden kann. Dieser Ansatz bietet die Flexibilität, die Sicherung einer SLA manuell auszuführen, ohne alle Festplatten der virtuellen Maschine zu beeinflussen, und ermöglicht so ein feineres Backup-Management.
+Dagegen ist es möglich, bestimmte Datenträger von einer oder mehreren Backup-Richtlinien (SLA) der VM auszuschließen, was es ermöglicht, eine oder mehrere SLA(s) auf Datenträger-Ebene zu entziehen. Dieser Ansatz bietet die Flexibilität, die Backup-Ausführung einer SLA manuell zu starten, ohne alle Datenträger der virtuellen Maschine zu betreffen, und ermöglicht somit eine feinere Backup-Verwaltung.
 
-Klicken Sie auf die Aktionsleiste der Festplatte, der Sie eine Sicherungsrichtlinie zuweisen möchten. Klicken Sie anschließend auf __'Richtlinien'__ und wählen Sie die gewünschte Sicherungsrichtlinie aus.
+Klicken Sie auf die Aktionsleiste des Datenträgers, dem Sie eine Backup-Richtlinie zuweisen möchten. Dann klicken Sie auf __'Richtlinien'__ und wählen Sie die gewünschte Backup-Richtlinie aus.
 
 <img src={shivaVmDisquesVirtuelsPolitiques} />
 
-*Hinweis*: Die hinzuzufügende Richtlinie muss sich in einer anderen Verfügbarkeitszone als die virtuelle Maschine befinden.
+*Hinweis* : Die hinzuzufügende Richtlinie muss sich in einer anderen Verfügbarkeitszone als die virtuelle Maschine befinden.
 
-### Backup-Richtlinie ausführen
+### Ausführen einer Backup-Richtlinie
 
-Im Menü __'Backup-Richtlinien'__ Ihrer virtuellen Maschine klicken Sie auf die Schaltfläche __'Ausführen'__ in der Spalte __'Aktionen'__ der Backup-Richtlinie, die Sie ausführen möchten.
+Im Menü __'Backup-Richtlinien'__ Ihrer virtuellen Maschine klicken Sie auf den Button __'Ausführen'__ in der Spalte __'Aktionen'__ der Backup-Richtlinie, die Sie ausführen möchten.
 
 <img src={shivaVmPolitiquesBackupExecute} />
 
-Um eine Backup-Richtlinie auszuführen, können Sie auch im Menü Ihrer virtuellen Maschine in den Bereich __'Backups'__ wechseln. Klicken Sie auf die Schaltfläche __'Backup ausführen'__ und wählen Sie dann das Backup aus der Dropdown-Liste aus, das Sie ausführen möchten.
+Um eine Backup-Richtlinie auszuführen, können Sie auch von der Sektion __'Backups'__ im Menü Ihrer virtuellen Maschine ausgehen. Klicken Sie auf den Button __'Backup ausführen'__ und wählen Sie dann das auszuführende Backup in der Dropdown-Liste aus.
 
 <img src={shivaVmPolitiquesBackupExecute2} />
 
-### Backup-Richtlinie entfernen
+### Entfernen einer Backup-Richtlinie
 
-Im Menü __'Backup-Richtlinien'__ Ihrer virtuellen Maschine klicken Sie auf die Schaltfläche __'Entfernen'__ in der Spalte __'Aktionen'__ der Backup-Richtlinie, die Sie entfernen möchten.
+Im Menü __'Backup-Richtlinien'__ Ihrer virtuellen Maschine klicken Sie auf den Button __'Entfernen'__ in der Spalte __'Aktionen'__ der Backup-Richtlinie, die Sie entfernen möchten.
 
 <img src={shivaVmPolitiquesBackupRetirer} />
 
-__Achtung: Es ist nicht möglich, die letzte SLA auf einer gestarteten virtuellen Maschine zu entfernen:__
+__Achtung, es ist nicht möglich, die letzte SLA auf einer eingeschalteten virtuellen Maschine zu entfernen:__
 
 <img src={shivaVmPolitiquesBackupRetirerImpossible} />
 
-### Löschen einer Sicherungsrichtlinie: Fall einer angehaltenen ("held") Sicherungsrichtlinie
+### Löschung einer Backup-Richtlinie: Fall einer ausgesetzten Backup-Richtlinie ("held")
 
-Wenn die letzte Ressource von einer SLA-Richtlinie getrennt wird, erkennt das System diesen Zustand automatisch. Infolgedessen wechseln alle mit dieser SLA-Richtlinie verknüpften Jobs automatisch in den Status "Angehalten" ("Held"). Es ist wichtig zu beachten, dass das direkte Löschen der SLA-Richtlinie zu diesem Zeitpunkt aufgrund vorhandener abhängiger Jobs nicht möglich ist. Um die Richtlinie zu löschen, muss eine Reihe von Schritten befolgt werden.
+Wenn die letzte Ressource von einer SLA-Richtlinie getrennt wird, erkennt das System diese Situation automatisch. Infolgedessen wechseln alle mit dieser SLA-Richtlinie verbundenen Jobs automatisch in den Status "Ausgesetzt" ("Held"). Es ist wichtig zu beachten, dass zu diesem Zeitpunkt die direkte Löschung der SLA-Richtlinie aufgrund des Vorhandenseins abhängiger Jobs nicht möglich ist. Um die Richtlinie zu löschen, muss eine Reihe von Schritten befolgt werden.
 
-Es muss überprüft werden, ob die betreffenden Jobs tatsächlich den Status "Angehalten" aufweisen. Nach Abschluss dieser Überprüfung können diese Jobs gelöscht werden. Erst nach dem Löschen dieser abhängigen Jobs kann die SLA-Richtlinie endgültig aus dem System entfernt werden.
+Es muss überprüft werden, dass die betroffenen Jobs tatsächlich im Status "Ausgesetzt" sind. Sobald diese Überprüfung durchgeführt wurde, können diese Jobs gelöscht werden. Erst nach dem Löschen dieser abhängigen Jobs kann die SLA-Richtlinie endgültig aus dem System entfernt werden.
 
-Ein Sonderfall erfordert besondere Aufmerksamkeit: das Hinzufügen einer neuen Ressource zu einer SLA-Richtlinie, deren abhängige Jobs nicht gelöscht wurden. In diesem Fall werden die Job-IDs beibehalten. Es ist jedoch entscheidend zu beachten, dass Jobs im Status "Angehalten" nicht automatisch fortgesetzt werden. Es ist ein manueller Eingriff erforderlich, um sie wieder zu aktivieren und ihre Ausführung zu ermöglichen.
+Ein Sonderfall verdient besondere Aufmerksamkeit: das Hinzufügen einer neuen Ressource zu einer SLA-Richtlinie, deren abhängige Jobs nicht gelöscht wurden. In dieser Situation werden die Job-Identifikatoren beibehalten. Allerdings ist es entscheidend zu beachten, dass Jobs im Status "Ausgesetzt" nicht automatisch wieder aufgenommen werden. Eine manuelle Intervention ist erforderlich, um sie wieder zu aktivieren und ihre Ausführung zu ermöglichen.
 
-Hinweis: Für weitere Informationen zu dieser Situation wenden Sie sich an den Cloud Temple Support.
+Hinweis: Für alle Angaben zu dieser Situation kontaktieren Sie den Cloud Temple Support.
 
-Die Cloud Temple-Konsole verhindert die Zuweisung einer virtuellen Maschine an eine angehaltene Richtlinie:
+Die Cloud Temple Konsole verhindert die Zuweisung einer virtuellen Maschine zu einer ausgesetzten Richtlinie:
 
 <img src={shivaBackupHeld_001} />
 
-Ebenso ist es nicht möglich, eine virtuelle Maschine zu starten, die einer angehaltenen Sicherungsrichtlinie zugeordnet ist:
+Ebenso ist es nicht möglich, eine virtuelle Maschine zu starten, die mit einer ausgesetzten Backup-Richtlinie verknüpft ist:
 
 <img src={shivaBackupHeld_002} />
 
-### Backup wiederherstellen
+### Ein Backup wiederherstellen
 
-Über die Registerkarte __'Backups'__ im Menü Ihrer virtuellen Maschinen können Sie auf die Liste der Backups dieser Maschinen zugreifen.
-Um ein Backup wiederherzustellen, klicken Sie auf die Schaltfläche __'Wiederherstellen'__ in der Zeile, die dem wiederherzustellenden Backup entspricht.
+Der Tab __'Backups'__ im Menü Ihrer virtuellen Maschinen ermöglicht es Ihnen, auf die Liste der Backups zuzugreifen.
+Um ein Backup wiederherzustellen, klicken Sie auf die Schaltfläche __'Wiederherstellen'__ in der Zeile, die dem Backup entspricht, das Sie wiederherstellen möchten.
 
 <img src={shivaVmBackupRestaurer} />
 
-1. __Produktionsmodus__: Der Produktionsmodus ermöglicht die Wiederherstellung nach einem Ausfall am lokalen Standort vom primären Speicher oder einem entfernten Disaster-Recovery-Standort aus, indem die ursprünglichen Maschinen-Images durch Wiederherstellungs-Images ersetzt werden. Alle Konfigurationen werden im Rahmen der Wiederherstellung übertragen, einschließlich der Namen und Kennungen, und alle mit der virtuellen Maschine verbundenen Datenkopierjobs werden weiterhin ausgeführt. Im Rahmen einer Wiederherstellung im Produktionsmodus können Sie wählen, ob der Speicher in der virtuellen Maschine durch eine virtuelle Festplatte aus einem vorherigen virtuellen Maschinen-Backup ersetzt werden soll.
+1. __Produktionsmodus__ : Der Produktionsmodus ermöglicht die Wiederherstellung nach einem Vorfall auf der lokalen Site aus dem primären Speicher oder einer entfernten Disaster-Recovery-Site, indem die ursprünglichen Maschinenbilder durch Wiederherstellungsbilder ersetzt werden. Alle Konfigurationen werden im Rahmen der Wiederherstellung übertragen, insbesondere Namen und Bezeichner, und alle mit der virtuellen Maschine verbundenen Datenkopierarbeiten werden fortgesetzt. Im Rahmen einer Wiederherstellung im Produktionsmodus können Sie wählen, den Speicher in der virtuellen Maschine durch eine virtuelle Festplatte aus einem früheren Backup der virtuellen Maschine zu ersetzen.
 
-2. __Testmodus__: Der Testmodus erstellt temporäre virtuelle Maschinen für Entwicklung, Tests, Snapshot-Überprüfungen und Disaster-Recovery-Tests gemäß einem wiederholbaren Zeitplan, ohne Auswirkungen auf Produktionsumgebungen. Die Testmaschinen werden so lange ausgeführt, wie für den Test und die Überprüfung erforderlich, und anschließend bereinigt. Über ein isoliertes Netzwerk können Sie eine sichere Umgebung einrichten, um Ihre Jobs zu testen, ohne die für die Produktion verwendeten virtuellen Maschinen zu beeinträchtigen. Die im Testmodus erstellten virtuellen Maschinen verfügen über eindeutige Namen und Kennungen, um Konflikte in Ihrer Produktionsumgebung zu vermeiden.
+2. __Testmodus__ : Der Testmodus erstellt temporäre virtuelle Maschinen für Entwicklung, Test, Snapshot-Verifizierung und Disaster-Recovery-Verifizierung gemäß einem wiederholbaren Zeitplan, ohne Auswirkungen auf die Produktionsumgebungen. Die Testmaschinen werden so lange ausgeführt, wie für den Test und die Verifizierung erforderlich ist, und werden anschließend bereinigt. Über die isolierte Netzwerkverbindung können Sie eine sichere Umgebung einrichten, um Ihre Arbeiten zu testen, ohne die für die Produktion verwendeten virtuellen Maschinen zu beeinträchtigen. Die im Testmodus erstellten virtuellen Maschinen verfügen über eindeutige Namen und Bezeichner, um Konflikte in Ihrer Produktionsumgebung zu vermeiden.
 
-3. __Klonmodus__: Der Klonmodus erstellt Kopien der virtuellen Maschinen für Anwendungsfälle, die permanente oder langlaufende Kopien zur Datenerkundung oder zur Duplizierung einer Testumgebung in einem isolierten Netzwerk erfordern. Die im Klonmodus erstellten virtuellen Maschinen verfügen über eindeutige Namen und Kennungen, um Konflikte in Ihrer Produktionsumgebung zu vermeiden. Im Klonmodus müssen Sie auf den Ressourcenverbrauch achten, da der Klonmodus permanente oder langlaufende Maschinen erstellt.
+3. __Klonmodus__ : Der Klonmodus erstellt Kopien der virtuellen Maschinen für Anwendungsfälle, die dauerhafte oder langlaufende Kopien für die Datenexploration oder die Duplizierung einer Testumgebung auf einem isolierten Netzwerk erfordern. Die im Klonmodus erstellten virtuellen Maschinen verfügen über eindeutige Namen und Bezeichner, um Konflikte in Ihrer Produktionsumgebung zu vermeiden. Im Klonmodus müssen Sie auf den Ressourcenverbrauch achten, da der Klonmodus dauerhafte oder langfristige Maschinen erstellt.
 
-__Die Wiederherstellung erfolgt standardmäßig im "TEST"-Modus, um die Produktion zu schützen__ und Sie können den Namen der wiederhergestellten VM wählen:
+__Die Wiederherstellung erfolgt standardmäßig im Modus "TEST", um die Produktion zu schützen__ und Sie können den Namen der wiederhergestellten VM wählen :
 
 <img src={shivaVmBackupTest} />
 
-Beachten Sie, dass es möglich ist, eine virtuelle Maschine vom Testmodus in den Produktionsmodus zu überführen, wenn die Tests erfolgreich waren:
+Beachten Sie, dass es möglich ist, eine virtuelle Maschine vom Testmodus in den Produktionsmodus zu wechseln, wenn die Tests zufriedenstellend sind :
 
 <img src={shivaVmBackup_2prod} />

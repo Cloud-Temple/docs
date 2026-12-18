@@ -4,7 +4,7 @@ description: "Créez votre organisation, sécurisez vos accès, ouvrez vos envir
 tags: [onboarding]
 ---
 import shivaLogin from '@site/docs/console/images/shiva_login.png'
-import shivaHome from '@site/docs/console/images/shiva_home.png'
+import dashboardPersonnaliser from '@site/docs/console/images/dashboard_personnaliser.jpg'
 import imgSelector from '@site/docs/console/images/shiva_org_selector.png'
 import tenantNew from '@site/docs/console/images/shiva_org_tenant_new.png'
 import orgAccess from '@site/docs/console/images/shiva_org_access.png'
@@ -134,9 +134,9 @@ La Console est accessible à l'adresse [shiva.cloud-temple.com](https://shiva.cl
 
 <img src={shivaLogin} />
 
-Vous arrivez sur la page d'accueil de la Console.
+Vous arrivez sur la page d'accueil de la Console. Après avoir [choisi votre tenant de travail](#choisir-votre-tenant-de-travail), le **Tableau de bord** rassemble les informations auxquelles vous avez accès. Le bouton **Personnaliser** permet de choisir les cartes, leurs réglages et leur organisation en onglets : consultez le [guide du tableau de bord](./dashboard.md).
 
-<img src={shivaHome} />
+<img src={dashboardPersonnaliser} alt="Accès à la personnalisation du tableau de bord du tenant" />
 
 ### Le double facteur est obligatoire
 

@@ -1,15 +1,15 @@
 ---
-title: Rundgang durch die Konsole
+title: Konsolenüberblick
 ---
 import shivaProfil_006 from '@site/docs/console/images/shiva_profil_006.png'
-import shivaSupport from '@site/docs/console/images/shiva_support.png'
+import shivaSupport from '@site/docs/console/images/console_support_acces.jpg'
 import shivaSupport_01 from '@site/docs/console/images/shiva_support_01.png'
 import shivaSupport_02 from '@site/docs/console/images/shiva_support_02.png'
 import shivaSupport_03 from '@site/docs/console/images/shiva_support_03.png'
-import shivaOnboard_007 from '@site/docs/console/images/shiva_onboard_007.png'
+import consoleNavigation from '@site/docs/console/images/console_navigation.jpg'
 import shivaLogs from '@site/docs/console/images/shiva_logs.png'
 import shivaLogsDetail from '@site/docs/console/images/shiva_logs_detail.png'
-import shivaOnboard_009 from '@site/docs/console/images/shiva_onboard_009.png'
+import consoleNouveautes from '@site/docs/console/images/console_nouveautes.jpg'
 import shivaSupportCriticities from '@site/docs/console/images/shiva_incident_criticities.png'
 import imgSelector from '@site/docs/console/images/shiva_org_selector.png'
 import imgDashboard from '@site/docs/console/images/shiva_org_dashboard.png'
@@ -18,42 +18,42 @@ import imgUsers from '@site/docs/console/images/shiva_org_users.png'
 import imgCostsOverview from '@site/docs/console/images/shiva_org_costs_overview.png'
 import imgCostsConsumption from '@site/docs/console/images/shiva_org_costs_consumption.png'
 
-Diese Seite führt Sie durch die Oberfläche der Cloud Temple-Konsole: wo Sie jede Funktion finden und was sie ermöglicht.
+Diese Seite gibt einen Überblick über die Oberfläche der Cloud Temple Console: Wo Sie jede Funktion finden und was sie ermöglicht.
 
-:::tip[Neu hier?]
-Die Erstellung Ihrer Organisation, die Anmeldung, der zweite Faktor, die autorisierten IP-Adressen, die Erstellung eines Tenants, die Einladung Ihrer Mitarbeiter, die Aktivierung der Produkte und der Zugriff auf die API werden der Reihe nach unter [Onboarding](./onboarding.md) beschrieben.
+:::tip[Sie sind neu dabei?]
+Die Erstellung Ihrer Organisation, die Anmeldung, der Zwei-Faktor-Schutz, die erlaubten IP-Adressen, die Erstellung eines Tenants, die Einladung Ihrer Mitarbeiter, die Aktivierung der Produkte und der API-Zugang werden in dieser Reihenfolge in [Onboarding](./onboarding.md) beschrieben.
 :::
 
 ## Voraussetzungen
 
-- Über einen Zugriff auf die Konsole verfügen: siehe [Onboarding](./onboarding.md).
-- Sich von einer autorisierten öffentlichen IP-Adresse aus anmelden: siehe [Eine IP-Adresse hinzufügen](./onboarding.md#eine-ip-adresse-hinzufügen).
+- Zugriff auf die Console: siehe [Onboarding](./onboarding.md).
+- Anmeldung von einer erlaubten öffentlichen IP-Adresse: siehe [IP-Adresse hinzufügen](./onboarding.md#ip-adresse-hinzufügen).
 
 <a id="connexion-à-votre-tenant-cloud-temple"></a>
 
 ## Organisationsansicht
 
 :::info
-Die **Organisationsansicht** ist ausschließlich **Organisationsinhabern** vorbehalten.
+Die **Organisationsansicht** ist ausschließlich **Organisationseigentümern** vorbehalten.
 :::
 
-Die **Organisationsansicht** bündelt die Steuerungsfunktionen für Ihre Entität in der Cloud Temple-Konsole: Verwaltung von Tenants, Nutzern und deren Berechtigungen, Zugriffssteuerung und Verbrauchsüberwachung. Eine Organisation fasst einen oder mehrere **Tenants** (abgegrenzte Cloud-Umgebungen) zusammen, und die Nutzerberechtigungen unterliegen einer **Trennung nach Tenant**.
+Die **Organisationsansicht** bündelt die Steuerungsfunktionen Ihrer Entität in der Cloud Temple Console: Verwaltung der Tenants, Benutzer und ihrer Berechtigungen, Zugriffskontrolle und Verbrauchsüberwachung. Eine Organisation bündelt einen oder mehrere **Tenants** (abgeschottete Cloud-Umgebungen), und die Benutzerberechtigungen unterliegen einer **Segregation pro Tenant**.
 
 :::info
-Dieser Abschnitt beschreibt die **Benutzeroberfläche**. Die Verfahren finden Sie unter [Onboarding](./onboarding.md); die **Referenzdokumentation** zum Organisations-/Tenant-Modell und zu den Berechtigungen finden Sie im Modul [IAM](iam/concepts.md).
+Dieser Abschnitt beschreibt die **Oberfläche**. Die Verfahrensanweisungen finden Sie in [Onboarding](./onboarding.md); die **Referenzdokumentation** zum Organisations-/Tenant-Modell und zu den Berechtigungen befindet sich im Modul [IAM](iam/concepts.md).
 :::
 
 ### Kopfzeile und Auswahl des Arbeits-Tenants
 
-Oben in der Konsole zeigt die **Tenant-Auswahl** Ihre Organisation und, wenn Sie in einem Tenant arbeiten, diesen Tenant. Ihr Menü zeigt die Organisation und darunter die Liste Ihrer **Tenants**, aus der Sie Ihren Arbeits-Tenant auswählen: siehe [Ihren Arbeits-Tenant auswählen](./onboarding.md#ihren-arbeits-tenant-auswählen).
+Oben in der Console zeigt der **Tenant-Auswahlbereich** Ihre Organisation und, wenn Sie in einem Tenant arbeiten, diesen Tenant. Sein Menü zeigt die Organisation und darunter die Liste Ihrer **Tenants**, aus der Sie Ihren Arbeits-Tenant auswählen: siehe [Arbeits-Tenant auswählen](./onboarding.md#ihren-arbeits-tenant-auswählen).
 
 <img src={imgSelector} />
 
 ### Dashboard
 
-Das **Dashboard** ist die Startseite der Organisation. Es bietet eine übergreifende Übersicht:
+Das **Dashboard** ist die Startseite der Organisation. Es zeigt eine übergreifende Übersicht:
 
-- den Status der **Support-Tickets** (offen, Antwort erforderlich, Kundenvalidierung, Vorfälle);
+- den Status der **Support-Tickets** (offen, Antwort erforderlich, Kundenfreigabe, Incidents);
 - die **Anzahl der Tenants** der Organisation;
 - eine **Kostenübersicht** (Kosten des laufenden Monats, Aufteilung nach Tenant und nach Dienst).
 
@@ -61,55 +61,55 @@ Das **Dashboard** ist die Startseite der Organisation. Es bietet eine übergreif
 
 ### Organisationsverwaltung
 
-Der Bereich **Administration** in der linken Navigation fasst die Governance-Seiten der Organisation zusammen.
+Der Bereich **Verwaltung** in der linken Navigation bündelt die Governance-Seiten der Organisation.
 
-| Seite | Rolle | Vorgehen |
+| Seite | Rolle | Zum Handeln |
 |---|---|---|
-| **Tenants** | Tenants erstellen und verwalten | [Eine Umgebung erstellen](./onboarding.md#eine-neue-umgebung-erstellen), [ein Produkt aktivieren](./onboarding.md#ein-produkt-aktivieren) |
-| **Benutzer** | Konten und deren Berechtigungen verwalten | [Ihre Mitarbeiter einladen](./onboarding.md#schritt-4-ihre-mitarbeiter-einladen) |
-| **Zugriff** | Liste der erlaubten öffentlichen IPs | [Eine IP-Adresse hinzufügen](./onboarding.md#eine-ip-adresse-hinzufügen) |
-| **Logs** | Aktivitätsprotokoll (Nachverfolgbarkeit) | [Protokollierung](#protokollierung---aktivitätsverfolgung) |
-| **Support** | Tickets der Organisation | [Technischer Support](#zugriff-auf-den-technischen-support) |
+| **Tenants** | Tenants erstellen und weiterentwickeln | [Umgebung erstellen](./onboarding.md#eine-neue-umgebung-erstellen), [Produkt aktivieren](./onboarding.md#ein-produkt-aktivieren) |
+| **Benutzer** | Konten und deren Berechtigungen verwalten | [Mitarbeiter einladen](./onboarding.md#schritt-4-ihre-mitarbeiter-einladen) |
+| **Zugriff** | Liste der erlaubten öffentlichen IP-Adressen | [IP-Adresse hinzufügen](./onboarding.md#ip-adresse-hinzufügen) |
+| **Logs** | Aktivitätsprotokoll (Nachverfolgbarkeit) | [Protokollierung](#protokollierung--aktivitätsüberwachung) |
+| **Support** | Tickets der Organisation | [Technischer Support](#zugang-zum-technischen-support) |
 
-Der **Kostenmanager** (außerhalb des Administrationsbereichs) bietet die Verbrauchsüberwachung.
+Der **Kostenmanager** (außerhalb des Bereichs Verwaltung) bietet die Verbrauchsüberwachung.
 
 ### Tenants
 
-Die Seite **Tenants** listet alle Tenants der Organisation auf. Eine Suchleiste und die Paginierung erleichtern die Navigation, wenn viele Tenants vorhanden sind. Die Schaltfläche **« Neuer Tenant »** erstellt eine Umgebung: siehe [Eine neue Umgebung erstellen](./onboarding.md#eine-neue-umgebung-erstellen).
+Die Seite **Tenants** listet alle Tenants der Organisation auf. Eine Suchleiste und die Paginierung erleichtern die Navigation, wenn viele Tenants vorhanden sind. Der Button **„Neuer Tenant"** erstellt eine Umgebung: siehe [Neue Umgebung erstellen](./onboarding.md#eine-neue-umgebung-erstellen).
 
-#### Aktionen für einen Tenant
+#### Aktionen auf einem Tenant
 
-Das Aktionen-Menü jeder Zeile bietet:
+Das Aktionsmenü jeder Zeile bietet:
 
-- **Zum Tenant wechseln** — definiert diesen Tenant als Arbeits-Tenant;
-- **Produkte bearbeiten** — aktiviert oder deaktiviert Produkte im Tenant, um dessen Umfang anzupassen;
+- **Im Tenant anmelden** — definiert diesen Tenant als Arbeits-Tenant;
+- **Produkte ändern** — aktiviert oder deaktiviert Produkte auf dem Tenant, um seinen Umfang anzupassen;
 - **UUID kopieren** — kopiert die technische Kennung des Tenants (nützlich für die API oder ein Support-Ticket).
 
 Jeder Tenant hat mindestens einen Eigentümer. Die Regeln (empfohlene Anzahl, Ausbreitungsverzögerung, Entfernung auf Support-Anfrage, Berechtigungen eines Eigentümers) werden im Modul [IAM](iam/concepts.md#verwaltung-der-eigentümer-auf-einem-tenant) detailliert beschrieben.
 
 :::info
-Operationen an Tenants werden auf der Seite **Logs** protokolliert (z. B. « *Creating tenant…* » oder « *Updating features on tenant…* »).
+Die Operationen auf Tenants werden auf der Seite **Logs** protokolliert (z. B. „*Creating tenant…*" oder „*Updating features on tenant…*" ).
 :::
 
 <img src={imgTenants} />
 
 ### Benutzer und Berechtigungen
 
-Die Seite **Benutzer** listet die Konten der Organisation auf. Die Identitäten sind **organisationsweit global**; die Berechtigungen werden **pro Tenant** festgelegt. Die Schaltfläche **« Neuer Benutzer »** lädt einen Mitarbeiter ein: siehe [Ihre Mitarbeiter einladen](./onboarding.md#schritt-4-ihre-mitarbeiter-einladen).
+Die Seite **Benutzer** listet die Konten der Organisation auf. Die Anmeldeinformationen sind **organisationseweit**; die Berechtigungen werden hingegen **pro Tenant** definiert. Der Button **„Neuer Benutzer"** lädt einen Mitarbeiter ein: siehe [Mitarbeiter einladen](./onboarding.md#schritt-4-ihre-mitarbeiter-einladen).
 
-Für jedes Konto werden der **Name**, die **E-Mail-Adresse**, der **Typ** des Kontos — **Föderiertes Konto** (externes Identitätsverzeichnis) oder **Lokales Konto** — sowie visuelle Kennzeichnungen angezeigt: **Organisationsinhaber**, **Ich** oder **E-Mail nicht verifiziert** (nicht abgeschlossenes Konto).
+Für jedes Konto werden der **Name**, die **E-Mail-Adresse**, der **Typ** des Kontos — **Föderiertes Konto** (externe Identitätsdatenbank) oder **Lokales Konto** — und visuelle Kennzeichnungen angezeigt: **Organisationseigentümer**, **Ich**, oder **E-Mail nicht verifiziert** (nicht abgeschlossenes Konto).
 
-#### Seitentools
+#### Werkzeuge der Seite
 
-- **Filter**: nach **Organisationsinhaber**, **Typ**, **Quelle** und **Status**.
-- **CSV exportieren**: Export der Benutzerliste und ihrer Zugriffsrechte, nützlich für Audits.
+- **Filter**: nach **Organisationseigentümern**, **Typ**, **Quelle** und **Status**.
+- **CSV exportieren**: Export der Benutzerliste und ihrer Zugriffe, nützlich für die Auditierung.
 
-#### Aktionen für ein Konto
+#### Aktionen auf einem Konto
 
-Je nach Kontostatus bietet das Aktionenmenü folgende Optionen an:
+Das Aktionsmenü bietet je nach Kontostatus:
 
-- **Als Organisationsinhaber hinzufügen**;
-- **Erneute Einladung** — sendet die Einladung an ein nicht abgeschlossenes Konto erneut;
+- **Als Organisationseigentümer hinzufügen**;
+- **Neu registrieren** — sendet die Einladung an ein nicht abgeschlossenes Konto erneut;
 - **UUID kopieren**;
 - **Löschen**.
 
@@ -117,15 +117,15 @@ Je nach Kontostatus bietet das Aktionenmenü folgende Optionen an:
 Sie können sich nicht selbst löschen.
 :::
 
-#### Organisationsinhaber und Tenant-Inhaber
+#### Organisationseigentümer und Tenant-Eigentümer
 
-Es handelt sich um zwei verschiedene Konzepte:
+Dies sind zwei unterschiedliche Begriffe:
 
-- der **Organisationsinhaber** wird über die Seite **Benutzer** hinzugefügt (Aktion « Als Organisationsinhaber hinzufügen »); die **Entfernung erfolgt auf Anfrage beim Support**;
-- der **Tenant-Inhaber** fällt in den Geltungsbereich eines Tenants; die entsprechenden Regeln werden im Modul [IAM](iam/concepts.md#verwaltung-der-eigentümer-auf-einem-tenant) beschrieben.
+- der **Organisationseigentümer** wird über die Seite **Benutzer** hinzugefügt (Aktion „Als Organisationseigentümer hinzufügen"); seine **Entfernung erfolgt auf Support-Anfrage**;
+- der **Tenant-Eigentümer** fällt in den Bereich eines Tenants; seine Regeln werden im Modul [IAM](iam/concepts.md#verwaltung-der-eigentümer-auf-einem-tenant) beschrieben.
 
 :::info
-Als **Organisationsinhaber** sind Sie standardmäßig **Inhaber aller Tenants** der Organisation. Damit verfügen Sie über sämtliche Berechtigungen für jeden dieser Tenants. Umgekehrt verlieren Sie diese Berechtigungen **nicht**, wenn Ihnen diese Rolle entzogen wird: Sie bestehen für die betroffenen Tenants weiterhin fort.
+Als **Organisationseigentümer** sind Sie standardmäßig **Eigentümer aller Tenants** der Organisation. In dieser Eigenschaft verfügen Sie über sämtliche Berechtigungen auf jedem dieser Tenants. Umgekehrt verlieren Sie diese Berechtigungen **nicht**, wenn Ihnen diese Rolle entzogen wird: Sie bleiben auf den betroffenen Tenants erhalten.
 :::
 
 <img src={imgUsers} />
@@ -134,26 +134,26 @@ Als **Organisationsinhaber** sind Sie standardmäßig **Inhaber aller Tenants** 
 
 ### Verbrauchsbericht — Kostenmanager
 
-Der **Kostenmanager** bietet eine Übersicht über den Organisationsverbrauch, aufgeschlüsselt nach Tenant. Er enthält zwei Registerkarten.
+Der **Kostenmanager** bietet eine Ansicht des Verbrauchs der Organisation, aufgeteilt nach Tenant. Er bietet zwei Registerkarten.
 
-#### Reiter « Übersicht »
+#### Registerkarte „Übersicht"
 
-Zusammenfassende Ansicht des aktuellen Monats:
+Synoptische Ansicht des laufenden Monats:
 
-- Schlüsselkennzahlen: **Kosten des aktuellen Monats**, **Kosten des aktuellen Jahres**, **Anzahl der aktiven Produkte**;
-- **Kosten pro Tenant** — Kostenverteilung zwischen den Tenants;
-- **Aktuelle Kosten pro Dienst** und **Aktuelle Kosten pro Produkt** — Hauptkostenpositionen.
+- Kennzahlen: **Kosten des laufenden Monats**, **Kosten des laufenden Jahres**, **Anzahl aktiver Produkte**;
+- **Kosten pro Tenant** — Aufteilung der Kosten zwischen den Tenants;
+- **Aktuelle Kosten pro Dienst** und **Aktuelle Kosten pro Produkt** — Hauptverbrauchspositionen.
 
-#### Reiter « Verbrauch »
+#### Registerkarte „Verbrauch"
 
 Detaillierter und historisierter Bericht:
 
-- Auswahl des **Zeitraums** (Start- und Endmonat) und der Achse **« Anzeigen nach »**;
+- Auswahl des **Zeitraums** (Beginn- und Endmonat) und der Achse **„Anzeigen nach"**;
 - Ansichten **Monatlicher Verbrauch**, **Gesamt**, **Prognose** und **Trend**;
-- aufklappbare Tabelle nach **Monat / Tenant / Service / Produkt / Betrag**, mit dem **Trend** im Vergleich zum Vormonat.
+- aufklappbare Tabelle nach **Monat / Tenant / Dienst / Produkt / Betrag**, mit dem **Trend** im Vergleich zum Vormonat.
 
 :::info
-Der Betrag des aktuellen Monats ist **vorläufig**: Er wird auf Basis der bereits verbrauchten Tage geschätzt.
+Der Betrag des laufenden Monats ist **prognostiziert**: Er wird auf Basis der bereits verbrauchten Tage geschätzt.
 :::
 
 <img src={imgCostsOverview} />
@@ -162,118 +162,113 @@ Der Betrag des aktuellen Monats ist **vorläufig**: Er wird auf Basis der bereit
 
 ### Protokollierung und Support
 
-- **Logs** — die Seite **Aktivitäten** protokolliert die Lese- und Schreibvorgänge der Organisation (Registerkarten **Kürzlich** / **Archiviert**, Filter, CSV-Export) zu Zwecken der Nachverfolgbarkeit. Siehe den Abschnitt [Protokollierung — Aktivitätsverfolgung](#protokollierung---aktivitätsverfolgung) unten.
-- **Support** — die Seite **Support** bündelt die **Tickets der Organisation** (Kennzahlen, Ticket-Erstellung, Filter, Export). Die Erstellung und Verfolgung der Anfragen werden im Abschnitt [Zugriff auf den technischen Support](#zugriff-auf-den-technischen-support) unten beschrieben.
+- **Logs** — die Seite **Aktivitäten** dokumentiert die Lese- und Schreiboperationen der Organisation (Registerkarten **Letzte** / **Archiviert**, Filter, CSV-Export) zu Nachverfolgbarkeitszwecken. Siehe den Abschnitt [Protokollierung — Aktivitätsüberwachung](#protokollierung--aktivitätsüberwachung) unten.
+- **Support** — die Seite **Support** bündelt die **Tickets der Organisation** (Kennzahlen, Ticket-Erstellung, Filter, Export). Die Erstellung und Verfolgung von Anfragen werden im Abschnitt [Zugang zum technischen Support](#zugang-zum-technischen-support) unten beschrieben.
 
-## Zugriff auf Benutzerfunktionen über die Weboberfläche
+## Tenant-Dashboard
 
-Alle für Ihren Benutzer verfügbaren Funktionen (abhängig von seinen Berechtigungen) befinden sich links auf dem Bildschirm in der grünen Leiste.
-Die Funktionen sind nach Modulen gruppiert. Dies umfasst hauptsächlich:
+Nachdem Sie Ihren Tenant ausgewählt haben, fasst das **Dashboard** die für Ihren Benutzer zugänglichen Informationen in Form von Karten zusammen. Die anfängliche Anordnung zeigt Warnungen, Verbrauch, Bestellungen und letzte Aktivitäten, je nach Ihren Rechten.
 
-- Das __Inventar__ Ihrer Ressourcen,
-- Die __Betriebsüberwachung__,
-- Die __Steuerung der IaaS-Ressourcen__ (Rechenleistung, Speicher, Netzwerk, ...)
-- Die __Steuerung der OpenIaaS-Ressourcen__ (Rechenleistung, Speicher, Netzwerk, ...)
-- Der Zugriff auf __Zusatzdienste__ (Bastion, Monitoring, ...)
-- Die __Verwaltung Ihrer Organisation__ (Verwaltung der Tenants, der Berechtigungen, ...)
+Der Button **Anpassen** ermöglicht es, Karten hinzuzufügen und einzustellen, sie zu verschieben, ihre Breite zu ändern und sie in Registerkarten zu verteilen. Die Anordnung wird für Ihren Benutzer und den ausgewählten Tenant gespeichert.
 
-Die Aktivierung eines Moduls für einen Benutzer hängt von den Benutzerberechtigungen ab. Beispielsweise ist das Modul __'Bestellung'__ nicht verfügbar, wenn der Benutzer nicht über die Berechtigung __'ORDER'__ verfügt.
+Siehe [Dashboard anpassen](./dashboard.md), um die Karten, deren Einstellungen und die Funktionsweise der Speicherung zu entdecken.
 
-Im Folgenden werden die verschiedenen verfügbaren Module vorgestellt. Neue Module erweitern die Konsole regelmäßig:
-<div style={{display: 'flex'}}>
-<img src={shivaOnboard_007} style={{'margin-right': 20}}/>
-<div>
-- __Dashboard__ : bietet einen schnellen Überblick über die __Gesamtzahl der Rechen- und Speicherressourcen__, die __Backup-Statistiken__ und eine __Zusammenfassung der Support-Tickets__,
-- __Inventar__ : bietet einen Überblick über alle Ressourcen vom Typ __'virtuelle Maschinen'__. Wenn __Tags__ verwendet werden, ermöglicht es eine Ansicht nach __Tag__ (zum Beispiel Fachansicht, Anwendungsansicht, ...),
-- __Managed Services__ : bietet Zugriff auf die Verfolgung Ihrer __Supportanfragen__ und die __Service-Metriken__,
-- __IaaS__ : ermöglicht die __Steuerung der VMware IaaS-Infrastrukturen__ (virtuelle Maschinen, Cluster, Hypervisoren, Replikationen, Backup, ...),
-- __OpenIaaS__ : ermöglicht die __Steuerung der Xen Orchestra-Ressourcen__ (virtuelle Maschinen, Backup, ...),
-- __OpenShift__ : ermöglicht die Steuerung Ihrer **RedHat OpenShift PaaS-Architektur** und das Management Ihrer Container in den 3 Verfügbarkeitszonen der Plattform.
-- __Bastion__ : Ermöglicht das Bereitstellen und Steuern von SSH/RDP-Bastion-Appliances in Ihren Netzwerken,
-- __Netzwerk__ : ermöglicht die Steuerung von __Layer-2- und Layer-3-Netzwerken__, __öffentlichen IPs__ und Ihren __Telekom-Leitungen__,
-- __Colocation__ : Bietet einen Überblick über die Geräte in der __gemeinsamen oder dedizierten Colocation-Zone__,
-- __Bestellung__ : Ermöglicht die Bestellung von Ressourcen und die Verfolgung der Bereitstellungen,
-- __Administration__ : Bündelt die Verwaltungsfunktionen für Benutzer und Tenants sowie den Zugriff auf die globale Protokollierung.
-</div>
-</div>
+## Zugang zu Benutzerfunktionen über die Web-Oberfläche
+
+Die für Ihren Benutzer zugänglichen Funktionen sind in der linken Navigation des Bildschirms gruppiert. Die angebotenen Einträge hängen von den aktivierten Produkten und Ihren Berechtigungen ab. Sie geben insbesondere Zugang zu:
+
+- dem __Inventar__ Ihrer Ressourcen,
+- der __Verfolgung der Operationen__,
+- der __Steuerung der IaaS-Ressourcen__ (Compute, Storage, Netzwerk, ...),
+- der __Steuerung der OpenIaaS-Ressourcen__ (Compute, Storage, Netzwerk, ...),
+- dem Zugang zu __Zusatzdiensten__ (Bastion, Monitoring, ...),
+- der __Verwaltung Ihrer Organisation__ (Tenant-Verwaltung, Rechteverwaltung, ...).
+
+<img src={consoleNavigation} alt="Navigation der Console: Dashboard, Kostenmanager, Marketplace und Produkte" style={{maxWidth: 270}} />
+
+- **Dashboard**: bündelt die [anpassbaren Karten](./dashboard.md) des Tenants.
+- **Kostenmanager**: ermöglicht die Verbrauchsüberwachung.
+- **Marketplace**: bietet Zugang zum Katalog und zur Bestellverfolgung.
+- **Produkte**: bündelt die zugänglichen Dienste, insbesondere VM Instances, VMware, OpenIaaS, OpenShift, Bare Metal, Bastion, Storage, Datenbanken, Netzwerk, KI und Colocation.
+- **Verwaltung**, weiter unten in der Navigation: bündelt insbesondere Support, Benutzer, Logs und Zugriff.
 
 ## Sprachverwaltung
 
-Die Konsole ist in __Französisch__, __Englisch__ verfügbar. Sie können die Arbeitssprache über das oben rechts auf dem Bildschirm befindliche __Sprachsymbol__ ändern.
+Die Console ist auf __Französisch__ und __Englisch__ verfügbar. Sie können die Arbeitssprache über das __Sprachsymbol__ oben rechts auf dem Bildschirm ändern.
 
-Die Sprachänderung für einen Benutzer erfolgt in dessen __'Profil'__, oben rechts auf dem Bildschirm, unter __'Benutzereinstellungen'__.
+Die Sprachänderung eines Benutzers erfolgt in seinem __'Profil'__, oben rechts auf dem Bildschirm, in den __'Benutzereinstellungen'__.
 
 <img src={shivaProfil_006} />
 
-Die Konfiguration erfolgt für jeden Tenant [Tenant](iam/concepts.md#tenant).
+Die Konfiguration erfolgt für jeden Tenant [tenant](iam/concepts.md#tenant).
 
-## Zugriff auf den technischen Support
+## Zugang zum technischen Support
 
-Zu jeder Zeit können Sie das __Cloud Temple Support-Team__ über das __'Hilfe'-Symbol__ oben rechts auf dem Bildschirm kontaktieren.
+Zu jedem Zeitpunkt können Sie das __Cloud Temple Support-Team__ über das __'Lebensretter'-Symbol__ oben rechts auf dem Bildschirm kontaktieren. Die Seite **Support** ist ebenfalls im Bereich **Verwaltung** der Navigation zugänglich.
 
-<img src={shivaSupport} />
+<img src={shivaSupport} alt="Lebensretter-Symbol für den Support-Zugang" />
 
-Sie werden während des gesamten Supportanforderungsprozesses unterstützt.
+Sie werden während des gesamten Support-Anfrageprozesses geführt.
 
-Der erste Schritt ist die Identifizierung des Typs der Supportanforderung:
+Der erste Schritt ist die Identifikation des Typs der Support-Anfrage:
 
-- Beratung zur Nutzung eines Produkts anfordern (außerhalb von Störungen),
-- Unterstützung im Zusammenhang mit Ihrem Kundenkonto anfordern,
-- Eine Störung melden oder technischen Support anfordern.
-- Unterstützung durch einen professionellen Service anfordern (Zur Verfügungstellung eines Cloud Temple-Ingenieurs für ein spezifisches Problem).
+- Eine Beratung zur Nutzung eines Produkts anfordern (außerhalb eines Incidents),
+- Eine Unterstützung im Zusammenhang mit Ihrem Kundenkonto anfordern,
+- Einen Incident melden oder technischen Support anfordern,
+- Die Unterstützung eines Dienstleistungsdienstes anfordern (Bereitstellung eines Cloud Temple Ingenieurs für ein Problem).
 
 <img src={shivaSupport_01} />
 
-Anschließend haben Sie die Möglichkeit, weitere Details anzugeben und Dateien (z. B. Bilder oder Protokolle) anzuhängen.
+Anschließend haben Sie die Möglichkeit, Präzisierungen zu geben und Dateien beizufügen (z. B. Bilder oder Protokolle).
 
-Der Auftraggeber kann in der Ticketbeschreibung im Falle eines Sicherheitsvorfalls auch ein Kritikalitätsniveau (P1 bis P5) angeben, wie zum Beispiel:
+Der Auftraggeber kann in der Ticketbeschreibung auch einen Schweregrad (P1 bis P5) angeben, im Falle eines Sicherheitsincidents, wie z. B.:
 
 <img src={shivaSupportCriticities} />
 
 __KRITISCH (P1)__:
 
-- Verdacht auf Datenleck sensibler Daten
+- Verdacht auf Leckage sensibler Daten
 - Erkennung eines unbefugten Zugriffs auf Ihre Daten
-- Kompromittierung Ihrer Administrationszugangsdaten
-- Totaler Ausfall Ihrer kritischen Dienste
-- Anomales Verhalten bei sensiblen Daten
+- Kompromittierung Ihrer Administrationsanmeldeinformationen
+- Vollständige Nichtverfügbarkeit Ihrer kritischen Dienste
+- Anomalien bei sensiblen Daten
 - Verletzung personenbezogener Daten
 
 __HOCH (P2)__:
 
-- Fehlfunktion der Benutzerzugriffe
+- Funktionsstörung der Benutzerverbindungen
 - Anomalie bei der Verschlüsselung Ihrer Daten
 - Verlust des Zugriffs auf bestimmte kritische Funktionen
-- Dateninkonsistenzen
-- Schwerwiegende Verzögerungen, die den Betrieb beeinträchtigen
+- Inkonsistenz in den Daten
+- Schwere Verzögerungen mit Auswirkungen auf die Geschäftstätigkeit
 
 __MITTEL (P3)__:
 
 - Lokalisiertes Leistungsproblem
-- Störung bei einer nicht kritischen Funktion
+- Incident bei einer nicht kritischen Funktion
 - Konfigurationsfehler mit begrenzter Auswirkung
-- Vorübergehende Zugriffsprobleme
+- Gelegentliches Zugriffsproblem
 
 __NIEDRIG (P4)__:
 
-- Anfrage zur Untersuchung
+- Untersuchungsanfrage
 - Anomalie ohne direkte Auswirkung
-- Frage zur Compliance
+- Konformitätsfrage
 - Bedarf an technischer Klärung
 
-__BETRIEBSDIENST (P5)__:
+__DIENSTLAUFEND (P5)__:
 
-- Betriebsbereiter Service ohne unmittelbares Risiko
+- Dienst lauffähig ohne unmittelbares Risiko
 
 <img src={shivaSupport_02} />
 
-Sobald Ihre Anfrage gestellt wurde, können Sie Ihre Anfragen über das __'Hilfe'-Symbol__ oben rechts auf dem Bildschirm aufrufen:
+Nachdem Ihre Anfrage gestellt wurde, können Sie Ihre Anfragen über das __'Lebensretter'-Symbol__ oben rechts auf dem Bildschirm wiederfinden:
 
 <img src={shivaSupport_03} />
 
-## Protokollierung - Aktivitätsverfolgung
+## Protokollierung — Aktivitätsüberwachung
 
-Die Aktivitätsseite dient dazu, eine vollständige Übersicht über alle Lese- und Schreibvorgänge in der Konsole zu bieten und gewährleistet so eine verbesserte Nachverfolgbarkeit und Sicherheit. Sie zeigt die beiden Hauptregisterkarten: Kürzlich und Archiviert.
+Die Aktivitäten-Seite dient dazu, eine vollständige Sichtbarkeit aller Lese- und Schreiboperationen innerhalb der Console zu bieten und somit eine erhöhte Nachverfolgbarkeit und Sicherheit zu gewährleisten. Sie hebt die beiden Hauptregisterkarten hervor: Letzte und Archiviert.
 
 <img src={shivaLogs} />
 
@@ -285,50 +280,50 @@ Es ist möglich, das Detail eines Logs zu öffnen, indem man seine Zeile aufklap
 
 #### __Registerkarten__
 
-- __Kürzlich__
+- __Letzte__
 
-- Kürzliche Vorgänge
-- Echtzeit-Überwachung
+- Letzte Operationen
+- Echtzeit-Verfolgung
 
 - __Archiviert__
 
-- Vorgänge über einen längeren Zeitraum
-- Archivierte Vorgänge zur Rückverfolgbarkeit und Compliance
+- Operationen über einen längeren Zeitraum
+- Archivierte Operationen für Nachverfolgbarkeit und Konformität
 
 #### __Angezeigte Informationen__
 
 - Datum und Uhrzeit
 
 - Operationstyp
-  - Status
+  - Der Status
 - Benutzer
-- Operationsbeschreibung
+- Beschreibung der Operation
 
 #### __Funktionalität__
 
 - Suche/Filterung für spezifische Operationen
 
-### __Nutzung__
+### __Verwendung__
 
-- __Zugriff :__ Berechtigung `activity_read`
-- __Navigation :__
-  - Wählen Sie die Registerkarte "Kürzlich" für Echtzeitoperationen.
-  - Wählen Sie "Archiviert", um den Verlauf einzusehen.
-  - Nutzen Sie die Such- und Filterfunktionen, um bestimmte Operationen zu finden.
+- __Zugang:__ Berechtigung `activity_read`
+- __Navigation:__
+  - Wählen Sie die Registerkarte „Letzte" für Echtzeit-Operationen.
+  - Wählen Sie „Archiviert", um den Verlauf einzusehen.
+  - Nutzen Sie die Such- und Filterfunktionen, um spezifische Operationen zu lokalisieren.
 
-#### __Hinweis zur Konformität__
+#### __Konformitätshinweis__
 
-Nach Abschluss des Vorgangs wechselt eine Aktivität 24 bis 30 Stunden nach ihrer Erstellung in die Registerkarte „Archiviert“. Archivierte Aktivitäten werden __558 Tage__ (ca. 18 Monate) aufbewahrt und damit länger als die Mindestdauer von 6 Monaten, die mit der SecNumCloud-Qualifizierung der Konsole verbunden ist. Siehe [Aktivitäten](./concepts.md#aktivitäten).
+Nach Abschluss der Operation wechselt eine Aktivität zwischen 24 und 30 Stunden nach ihrer Erstellung in die Registerkarte „Archiviert". Archivierte Aktivitäten werden __558 Tage__ (ca. 18 Monate) aufbewahrt, über das Minimum von 6 Monaten hinaus, das mit der SecNumCloud-Qualifikation der Console verbunden ist. Siehe [Aktivitäten](./concepts.md#aktivitäten).
 
-## Übersicht der neuesten Updates
+## Abruf der letzten Aktualisierungen
 
-Klicken Sie unten links auf dem grünen Banner auf das Symbol __'Neuigkeiten'__. Sie erhalten die Details zu den Änderungen für jede Version der Cloud Temple-Konsole.
+Klicken Sie auf **Neuigkeiten** unten links in der Navigation. Sie erhalten die Details der Änderungen für jede Version der Cloud Temple Console.
 
-<img src={shivaOnboard_009} />
+<img src={consoleNouveautes} alt="Neuigkeiten-Button unten in der Navigation" />
 
 <a id="accès-aux-fonctionnalités-utilisateur-via-lapi"></a>
 <a id="provider-terraform"></a>
 
 ## Automatisieren
 
-Die API der Konsole und der Terraform-Provider werden unter [Onboarding](./onboarding.md#schritt-6-automatisieren) vorgestellt und in der [API-Dokumentation](./api.md) sowie unter [Terraform Provider](/terraform) ausführlich beschrieben.
+Die API der Konsole und der Terraform-Provider werden in [Onboarding](./onboarding.md#schritt-6-automatisieren) vorgestellt und in der [documentation de l'API](./api.md) sowie in [Terraform Provider](/terraform) detailliert beschrieben.

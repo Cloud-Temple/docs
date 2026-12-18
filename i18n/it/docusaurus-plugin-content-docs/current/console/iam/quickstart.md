@@ -15,7 +15,7 @@ Le domande comuni su account, diritti e accesso alla Console. Le procedure passo
 
 La creazione di un tenant avviene __in self-service__ dalla Console, senza richiesta di servizio preliminare: __'Amministrazione > Tenants'__, pulsante __'Nuovo tenant'__. Il tenant di lavoro si seleziona dal __selettore di tenant__ della barra superiore.
 
-Vedi [Scegliere o creare un ambiente](../onboarding.md#tappa-3-scegliere-o-creare-un-ambiente).
+Vedi [Scegliere o creare un ambiente](../onboarding.md#fase-3-scegliere-o-creare-un-ambiente).
 
 *__Nota:__ Le risorse di un tenant sono di sua proprietà e non sono condivise con gli altri tenant.*
 
@@ -30,7 +30,7 @@ Per invito, da __'Amministrazione > Utenti'__, pulsante __'Nuovo utente'__. Le c
 
 *__Nota__ : Per aggiungere un utente, è necessario possedere il diritto __'iam_write'__.*
 
-Vedi [Invitare i collaboratori](../onboarding.md#tappa-4-invitare-i-vostri-collaboratori) e il [riferimento](concepts.md#creazione-di-un-account-utente-nella-vostra-organizzazione).
+Vedi [Invitare i collaboratori](../onboarding.md#fase-4-invitare-i-propri-collaboratori) e il [riferimento](concepts.md#creazione-di-un-account-utente-nella-vostra-organizzazione).
 
 <a id="affectation-des-permissions-à-un-utilisateur"></a>
 

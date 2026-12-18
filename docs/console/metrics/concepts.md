@@ -2,7 +2,7 @@
 title: Concepts
 ---
 import metricsHypervisorsCo2 from '@site/docs/console/metrics/images/metrics_hypervisors_co2.png'
-import shivaHome from '@site/docs/console/metrics/images/shiva_home.png'
+import dashboardOccupation from '@site/docs/console/images/dashboard_occupation_options.jpg'
 import shivaMetric_000 from '@site/docs/console/metrics/images/shiva_metric_000.png'
 import shivaMetric_001 from '@site/docs/console/metrics/images/shiva_metric_001.png'
 import shivaMetric_002 from '@site/docs/console/metrics/images/shiva_metric_002.png'
@@ -60,11 +60,13 @@ Le service inclut aussi la visibilité sur les opérations planifiées et les in
 
 #### Vue globale
 
-La page d'accueil de la Console affiche le dashboard principal, présentant l'ensemble des métriques qui permettent un état des lieux de chaque produits auquels vous avez souscrit sur votre périmètre. En cas de problème(s) sur vos produits VMware et/ou OpenIaaS, des alertes seront visibles, la couleur est liée à leur importance.
+Le [tableau de bord du tenant](../dashboard.md) propose des cartes personnalisables. Pour une synthèse des métriques, cliquez sur **Personnaliser**, puis ajoutez la carte **Occupation de l'infrastructure**. Dans ses paramètres, sélectionnez **VMware**, **OpenIaaS**, ou les deux, selon vos accès.
 
-Ces alertes sont clicables, et redirigent vers la page produit concerné.
+Cette carte affiche les taux d'occupation CPU, RAM et stockage à partir des dernières mesures disponibles, moyennées sur les infrastructures concernées. Ces taux se distinguent des limites affichées dans la carte **Quotas**. Pour examiner les historiques, utilisez les pages **Métriques** de chaque produit décrites ci-dessous.
 
-<img src={shivaHome} />
+<img src={dashboardOccupation} alt="Paramètres de la carte Occupation de l'infrastructure, avec sélection de VMware et OpenIaaS" style={{maxWidth: 380}} />
+
+La carte **Mes alertes** complète cette synthèse. Elle permet de choisir les alertes surveillées et le niveau minimum, puis d'accéder aux pages des ressources concernées. Ses [réglages et filtres](../dashboard.md#lire-les-alertes) sont indépendants de ceux des métriques.
 
 #### Métriques VMware - Vue globale
 
@@ -72,7 +74,7 @@ Dans le menu __'VMware'__, un tableau de bord spécifique est disponible dans le
 
 ##### Aperçu
 
-Sur cet onglet, on retrouve une partie des métriques déjà présentes dans le dashboard global abordé en début de ce chapitre.
+Cet onglet présente une synthèse des métriques VMware. La carte **Occupation de l'infrastructure** du tableau de bord du tenant en donne une vue synthétique, selon les produits sélectionnés.
 
 <img src={shivaMetric_000} />
 
@@ -139,7 +141,7 @@ Dans le menu __'OpenIaaS'__, un tableau de bord spécifique est disponible dans 
 
 ##### Aperçu
 
-Sur cet onglet, on retrouve une partie des métriques déjà présentes dans le dashboard global abordé en début de ce chapitre.
+Cet onglet présente une synthèse des métriques OpenIaaS. La carte **Occupation de l'infrastructure** du tableau de bord du tenant en donne une vue synthétique, selon les produits sélectionnés.
 
 <img src={shivaMetric_010} />
 

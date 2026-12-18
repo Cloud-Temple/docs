@@ -129,7 +129,7 @@ Um eine effektive Überwachung Ihrer Cloud-Umgebung zu gewährleisten und bei An
 
 - **Überwachung der Dienstverfügbarkeit** über die [Status page | Cloud Temple](https://status.cloud-temple.com/), um bei Störungen oder globalen Ausfällen benachrichtigt zu werden;
 - **Aktivieren relevanter themenbezogener Benachrichtigungen** für Ihren Anwendungsfall über die Konsole, um wichtige Warnungen in Echtzeit zu erhalten (siehe [Abonnement für themenspezifische Benachrichtigungen | Cloud Temple-Dokumentation](../../console/iam/concepts#abonnement-für-themenspezifische-benachrichtigungen));
-- **Nutzung der Cloud-Aktivitätsprotokolle**, um sensible oder verdächtige Aktionen an Ihren Ressourcen zu identifizieren (siehe Abschnitt „Protokollierung - Aktivitätsverfolgung“ der Seite [Erste Schritte | Cloud Temple-Dokumentation](../console_quickstart.md#protokollierung---aktivitätsverfolgung)). Die Erfassung und Analyse der Aktivitätsprotokolle kann über die Konsolen-APIs automatisiert werden, um die Ereignisse in Ihre Überwachungs- oder Incident-Erkennungstools zu integrieren.
+- **Nutzung der Cloud-Aktivitätsprotokolle**, um sensible oder verdächtige Aktionen an Ihren Ressourcen zu identifizieren (siehe Abschnitt „Protokollierung - Aktivitätsverfolgung“ der Seite [Erste Schritte | Cloud Temple-Dokumentation](../console_quickstart.md#protokollierung--aktivitätsüberwachung)). Die Erfassung und Analyse der Aktivitätsprotokolle kann über die Konsolen-APIs automatisiert werden, um die Ereignisse in Ihre Überwachungs- oder Incident-Erkennungstools zu integrieren.
 
 ## Absicherung der gehosteten Ressourcen
 

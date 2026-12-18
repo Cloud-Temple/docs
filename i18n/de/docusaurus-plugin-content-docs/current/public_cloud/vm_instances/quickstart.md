@@ -2,25 +2,28 @@
 title: Einstiegsguide
 ---
 
+import dashboardQuotas from '@site/docs/console/images/dashboard_quotas_options.jpg'
+import consoleNavigation from '@site/docs/console/images/console_navigation.jpg'
+
 ## Voraussetzungen
 
 Bevor Sie beginnen, stellen Sie sicher, dass Sie über Folgendes verfügen:
 
 - Ein aktives **Cloud Temple Tenant**
-- Mindestens eine **Standard-Support**-Abonnement für Direktkunden; **Basic-Support** ist für Kunden bestimmt, die von einem geschulten Partner begleitet werden (siehe [FAQ](./faq))
+- Mindestens eine **Standard-Support**-Abonnement für Direktkunden; **Basic-Support** ist für Kunden bestimmt, die von einem qualifizierten Partner begleitet werden (siehe [FAQ](./faq))
 - Die erforderlichen Berechtigungen in Ihrer Cloud Temple-Organisation
 
 ## Zugriff auf den Dienst VM Instances
 
-Melden Sie sich bei der **Cloud Temple Konsole** an und navigieren Sie über das Hauptmenü zu **VM Instances**.
+Melden Sie sich in der **Cloud Temple Konsole** an und navigieren Sie über das Hauptmenü zu **VM Instances**.
 
-![Dashboard Console Cloud Temple](@site/docs/public_cloud/vm_instances/images/vm_instances_dashboard_overview.png)
+Das [Tenant-Dashboard](../../console/dashboard.md) kann angepasst werden, um VM Instances zu überwachen. Fügen Sie eine Karte **Quotas** hinzu und aktivieren Sie **VM Instances** in deren Einstellungen, um die Quotennutzung anzuzeigen. Eine Karte **Meine Ressourcen** ermöglicht die Anzeige des Zählers für virtuelle Maschinen. Die verfügbaren Informationen hängen von Ihren Berechtigungen ab.
 
-Das Dashboard zeigt Ihnen einen Überblick über die verbrauchten VM-Instance-Ressourcen (Speicher, CPU, RAM) sowie die Anzahl der aktiven virtuellen Maschinen.
+<img src={dashboardQuotas} alt="Einstellungen der Quotas-Karte, mit dem Produkt VM Instances ausgewählt" style={{maxWidth: 380}} />
 
 Wählen Sie **VM Instances** in der linken Seitenleiste aus.
 
-![Navigation vers VM Instances](@site/docs/public_cloud/vm_instances/images/vm_instances_navigation_cloud_public.png)
+<img src={consoleNavigation} alt="Menü der Konsole mit dem Eintrag VM Instances" style={{maxWidth: 270}} />
 
 Sie gelangen zur Liste Ihrer VM Instances:
 
@@ -40,11 +43,11 @@ Wählen Sie die **Instanzfamilie**, die zu Ihrer Arbeitslast passt:
 
 | Familie | Beschreibung | CPU |
 |---------|-------------|-----|
-| **Development** | Kostenoptimiert, für Test- und Abnahmeanwendungen | Geteilt |
+| **Development** | Kostenoptimiert, für Test- und Abnahmeeumgebungen | Geteilt |
 | **General Purpose** | Optimales vCPU/RAM-Verhältnis für Standardlasten | Geteilt |
 
 :::info
-Die Familie **Performance** (dedizierte vCPUs) ist über das benutzerdefinierte Template verfügbar.
+Die Familie **Performance** (dedizierte vCPU) ist über das benutzerdefinierte Template verfügbar.
 :::
 
 ### Schritt 2 — Verfügbarkeitszone
@@ -65,30 +68,30 @@ Durchsuchen Sie das Katalog der verfügbaren Images über die Registerkarten **O
 - **Rocky Linux**
 - Und weitere im Cloud Temple Marketplace verfügbare Systeme
 
-Wählen Sie das gewünschte Betriebssystem aus und wählen Sie die Version im zugehörigen Dropdown-Menü.
+Wählen Sie das gewünschte Betriebssystem und die Version im zugehörigen Dropdown-Menü.
 
 ### Schritt 4 — Template
 
 ![Schritt 4: Template](@site/docs/public_cloud/vm_instances/images/vm_instances_creation_etape4_gabarit.png)
 
-Wählen Sie ein **vordefiniertes Template** oder erstellen Sie ein **benutzerdefiniertes Template**:
+Wählen Sie ein **vordefiniertes Template** oder erstellen Sie ein **Custom-Template**:
 
 - `dev-1`: 1 vCPU
 - `dev-2`: 2 vCPU / 8 GB RAM (standardmäßig ausgewählt)
-- **Custom**: Geben Sie frei die Anzahl der vCPUs und die RAM-Menge ein
+- **Custom**: Geben Sie frei die Anzahl der vCPU und die RAM-Menge ein
 
-### Schritt 5 — Name und Backup-Richtlinie
+### Schritt 5 — Name und Sicherungsrichtlinie
 
-![Schritt 5: Name und Backup-Richtlinie](@site/docs/public_cloud/vm_instances/images/vm_instances_creation_etape5_nom_sauvegarde.png)
+![Schritt 5: Name und Sicherungsrichtlinie](@site/docs/public_cloud/vm_instances/images/vm_instances_creation_etape5_nom_sauvegarde.png)
 
-Geben Sie ein:
+Geben Sie Folgendes ein:
 
 | Parameter | Beschreibung |
 |-----------|-------------|
 | **Name** | Eindeutiger Name Ihrer VM im Tenant |
-| **Backup-Richtlinie** | Standardmäßig `No Backup`, oder eine Aufbewahrungsrichtlinie, wenn die Backup-Option abonniert ist |
+| **Sicherungsrichtlinie** | Standardmäßig `No Backup`, oder eine Aufbewahrungsrichtlinie, wenn die Backup-Option abonniert ist |
 
-Dieser Schritt zeigt auch eine Zusammenfassung des ausgewählten Betriebssystems und der Systemfestplattengröße an.
+Dieser Schritt zeigt außerdem eine Zusammenfassung des ausgewählten Betriebssystems und der Systemfestplattengröße.
 
 ### Schritt 6 — Cloud Init
 
@@ -99,7 +102,7 @@ Dieser Schritt ist **optional**. Er ermöglicht die Vorkonfiguration Ihrer VM be
 - **Cloud Config**: Einspeisung von SSH-Schlüsseln, Hostname-Konfiguration, Paketinstallation usw.
 - **Network Config**: Statische Netzwerkkonfiguration (Netplan-Format)
 
-Beispiel für eine minimale Cloud Config:
+Beispiel für ein minimales Cloud Config:
 
 ```yaml
 #cloud-config
@@ -110,7 +113,7 @@ packages:
   - htop
 ```
 
-Ein Kontrollkästchen ermöglicht es, die **Cloud-Init-Konfigurationsscheibe nach dem ersten Start zu löschen** (aus Sicherheitsgründen empfohlen).
+Ein Kontrollkästchen ermöglicht es, die **Cloud Init-Konfigurationsscheibe nach dem ersten Start zu löschen** (aus Sicherheitsgründen empfohlen).
 
 ### Schritt 7 — Festplatten
 
@@ -134,7 +137,7 @@ Zwei Speichertypen sind verfügbar:
 
 Verknüpfen Sie Ihre VM mit einem Netzwerk über das Dropdown-Menü. Zwei Netzwerktypen sind verfügbar:
 
-- **Privater Backbone** (z. B. PACKFR): Geteiltes privates Netzwerk mit logischer Isolation
+- **Privates Backbone** (z. B. PACKFR): Geteiltes privates Netzwerk mit logischer Isolation
 - **VPC**: Vollständig dediziertes privates Netzwerk mit fortgeschrittener Segmentierung
 
 ### Schritt 9 — Zusammenfassung
@@ -143,9 +146,9 @@ Verknüpfen Sie Ihre VM mit einem Netzwerk über das Dropdown-Menü. Zwei Netzwe
 
 Prüfen Sie die vollständige Zusammenfassung, bevor Sie das Provisioning starten:
 
-- Allgemeine Informationen (Familie, AZ, Modell, Name, Backup)
+- Allgemeine Informationen (Familie, AZ, Modell, Name, Sicherung)
 - Template (CPU, RAM)
-- Cloud-Init-Konfiguration
+- Cloud Init-Konfiguration
 - Virtuelle Festplatten
 - Netzwerk
 
@@ -159,11 +162,11 @@ Klicken Sie in der Liste auf eine VM, um ihr Detailpanel zu öffnen.
 
 ![VM-Details - Informationen](@site/docs/public_cloud/vm_instances/images/vm_instances_detail_informations.png)
 
-Sehen Sie sich die Parameter Ihrer VM an und ändern Sie sie:
+Betrachten und ändern Sie die Parameter Ihrer VM:
 - Name, UUID, Verfügbarkeitszone
 - Instanzfamilie, OS-Modell
-- CPU, RAM (bei ausgeschalteter VM änderbar)
-- Backup-Richtlinie
+- CPU, RAM (änderbar bei ausgeschalteter VM)
+- Sicherungsrichtlinie
 
 Aktionssymbole ermöglichen es, die VM zu **starten**, **stoppen**, **neu zu starten** oder die **Konsole zu öffnen**.
 
@@ -171,7 +174,7 @@ Aktionssymbole ermöglichen es, die VM zu **starten**, **stoppen**, **neu zu sta
 
 ![VM-Details - Festplatten](@site/docs/public_cloud/vm_instances/images/vm_instances_detail_disques.png)
 
-Sehen Sie sich die angehängten Festplatten an und fügen Sie zusätzliche Volumes über die Schaltfläche **+ Festplatte hinzufügen** hinzu.
+Betrachten Sie die angehängten Festplatten und fügen Sie zusätzliche Volumes über die Schaltfläche **+ Festplatte hinzufügen** hinzu.
 
 Über dieselbe Schaltfläche können Sie auch [ein VHD- oder VMDK-Image aus dem Objektspeicher importieren](tutorials/import_disks.md), um es als neues Datenvolume anzuhängen.
 
@@ -179,7 +182,7 @@ Sehen Sie sich die angehängten Festplatten an und fügen Sie zusätzliche Volum
 
 ![VM-Details - Netzwerk](@site/docs/public_cloud/vm_instances/images/vm_instances_detail_reseau.png)
 
-Sehen Sie sich die Netzwerkschnittstellen der VM an (Netzwerkname, MAC-Adresse, IPv4/IPv6-Adresse).
+Betrachten Sie die Netzwerkschnittstellen der VM (Netzwerkname, MAC-Adresse, IPv4/IPv6-Adresse).
 
 ### Registerkarte Snapshots
 
@@ -189,11 +192,11 @@ Erstellen und verwalten Sie Snapshots Ihrer VM über die Schaltfläche **+ Snaps
 
 ### Registerkarte Gesundheit
 
-Öffnen Sie im VM-Datensheet die Registerkarte **Gesundheit**, um die Historie der CPU- und Speichernutzung, die Lese- und Schreibdurchsätze pro Festplatte sowie die Lese- und Schreib-IOPS der VM einzusehen.
+Öffnen Sie im VM-Datensheet die Registerkarte **Gesundheit**, um die Historie der CPU- und Speichernutzung, die Lese- und Schreibdatenraten pro Festplatte sowie die Lese- und Schreib-IOPS der VM einzusehen.
 
-Die Festplattendiagramme messen die Lese- und Schreibaktivität. Die provisionierte Kapazität wird im VM-Datensheet angezeigt.
+Die Festplattendiagramme messen die Lese- und Schreibaktivität. Die provisionierte Kapazität ist im VM-Datensheet angegeben.
 
-Um diese Daten in Grafana oder einem anderen PromQL-kompatiblen Tool zu nutzen, siehe [Referenz der VM-Instance-Metriken in Observability](../../console/metrics/concepts.md#vm-instanz-metriken-in-prometheus).
+Um diese Daten in Grafana oder einem anderen PromQL-kompatiblen Tool zu nutzen, siehe [Referenz der VM Instances-Metriken in Observability](../../console/metrics/concepts.md#vm-instanz-metriken-in-prometheus).
 
 ## Automatisierung und Infrastructure as Code
 
@@ -201,13 +204,13 @@ Der Dienst VM Instances ist vollständig automatisierbar:
 
 ### Über die REST API
 
-Die Cloud Temple REST API ermöglicht die vollständige programmatische Steuerung des Lebenszyklus der virtuellen Maschinen.
+Die Cloud Temple REST API ermöglicht die vollständige programmgesteuerte Kontrolle des Lebenszyklus virtueller Maschinen.
 
 API-Referenz: [https://shiva.cloud-temple.com/api/](https://shiva.cloud-temple.com/api/)
 
 ### Über Terraform
 
-Der Terraform Provider Cloud Temple ermöglicht es, Ihre VM Instances als Infrastructure as Code zu verwalten.
+Der Terraform Provider Cloud Temple ermöglicht die Verwaltung Ihrer VM Instances als Infrastructure as Code.
 
 ```hcl
 # Exemple de ressource VM Instances avec Terraform

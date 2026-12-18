@@ -96,7 +96,7 @@ Die Generierung eines API-Schlüssels, auch als __Personal Access Token (PAT)__ 
 
 Da die Konsole auf einer SecNumCloud-zertifizierten Infrastruktur gehostet wird, ist der Zugriff auf autorisierte öffentliche IP-Adressen beschränkt. Die Liste gehört zur __Organisation__: Sie kann unter __'Administration > Zugriff'__ eingesehen und ergänzt werden, mit den Berechtigungen `console_public_access_read` und `console_public_access_write`. Die Löschung einer Adresse erfolgt über eine Supportanfrage in der Konsole.
 
-Siehe [IP-Adresse hinzufügen](../onboarding.md#eine-ip-adresse-hinzufügen).
+Siehe [IP-Adresse hinzufügen](../onboarding.md#ip-adresse-hinzufügen).
 
 ## Wie federiere ich die Authentifizierung mit unserem Verzeichnis?
 

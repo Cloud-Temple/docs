@@ -31,7 +31,7 @@ Bevor Sie beginnen, prüfen Sie folgende Punkte:
 
 - **Konto und Tenant**: Ihr Konto verfügt über die Berechtigung `iam_offline_access` im Tenant, in dem Sie den PAT **erstellen** möchten.
 - **Berechtigungen des PAT**: Wählen Sie nur die Berechtigungen aus, die für die Operationen erforderlich sind, die Ihr Skript ausführt. Es ist nicht erforderlich, `iam_offline_access` zu den Berechtigungen des PAT hinzuzufügen, um ihn am Authentifizierungspunkt zu verwenden.
-- **Netzwerkzugriff**: Die ausgehende öffentliche IP-Adresse, die von Ihrem Skript verwendet wird, muss für die Organisation freigegeben sein. Siehe [Hinzufügen einer IP-Adresse unter Verwaltung > Zugriff](./onboarding.md#eine-ip-adresse-hinzufügen). Planen Sie etwa **10 Minuten** für die Berücksichtigung einer Hinzufügung ein. Das Anzeigen und Ändern dieser Liste erfordert jeweils `console_public_access_read` und `console_public_access_write`; diese Berechtigungen sind für die Authentifizierung des PAT nicht erforderlich.
+- **Netzwerkzugriff**: Die ausgehende öffentliche IP-Adresse, die von Ihrem Skript verwendet wird, muss für die Organisation freigegeben sein. Siehe [Hinzufügen einer IP-Adresse unter Verwaltung > Zugriff](./onboarding.md#ip-adresse-hinzufügen). Planen Sie etwa **10 Minuten** für die Berücksichtigung einer Hinzufügung ein. Das Anzeigen und Ändern dieser Liste erfordert jeweils `console_public_access_read` und `console_public_access_write`; diese Berechtigungen sind für die Authentifizierung des PAT nicht erforderlich.
 - **Werkzeuge**: Die folgenden Beispiele verwenden `curl` und ein Bash-kompatibles Shell.
 
 :::warning[Browser und Skript können unterschiedliche IPs verwenden]

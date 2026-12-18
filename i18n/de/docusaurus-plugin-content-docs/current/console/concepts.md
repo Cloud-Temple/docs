@@ -136,7 +136,7 @@ Der Zugriff auf die Konsole ist auf zwei Ebenen geschützt:
 - **die autorisierten IP-Adressen**: nur die von Ihrer Organisation deklarierten öffentlichen IP-Adressen können die Konsole erreichen. Die Liste ist für die gesamte Organisation einheitlich, unabhängig davon, aus welchem Tenant sie geändert wird;
 - **die Zwei-Faktor-Authentifizierung**: sie ist für alle Konten der Konsole obligatorisch. Wenn Ihre Organisation mit Ihrem eigenen Verzeichnis federiert ist, siehe [Authentifizierungsmechanismen](./iam/concepts.md#authentifizierungsmechanismen).
 
-Das Verfahren wird in [Anmelden und Ihre Zugänge sichern](./onboarding.md#schritt-2-anmelden-und-zugriffe-absichern) beschrieben.
+Das Verfahren wird in [Anmelden und Ihre Zugänge sichern](./onboarding.md#schritt-2-sich-anmelden-und-zugänge-sichern) beschrieben.
 
 ### Nachverfolgbarkeit
 

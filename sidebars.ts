@@ -94,6 +94,7 @@ const sidebars: SidebarsConfig = {
         page('console', 'quickstart', 'console/onboarding'),
         tutorials('console', { type: 'generated-index', slug: '/console/tutorials' }, [
           'console/console_quickstart',
+          'console/dashboard',
           'console/status',
         ]),
         page('console', 'faq', 'console/faq'),

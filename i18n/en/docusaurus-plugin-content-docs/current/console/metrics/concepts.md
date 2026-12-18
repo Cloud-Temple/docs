@@ -2,7 +2,7 @@
 title: Concepts
 ---
 import metricsHypervisorsCo2 from '@site/docs/console/metrics/images/metrics_hypervisors_co2.png'
-import shivaHome from '@site/docs/console/metrics/images/shiva_home.png'
+import dashboardOccupation from '@site/docs/console/images/dashboard_occupation_options.jpg'
 import shivaMetric_000 from '@site/docs/console/metrics/images/shiva_metric_000.png'
 import shivaMetric_001 from '@site/docs/console/metrics/images/shiva_metric_001.png'
 import shivaMetric_002 from '@site/docs/console/metrics/images/shiva_metric_002.png'
@@ -21,91 +21,93 @@ import grafanaDashboards_003 from '@site/docs/console/metrics/images/grafana_das
 import grafanaDashboards_004 from '@site/docs/console/metrics/images/grafana_dashboards_004.png'
 import grafanaDashboards_002 from '@site/docs/console/metrics/images/grafana_dashboards_002.png'
 
-## Introduction
+## Overview
 
-The majority of __Cloud Temple__ clients have visualization, monitoring, and metrics tools to track their operations.
+The majority of __Cloud Temple__ clients have visualization, monitoring, and metering tools for tracking their operations.
 
-The Console's philosophy is to enable data access to integrate into this tooling via an integrated Prometheus proxy.
+The Console's philosophy is to provide access to data so that it can integrate with this tooling via an integrated Prometheus proxy.
 
 This proxy allows you to query and manipulate data from a visualization tool such as [Grafana](https://grafana.com).
 
-However, it is possible to view certain performance data for your Cloud resources in the Console's web interface.
+However, it is possible to visualize certain performance data of your Cloud resources in the Console's web interface.
 
-*__Note:__ The __Cloud Temple__ philosophy is not to integrate only charts into the web interface, but also to provide the maximum amount of information accessible via the API*
+*__Note:__ The __Cloud Temple__ philosophy is not to integrate only charts in the web interface, but also to offer the maximum amount of information accessible via the API*
 
-The service also includes visibility of scheduled operations and incidents (interventions, maintenance, incident reports) from the Console, with email notifications.
+The service also includes visibility into scheduled operations and incidents (interventions, maintenance, incident reports) from the Console, with email notifications.
 
 ## Benefits
 
-| Benefit                      | Description                                                                                       |
+| Benefit                     | Description                                                                                       |
 |------------------------------|---------------------------------------------------------------------------------------------------|
-| Open standard                | Metrics are exposed in Prometheus format and queried in PromQL, with no proprietary language.    |
-| API-first                    | Every metric visible in the web interface is also accessible via the API.                        |
-| Immediate visibility         | Dashboards are integrated into the Console for IaaS VMware and OpenIaaS.                         |
-| Grafana-ready                | The Console can be added as a Prometheus datasource in Grafana, with open source dashboards.     |
-| Environmental metrics        | CO₂ emissions and energy consumption available natively.                                         |
+| Open standard              | Metrics are exposed in Prometheus format and queried in PromQL, with no proprietary language. |
+| API-first                    | Every metric visible in the web interface is also accessible via the API.                     |
+| Immediate visibility         | Dashboards are integrated into the Console for IaaS VMware and OpenIaaS.                    |
+| Ready-to-use Grafana      | The Console can be added as a Prometheus datasource in Grafana, with open source dashboards.      |
+| Environmental metrics  | CO₂ emissions and energy consumption available natively.                             |
 
 ## Features
 
-| Feature                         | Description                                                                          |
+| Feature                  | Description                                                                          |
 |---------------------------------|--------------------------------------------------------------------------------------|
-| Prometheus proxy                | PromQL-compatible API, accessible from Grafana or any compatible tool.               |
-| Integrated dashboards           | IaaS VMware and OpenIaaS metrics in the Console web interface.                       |
-| Environmental metrics           | CO₂ and energy consumption (kWh) per resource.                                       |
-| Operations and incidents        | Scheduled interventions and incidents visible in the Console, email notifications.   |
+| Prometheus Proxy                | PromQL-compatible API, queryable from Grafana or any compatible tool.          |
+| Integrated dashboards       | IaaS VMware and OpenIaaS metrics in the Console's web interface.                |
+| Environmental metrics     | CO₂ and energy consumption (kWh) per resource.                                 |
+| Operations and incidents         | Scheduled interventions and incidents visible in the Console, email notifications. |
 
-### Integrated dashboards in the web interface
+### Dashboards integrated in the web interface
 
-*__Note:__ To access these dashboards, you must have the __'metric_read'__ permission.*
+*__Note:__ To access these dashboards, you must have the __'metric_read'__ permission*
 
-#### Global Overview
+#### Global view
 
-The Console home page displays the main dashboard, presenting all metrics that provide a status overview of each product you have subscribed to within your environment. In case of issue(s) with your VMware and/or OpenIaaS products, alerts will be visible, with colors indicating their severity.
+The [tenant dashboard](../dashboard.md) offers customizable cards. For a metrics summary, click **Customize**, then add the **Infrastructure Occupancy** card. In its settings, select **VMware**, **OpenIaaS**, or both, depending on your access.
 
-These alerts are clickable and redirect to the relevant product page.
+This card displays CPU, RAM, and storage occupancy rates based on the latest available measurements, averaged across the relevant infrastructures. These rates are distinct from the limits displayed in the **Quotas** card. To review historical data, use the **Metrics** pages of each product described below.
 
-<img src={shivaHome} />
+<img src={dashboardOccupation} alt="Infrastructure Occupancy card settings, with VMware and OpenIaaS selection" style={{maxWidth: 380}} />
 
-#### VMware Metrics - Global View
+The **My alerts** card complements this summary. It allows you to choose the monitored alerts and the minimum level, then access the pages of the relevant resources. Its [settings and filters](../dashboard.md#reading-alerts) are independent from those of the metrics.
 
-In the __'VMware'__ menu, a specific dashboard is available in the __'Metrics'__ submenu. It includes 4 tabs:
+#### VMware Metrics - Global view
+
+In the __'VMware'__ menu, a specific dashboard is available in the __'Metrics'__ sub-menu. It groups 4 tabs:
 
 ##### Overview
 
-On this tab, you will find some of the metrics already present in the global dashboard discussed at the beginning of this chapter.
+This tab presents a summary of VMware metrics. The **Infrastructure Occupancy** card on the tenant dashboard provides a synthetic view, depending on the selected products.
 
 <img src={shivaMetric_000} />
 
-##### Calculation
+##### Compute
 
-On this tab, you will find the number of __AZ__, __Clusters__, __ESXs__, __carbon emissions__, __power consumption estimate__, as well as 7 charts
-providing a highly visual overview of your VMware environment. The power consumption estimate in kW/h is calculated based on the average of readings covering the selected period, expressed per hour.
+On this tab, you will find the number of __AZs__, __Clusters__, __ESXs__, __carbon emissions__, __consumption estimate__, as well as 7 charts
+providing a very visual overview of your VMware environment. The energy consumption estimate in kw/h is calculated based on the average of readings covering the selected period, normalized to one hour.
 
-You can choose the date range to cover, as well as the data grouping type (by default, data is grouped for the entire scope). For example, by selecting __Host__:
+You can choose the date range to cover, as well as the type of data grouping (by default, data is grouped for your entire scope). By choosing __Host__ for example:
 
 <img src={shivaMetric_001} />
 
 <img src={shivaMetric_002} />
 
-On hover over each chart, the details of resource names and their values are displayed. On clicking these same charts, a small tooltip opens, allowing you to more easily view the details corresponding to the clicked date:
+When hovering over each chart, the details of resource names and their values are displayed. When clicking on these same charts, a small tooltip opens, allowing you to more easily review the details corresponding to the clicked date:
 <img src={shivaMetric_014} />
 
 ##### Storage
 
-Similarly to the "Compute" tab, various information is displayed: the number of __AZ__, __datastore clusters__, __datastores__, as well as 2 charts. The same filtering principle applies, but here, we can group by __SDRS Cluster__ and __Datastore__.
+In the same way as on the "Compute" tab, you will find various information: the number of __AZs__, __datastore clusters__, __datastores__ as well as 2 charts. The same filtering principle applies, but here, we can group by __Cluster SDRS__ and __Datastore__.
 
 <img src={shivaMetric_004} />
 
-##### Virtual Machines
+##### Virtual machines
 
-Here you can find a global view of virtual machine health.
+You will find here a global view of virtual machine health.
 
-This summary provides, for the selected time range:
+This summary provides, over the selected time range:
 
-- the number of CPUs and the __average CPU utilization__,
-- the amount of memory in GB and the __average memory usage__,
-- the average __storage access latency__ for read and write operations,
-- the average __'CPU Ready'__ for the virtual machine (ce qui correspond au temps moyen d'attente de disponibilité d'un core physique par la machine virtuelle).
+- the number of CPUs and the __average CPU usage__,
+- the number of GB of memory and the __average memory usage__,
+- The averages of __storage access latency__ for read and write,
+- The average __'CPU Ready'__ of the virtual machine (which corresponds to the average waiting time for a physical core to become available to the virtual machine).
 
 <img src={shivaMetric_006} />
 
@@ -113,41 +115,42 @@ For each VM, you can access its performance history by clicking the green __'His
 
 <img src={shivaMetric_003} />
 
-You are then taken to the graphical visualization page for historical data, including an __environmental performance__ view :
+You then access the graphical visualization page of the historical data, including an __environmental performance__ view:
 
 <img src={shivaMetric_007} />
 
-#### VMware Metrics - View by Resource
+#### VMware Metrics - Per-resource view
 
-You can also view a portion of the metrics related to VMware, but this time more specifically for a given __Host__ or __Datastore__.
+It is also possible to view a portion of the metrics related to VMware, but this time more specifically for a given __Host__ or __Datastore__.
 
 ##### Host
 
-In the Host view, you can view, for a given period, the __energy consumption__ as well as the estimated __carbon emissions__.
+In the Host view, you can view for a given period the __energy consumption__ as well as the __carbon emissions__ estimate.
 
 <img src={shivaMetric_008} />
 
 ##### Datastore
 
-In the Datastore view, you can view __IOPS__ for a given period.
+In the Datastore view, you can view for a given period the __IOPS__.
 
 <img src={shivaMetric_009} />
 
 #### OpenIaaS Metrics
 
-In the __'OpenIaaS'__ menu, a specific dashboard is available in the __'Metrics'__ submenu. It includes 3 tabs:
+In the __'OpenIaaS'__ menu, a specific dashboard is available in the __'Metrics'__ sub-menu. It groups 3 tabs:
 
 ##### Overview
 
-On this tab, you will find a portion of the metrics already present in the global dashboard discussed at the beginning of this chapter.
+This tab presents a summary of OpenIaaS metrics. The **Infrastructure Occupancy** card on the tenant dashboard provides a synthetic view, depending on the selected products.
 
 <img src={shivaMetric_010} />
 
 ##### Compute
 
-On this tab, you will find the number of __AZ__, __Clusters__, and __Hosts__, along with 5 charts providing a highly visual overview of your OpenIaaS environment.
+On this tab, you will find the number of __AZs__, __Clusters__, __Hosts__, as well as 5 charts
+providing a very visual overview of your OpenIaaS environment.
 
-You can choose the date range to cover, as well as the data grouping type (by default, data is grouped across your entire scope). For example, selecting __Host__:
+You can choose the date range to cover, as well as the type of data grouping (by default, data is grouped for your entire scope). By choosing __Host__ for example:
 
 <img src={shivaMetric_011} />
 
@@ -155,22 +158,22 @@ You can choose the date range to cover, as well as the data grouping type (by de
 
 ##### Storage
 
-Similarly to the "Compute" tab, you will find various information: the number of __AZs__, __Clusters__, __Datastores__ as well as a chart. The same filtering principle applies, but here, we can group by __Block Storage__.
+In the same way as on the "Compute" tab, you will find various information: the number of __AZs__, __Clusters__, __Datastores__ as well as a chart. The same filtering principle applies, but here, we can group by __Block Storage__.
 
 <img src={shivaMetric_013} />
 
 ### Usage with __Grafana__
 
-Console Integration with Grafana
+Integration of the Console with Grafana
 
 The Cloud Temple Console can be used as a datasource for your [Grafana](https://grafana.com/) infrastructure.
 
-The console is Prometheus-compatible, enabling you to add it to Grafana as a Prometheus-type datasource. This allows you to:
+The Console is Prometheus-compatible, which allows it to be added in Grafana as a Prometheus-type datasource. You will then be able to:
 
-- Visualize all your metrics.
+- Visualize all of your metrics.
 - Create your own custom dashboards tailored to your needs.
 
-Cloud Temple also provides a [collection of dashboards](https://github.com/Cloud-Temple/console-grafana-iaas) ready-to-use, which you can use as a base or adapt to your specific use cases.
+Cloud Temple also provides a [collection of dashboards](https://github.com/Cloud-Temple/console-grafana-iaas) ready to use, which you can use as a base or adapt to your use cases.
 
 <img src={grafanaDashboards_003} />
 
@@ -190,10 +193,10 @@ The Console's Prometheus proxy exposes the series used by the [Health tab of eac
 | Memory usage | % | VM | `pubcloud_tenant_vm_memory_percent_gauge` |
 | Read throughput | Bytes/s | Disk | `pubcloud_tenant_vm_disk_xvd_read_bytes_gauge` |
 | Write throughput | Bytes/s | Disk | `pubcloud_tenant_vm_disk_xvd_write_bytes_gauge` |
-| Read IOPS | Operations/s | All disks of the VM | `pubcloud_tenant_vm_iops_read_gauge` |
-| Write IOPS | Operations/s | All disks of the VM | `pubcloud_tenant_vm_iops_write_gauge` |
+| Read IOPS | Operations/s | All VM disks | `pubcloud_tenant_vm_iops_read_gauge` |
+| Write IOPS | Operations/s | All VM disks | `pubcloud_tenant_vm_iops_write_gauge` |
 
-In your PromQL queries, use the `vm_uuid` label with the UUID indicated in the **Information** tab of the VM. Add the filter `stat="avg"` to select the average series used in the Console.
+In your PromQL queries, use the `vm_uuid` label with the UUID indicated in the **Information** tab of the VM. Add the `stat="avg"` filter to select the average series used in the Console.
 
 ## Architecture
 
@@ -205,22 +208,22 @@ The service is integrated into the Cloud Temple Console: metrics cover the resou
 
 ## Technical specifications
 
-| Parameter                          | Value                                     |
+| Parameter                          | Value                                    |
 |------------------------------------|-------------------------------------------|
-| Metrics format                     | Prometheus, PromQL queries                |
-| Dashboard scope                    | IaaS VMware, OpenIaaS                     |
-| Operations and incidents history   | 60 days                                   |
+| Metrics format               | Prometheus, PromQL queries               |
+| Dashboard scope     | IaaS VMware, OpenIaaS                     |
+| Operations and incidents history | 60 days                              |
 
 ## Security and compliance
 
-Observability is certified HDS and ISO 27001. It is included in the SecNumCloud-qualified and C5-compliant services.
+Observability is HDS and ISO 27001 certified. It is included in SecNumCloud-qualified services and C5-compliant.
 
 ## Reversibility
 
-| Operation                         | Method                                             | Cost     |
-|-----------------------------------|----------------------------------------------------|----------|
-| Metrics export                    | Prometheus collection into your tools, self-service | Included |
-| Activity log export               | Console Activity API                               | Included |
+| Operation                         | Method                                              | Cost   |
+|-----------------------------------|----------------------------------------------------|--------|
+| Metrics export              | Prometheus collection in your tools, self-service | Included |
+| Activity logs export    | Console Activity API                         | Included |
 
 ## Pricing
 

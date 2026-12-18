@@ -136,7 +136,7 @@ L'accesso alla Console è protetto su due livelli:
 - **gli indirizzi IP autorizzati**: solo gli indirizzi IP pubblici dichiarati dalla vostra organizzazione possono raggiungere la Console. La lista è unica per l'intera organizzazione, indipendentemente dal tenant da cui viene modificata;
 - **il doppio fattore**: è obbligatorio per tutti gli account della Console. Se la vostra organizzazione è federata al vostro stesso directory, vedere i [meccanismi di autenticazione](./iam/concepts.md#meccanismi-di-autenticazione).
 
-La procedura è descritta in [Connessione e sicurezza degli accessi](./onboarding.md#tappa-2-connettervi-e-proteggere-i-vostri-accessi).
+La procedura è descritta in [Connessione e sicurezza degli accessi](./onboarding.md#fase-2-connettersi-e-proteggere-i-propri-accessi).
 
 ### Tracciabilità
 

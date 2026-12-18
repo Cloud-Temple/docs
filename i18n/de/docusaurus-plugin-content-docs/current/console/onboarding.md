@@ -1,10 +1,10 @@
 ---
-title: Erste Schritte (Onboarding)
-description: "Erstellen Sie Ihre Organisation, sichern Sie Ihre Zugriffe ab, öffnen Sie Ihre Umgebungen, laden Sie Ihre Teams ein und aktivieren Sie Ihre Produkte. Die Einrichtung auf der Cloud Temple-Plattform, von der Registrierung bis zur ersten Bereitstellung."
+title: Startguide (Onboarding)
+description: "Erstellen Sie Ihre Organisation, sichern Sie Ihre Zugänge, eröffnen Sie Ihre Umgebungen, laden Sie Ihre Teams ein und aktivieren Sie Ihre Produkte. Die Einrichtung auf der Cloud Temple-Plattform, von der Registrierung bis zur ersten Bereitstellung."
 tags: [onboarding]
 ---
 import shivaLogin from '@site/docs/console/images/shiva_login.png'
-import shivaHome from '@site/docs/console/images/shiva_home.png'
+import dashboardPersonnaliser from '@site/docs/console/images/dashboard_personnaliser.jpg'
 import imgSelector from '@site/docs/console/images/shiva_org_selector.png'
 import tenantNew from '@site/docs/console/images/shiva_org_tenant_new.png'
 import orgAccess from '@site/docs/console/images/shiva_org_access.png'
@@ -14,40 +14,40 @@ import supportSelectProduct from '@site/docs/console/images/console_support_new_
 import tenantProductsEdit from '@site/docs/console/images/shiva_org_tenant_products_edit.png'
 import shivaOnboard_008 from '@site/docs/console/images/shiva_onboard_008.png'
 
-# Erste Schritte (Onboarding)
+# Startguide (Onboarding)
 
-Sie erstellen Ihre Organisation über ein Online-Formular in wenigen Minuten. Ihre Umgebungen werden anschließend mit einem Klick aus der Konsole erstellt. Sie können Produkte vollständig autonom aktivieren und deaktivieren, abgerechnet nach Nutzung. Das alles auf einer souveränen Infrastruktur, betrieben in Frankreich. Die Konsole zeigt Tenant für Tenant und Produkt für Produkt an, was unter die Qualifikation **SecNumCloud** fällt.
+Sie erstellen Ihre Organisation über ein Online-Formular, in wenigen Minuten. Ihre Umgebungen werden anschließend mit einem Klick aus der Konsole erstellt. Sie können Produkte vollständig autonom aktivieren und deaktivieren, abgerechnet nach Nutzung. Alles auf einer souveränen Infrastruktur, betrieben in Frankreich. Die Konsole signalisiert, Tenant für Tenant und Produkt für Produkt, was in den Geltungsbereich der **SecNumCloud**-Zertifizierung fällt.
 
 
 ## Was Sie bei der Registrierung erhalten
 
-- **Ohne Wartezeit**: Ein Formular genügt. Ihre Organisation wird automatisch in wenigen Minuten erstellt, ohne Eingriff unserer Teams.
-- **Ohne Mengenverpflichtung**: Self-Service-Produkte werden nach Nutzung abgerechnet.
-- **Ohne Nachtrag**: Eröffnen Sie neue Umgebungen unter Ihrem bestehenden Vertrag, zu den darin vorgesehenen Bedingungen.
-- **Souverän by Design**: In Frankreich betriebene Infrastruktur und ein in der Konsole identifizierter **SecNumCloud**-Qualifizierungsbereich.
+- **Ohne Verzögerung**: Ein Formular genügt. Ihre Organisation wird automatisch erstellt, in wenigen Minuten, ohne Eingreifen unserer Teams.
+- **Ohne Volumenverpflichtung**: Die Self-Service-Produkte werden nach Nutzung abgerechnet.
+- **Ohne Nachtrag**: Eröffnen Sie neue Umgebungen unter Ihrem bestehenden Vertrag, unter den darin vorgesehenen Bedingungen.
+- **Souverän by Design**: Infrastruktur, betrieben in Frankreich, und ein in der Konsole identifizierter Geltungsbereich der **SecNumCloud**-Zertifizierung.
 
 <a id="les-trois-parcours"></a>
 
 ## Die Schritte Ihrer Einrichtung
 
-Diese Seite beschreibt Ihre Einrichtung von Anfang bis Ende, in der Reihenfolge, in der Sie sie durchlaufen. Jeder Schritt ist kurz und verweist für die Details auf die Referenzdokumentation.
+Diese Seite beschreibt Ihre Einrichtung von Anfang bis Ende, in der Reihenfolge, in der Sie sie erleben. Jeder Schritt ist kurz und verweist auf die Referenzdokumentation für Details.
 
-1. [Ihre Organisation erstellen](#schritt-1-ihre-organisation-erstellen): das Registrierungsformular und was dahinter abläuft.
-2. [Anmelden und Zugriffe absichern](#schritt-2-anmelden-und-zugriffe-absichern): die Anmeldung, der zweite Faktor und die autorisierten IP-Adressen.
-3. [Eine Umgebung auswählen oder erstellen](#schritt-3-eine-umgebung-auswählen-oder-erstellen): ein Tenant pro Verwendungszweck, in wenigen Minuten und eigenständig erstellt.
+1. [Ihre Organisation erstellen](#schritt-1-ihre-organisation-erstellen): das Registrierungsformular und was dahinter ausgelöst wird.
+2. [Sich anmelden und Zugänge sichern](#schritt-2-sich-anmelden-und-zugänge-sichern): die Anmeldung, der Zwei-Faktor-Schutz und die autorisierten IP-Adressen.
+3. [Eine Umgebung auswählen oder erstellen](#schritt-3-eine-umgebung-auswählen-oder-erstellen): ein Tenant pro Verwendungszweck, in wenigen Minuten und autonom erstellt.
 4. [Ihre Mitarbeiter einladen](#schritt-4-ihre-mitarbeiter-einladen): ihre Konten und ihre Berechtigungen, Tenant für Tenant.
-5. [Ihre Produkte aktivieren](#schritt-5-ihre-produkte-aktivieren): ein Produkt öffnen, stoppen oder anfordern.
+5. [Ihre Produkte aktivieren](#schritt-5-ihre-produkte-aktivieren): ein Produkt eröffnen, stoppen oder anfordern.
 6. [Automatisieren](#schritt-6-automatisieren): die API der Konsole und der Terraform-Provider.
 
 Sobald alles eingerichtet ist, stellt Ihnen der [Rundgang durch die Konsole](./console_quickstart) den Rest der Oberfläche vor: Dashboard, Kosten, Protokollierung, Support.
 
-## Die Vokabeln, in zwei Wörtern
+## Die Vokabeln, in zwei Worten
 
 Die gesamte Plattform basiert auf zwei Ebenen.
 
 **Ihre Organisation**, das sind Sie: Ihr Unternehmen. Sie trägt Ihren Vertrag und Ihre Abrechnung.
 
-**Ein Tenant** ist eine Arbeitsumgebung innerhalb Ihrer Organisation. Sie können mehrere haben, die voneinander isoliert sind.
+**Ein Tenant**, das ist eine Arbeitsumgebung innerhalb Ihrer Organisation. Sie können mehrere haben, die voneinander getrennt sind.
 
 ```
 Votre organisation
@@ -56,12 +56,12 @@ Votre organisation
 └── Tenant « lab »
 ```
 
-Konkret: Sie schließen **einen** Vertrag und eröffnen Ihre Umgebungen unter den darin vorgesehenen Bedingungen, ohne Ihre Daten jemals untereinander zu vermischen. Eine Testumgebung abzugrenzen, eine Tochtergesellschaft zu isolieren oder ein Lab einzurichten erfordert keinen Vertragszusatz.
+Konkret: Sie schließen **einen** Vertrag und eröffnen Ihre Umgebungen unter den darin vorgesehenen Bedingungen, ohne Ihre Daten jemals zwischen ihnen zu vermischen. Eine Testumgebung abzugrenzen, eine Tochtergesellschaft zu isolieren oder ein Lab aufzubauen erfordert keinen Nachtrag.
 
-Zwei Rollen erhalten Zugriffe:
+Zwei Rollen erhalten Zugänge:
 
-- der **Organisationsbesitzer** hat Zugriff auf alles und lädt andere Benutzer ein
-- der **Tenant-Besitzer** hat Zugriff auf diese Umgebung
+- der **Eigentümer der Organisation** hat vollen Zugriff und lädt andere Benutzer ein
+- der **Eigentümer eines Tenants** hat Zugriff auf diese Umgebung
 
 Das kann dieselbe Person sein.
 
@@ -71,7 +71,7 @@ Das kann dieselbe Person sein.
 
 ## Schritt 1. Ihre Organisation erstellen
 
-Dies ist Ihr Einstiegspunkt auf der Plattform. Es erfolgt nur einmal und wird online durchgeführt.
+Das ist Ihr Einstiegspunkt auf der Plattform. Es passiert nur einmal und erfolgt online.
 
 ### Das Registrierungsformular
 
@@ -81,86 +81,86 @@ Es ist kurz und wird auf einmal ausgefüllt. Es fragt Sie nach vier Dingen.
 
 **Wer Sie sind.** Der Name Ihrer Organisation, ihre Rechtsform, ihr Sitzland und ihre SIREN-Nummer.
 
-**Wer die Plattform steuern wird.** Der Name, der Vorname und die berufliche E-Mail-Adresse der Person, die **Eigentümer der Organisation** sein wird. Diese Person erhält die Zugänge und lädt anschließend ihre Kollegen ein.
+**Wer die Plattform steuern wird.** Der Name, der Vorname und die berufliche E-Mail-Adresse der Person, die **Eigentümer der Organisation** sein wird. Diese Person erhält die Zugänge und lädt anschließend ihre Mitarbeiter ein.
 
-**Was Sie darauf ablegen werden.** Ihr Tätigkeitsbereich und die Art der Daten, die Ihr Projekt verarbeitet: Gesundheitsdaten, personenbezogene Daten, Finanzdaten, sensible Daten.
+**Was Sie dort unterbringen werden.** Ihr Tätigkeitsbereich und die Art der Daten, die Ihr Projekt verarbeitet: Gesundheitsdaten, personenbezogene Daten, Finanzdaten, sensible Daten.
 
-**Von wo Sie sich verbinden werden.** Die öffentlichen IP-Adressen, die zum Zugriff auf Ihre Konsole berechtigt sind.
+**Von wo Sie sich verbinden werden.** Die öffentlichen IP-Adressen, die zum Zugriff auf Ihre Konsole autorisiert sind.
 
 :::caution[IP-Adressen sind nicht optional]
 Nur die von Ihnen deklarierten Adressen können auf die Konsole zugreifen.
 
-Denken Sie daran, **alle** Ihre Standorte und VPN-Ausgänge einzubeziehen. Ein Versehen ist nicht endgültig: Die Liste kann anschließend eigenständig über die Konsole ergänzt werden (siehe [Eine IP-Adresse hinzufügen](#eine-ip-adresse-hinzufügen)).
+Denken Sie daran, **alle** Ihre Standorte und VPN-Ausgänge einzubeziehen. Ein Versehen ist nicht endgültig: Die Liste wird anschließend aus der Konsole heraus autonom ergänzt (siehe [IP-Adresse hinzufügen](#ip-adresse-hinzufügen)).
 :::
 
-Sie schließen ab, indem Sie bestätigen, dass Sie befugt sind, Ihre Organisation zu verpflichten, und die **[Allgemeinen Geschäftsbedingungen](https://www.cloud-temple.com/contracts)** akzeptieren.
+Sie beenden, indem Sie bestätigen, dass Sie befugt sind, Ihre Organisation zu verpflichten, und die **[Allgemeinen Geschäftsbedingungen](https://www.cloud-temple.com/contracts)** akzeptieren.
 
-### Was als Nächstes passiert
+### Was danach passiert
 
-Alles ist automatisch. Ihre Organisation wird auf Basis der von Ihnen eingegebenen Informationen erstellt, und Ihr Arbeitsbereich wird in den folgenden Minuten aufgebaut: Ihr Identitätsverzeichnis, Ihre erste Umgebung, Ihre Zugänge.
+Alles ist automatisch. Ihre Organisation wird aus den von Ihnen eingegebenen Informationen erstellt, und Ihr Bereich wird in den folgenden Minuten aufgebaut: Ihr Identitätsverzeichnis, Ihre erste Umgebung, Ihre Zugänge.
 
-Sie müssen in dieser Zeit keine Maßnahmen ergreifen.
+Sie müssen in dieser Zeit nichts unternehmen.
 
-:::tip[Diese erste Umgebung wird leer bereitgestellt]
-Die Umgebung, die durch Ihre Registrierung erstellt wird, hat **kein aktiviertes Produkt**: Sie wird von unserem Automatisierungssystem eingerichtet, ohne Formular, daher ohne Auswahlmöglichkeit. Das ist beabsichtigt: Es wird nichts abgerechnet, solange Sie kein Produkt selbst aktiviert haben.
+:::tip[Diese erste Umgebung kommt leer]
+Die durch Ihre Registrierung erstellte Umgebung hat **kein aktiviertes Produkt**: Sie wird von unserem Automaten aufgebaut, ohne Formular, daher ohne Auswahlmöglichkeit. Das ist beabsichtigt: Es wird nichts abgerechnet, solange Sie kein Produkt selbst aktiviert haben.
 
-Die vier Self-Service-Produkte sind **verfügbar** in Ihrer Konsole ab dem ersten Öffnen. Verfügbar bedeutet nicht aktiviert: Sie aktivieren sie, wenn Sie es entscheiden, siehe [Die Produkte](#les-produits).
+Die vier Self-Service-Produkte sind **verfügbar** in Ihrer Konsole ab der Eröffnung. Verfügbar bedeutet nicht aktiviert: Sie aktivieren sie, wenn Sie es entscheiden, siehe [Die Produkte](#les-produits).
 :::
 
 ### Was Sie erhalten
 
-Eine E-Mail zur **Kontoerstellung**, adressiert an den benannten Inhaber. Dort definieren Sie Ihr Passwort und aktivieren Ihren zweiten Authentifizierungsfaktor.
+Eine E-Mail zur **Kontoerstellung**, adressiert an den benannten Eigentümer. Sie definieren dort Ihr Passwort und aktivieren Ihren zweiten Authentifizierungsfaktor.
 
 Details: [Die E-Mails, die Sie erhalten](#les-courriels-que-vous-recevez).
 
 :::tip[Und der vertragliche Teil?]
-Er blockiert Sie nicht. Die administrativen und Abrechnungsdaten: Rechnungsadresse, Zahlungsart, Bestellreferenz werden parallel mit Ihrem Ansprechpartner bei Cloud Temple ergänzt. Sie warten nicht darauf, dass diese finalisiert sind, um die Plattform in Betrieb zu nehmen.
+Er blockiert Sie nicht. Die administrativen und abrechnungsrelevanten Informationen: Rechnungsadresse, Zahlungsart, Bestellreferenz werden parallel mit Ihrem Ansprechpartner bei Cloud Temple ergänzt. Sie warten nicht darauf, dass sie finalisiert sind, um die Plattform in die Hand zu nehmen.
 :::
 
 ---
 
 <a id="connexion-à-votre-tenant-cloud-temple"></a>
 
-## Schritt 2. Anmelden und Zugriffe absichern
+## Schritt 2. Sich anmelden und Zugänge sichern
 
 <a id="vous-êtes-connecté"></a>
 
-### Anmelden
+### Sich anmelden
 
-Die Konsole ist unter der Adresse [shiva.cloud-temple.com](https://shiva.cloud-temple.com) erreichbar oder über die direkte Adresse, die Ihnen per E-Mail mitgeteilt wurde.
+Die Konsole ist unter der Adresse [shiva.cloud-temple.com](https://shiva.cloud-temple.com) oder über die direkte Adresse erreichbar, die Ihnen per E-Mail mitgeteilt wurde.
 
-1. Geben Sie auf der ersten Seite die [Organisation](./iam/concepts.md#organisationen) an, in der Ihr Konto erstellt wurde, und klicken Sie dann auf **Anmelden**.
+1. Geben Sie auf der ersten Seite die [Organisation](./iam/concepts.md#organisationen) an, in der Ihr Konto erstellt wurde, und klicken Sie auf **Anmelden**.
 2. Authentifizieren Sie sich mit Ihrem Passwort und anschließend mit dem Einmalcode Ihres zweiten Faktors.
 
 <img src={shivaLogin} />
 
-Sie gelangen auf die Startseite der Konsole.
+Sie gelangen auf die Startseite der Konsole. Nach dem [Auswählen Ihres Arbeits-Tenants](#ihren-arbeits-tenant-auswählen) fasst das **Dashboard** die Informationen zusammen, auf die Sie Zugriff haben. Der Button **Anpassen** ermöglicht es, die Karten, deren Einstellungen und deren Anordnung in Tabs auszuwählen: siehe [Dashboard-Guide](./dashboard.md).
 
-<img src={shivaHome} />
+<img src={dashboardPersonnaliser} alt="Accès à la personnalisation du tableau de bord du tenant" />
 
-### Die Zwei-Faktor-Authentifizierung ist verpflichtend
+### Der Zwei-Faktor-Schutz ist obligatorisch
 
-Die Zwei-Faktor-Authentifizierung (MFA) ist für alle Konten der Konsole **verpflichtend**: Nach dem Passwort fragt die Konsole einen Einmalcode ab. Sie aktivieren sie über die E-Mail zur Kontoerstellung. Wenn Ihre Organisation mit Ihrem eigenen Verzeichnis föderiert ist, siehe die [Authentifizierungsmechanismen](./iam/concepts.md#authentifizierungsmechanismen).
+Die Zwei-Faktor-Authentifizierung (MFA) ist **obligatorisch** für alle Konten der Konsole: Nach dem Passwort verlangt die Konsole einen Einmalcode. Sie aktivieren ihn aus der E-Mail zur Kontoerstellung. Wenn Ihre Organisation mit Ihrem eigenen Verzeichnis federiert ist, siehe die [Authentifizierungsmechanismen](./iam/concepts.md#authentifizierungsmechanismen).
 
-### Eine IP-Adresse hinzufügen
+### IP-Adresse hinzufügen
 
-Da die Konsole auf einer SecNumCloud-qualifizierten Infrastruktur gehostet wird, ist der Zugriff auf sie auf die öffentlichen IP-Adressen beschränkt, die Sie autorisiert haben.
+Da die Konsole auf einer SecNumCloud-zertifizierten Infrastruktur gehostet wird, ist der Zugriff auf die von Ihnen autorisierten öffentlichen IP-Adressen beschränkt.
 
-Das **Hinzufügen** erfolgt über die Konsole, unter **Administration > Zugriff**. Die Seite listet die autorisierten öffentlichen Adressen auf; der Button **„IP-Adresse hinzufügen"** deklariert eine neue in CIDR-Notation, mit einer Beschreibung.
+Das **Hinzufügen** erfolgt aus der Konsole, unter **Administration > Zugänge**. Die Seite listet die autorisierten öffentlichen Adressen auf; der Button **« IP hinzufügen »** deklariert eine neue, in CIDR-Notation, mit einer Beschreibung.
 
 Sie benötigen das Recht `console_public_access_read`, um die Liste einzusehen, und `console_public_access_write`, um sie zu ergänzen.
 
-Rechnen Sie mit etwa **zehn Minuten**, bis die neue Adresse wirksam ist.
+Rechnen Sie mit **etwa zehn Minuten**, bis die neue Adresse wirksam ist.
 
 :::caution[Diese Liste gehört zu Ihrer Organisation]
-Es gibt nur eine Liste für die gesamte Organisation. Die Seite ist über einen Tenant erreichbar, aber **eine dort hinzugefügte Adresse autorisiert den Zugriff auf die Konsole für die gesamte Organisation**, nicht nur für diesen Tenant.
+Es gibt nur eine Liste für die gesamte Organisation. Die Seite ist von einem Tenant aus erreichbar, aber **eine dort hinzugefügte Adresse autorisiert den Zugriff auf die Konsole für die gesamte Organisation**, nicht nur für diesen Tenant.
 :::
 
-Die **Löschung** einer Adresse erfolgt über eine **Support-Anfrage** aus der Konsole. Dies ist bewusst so gestaltet: Der Entzug eines Zugriffs ist für diejenigen, die sich dahinter anmelden, eine irreversible Operation.
+Die **Löschung** einer Adresse erfolgt über eine **Support-Anfrage** aus der Konsole. Das ist beabsichtigt: Den Zugriff zu entfernen ist eine irreversible Operation für diejenigen, die sich dahinter anmelden.
 
 <img src={orgAccess} />
 
-Weiterführende Informationen: die [Sicherheitsempfehlungen](./security/security_recommendations.md) für den Zugriff auf die Konsole.
+Für weitere Informationen: die [Sicherheitsempfehlungen](./security/security_recommendations.md) für den Zugriff auf die Konsole.
 
 ---
 
@@ -170,12 +170,12 @@ Weiterführende Informationen: die [Sicherheitsempfehlungen](./security/security
 
 ### Ihren Arbeits-Tenant auswählen
 
-Die technischen Ressourcen (Rechenleistung, Speicher, Netzwerk…) sind **tenant-spezifisch** und werden nicht zwischen Tenants geteilt. Bevor Sie handeln, wählen Sie den Tenant aus, in dem Sie arbeiten:
+Die technischen Ressourcen (Rechenleistung, Speicher, Netzwerk…) sind **jeweils dem Tenant zugeordnet** und werden zwischen Tenants nicht geteilt. Bevor Sie handeln, wählen Sie den Tenant, in dem Sie arbeiten:
 
-- Öffnen Sie in der Kopfzeile oben in der Konsole die **Tenant-Auswahl** (sie zeigt Ihre Organisation und, wenn Sie in einem Tenant arbeiten, diesen Tenant) und klicken Sie im Bereich **Tenants** auf den gewünschten Tenant;
-- oder verwenden Sie unter **Administration > Tenants** die Aktion **„Zum Tenant wechseln"** in einer Zeile.
+- Öffnen Sie im Banner oben in der Konsole den **Tenant-Auswahlbereich** (er zeigt Ihre Organisation und, wenn Sie in einem Tenant arbeiten, diesen Tenant) und klicken Sie auf den gewünschten Tenant im Bereich **Tenants**;
+- oder unter **Administration > Tenants**, nutzen Sie die Aktion **« Zum Tenant verbinden »** einer Zeile.
 
-Das Auswahlmenü kennzeichnet die qualifizierten Tenants mit einem **SecNumCloud**-Badge.
+Der Auswahlbereich signalisiert zertifizierte Tenants mit einem **SecNumCloud**-Badge.
 
 <img src={imgSelector} />
 
@@ -183,49 +183,49 @@ Das Auswahlmenü kennzeichnet die qualifizierten Tenants mit einem **SecNumCloud
 
 Sie haben bereits eine Organisation und möchten eine neue Umgebung, für eine Testumgebung, ein neues Projekt oder eine Tochtergesellschaft.
 
-**Sie erledigen alles über die Konsole, unter den Bedingungen Ihres Vertrags. Kein Kontakt mit uns ist erforderlich.**
+**Sie erledigen alles aus der Konsole, unter den Bedingungen Ihres Vertrags. Keine Anfrage an uns ist erforderlich.**
 
 ### Die Schritte
 
-1. Klicken Sie unter **Administration > Tenants** auf **„Neuer Tenant"**.
-2. Vergeben Sie einen aussagekräftigen **Namen**: *production*, *recette*, der Name eines Projekts. Der Name wird live geprüft; eine Beschreibung ist möglich.
-3. Der Ersteller des Tenants wird standardmäßig dessen Eigentümer. Er kann anschließend weitere Verantwortliche über den Tab **Benutzer** hinzufügen, nachdem er sich im Tenant angemeldet hat.
-4. Wählen Sie die **Produkte** aus, die darin aktiviert werden sollen, und bestätigen Sie dann mit **„Erstellen"**.
+1. Unter **Administration > Tenants** klicken Sie auf **« Neuer Tenant »**.
+2. Geben Sie ihm einen aussagekräftigen **Namen**: *production*, *recette*, der Name eines Projekts. Der Name wird live geprüft; eine Beschreibung ist möglich.
+3. Der Ersteller des Tenants wird standardmäßig dessen Eigentümer. Er kann anschließend weitere Verantwortliche hinzufügen, über den Tab **Benutzer**, nachdem er sich mit dem Tenant verbunden hat.
+4. Wählen Sie die **Produkte** aus, die dort aktiviert werden sollen, und bestätigen Sie mit **« Erstellen »**.
 
 <img src={tenantNew} />
 
-### Was als Nächstes passiert
+### Was danach passiert
 
-Ihre Umgebung wird automatisch in wenigen Minuten aufgebaut. Sie müssen nichts tun.
+Ihre Umgebung wird automatisch aufgebaut, in wenigen Minuten. Sie müssen nichts tun.
 
-Falls der Tenant-Besitzer noch kein Konto hat, erhält er seine E-Mail zur Kontoerstellung. Falls er bereits eines hat, erhält er Zugriff auf die neue Umgebung ohne neue Einladung.
+Wenn der Eigentümer des Tenants noch kein Konto hat, erhält er seine E-Mail zur Kontoerstellung. Wenn er bereits eines hat, erhält er Zugriff auf die neue Umgebung ohne neue Einladung.
 
 :::tip[Nichts wird standardmäßig aktiviert]
-Sie wählen die Produkte des Tenants **bereits im Erstellungsformular** (Schritt 4 oben) aus und können diesen Umfang jederzeit anpassen. Kein Produkt wird geöffnet, ohne dass Sie es ausgewählt haben: Sie zahlen nur, was Sie verbrauchen.
+Sie wählen die Produkte des Tenants **bereits im Erstellungsformular** aus (Schritt 4 oben), und Sie können diesen Umfang jederzeit anpassen. Kein Produkt wird geöffnet, ohne dass Sie es angekreuzt haben: Sie zahlen nur, was Sie verbrauchen.
 :::
 
 ---
 
 ## Schritt 4. Ihre Mitarbeiter einladen
 
-Die Konten gelten **organisationsweit**; die Berechtigungen dagegen werden **Tenant für Tenant** vergeben.
+Die Konten sind **organisationseweit**; die Berechtigungen werden hingegen **Tenant für Tenant** vergeben.
 
-1. **Laden Sie den Mitarbeiter ein.** Unter **Administration > Benutzer** fragt die Schaltfläche **„Neuer Benutzer"** nach seiner E-Mail-Adresse. Er erhält eine Bestätigungs-E-Mail; sein Konto wird ausgegraut angezeigt, solange er es nicht bestätigt hat.
-2. **Erteilen Sie ihm seine Berechtigungen.** Ein neu erstelltes Konto hat **keine Berechtigungen**. Wählen Sie im Menü **Aktionen** des Benutzers **„Bearbeiten"** und aktivieren Sie dann die erforderlichen Berechtigungen in jedem Tenant, in dem er tätig sein soll.
+1. **Laden Sie den Mitarbeiter ein.** Unter **Administration > Benutzer** verlangt der Button **« Neuer Benutzer »** seine E-Mail-Adresse. Er erhält eine Bestätigungs-E-Mail; sein Konto erscheint ausgegraut, solange er sie nicht validiert hat.
+2. **Vergeben Sie ihm seine Berechtigungen.** Ein neu erstelltes Konto hat **keine Berechtigung**. Im Menü **Aktionen** des Benutzers wählen Sie **« Bearbeiten »** aus und kreuzen Sie die erforderlichen Berechtigungen an, in jedem Tenant, in dem er tätig sein soll.
 
 <img src={shivaOnboard_004} />
 
 <img src={shivaOnboard_005} />
 
-Um einen Benutzer einzuladen oder ihm eine Berechtigung zu erteilen, benötigen Sie das Recht `iam_write`, und Sie können nur eine Berechtigung erteilen, die Sie selbst besitzen.
+Um einen Benutzer einzuladen oder ihm eine Berechtigung zu geben, benötigen Sie das Recht `iam_write`, und Sie können nur eine Berechtigung vergeben, die Sie selbst besitzen.
 
-Die Einzelheiten der Verfahren (Neuanmeldung, Löschung, Tenant-Eigentümer) und die Liste der Berechtigungen finden Sie in der [IAM-Referenz](./iam/concepts.md). Wenn Ihre Organisation ihr eigenes Identitätsverzeichnis verwendet, siehe die [Tutorials zur Identitätsföderation](/console/iam/tutorials).
+Die Details der Verfahren (Neuanmeldung, Löschung, Tenant-Eigentümer) und die Liste der Berechtigungen finden Sie in der [IAM-Referenz](./iam/concepts.md). Wenn Ihre Organisation ihr eigenes Identitätsverzeichnis verwendet, siehe die [Föderations-Tutorials](/console/iam/tutorials).
 
-### Einen Verantwortlichen ändern
+### Einen Verantwortlichen wechseln
 
-Der Eigentümer der Organisation verwaltet die Benutzer und deren Berechtigungen direkt über die Konsole: siehe [Identitäten und Zugriffe](/console/iam).
+Der Eigentümer der Organisation verwaltet die Benutzer und ihre Berechtigungen direkt aus der Konsole: siehe [Identitäten und Zugänge](/console/iam).
 
-Er kann seine Berechtigungen auch an einen externen Partner oder einen Cloud-Temple-Projektleiter **delegieren**: nützlich, wenn Sie den Betrieb an einen Dritten auslagern.
+Er kann seine Rechte auch **delegieren** an einen externen Partner oder einen Cloud Temple-Projektleiter: nützlich, wenn Sie den Betrieb an einen Dritten übertragen.
 
 ---
 
@@ -233,33 +233,33 @@ Er kann seine Berechtigungen auch an einen externen Partner oder einen Cloud-Tem
 
 ## Schritt 5. Ihre Produkte aktivieren
 
-Ihre Anforderungen ändern sich. Hier erfahren Sie, wie Sie den Umfang einer bestehenden Umgebung weiterentwickeln.
+Ihre Bedürfnisse ändern sich. So passen Sie den Umfang einer bestehenden Umgebung an.
 
 ### Ein Produkt aktivieren
 
-Wenn das Produkt Teil Ihres Katalogs und in die Konsole integriert ist, wird es dort angezeigt: **aktivieren Sie es vollständig autonom** auf dem betreffenden Tenant. Rechnen Sie mit einigen Minuten, bis es verfügbar ist.
+Wenn das Produkt Teil Ihres Katalogs ist und sich in die Konsole integriert, erscheint es dort: **aktivieren Sie es vollständig autonom** auf dem betreffenden Tenant. Rechnen Sie mit wenigen Minuten, bis es nutzbar ist.
 
-In der Liste Ihrer Tenants öffnet die Aktion **„Produkte bearbeiten"** den Katalog. Aktivieren Sie die Produkte, die Sie öffnen möchten, und deaktivieren Sie die, die Sie stoppen möchten, und klicken Sie dann auf **Speichern**.
+Aus der Liste Ihrer Tenants öffnet die Aktion **« Produkte bearbeiten »** den Katalog. Kreuzen Sie diejenigen an, die Sie eröffnen möchten, entfernen Sie die Auswahl bei denen, die Sie stoppen möchten, und klicken Sie auf **Speichern**.
 
-Wenn es nicht angezeigt wird, ist es noch nicht in Ihrem Katalog, oder es handelt sich um einen Managed Service außerhalb der Konsole: siehe [Ein zusätzliches Produkt anfordern](#demander-un-produit-supplémentaire).
+Wenn es nicht erscheint, ist es noch nicht in Ihrem Katalog oder es handelt sich um einen Managed Service außerhalb der Konsole: siehe [Ein zusätzliches Produkt anfordern](#demander-un-produit-supplémentaire).
 
 <img src={tenantProductsEdit} />
 
 ### Ein Produkt stoppen
 
-Sie können ein Produkt deaktivieren, das Sie nicht mehr verwenden, und die Abrechnung wird damit gestoppt.
+Sie können ein Produkt deaktivieren, das Sie nicht mehr verwenden, und die Abrechnung stoppt mit ihm.
 
-Vorher wird eine Überprüfung durchgeführt: Wenn noch Ressourcen verbraucht werden, wird die Deaktivierung abgelehnt und die Konsole zeigt an, was blockiert. Löschen Sie diese Ressourcen und wiederholen Sie den Vorgang.
+Davor findet eine Prüfung statt: Wenn noch Ressourcen verbraucht werden, wird die Deaktivierung abgelehnt und die Konsole zeigt Ihnen, was blockiert. Löschen Sie diese Ressourcen und wiederholen Sie den Vorgang.
 
-Dies ist ein Schutzmechanismus: Er verhindert, dass ein noch genutzter Service unterbrochen wird und Daten verloren gehen.
+Das ist ein Schutz: Er verhindert, dass ein noch genutzter Service gekappt wird und dessen Daten verloren gehen.
 
 ### Die Produkte {/* #les-produits */}
 
 #### Was Sie selbst aktivieren
 
-Kein Produkt wird standardmäßig aktiviert, weder bei der Erstellung Ihrer Organisation noch bei der eines Tenants. Vier Produkte sind hingegen in Ihrer Konsole bereits ab der Eröffnung **verfügbar**: Sie aktivieren sie selbst auf dem Tenant Ihrer Wahl. Sie werden **nach Nutzung abgerechnet**, ohne Volumenverpflichtung oder zu verhandelnde Stufen: Sie zahlen nur, was Sie verbrauchen.
+Kein Produkt wird standardmäßig aktiviert, weder bei der Erstellung Ihrer Organisation noch bei der eines Tenants. Vier Produkte sind hingegen **verfügbar** in Ihrer Konsole ab der Eröffnung: Sie aktivieren sie selbst, auf dem Tenant Ihrer Wahl. Sie werden **nach Nutzung abgerechnet**, ohne Volumenverpflichtung oder zu verhandelnde Stufen: Sie zahlen nur, was Sie verbrauchen.
 
-| Produkt | Wofür es dient | Weitere Informationen |
+| Produkt | Wofür es dient | Mehr erfahren |
 | --- | --- | --- |
 | **VM Instances** | Virtuelle Maschinen auf Abruf | [Dokumentation](/public_cloud/vm_instances) |
 | **VPC** | Ein virtuelles privates Netzwerk | [Dokumentation](/network/vpc) |
@@ -268,47 +268,47 @@ Kein Produkt wird standardmäßig aktiviert, weder bei der Erstellung Ihrer Orga
 
 #### Der restliche Katalog
 
-Diese Produkte werden im Rahmen Ihres Vertrags mit Ihrem Vertriebsansprechpartner geöffnet:
+Diese Produkte werden im Rahmen Ihres Vertrags mit Ihrem Ansprechpartner geöffnet:
 
 - [IaaS VMware](/iaas_vmware) und [IaaS OpenSource](/iaas_opensource)
 - [Bare Metal](/iaas_bare-metal)
-- [PaaS OpenShift](/paas_openshift) und [Managed Kubernetes](/managed_kubernetes)
-- Verwaltete Datenbanken: [PostgreSQL](/managed_postgresql), [MariaDB](/managed_mariadb)
+- [PaaS OpenShift](/paas_openshift) und [Gemanagtes Kubernetes](/managed_kubernetes)
+- Gemanagte Datenbanken: [PostgreSQL](/managed_postgresql), [MariaDB](/managed_mariadb)
 - [Bastion](/bastion)
 - [Colocation](/housing)
 - [Private Backbone](/network/private_backbone) und [Internet](/network/internet)
 - [Marketplace](/marketplace)
 
-Übersicht: [unsere Produkte auf cloud-temple.com](https://www.cloud-temple.com/de/produkte/).
+Übersicht: [unsere Produkte auf cloud-temple.com](https://www.cloud-temple.com/produits/).
 
 ### Ein zusätzliches Produkt anfordern {/* #demander-un-produit-supplémentaire */}
 
-Das Produkt, das Sie wünschen, erscheint nicht in Ihrer Konsole? Es gibt zwei Fälle:
+Das gewünschte Produkt erscheint nicht in Ihrer Konsole? Zwei Fälle:
 
-- **Managed Service außerhalb der Konsole** (Managed Kubernetes, Managed-Datenbanken, AIOps): Er wird nicht in der Konsole erscheinen. Fragen Sie Ihren Vertriebsansprechpartner danach; die Teams von Cloud Temple nehmen ihn in Betrieb.
-- **Anderes Produkt**: Es befindet sich noch nicht in Ihrem Katalog. Gehen Sie wie folgt vor:
+- **Verwalteter Service außerhalb der Konsole** (Gemanagtes Kubernetes, gemanagte Datenbanken, AIOps): Er erscheint nicht in der Konsole. Fordern Sie ihn bei Ihrem Ansprechpartner an; die Teams von Cloud Temple nehmen ihn in Betrieb.
+- **Anderes Produkt**: Es befindet sich noch nicht in Ihrem Katalog. Führen Sie diese Schritte aus:
 
-1. Erstellen Sie aus der Konsole heraus eine **Support-Anfrage**
-2. Geben Sie das betreffende **Produkt** und das geplante Volumen an, sofern Sie es kennen
+1. Erstellen Sie in der Konsole eine **Supportanfrage**
+2. Geben Sie das betreffende **Produkt** an sowie das geplante Volumen, falls bekannt
 3. Wir melden uns bei Ihnen mit den Bedingungen
-4. Sobald es genehmigt wurde, erscheint das Produkt in Ihrer Konsole
+4. Nach Freigabe erscheint das Produkt in Ihrer Konsole
 5. Sie können es auf einem oder mehreren Tenants aktivieren
 
 <img src={supportSelectProduct} />
 
 #### Supportstufe ändern
 
-Es gibt drei Stufen, vorgestellt auf [unserer Website](https://www.cloud-temple.com/produits/niveaux-de-support).
+Drei Stufen existieren, vorgestellt auf [unserer Website](https://www.cloud-temple.com/produits/niveaux-de-support).
 
-Sie können die Stufe erhöhen oder senken: Stellen Sie die Anfrage über den Support aus der Konsole heraus oder an Ihren zuständigen Vertriebsmitarbeiter.
+Sie können die Stufe erhöhen oder senken: Stellen Sie die Anfrage über den Support aus der Konsole oder bei Ihrem Ansprechpartner.
 
 ---
 
 ## Schritt 6. Automatisieren
 
-Alles, was Sie in der Konsole tun, ist auch programmatisch möglich.
+Alles, was Sie in der Konsole tun, ist auch programmgesteuert möglich.
 
-- **Die API der Konsole** bietet Zugriff auf alle ihre Funktionen. Sie authentifizieren sich dort mit einem API-Schlüssel oder *Personal Access Token* (PAT), der an einen Tenant und an den Benutzer, der ihn erstellt hat, gebunden ist. Die Details der Aufrufe können Sie über das Benutzermenü (Ihr Avatar, oben rechts), Eintrag **APIs**, einsehen. Siehe die [API-Dokumentation](./api.md).
+- **Die API der Konsole** bietet Zugriff auf sämtliche Funktionen. Sie authentifizieren sich mit einem API-Schlüssel oder *Personal Access Token* (PAT), der an einen Tenant und den Benutzer, der ihn erstellt hat, gebunden ist. Die Details der Aufrufe sind über das Benutzermenü (Ihr Avatar, oben rechts), Eintrag **APIs**, einsehbar. Siehe [API-Dokumentation](./api.md).
 - **Der Terraform-Provider** steuert Ihre Plattform *as code*. Siehe [Terraform Provider](/terraform).
 
 <img src={shivaOnboard_008} />
@@ -317,15 +317,15 @@ Alles, was Sie in der Konsole tun, ist auch programmatisch möglich.
 
 ## Die E-Mails, die Sie erhalten {/* #les-courriels-que-vous-recevez */}
 
-Nur eine E-Mail erfordert eine Aktion von Ihnen.
+Nur eine E-Mail erfordert eine Aktion Ihrerseits.
 
-### Die E-Mail zur Kontoerstellung
+### Die E-Mail zur Kontenerstellung
 
 | | |
 | --- | --- |
 | **Absender** | `shiva.support@cloud-temple.com` |
 | **Empfänger** | Der Eigentümer der Organisation, dann jeder Tenant-Eigentümer, der noch kein Konto hat |
-| **Inhalt** | Ein Link zum Festlegen Ihres Passworts und zur Aktivierung Ihres zweiten Faktors (OTP) |
+| **Inhalt** | Ein Link zum Festlegen des Passworts und zur Aktivierung des zweiten Faktors (OTP) |
 | **Wann** | Wenige Minuten nach der Erstellung |
 | **Gültigkeit** | **96 Stunden** |
 
@@ -334,64 +334,64 @@ Nach 96 Stunden funktioniert der Link nicht mehr. Dies ist eine Sicherheitsmaßn
 
 Schreiben Sie an **`shiva.support@cloud-temple.com`**: Wir senden Ihnen einen neuen zu.
 
-Dies ist der einzige verfügbare Kanal zu diesem Zeitpunkt: Ohne Zugriff auf die Konsole können Sie dort noch keine Anfrage stellen.
+Dies ist der einzige zu diesem Zeitpunkt nutzbare Kanal: Ohne Zugriff auf die Konsole können Sie noch keine Anfrage dort stellen.
 :::
 
 :::note[Nichts erhalten?]
-Prüfen Sie Ihren Spam-Ordner: Die Nachricht wird manchmal gefiltert. Sie wird von **`shiva.support@cloud-temple.com`** gesendet: Erlauben Sie diese Adresse in Ihrem E-Mail-Programm. Falls Sie innerhalb der folgenden Stunde nichts erhalten haben, kontaktieren Sie uns unter derselben Adresse.
+Prüfen Sie Ihren Spam-Ordner: Die Nachricht wird manchmal gefiltert. Sie wird von **`shiva.support@cloud-temple.com`** versendet: Erlauben Sie diese Adresse in Ihrem E-Mail-Programm. Falls Sie innerhalb einer Stunde nichts erhalten haben, kontaktieren Sie uns unter derselben Adresse.
 :::
 
 ---
 
-## Häufig gestellte Fragen
+## Häufige Fragen
 
 **Wie lange dauert die Erstellung einer Umgebung?**
-Einige Minuten. Die Erstellung erfolgt automatisch, sowohl bei Ihrem ersten Zugang als auch bei einer neuen Umgebung.
+Wenige Minuten. Die Erstellung ist automatisch, sowohl für Ihre erste Ankunft als auch für eine neue Umgebung.
 
 **Wie viele Tenants kann ich erstellen?**
 So viele wie nötig, innerhalb der Bedingungen Ihres Vertrags.
 
-**Mein Projekt enthält Gesundheitsdaten oder sensible Daten. Kann ich mich online registrieren?**
+**Mein Projekt enthält Gesundheitsdaten oder sensible Daten. Kann ich mich online anmelden?**
 Ja. Geben Sie dies im Formular an: Ihre Organisation wird normal erstellt, und unsere Teams begleiten Sie bei der Aktivierung der betreffenden Dienste.
 
 **Kann ich die Verwaltung an einen Dienstleister delegieren?**
-Ja. Der Eigentümer der Organisation kann seine Rechte an einen externen Partner oder an einen Cloud-Temple-Projektleiter delegieren.
+Ja. Der Eigentümer der Organisation kann seine Rechte an einen externen Partner oder einen Cloud-Temple-Projektleiter delegieren.
 
-**Ich habe eine IP-Adresse vergessen, ich kann mich nicht mehr anmelden.**
-Wenn ein Kollege Ihrer Organisation noch Zugriff auf die Konsole hat, fügt er die Adresse über **Administration > Zugriff** hinzu. Wenn niemand mehr darauf zugreifen kann, schreiben Sie an **`shiva.support@cloud-temple.com`**: Das ist der Notkanal, wenn die Konsole nicht erreichbar ist.
+**Ich habe eine IP-Adresse vergessen und kann mich nicht mehr anmelden.**
+Falls ein Kollege Ihrer Organisation noch Zugriff auf die Konsole hat, fügt er die Adresse über **Administration > Zugriff** hinzu. Falls niemand mehr Zugriff hat, schreiben Sie an **`shiva.support@cloud-temple.com`**: Dies ist der Notkanal, wenn die Konsole nicht erreichbar ist.
 
-**Ich habe gerade ein Produkt aktiviert, ich sehe es noch nicht.**
-Bitte warten Sie einige Minuten. Wenn es immer noch nicht erscheint, kontaktieren Sie den Support.
+**Ich habe gerade ein Produkt aktiviert, es erscheint noch nicht.**
+Warten Sie wenige Minuten. Falls es weiterhin nicht erscheint, kontaktieren Sie den Support.
 
-Weitere Fragen zu Konten und Berechtigungen: siehe die [häufig gestellten Fragen zu IAM](./iam/quickstart.md).
+Weitere Fragen zu Konten und Rechten: Siehe [IAM-Häufige Fragen](./iam/quickstart.md).
 
 ---
 
-## Mehr erfahren
+## Weitere Informationen
 
 <div class="card-grid">
   <div class="card">
-    <h3>Rundgang durch die Konsole</h3>
+    <h3>Konsole erkunden</h3>
     <p>Der Rest der Oberfläche: Dashboard, Kosten, Protokollierung, Support.</p>
-    <a href="./console_quickstart" class="card-link">Rundgang starten &rarr;</a>
+    <a href="./console_quickstart" class="card-link">Besichtigung starten &rarr;</a>
   </div>
   <div class="card">
     <h3>Identitäten und Zugriffe</h3>
-    <p>Die Referenz zu Konten, Eigentümern und Berechtigungen, Tenant für Tenant.</p>
+    <p>Die Referenz für Konten, Eigentümer und Berechtigungen, Tenant für Tenant.</p>
     <a href="./iam" class="card-link">IAM erkunden &rarr;</a>
   </div>
   <div class="card">
     <h3>Ressourcen bestellen</h3>
-    <p>Stellen Sie Ihre ersten Ressourcen bereit und verfolgen Sie deren Verfügbarkeit.</p>
+    <p>Deployen Sie Ihre ersten Ressourcen und verfolgen Sie deren Bereitstellung.</p>
     <a href="./orders" class="card-link">Bestellungen ansehen &rarr;</a>
   </div>
   <div class="card">
     <h3>Abrechnung</h3>
-    <p>Verfolgen Sie Ihren Verbrauch nach Tenant und Produkt im Laufe des Monats.</p>
-    <a href="./billing/concepts" class="card-link">Zum Modul wechseln &rarr;</a>
+    <p>Verfolgen Sie Ihren Verbrauch nach Tenant und Produkt, im Laufe des Monats.</p>
+    <a href="./billing/concepts" class="card-link">Zum Modul &rarr;</a>
   </div>
   <div class="card">
-    <h3>Geteilte Verantwortung</h3>
+    <h3>Gemeinsame Verantwortung</h3>
     <p>Was Cloud Temple betreibt und was in Ihrer Verantwortung liegt.</p>
     <a href="../shared-responsibility" class="card-link">Modell lesen &rarr;</a>
   </div>

@@ -99,7 +99,7 @@ hide_table_of_contents: true
       <li><a href="./console/security/security_alarms">Security alerts</a></li>
       <li><a href="https://status.cloud-temple.com/" target="_blank" rel="noopener noreferrer">Status page</a></li>
       <li><a href="https://github.com/orgs/Cloud-Temple/projects/2" target="_blank" rel="noopener noreferrer">Roadmap</a></li>
-      <li><a href="./console/console_quickstart#access-to-technical-support">Contact support</a></li>
+      <li><a href="./console/console_quickstart#technical-support-access">Contact support</a></li>
     </ul>
   </div>
 </div>

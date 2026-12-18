@@ -1,47 +1,55 @@
 ---
-title: Erste Schritte mit OpenShift
+title: OpenShift-Einführung
 ---
-import oshiftMenu_001 from '@site/docs/paas_openshift/images/oshift_menu_001.png'
+import oshiftMenu_001 from '@site/docs/console/images/console_navigation.jpg'
 import oshiftSubMenu_001 from '@site/docs/paas_openshift/images/oshift_sub_menu_001.png'
 import oshiftClusterDetail_001 from '@site/docs/paas_openshift/images/oshift_cluster_detail_001.png'
 import oshiftMenu_002 from '@site/docs/paas_openshift/images/oshift_menu_002.png'
 import oshiftMenu_003 from '@site/docs/paas_openshift/images/oshift_menu_003.png'
 import oshiftOrder_001 from '@site/docs/paas_openshift/images/oshift_order_001.png'
 
-# Erste Schritte mit OpenShift
+# OpenShift-Einführung
 
-Diese Seite führt Sie durch die ersten Schritte zur Nutzung des Produkts **OpenShift** über die Cloud Temple-Konsole. Folgen Sie diesen Anweisungen, um die verfügbaren Menüs und Funktionen kennenzulernen.
+Diese Seite führt Sie durch die ersten Schritte zur Nutzung des Produkts **OpenShift** über die Cloud Temple-Konsole. Befolgen Sie diese Anweisungen, um die verfügbaren Menüs und Funktionen kennenzulernen.
+
+---
 
 ## Voraussetzungen
 
-Stellen Sie sicher, dass die folgenden Punkte erfüllt sind, bevor Sie beginnen:
+Bevor Sie beginnen, stellen Sie sicher, dass Folgendes erfüllt ist:
 
-1. **Aktivierte Abonnement**: Ihre Organisation muss ein OpenShift-Abonnement abgeschlossen haben.
-2. **Benutzerberechtigungen**: Ihr Benutzerkonto muss über die erforderlichen Berechtigungen verfügen, um auf OpenShift-Ressourcen zuzugreifen und diese zu verwalten.
+1. **Aktivierte Abo** : Ihre Organisation muss das Produkt OpenShift abonniert haben.
+2. **Benutzerberechtigungen** : Ihr Benutzerkonto muss über die erforderlichen Rechte verfügen, um auf OpenShift-Ressourcen zuzugreifen und diese zu verwalten.
+
+---
 
 ## Erster Zugriff und Bestellung
 
-Beim ersten Zugriff auf das OpenShift-Angebot nach Aktivierung der Subscription und Konfiguration der Berechtigungen wird folgende Startseite angezeigt:
+Bei Ihrem ersten Zugriff auf das Produkt OpenShift, nach Aktivierung des Abos und Konfiguration der Berechtigungen, wird ein Willkommensbildschirm angezeigt:
 
 <img src={oshiftOrder_001} />
 
-Diese Seite zeigt an, dass Sie noch keine OpenShift SecNumCloud-Cluster bereitgestellt haben.
+Dieser Bildschirm zeigt an, dass Sie noch keine OpenShift SecNumCloud-Cluster bereitgestellt haben.
 
 **Um Ihren ersten OpenShift SecNumCloud-Cluster zu bestellen, wenden Sie sich bitte an den Cloud Temple-Support.**
 
-Sobald Ihre Bestellung vom Support bearbeitet wurde und Ihr Cluster bereitgestellt ist, können Sie auf das OpenShift-Menü zugreifen.
+Sobald Ihre Bestellung vom Support bearbeitet und Ihr Cluster bereitgestellt wurde, können Sie auf das OpenShift-Menü zugreifen.
+
+---
 
 ## Zugriff auf die OpenShift-Oberfläche
 
-Sobald Ihr erster Cluster bereitgestellt ist, erscheint in der Cloud Temple-Konsole ein neues Menü mit dem Titel **OpenShift**. Dieses Menü enthält ein Hauptuntermenü: **Clusters**.
+Sobald Ihr erster Cluster bereitgestellt wurde, erscheint ein neues Menü mit der Bezeichnung **OpenShift** in der Cloud Temple-Konsole. Dieses Menü enthält ein Hauptuntermenü: **Cluster**.
 
-<img src={oshiftMenu_001} />
+<img src={oshiftMenu_001} alt="Navigation de la Console contenant l'entrée OpenShift" style={{maxWidth: 270}} />
 
-### 1. Liste der Clusters
+---
 
-Das Untermenü **Clusters** zeigt Ihnen eine Tabelle mit allen verfügbaren OpenShift-Clustern an, die innerhalb Ihres Tenants bereitgestellt wurden. Die Tabelle enthält die wichtigsten Informationen für jeden Cluster:
+### 1. Cluster-Liste
 
-- **Cluster-Name**
+Das Untermenü **Cluster** zeigt Ihnen eine Tabelle mit allen verfügbaren OpenShift-Clustern, die innerhalb Ihres Mandanten bereitgestellt wurden. Diese Tabelle enthält die wichtigsten Informationen zu jedem Cluster:
+
+- **Clustername**
 - **Zugriffs-URL**
 - **API-URL**
 - **Version**
@@ -50,29 +58,31 @@ Das Untermenü **Clusters** zeigt Ihnen eine Tabelle mit allen verfügbaren Open
 
 <img src={oshiftSubMenu_001} />
 
-💡 **Um detaillierte Informationen zu einem Cluster anzuzeigen, klicken Sie auf dessen Namen in der Tabelle.**
+💡 **Um auf die vollständigen Details eines Clusters zuzugreifen, klicken Sie auf seinen Namen in der Tabelle.**
 
-### 2. Details eines Clusters
+---
 
-Wenn Sie in der Liste auf den **Namen eines Clusters** klicken, wird eine Detailseite mit den vollständigen Informationen zum Cluster angezeigt:
+### 2. Cluster-Details
 
-**Konnektivitätsinformationen:**
+Wenn Sie auf den **Namen eines Clusters** in der Liste klicken, wird eine Detailseite mit den vollständigen Informationen zum Cluster angezeigt:
 
-- **Zugriffs-URL**: Weboberfläche des Clusters
-- **API-URL**: API-Einstiegspunkt für CLI-Operationen
+**Verbindungsinformationen:**
+
+- **Zugriffs-URL** : Weboberfläche des Clusters
+- **API-URL** : API-Einstiegspunkt für CLI-Operationen
 
 **Allgemeine Informationen:**
 
-- **Status**: Aktueller Zustand des Clusters
-- **Letzte Aktualisierung**: Datum der letzten Änderung
-- **Version**: Bereitgestellte OpenShift-Version
+- **Status** : Aktueller Zustand des Clusters
+- **Letzte Aktualisierung** : Datum der letzten Änderung
+- **Version** : Bereitgestellte OpenShift-Version
 
-**Knoten des Clusters:**
+**Cluster-Knoten:**
 
-Eine Tabelle enthält für jeden Knoten die folgenden Informationen:
+Eine Tabelle listet jeden Knoten mit den folgenden Informationen auf:
 
 - **Knotenname**
-- **Type**
+- **Typ**
 - **AZ** (Availability Zone)
 - **Status**
 - **CPU**
@@ -80,9 +90,11 @@ Eine Tabelle enthält für jeden Knoten die folgenden Informationen:
 
 <img src={oshiftClusterDetail_001} />
 
-## Zugriff auf die OpenShift-Administrationsoberfläche
+---
 
-Klicken Sie auf die **Zugriffs-URL** des Clusters, den Sie verwalten möchten. Sie gelangen in die Administrationsumgebung des Clusters:
+## Zugriff auf die OpenShift-Verwaltungsoberfläche
+
+Klicken Sie auf die **Zugriffs-URL** des Clusters, den Sie verwalten möchten. Sie gelangen in die Verwaltungsumgebung des Clusters:
 
 <img src={oshiftMenu_002} />
 
@@ -92,59 +104,59 @@ Nach der Authentifizierung können Sie Ihren Cluster verwalten:
 
 ### Ressourcen Ihrer Umgebung
 
-Nachfolgend die Verbindungs- und Konfigurationsinformationen, die für Ihre OpenShift-Umgebung spezifisch sind.
+Hier finden Sie die Verbindungs- und Konfigurationsinformationen, die spezifisch für Ihre OpenShift-Umgebung sind.
 
 #### Verbindungsdetails
 
-Um auf die verschiedenen OpenShift-Komponenten zuzugreifen, stellen Sie sicher, dass Ihr Tenant in der Konsole auf der Whitelist eingetragen ist (siehe Dokumentation: [Cloud Temple-Dokumentation](https://docs.cloud-temple.com/)).
+Um auf die verschiedenen OpenShift-Komponenten zuzugreifen, stellen Sie sicher, dass Ihr Mandant in der Konsole auf der Whitelist eingetragen ist (siehe Dokumentation: [Cloud Temple Documentation](https://docs.cloud-temple.com/)).
 
-- **Tenant-Konsolen-URL**:
-  [https://**your-tenant-id**.shiva.cloud-temple.com/](https://**your-tenant-id**.shiva.cloud-temple.com/)
+- **Mandanten-Konsole-URL** :
+  [https://**votre-id-locataire**.shiva.cloud-temple.com/](https://**votre-id-locataire**.shiva.cloud-temple.com/)
 
-- **OpenShift UI**:
-  [https://ui-ocp01-**your-tenant-id**.paas.cloud-temple.com/](https://ui-ocp01-**your-tenant-id**.paas.cloud-temple.com/)
+- **OpenShift UI** :
+  [https://ui-ocp01-**votre-id**.paas.cloud-temple.com/](https://ui-ocp01-**votre-id**.paas.cloud-temple.com/)
 
-- **Externe API**:
-  [https://api-ocp01-**your-tenant-id**.paas.cloud-temple.com](https://api-ocp01-**your-tenant-id**.paas.cloud-temple.com)
+- **Externe API** :
+  [https://api-ocp01-**votre-id**.paas.cloud-temple.com](https://api-ocp01-**votre-id**.paas.cloud-temple.com)
 
-- **GitOps (ARGOCD)**:
-  [https://gitops-ocp01-**your-tenant-id**.paas.cloud-temple.com/applications](https://gitops-ocp01-**your-tenant-id**.paas.cloud-temple.com/applications)
+- **GitOps (ARGOCD)** :
+  [https://gitops-ocp01-**votre-id**.paas.cloud-temple.com/applications](https://gitops-ocp01-**votre-id**.paas.cloud-temple.com/applications)
 
-#### Verbindung zum Cluster über die Befehlszeile (CLI)
+#### Verbindung zum Cluster über CLI
 
-Verwenden Sie den folgenden Befehl, um sich über die Befehlszeile (CLI) zu verbinden:
-
-```bash
-oc login https://api-ocp01-{Ihre-ID}.paas.cloud-temple.com/ --web
-```
-
-#### Zugriff auf den Registry
-
-Um auf die Registry zuzugreifen, melden Sie sich mit den folgenden Befehlen an:
+Um sich über die Befehlszeile (CLI) zu verbinden, verwenden Sie den folgenden Befehl:
 
 ```bash
-oc login https://api-ocp01-{Ihr-ID}.paas.cloud-temple.com --web
-docker login -u {Ihr-Benutzername} -p $(oc whoami -t) registry-ocp01-{Ihr-ID}.paas.cloud-temple.com
+oc login https://api-ocp01-{votre-id}.paas.cloud-temple.com/ --web
 ```
 
-Testen Sie anschließend die Erstellung und das Hochladen eines Docker-Images:
+#### Zugriff auf das Registry
+
+Um auf das Registry zuzugreifen, melden Sie sich mit den folgenden Befehlen an:
+
+```bash
+oc login https://api-ocp01-{votre-id}.paas.cloud-temple.com --web
+docker login -u {votre-utilisateur} -p $(oc whoami -t) registry-ocp01-{votre-id}.paas.cloud-temple.com
+```
+
+Testen Sie anschließend den Build und das Hochladen eines Docker-Images:
 
 ```bash
 docker build -t <namespace>/temp:latest .
-docker tag <namespace>/temp:latest registry-ocp01-{Ihr-ID}.paas.cloud-temple.com/<namespace>/temp:latest
-docker push registry-ocp01-{Ihr-ID}.paas.cloud-temple.com/<namespace>/temp:latest
+docker tag <namespace>/temp:latest registry-ocp01-{votre-id}.paas.cloud-temple.com/<namespace>/temp:latest
+docker push registry-ocp01-{votre-id}.paas.cloud-temple.com/<namespace>/temp:latest
 ```
 
-#### Konfiguration der Router und Load Balancer
+#### Konfiguration von Routern und Load Balancern
 
-Die Plattform bietet flexible Optionen für das **Routing des Datenverkehrs** und den **Lastausgleich**:
+Die Plattform bietet flexible Optionen für das **Traffic-Routing** und das **Load Balancing**:
 
 - Standardmäßig werden private Load Balancer für Routes und Ingresses verwendet.
 - Domains:
-  - `*.apps-priv-ocp01-{your-id}.paas.cloud-temple.com`
-  - `*.apps-ocp01-{your-id}.paas.cloud-temple.com`
+  - `*.apps-priv-ocp01-{votre-id}.paas.cloud-temple.com`
+  - `*.apps-ocp01-{votre-id}.paas.cloud-temple.com`
 
-Stellen Sie sicher, dass Ihre Routes oder Ingresses mit den passenden Labels oder Ingress-Klassen konfiguriert sind, um ein korrektes Routing zu gewährleisten.
+Stellen Sie sicher, dass Ihre Routes oder Ingresses mit den entsprechenden Labels oder Ingress-Klassen konfiguriert sind, um eine korrekte Routierung zu gewährleisten.
 
 Beispiel:
 
@@ -154,11 +166,11 @@ metadata:
     ct-router-type: public
 ```
 
-#### IaaS-Interconnect
+#### IaaS-Interkonnektion
 
 Die Netzwerkkonfigurationen spielen eine entscheidende Rolle für die Absicherung der Kommunikation mit OpenShift.
 
-- **Interconnect-Netzwerk**: 100.67.0.0/28  
-- **VIP des privaten Load Balancers**: 100.67.0.3  
+- **Interkonnektionsnetzwerk** : 100.67.0.0/28
+- **VIP des privaten Load Balancers** : 100.67.0.3
 
-Stellen Sie sicher, dass Ihre Firewall über eine dedizierte Schnittstelle verfügt und den Datenverkehr zwischen den angegebenen Netzwerken zulässt.
+Stellen Sie sicher, dass Ihre Firewall über eine dedizierte Schnittstelle verfügt und den Verkehr zwischen den angegebenen Netzen zulässt.

@@ -31,7 +31,7 @@ Before you begin, verify the following:
 
 - **Account and tenant**: your account has the `iam_offline_access` permission in the tenant where you want to **create** the PAT.
 - **PAT permissions**: select only the permissions required for the operations your script will perform. It is not necessary to add `iam_offline_access` to the PAT's permissions to use it on the authentication endpoint.
-- **Network access**: the public outbound IP used by your script must be authorized for the organization. See [adding an IP address in Administration > Access](./onboarding.md#add-an-ip-address). Allow approximately **10 minutes** for an addition to take effect. Viewing and modifying this list require `console_public_access_read` and `console_public_access_write` respectively; these permissions are not required for the PAT to authenticate.
+- **Network access**: the public outbound IP used by your script must be authorized for the organization. See [adding an IP address in Administration > Access](./onboarding.md#adding-an-ip-address). Allow approximately **10 minutes** for an addition to take effect. Viewing and modifying this list require `console_public_access_read` and `console_public_access_write` respectively; these permissions are not required for the PAT to authenticate.
 - **Tools**: the examples below use `curl` and a Bash-compatible shell.
 
 :::warning[The browser and the script may use different IPs]

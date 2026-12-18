@@ -2,14 +2,14 @@
 title: Visite de la Console
 ---
 import shivaProfil_006 from '@site/docs/console/images/shiva_profil_006.png'
-import shivaSupport from '@site/docs/console/images/shiva_support.png'
+import shivaSupport from '@site/docs/console/images/console_support_acces.jpg'
 import shivaSupport_01 from '@site/docs/console/images/shiva_support_01.png'
 import shivaSupport_02 from '@site/docs/console/images/shiva_support_02.png'
 import shivaSupport_03 from '@site/docs/console/images/shiva_support_03.png'
-import shivaOnboard_007 from '@site/docs/console/images/shiva_onboard_007.png'
+import consoleNavigation from '@site/docs/console/images/console_navigation.jpg'
 import shivaLogs from '@site/docs/console/images/shiva_logs.png'
 import shivaLogsDetail from '@site/docs/console/images/shiva_logs_detail.png'
-import shivaOnboard_009 from '@site/docs/console/images/shiva_onboard_009.png'
+import consoleNouveautes from '@site/docs/console/images/console_nouveautes.jpg'
 import shivaSupportCriticities from '@site/docs/console/images/shiva_incident_criticities.png'
 import imgSelector from '@site/docs/console/images/shiva_org_selector.png'
 import imgDashboard from '@site/docs/console/images/shiva_org_dashboard.png'
@@ -165,10 +165,17 @@ Le montant du mois en cours est **prévisionnel** : il est estimé à partir des
 - **Logs** — la page **Activités** retrace les opérations de lecture et d'écriture de l'organisation (onglets **Récents** / **Archivés**, filtres, export CSV) à des fins de traçabilité. Voir la section [Journalisation — Suivi des Activités](#journalisation---suivi-des-activités) ci-dessous.
 - **Support** — la page **Support** centralise les **tickets de l'organisation** (indicateurs, création de ticket, filtres, export). La création et le suivi des demandes sont décrits dans la section [Accès au support technique](#accès-au-support-technique) ci-dessous.
 
+## Tableau de bord du tenant
+
+Après avoir choisi votre tenant, le **Tableau de bord** rassemble les informations accessibles à votre utilisateur sous forme de cartes. La disposition initiale présente les alertes, la consommation, les commandes et les activités récentes, selon vos droits.
+
+Le bouton **Personnaliser** permet d'ajouter et de régler les cartes, de les déplacer, de changer leur largeur et de les répartir dans des onglets. La disposition est enregistrée pour votre utilisateur et le tenant sélectionné.
+
+Consultez [Personnaliser le tableau de bord](./dashboard.md) pour découvrir les cartes, leurs réglages et le fonctionnement de la sauvegarde.
+
 ## Accès aux fonctionnalités utilisateur via l'interface web
 
-L'ensemble des fonctionnalités accessibles à votre utilisateur (en fonction de ses droits) est situé à gauche de l'écran, dans le bandeau vert.
-Les fonctionnalités sont regroupés par module. Cela regroupe principalement :
+Les fonctionnalités accessibles à votre utilisateur sont regroupées dans la navigation à gauche de l'écran. Les entrées proposées dépendent des produits activés et de vos permissions. Elles donnent notamment accès à :
 
 - L'__inventaire__ de vos ressources,
 - Le __suivi des opérations__,
@@ -177,25 +184,13 @@ Les fonctionnalités sont regroupés par module. Cela regroupe principalement :
 - L'accès aux __services annexes__ (Bastion, monitoring, ...)
 - L'__administration de votre organisation__ (Gestion des tenants, des droits, ...)
 
-L'activation d'un module pour un utilisateur dépend des droits de l'utilisateur. Par exemple le module __'Commande'__ ne sera pas disponible si l'utilisateur ne dispose pas du droit __'ORDER'__.
+<img src={consoleNavigation} alt="Navigation de la Console : tableau de bord, gestionnaire des coûts, marketplace et produits" style={{maxWidth: 270}} />
 
-Voici une présentation des différents modules disponibles. De nouveaux modules viennent enrichir la console régulièrement :
-<div style={{display: 'flex'}}>
-<img src={shivaOnboard_007} style={{'margin-right': 20}}/>
-<div>
-- __Tableau de Bord__ : permet d'avoir rapidement une vue sur le __total des ressources de calcul et de stockage__, les statistiques de la __sauvegarde__ et une __synthèse des dossiers de support__,
-- __Inventaire__ : permet d'avoir une vue de l'ensemble de vos ressources de type __'machines virtuelles'__. Si les __tags__ sont utilisés, il permet d'avoir une vue par __tag__ (par exemple, vue métier, vue applicatif, ...),
-- __Infogérance__ : donne accès au suivi de vos __demandes de support__ et à la __métrologie des services__,
-- __IaaS__ : permet le __pilotage des infrastructures IaaS VMware__ (Machines virtuelles, clusters, hyperviseurs, réplications, sauvegarde, ...),
-- __OpenIaaS__ : permet le __pilotage des ressources Xen Orchestra__ (Machines virtuelles, sauvegarde, ...),
-- __OpenShift__ : permet le pilotage de votre **architecture PaaS RedHat OpenShift** et le management de vos containers sur les 3 zones de disponibilité de la plateforme.
-- __Bastion__ : Permet de déployer et de piloter des appliances bastion SSH/RDP dans vos réseaux,
-- __Réseau__ : permet le pilotage des __réseaux de niveau 2 et 3__, des __IP publiques__ et de vos __circuits télécoms__,
-- __Colocation__ : Offre la vue sur les équipements situés en zone de __collocation mutualisée ou dédiée__,
-- __Commande__ : Permet la commande de ressources et le suivi des déploiements,
-- __Administration__ : Regroupe les fonctions d'administration des utilisateurs et des tenants ainsi que l'accès à la journalisation globale.
-</div>
-</div>
+- **Tableau de bord** : rassemble les [cartes personnalisables](./dashboard.md) du tenant.
+- **Gestionnaire des coûts** : permet de suivre la consommation.
+- **Marketplace** : donne accès au catalogue et au suivi des commandes.
+- **Produits** : regroupe les services accessibles, notamment VM Instances, VMware, OpenIaaS, OpenShift, Bare Metal, Bastion, Stockage, Bases de données, Réseau, IA et Colocation.
+- **Administration**, plus bas dans la navigation : regroupe notamment Support, Utilisateurs, Logs et Accès.
 
 ## Gestion de la langue
 
@@ -209,9 +204,9 @@ La configuration est faite pour chaque tenant [tenant](iam/concepts.md#tenant).
 
 ## Accès au support technique
 
-À tout moment, vous pouvez contacter __l'équipe de support Cloud Temple__ via __l'icône 'bouée'__ situé en haut à droite de l'écran.
+À tout moment, vous pouvez contacter __l'équipe de support Cloud Temple__ via __l'icône 'bouée'__ située en haut à droite de l'écran. La page **Support** est également accessible dans la section **Administration** de la navigation.
 
-<img src={shivaSupport} />
+<img src={shivaSupport} alt="Icône de bouée donnant accès au support" />
 
 Vous serez guidé pendant tout le processus de demande de support.
 
@@ -322,9 +317,9 @@ Une fois l'opération terminée, une activité passe dans l'onglet "Archivés" e
 
 ## Consultation des dernières mises à jour
 
-Cliquez en bas à gauche du bandeau vert sur l'icône __'Nouveautés'__. Vous aurez le détail des modifications pour chaque version de la console Cloud Temple.
+Cliquez sur **Nouveautés**, en bas à gauche de la navigation. Vous aurez le détail des modifications pour chaque version de la Console Cloud Temple.
 
-<img src={shivaOnboard_009} />
+<img src={consoleNouveautes} alt="Bouton Nouveautés situé en bas de la navigation" />
 
 <a id="accès-aux-fonctionnalités-utilisateur-via-lapi"></a>
 <a id="provider-terraform"></a>

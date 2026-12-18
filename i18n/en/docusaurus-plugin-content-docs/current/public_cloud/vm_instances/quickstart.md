@@ -2,25 +2,28 @@
 title: Getting Started Guide
 ---
 
+import dashboardQuotas from '@site/docs/console/images/dashboard_quotas_options.jpg'
+import consoleNavigation from '@site/docs/console/images/console_navigation.jpg'
+
 ## Prerequisites
 
 Before you begin, make sure you have the following:
 
 - An active **Cloud Temple Tenant**
-- At minimum a **Standard Support** subscription for a direct client; **Basic Support** is intended for clients accompanied by a trained partner (see the [FAQ](./faq))
-- The necessary permissions in your Cloud Temple organization
+- At least a **Standard Support** subscription for a direct client; **Basic Support** is intended for clients assisted by a trained partner (see the [FAQ](./faq))
+- The necessary permissions within your Cloud Temple organization
 
 ## Accessing the VM Instances Service
 
 Log in to the **Cloud Temple Console** and navigate to **VM Instances** from the main menu.
 
-![Dashboard Console Cloud Temple](@site/docs/public_cloud/vm_instances/images/vm_instances_dashboard_overview.png)
+The [tenant dashboard](../../console/dashboard.md) can be customized to track VM Instances. Add a **Quotas** card and check **VM Instances** in its settings to display quota usage. A **My Resources** card allows you to display the virtual machine counter. The available information depends on your permissions.
 
-The dashboard provides an overview of the consumed VM Instances resources (storage, CPU, RAM) as well as the number of active virtual machines.
+<img src={dashboardQuotas} alt="Quotas card settings, with the VM Instances product selected" style={{maxWidth: 380}} />
 
 Select **VM Instances** in the left sidebar.
 
-![Navigation to VM Instances](@site/docs/public_cloud/vm_instances/images/vm_instances_navigation_cloud_public.png)
+<img src={consoleNavigation} alt="Console menu containing the VM Instances entry" style={{maxWidth: 270}} />
 
 You arrive at the list of your VM Instances:
 
@@ -30,7 +33,7 @@ The table displays for each VM: its name, its status (On / Off), the availabilit
 
 ## Deploying a Virtual Machine
 
-Click the **+ New virtual machine** button in the top right to open the creation wizard. This wizard is completed in **9 steps**.
+Click the **+ New virtual machine** button in the top right to open the creation wizard. This wizard is carried out in **9 steps**.
 
 ### Step 1 — Instance Family
 
@@ -40,7 +43,7 @@ Choose the **instance family** suited to your workload:
 
 | Family | Description | CPU |
 |---------|-------------|-----|
-| **Development** | Cost optimized, for test and staging environments | Shared |
+| **Development** | Cost-optimized, for test and staging environments | Shared |
 | **General Purpose** | Optimal vCPU/RAM balance for standard workloads | Shared |
 
 :::info
@@ -53,8 +56,7 @@ The **Performance** family (dedicated vCPU) is available via the custom template
 
 Select the **availability zone (AZ)** in which your VM will be hosted (e.g. `fr1-az01`).
 
-This choice does not require subscribing to the billed AZ activation of the
-IaaS offer: this subscription is not a prerequisite for VM Instances.
+This choice does not require subscribing to the billed AZ activation of the IaaS offer: this subscription is not a prerequisite for VM Instances.
 
 ### Step 3 — Choose an Image
 
@@ -76,7 +78,7 @@ Choose a **predefined template** or create a **Custom template**:
 
 - `dev-1`: 1 vCPU
 - `dev-2`: 2 vCPU / 8 GB RAM (selected by default)
-- **Custom**: freely enter the number of vCPU and the amount of RAM
+- **Custom**: freely enter the number of vCPUs and the amount of RAM
 
 ### Step 5 — Name and Backup Policy
 
@@ -86,7 +88,7 @@ Fill in:
 
 | Parameter | Description |
 |-----------|-------------|
-| **Name** | Unique name of your VM in the tenant |
+| **Name** | Unique name of your VM within the tenant |
 | **Backup Policy** | `No Backup` by default, or a retention policy if the backup option is subscribed |
 
 This step also displays a summary of the selected operating system and the system disk size.
@@ -95,7 +97,7 @@ This step also displays a summary of the selected operating system and the syste
 
 ![Step 6: Cloud Init](@site/docs/public_cloud/vm_instances/images/vm_instances_creation_etape6_cloudinit.png)
 
-This step is **optional**. It allows you to pre-configure your VM at first boot via two editors:
+This step is **optional**. It allows you to pre-configure your VM on first boot via two editors:
 
 - **Cloud Config**: SSH key injection, hostname configuration, package installation, etc.
 - **Network Config**: static network configuration (Netplan format)
@@ -160,7 +162,7 @@ From the list, click on a VM to open its detail panel.
 
 ![VM Detail - Information](@site/docs/public_cloud/vm_instances/images/vm_instances_detail_informations.png)
 
-View and modify your VM parameters:
+View and modify your VM settings:
 - Name, UUID, availability zone
 - Instance family, OS model
 - CPU, RAM (modifiable when VM is off)
@@ -225,4 +227,4 @@ See the [Terraform documentation](/terraform) for provider installation and conf
 - [Cloud Temple public documentation](https://docs.cloud-temple.com/home)
 - [API reference](https://shiva.cloud-temple.com/api/)
 - [Terraform documentation](/terraform)
-- [Availability zones concepts](../../additional_content/concepts_regional.md#availability-zones)
+- [Availability zone concepts](../../additional_content/concepts_regional.md#availability-zones)
