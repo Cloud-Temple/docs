@@ -1,7 +1,7 @@
 ---
 title: Guide de démarrage d'OpenShift
 ---
-import oshiftMenu_001 from '@site/docs/paas_openshift/images/oshift_menu_001.png'
+import oshiftMenu_001 from '@site/docs/console/images/console_navigation.jpg'
 import oshiftSubMenu_001 from '@site/docs/paas_openshift/images/oshift_sub_menu_001.png'
 import oshiftClusterDetail_001 from '@site/docs/paas_openshift/images/oshift_cluster_detail_001.png'
 import oshiftMenu_002 from '@site/docs/paas_openshift/images/oshift_menu_002.png'
@@ -41,7 +41,7 @@ Une fois votre commande traitée par le support et votre cluster déployé, vous
 
 Une fois votre premier cluster déployé, un nouveau menu intitulé **OpenShift** apparaît dans la console Cloud Temple. Ce menu contient un sous-menu principal : **Clusters**.
 
-<img src={oshiftMenu_001} />
+<img src={oshiftMenu_001} alt="Navigation de la Console contenant l'entrée OpenShift" style={{maxWidth: 270}} />
 
 ---
 

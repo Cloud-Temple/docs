@@ -34,7 +34,7 @@ import shivaCpool_007 from '@site/docs/iaas_vmware/images/shiva_cpool_007.png'
 import shivaCpool_008Build from '@site/docs/iaas_vmware/images/shiva_cpool_008_build.png'
 import shivaCpool_008Firm from '@site/docs/iaas_vmware/images/shiva_cpool_008_firm.png'
 import shivaCpool_006 from '@site/docs/iaas_vmware/images/shiva_cpool_006.png'
-import shivaSupport from '@site/docs/console/images/shiva_support.png'
+import shivaSupport from '@site/docs/console/images/console_support_acces.jpg'
 import shivaVmPolitiquesBackupAssignMandatory from '@site/docs/iaas_vmware/images/shiva_vm_politiques_backup_assign_mandatory.png'
 import shivaVmPolitiquesBackup from '@site/docs/iaas_vmware/images/shiva_vm_politiques_backup.png'
 import shivaVmDisquesVirtuelsPolitiques from '@site/docs/iaas_vmware/images/shiva_vm_disques_virtuels_politiques.png'
@@ -445,7 +445,7 @@ La création d'une nouvelle politique de sauvegarde est réalisée par __une dem
     Le nom de la politique de sauvegarde
     Les caractéristiques (x jours, y semaines, z mois, ...)
 
-<img src={shivaSupport} />
+<img src={shivaSupport} alt="Icône de bouée donnant accès au support" />
 
 ### Assigner une politique de sauvegarde à une machine virtuelle
 

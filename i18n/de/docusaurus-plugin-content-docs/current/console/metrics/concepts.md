@@ -2,7 +2,7 @@
 title: Konzepte
 ---
 import metricsHypervisorsCo2 from '@site/docs/console/metrics/images/metrics_hypervisors_co2.png'
-import shivaHome from '@site/docs/console/metrics/images/shiva_home.png'
+import dashboardOccupation from '@site/docs/console/images/dashboard_occupation_options.jpg'
 import shivaMetric_000 from '@site/docs/console/metrics/images/shiva_metric_000.png'
 import shivaMetric_001 from '@site/docs/console/metrics/images/shiva_metric_001.png'
 import shivaMetric_002 from '@site/docs/console/metrics/images/shiva_metric_002.png'
@@ -21,133 +21,134 @@ import grafanaDashboards_003 from '@site/docs/console/metrics/images/grafana_das
 import grafanaDashboards_004 from '@site/docs/console/metrics/images/grafana_dashboards_004.png'
 import grafanaDashboards_002 from '@site/docs/console/metrics/images/grafana_dashboards_002.png'
 
-## Einführung
+## Vorstellung
 
-Die Mehrheit der __Cloud Temple__-Kunden verfügt über Tools zur Visualisierung, zum Monitoring und zur Metrikerfassung zur Verfolgung ihrer Operationen.
+Die Mehrheit der __Cloud Temple__-Kunden verfügt über Visualisierungs-, Monitoring- und Metrikwerkzeuge zur Überwachung ihrer Operationen.
 
-Die Philosophie der Konsole besteht darin, den Datenzugriff zu ermöglichen, um sich über einen integrierten Prometheus-Proxy in dieses Tooling zu integrieren.
+Die Philosophie der Console besteht darin, den Zugriff auf die Daten zu ermöglichen, um sich über einen integrierten Prometheus-Proxy in dieses Werkzeug einzugliedern.
 
-Dieser Proxy ermöglicht es Ihnen, Daten von einem Visualisierungstool wie [Grafana](https://grafana.com) abzufragen und zu manipulieren.
+Dieser Proxy ermöglicht es Ihnen, Daten aus einem Visualisierungstool wie [Grafana](https://grafana.com) abzufragen und zu manipulieren.
 
-Es ist jedoch möglich, bestimmte Performance-Daten Ihrer Cloud-Ressourcen in der Weboberfläche der Konsole anzuzeigen.
+Es ist jedoch möglich, bestimmte Leistungsdaten Ihrer Cloud-Ressourcen in der Web-Oberfläche der Console anzuzeigen.
 
-*__Hinweis:__ Die Philosophie von __Cloud Temple__ besteht nicht nur darin, Diagramme in der Weboberfläche zu integrieren, sondern auch maximal viele Informationen bereitzustellen, die über die API zugänglich sind.*
+*__Hinweis:__ Die Philosophie von __Cloud Temple__ besteht nicht nur darin, Grafiken in die Web-Oberfläche zu integrieren, sondern auch die maximale Anzahl an Informationen über die API zugänglich zu machen.*
 
-Der Dienst umfasst außerdem die Sichtbarkeit geplanter Vorgänge und Vorfälle (Interventionen, Wartungen, Vorfallberichte) über die Konsole, mit Benachrichtigungen per E-Mail.
+Der Service umfasst auch die Sichtbarkeit auf geplante Operationen und Vorfälle (Eingriffe, Wartungen, Vorfallberichte) über die Console, mit E-Mail-Benachrichtigungen.
 
 ## Vorteile
 
-| Vorteil                      | Beschreibung                                                                                      |
+| Vorteil                     | Beschreibung                                                                                       |
 |------------------------------|---------------------------------------------------------------------------------------------------|
-| Offener Standard             | Die Metriken werden im Prometheus-Format bereitgestellt und mit PromQL abgefragt, ohne proprietäre Sprache. |
-| API-first                    | Jede in der Weboberfläche sichtbare Metrik ist auch über die API zugänglich.                     |
-| Sofortige Sichtbarkeit       | Für IaaS VMware und OpenIaaS sind Dashboards in die Konsole integriert.                          |
-| Grafana sofort einsatzbereit | Die Konsole wird in Grafana als Prometheus-Datenquelle hinzugefügt, mit Open-Source-Dashboards.  |
-| Umweltmetriken               | CO₂-Emissionen und Energieverbrauch nativ verfügbar.                                             |
+| Offener Standard              | Die Metriken werden im Prometheus-Format bereitgestellt und per PromQL abgefragt, ohne proprietäre Sprache. |
+| API-first                    | Jede in der Web-Oberfläche sichtbare Metrik ist auch über die API zugänglich.                     |
+| Sofortige Sichtbarkeit         | Dashboards sind für IaaS VMware und OpenIaaS in der Console integriert.                    |
+| Grafana sofort einsatzbereit      | Die Console wird als Prometheus-Datasource in Grafana hinzugefügt, mit Open-Source-Dashboards.      |
+| Umweltmetriken  | CO₂-Emissionen und Energieverbrauch sind nativ verfügbar.                             |
 
 ## Funktionen
 
-| Funktion                        | Beschreibung                                                                         |
+| Funktion                  | Beschreibung                                                                          |
 |---------------------------------|--------------------------------------------------------------------------------------|
-| Prometheus-Proxy                | PromQL-kompatible API, abrufbar über Grafana oder jedes kompatible Tool.             |
-| Integrierte Dashboards          | Metriken für IaaS VMware und OpenIaaS in der Weboberfläche der Konsole.              |
-| Umweltmetriken                  | CO₂ und Energieverbrauch (kWh) pro Ressource.                                        |
-| Vorgänge und Vorfälle           | Geplante Interventionen und Vorfälle in der Konsole sichtbar, E-Mail-Benachrichtigungen. |
+| Prometheus-Proxy                | PromQL-kompatible API, abrufbar aus Grafana oder jedem kompatiblen Tool.          |
+| Integrierte Dashboards       | IaaS-VMware- und OpenIaaS-Metriken in der Web-Oberfläche der Console.                |
+| Umweltmetriken     | CO₂ und Energieverbrauch (kWh) pro Ressource.                                 |
+| Operationen und Vorfälle         | Geplante Eingriffe und Vorfälle in der Console sichtbar, E-Mail-Benachrichtigungen. |
 
-### In die Web-Oberfläche integrierte Dashboards
+### Integrierte Dashboards in der Web-Oberfläche
 
-*__Hinweis:__ Für den Zugriff auf diese Dashboards ist die Berechtigung __'metric_read'__ erforderlich.*
+*__Hinweis:__ Um auf diese Dashboards zuzugreifen, ist das Recht __'metric_read'__ erforderlich.*
 
-#### Übersicht
+#### Gesamtansicht
 
-Die Startseite der Konsole zeigt das Haupt-Dashboard, das alle Metriken darstellt, die eine Statusübersicht über alle Produkte ermöglichen, für die Sie in Ihrem Geltungsbereich ein Abonnement abgeschlossen haben. Bei Problemen mit Ihren VMware- und/oder OpenIaaS-Produkten werden Warnungen angezeigt, deren Farbe der Kritikalität entspricht.
+Das [Tenant-Dashboard](../dashboard.md) bietet anpassbare Karten. Für eine Zusammenfassung der Metriken klicken Sie auf **Anpassen** und fügen Sie die Karte **Infrastrukturbelegung** hinzu. Wählen Sie in deren Einstellungen **VMware**, **OpenIaaS** oder beides, je nach Ihren Zugriffsrechten.
 
-Diese Warnungen sind anklickbar und leiten zur entsprechenden Produktseite weiter.
+Diese Karte zeigt die Belegungsquoten für CPU, RAM und Speicher auf Basis der letzten verfügbaren Messwerte, gemittelt über die betroffenen Infrastrukturen. Diese Quoten unterscheiden sich von den in der Karte **Quotas** angezeigten Grenzen. Um Historien zu untersuchen, verwenden Sie die Seiten **Metriken** jedes Produkts, die unten beschrieben sind.
 
-<img src={shivaHome} />
+<img src={dashboardOccupation} alt="Paramètres de la carte Occupation de l'infrastructure, avec sélection de VMware et OpenIaaS" style={{maxWidth: 380}} />
 
-#### VMware-Metriken - Gesamtübersicht
+Die Karte **Meine Alerts** ergänzt diese Zusammenfassung. Sie ermöglicht die Auswahl der überwachten Alerts und des Mindestniveaus, sowie den Zugriff auf die Seiten der betroffenen Ressourcen. Ihre [Einstellungen und Filter](../dashboard.md#alerts-lesen) sind unabhängig von denen der Metriken.
 
-Im Menü __'VMware'__ ist ein spezifisches Dashboard im Untermenü __'Metriken'__ verfügbar. Es umfasst 4 Registerkarten :
+#### VMware-Metriken - Gesamtansicht
+
+Im Menü __'VMware'__ ist ein spezifisches Dashboard im Untermenü __'Metriken'__ verfügbar. Es gruppiert 4 Tabs:
 
 ##### Übersicht
 
-Auf diesem Tab finden sich ein Teil der Metriken, die bereits zu Beginn dieses Kapitels im globalen Dashboard behandelt wurden.
+Dieser Tab zeigt eine Zusammenfassung der VMware-Metriken. Die Karte **Infrastrukturbelegung** des Tenant-Dashboards bietet eine synthetische Ansicht, je nach ausgewählten Produkten.
 
 <img src={shivaMetric_000} />
 
 ##### Berechnung
 
-Auf diesem Tab finden Sie die Anzahl der __AZ__, der __Clusters__, der __ESXs__, die __CO₂-Emission__, die __Verbrauchsabschätzung__ sowie 7 Diagramme,
-die eine sehr visuelle Bestandsaufnahme Ihrer VMware-Umgebung darstellen. Die Verbrauchsabschätzung in kw/h wird auf Basis des Durchschnitts der Messwerte berechnet, die den gewählten Zeitraum abdecken, und auf eine Stunde hochgerechnet.
+In diesem Tab finden Sie die Anzahl der __AZ__, der __Clusters__, der __ESXs__, die __Kohlenstoffemission__, die __Verbrauchsschätzung__ sowie 7 Diagramme, die einen sehr visuellen Überblick über Ihre VMware-Umgebung geben. Die Verbrauchsschätzung in kw/h wird auf Basis des Durchschnitts der Messwerte berechnet, die den gewählten Zeitraum abdecken, bezogen auf eine Stunde.
 
-Sie können den abzudeckenden Datumsbereich sowie den Typ der Datenaggregation auswählen (standardmäßig werden die Daten für Ihren gesamten Umfang aggregiert). Bei der Auswahl von __Host__ z. B.:
+Sie können das abgedeckte Datumsintervall sowie den Typ der Datengruppierung wählen (standardmäßig werden die Daten für Ihren gesamten Bereich gruppiert). Bei Auswahl von __Host__ z. B.:
 
 <img src={shivaMetric_001} />
 
 <img src={shivaMetric_002} />
 
-Beim Überfahren der einzelnen Diagramme mit der Maus werden die Details der Ressourcennamen und deren Werte angezeigt. Beim Klicken auf diese Diagramme öffnet sich eine kleine Tooltip, die es Ihnen ermöglicht, die Details zum angeklickten Datum leichter einzusehen:
+Beim Überfahren der Diagramme mit der Maus werden die Details der Ressourcennamen und deren Werte angezeigt. Beim Klick auf dieselben Diagramme öffnet sich ein kleines Tooltip, das es Ihnen ermöglicht, die Details zum geklickten Datum leichter einzusehen:
 <img src={shivaMetric_014} />
 
 ##### Speicher
 
-Ebenso wie auf der Registerkarte „Berechnung“ finden sich hier verschiedene Informationen: die Anzahl der __AZ__, der __Datastore-Cluster__ und der __Datastores__ sowie 2 Diagramme. Das gleiche Filterprinzip gilt hier, jedoch können wir nach __SDRS-Cluster__ und __Datastore__ gruppieren.
+Auf dieselbe Weise wie im Tab "Berechnung" finden Sie verschiedene Informationen: die Anzahl der __AZ__, der __Datastore-Clusters__, der __Datastores__ sowie 2 Diagramme. Das gleiche Filterprinzip gilt, aber hier können wir nach __Cluster SDRS__ und __Datastore__ gruppieren.
 
 <img src={shivaMetric_004} />
 
 ##### Virtuelle Maschinen
 
-Hier erhalten Sie einen globalen Überblick über den Status der virtuellen Maschinen.
+Hier finden Sie eine Gesamtansicht des Zustands der virtuellen Maschinen.
 
-Diese Zusammenfassung zeigt für den ausgewählten Zeitraum:
+Diese Zusammenfassung zeigt, für den gewählten Zeitraum:
 
-- die Anzahl der CPUs und die __durchschnittliche CPU-Auslastung__,
-- die Anzahl der GB Speicher und die __durchschnittliche Speichernutzung__,
-- die durchschnittlichen __Speicherzugriffszeiten__ beim Lesen und Schreiben,
-- die durchschnittliche __'CPU Ready'__-Zeit der virtuellen Maschine (entspricht der durchschnittlichen Wartezeit auf die Verfügbarkeit eines physischen Cores durch die virtuelle Maschine).
+- die Anzahl der CPU und den __Durchschnitt der CPU-Auslastung__,
+- die Anzahl der GB Speicher und den __Durchschnitt der Speichernutzung__,
+- die Durchschnittswerte der __Speicherzugriffslatenz__ beim Lesen und Schreiben,
+- den durchschnittlichen __'CPU Ready'__-Wert der virtuellen Maschine (was der durchschnittlichen Wartezeit auf die Verfügbarkeit eines physischen Cores durch die virtuelle Maschine entspricht).
 
 <img src={shivaMetric_006} />
 
-Für jede VM können Sie auf den Verlauf ihrer Leistungsdaten zugreifen, indem Sie auf das grüne Symbol __'Verlauf'__ in der Aktionsspalte der virtuellen Maschine klicken:
+Für jede VM können Sie auf die Historie ihrer Leistungsdaten zugreifen, indem Sie auf das grüne Icon __'Historique'__ der virtuellen Maschine in der Spalte Aktion klicken:
 
 <img src={shivaMetric_003} />
 
-Sie gelangen dann zur Seite zur grafischen Darstellung der historischen Daten, einschließlich einer __Umweltmetriken__-Ansicht:
+Sie gelangen dann auf die Seite zur grafischen Visualisierung der historischen Daten, einschließlich einer Ansicht der __umweltbezogenen Leistung__ :
 
 <img src={shivaMetric_007} />
 
-#### VMware-Metriken - Ansicht nach Ressource
+#### VMware-Metriken - Ansicht pro Ressource
 
-Zudem ist es möglich, einen Teil der VMware-bezogenen Metriken einzusehen, dieses Mal jedoch spezifischer für einen bestimmten __Host__ oder ein bestimmtes __Datastore__.
+Es ist auch möglich, einen Teil der mit VMware verbundenen Metriken einzusehen, diesmal jedoch spezifischer für einen bestimmten __Host__ oder einen bestimmten __Datastore__.
 
 ##### Host
 
-In der Host-Ansicht können für einen bestimmten Zeitraum der __Energieverbrauch__ sowie die Schätzung der __Kohlenstoffemissionen__ eingesehen werden.
+In der Ansicht eines Hosts können Sie für einen bestimmten Zeitraum den __Energieverbrauch__ sowie die Schätzung der __Kohlenstoffemissionen__ einsehen.
 
 <img src={shivaMetric_008} />
 
 ##### Datastore
 
-In der Datastore-Ansicht können Sie für einen bestimmten Zeitraum die __IOPS__ einsehen.
+In der Ansicht eines Datastores können Sie für einen bestimmten Zeitraum die __IOPS__ einsehen.
 
 <img src={shivaMetric_009} />
 
 #### OpenIaaS-Metriken
 
-Im Menü __'OpenIaaS'__ ist ein spezifisches Dashboard im Untermenü __'Metriken'__ verfügbar. Es umfasst 3 Registerkarten:
+Im Menü __'OpenIaaS'__ ist ein spezifisches Dashboard im Untermenü __'Metriken'__ verfügbar. Es gruppiert 3 Tabs:
 
 ##### Übersicht
 
-Auf diesem Tab finden sich ein Teil der Metriken, die bereits zu Beginn dieses Kapitels im globalen Dashboard erläutert wurden.
+Dieser Tab zeigt eine Zusammenfassung der OpenIaaS-Metriken. Die Karte **Infrastrukturbelegung** des Tenant-Dashboards bietet eine synthetische Ansicht, je nach ausgewählten Produkten.
 
 <img src={shivaMetric_010} />
 
 ##### Berechnung
 
-Auf diesem Tab finden Sie die Anzahl der __AZ__, __Clusters__ und __Hosts__ sowie 5 Diagramme, die eine sehr visuelle Übersicht Ihrer OpenIaaS-Umgebung bieten.
+In diesem Tab finden Sie die Anzahl der __AZ__, der __Clusters__, der __Hosts__ sowie 5 Diagramme, die einen sehr visuellen Überblick über Ihre OpenIaaS-Umgebung geben.
 
-Sie können den abzudeckenden Datumsbereich sowie den Typ der Datenaggregation auswählen (standardmäßig werden die Daten für Ihren gesamten Umfang aggregiert). Beispiel: Auswahl von __Host__:
+Sie können das abgedeckte Datumsintervall sowie den Typ der Datengruppierung wählen (standardmäßig werden die Daten für Ihren gesamten Bereich gruppiert). Bei Auswahl von __Host__ z. B.:
 
 <img src={shivaMetric_011} />
 
@@ -155,22 +156,22 @@ Sie können den abzudeckenden Datumsbereich sowie den Typ der Datenaggregation a
 
 ##### Speicher
 
-Ebenso wie auf der Registerkarte "Berechnung" finden sich hier verschiedene Informationen: die Anzahl der __AZ__, der __Clusters__ und der __Datastores__ sowie ein Diagramm. Das gleiche Filterprinzip gilt auch hier, jedoch können wir nach __Block Storage__ gruppieren.
+Auf dieselbe Weise wie im Tab "Berechnung" finden Sie verschiedene Informationen: die Anzahl der __AZ__, der __Clusters__, der __Datastores__ sowie ein Diagramm. Das gleiche Filterprinzip gilt, aber hier können wir nach __Block Storage__ gruppieren.
 
 <img src={shivaMetric_013} />
 
 ### Verwendung mit __Grafana__
 
-Integration der Konsole mit Grafana
+Integration der Console mit Grafana
 
-Die Cloud Temple Konsole kann als Datenquelle für Ihre [Grafana](https://grafana.com/)-Infrastruktur verwendet werden.
+Die Cloud Temple Console kann als Datasource für Ihre [Grafana](https://grafana.com/)-Infrastruktur verwendet werden.
 
-Die Konsole ist Prometheus-kompatibel, sodass sie in Grafana als Datenquelle vom Typ Prometheus hinzugefügt werden kann. Sie können damit:
+Die Console ist Prometheus-kompatibel, was es ermöglicht, sie in Grafana als Prometheus-Datasource hinzuzufügen. Sie können dann:
 
 - Alle Ihre Metriken visualisieren.
-- Eigene, an Ihre Anforderungen angepasste Dashboards erstellen.
+- Eigene benutzerdefinierte Dashboards erstellen, die an Ihre Bedürfnisse angepasst sind.
 
-Cloud Temple stellt zudem eine [Sammlung an Dashboards](https://github.com/Cloud-Temple/console-grafana-iaas) bereit, die sofort einsatzbereit sind und als Grundlage dienen oder an Ihre Anwendungsfälle angepasst werden können.
+Cloud Temple stellt außerdem eine [Sammlung von Dashboards](https://github.com/Cloud-Temple/console-grafana-iaas) bereit, die sofort einsatzbereit sind und als Grundlage dienen oder an Ihre Anwendungsfälle angepasst werden können.
 
 <img src={grafanaDashboards_003} />
 
@@ -178,51 +179,51 @@ Cloud Temple stellt zudem eine [Sammlung an Dashboards](https://github.com/Cloud
 
 <img src={grafanaDashboards_002} />
 
-Um Ihre Grafana-Instanz mit der Konsole zu verbinden, folgen Sie der Anleitung [Erste Schritte](quickstart.md).
+Um Ihre Grafana-Instanz mit der Console zu verbinden, folgen Sie dem [Einstiegsleitfaden](quickstart.md).
 
 #### VM-Instanz-Metriken in Prometheus
 
 Der Prometheus-Proxy der Console stellt die Serien bereit, die vom [Tab Zustand jeder VM](../../public_cloud/vm_instances/quickstart.md#registerkarte-gesundheit) verwendet werden.
 
-| Messgröße | Einheit | Bereich | Prometheus-Serie |
+| Messung | Einheit | Bereich | Prometheus-Serie |
 | --- | --- | --- | --- |
 | CPU-Auslastung | % | VM | `pubcloud_tenant_vm_cpu_usage_percent_gauge` |
-| Speichernutzung | % | VM | `pubcloud_tenant_vm_memory_percent_gauge` |
-| Lesedurchsatz | Bytes/s | Festplatte | `pubcloud_tenant_vm_disk_xvd_read_bytes_gauge` |
-| Schreibdurchsatz | Bytes/s | Festplatte | `pubcloud_tenant_vm_disk_xvd_write_bytes_gauge` |
-| Lese-IOPS | Operationen/s | Alle Festplatten der VM | `pubcloud_tenant_vm_iops_read_gauge` |
-| Schreib-IOPS | Operationen/s | Alle Festplatten der VM | `pubcloud_tenant_vm_iops_write_gauge` |
+| Speicherauslastung | % | VM | `pubcloud_tenant_vm_memory_percent_gauge` |
+| Lesedurchsatz | Bytes/s | Datenträger | `pubcloud_tenant_vm_disk_xvd_read_bytes_gauge` |
+| Schreibdurchsatz | Bytes/s | Datenträger | `pubcloud_tenant_vm_disk_xvd_write_bytes_gauge` |
+| Lese-IOPS | Operationen/s | Alle Datenträger der VM | `pubcloud_tenant_vm_iops_read_gauge` |
+| Schreib-IOPS | Operationen/s | Alle Datenträger der VM | `pubcloud_tenant_vm_iops_write_gauge` |
 
 Verwenden Sie in Ihren PromQL-Abfragen das Label `vm_uuid` mit der UUID, die im Tab **Informationen** der VM angegeben ist. Fügen Sie den Filter `stat="avg"` hinzu, um die Durchschnittsserien auszuwählen, die in der Console verwendet werden.
 
 ## Architektur
 
-Ein in die Konsole integrierter Prometheus-Proxy stellt die Metriken Ihrer Ressourcen bereit. Ihr Visualisierungstool (zum Beispiel Grafana) fragt diesen Proxy als Prometheus-Datenquelle ab, mit Ihren Zugangsdaten für die Konsole.
+Ein in die Console integrierter Prometheus-Proxy stellt die Metriken Ihrer Ressourcen bereit. Ihr Visualisierungstool (z. B. Grafana) fragt diesen Proxy als Prometheus-Datasource mit Ihren Console-Anmeldedaten ab.
 
 ## Regionen und Verfügbarkeitszonen
 
-Der Dienst ist in die Cloud Temple-Konsole integriert: Die Metriken decken die Ressourcen Ihrer Tenants ab, unabhängig von ihrer Verfügbarkeitszone.
+Der Service ist in die Cloud Temple Console integriert: Die Metriken umfassen die Ressourcen Ihrer Tenants, unabhängig von deren Verfügbarkeitszone.
 
-## Technische Spezifikationen
+## Technische Merkmale
 
-| Parameter                          | Wert                                      |
+| Parameter                          | Wert                                    |
 |------------------------------------|-------------------------------------------|
-| Metrikformat                       | Prometheus, PromQL-Abfragen               |
-| Umfang der Dashboards              | IaaS VMware, OpenIaaS                     |
-| Verlauf der Vorgänge und Vorfälle  | 60 Tage                                   |
+| Metrikformat               | Prometheus, PromQL-Abfragen               |
+| Bereich der Dashboards     | IaaS VMware, OpenIaaS                     |
+| Historie der Operationen und Vorfälle | 60 Tage                              |
 
-## Sicherheit und Compliance
+## Sicherheit und Konformität
 
-Observability ist nach HDS und ISO 27001 zertifiziert. Es ist in den SecNumCloud-qualifizierten und C5-konformen Diensten enthalten.
+Observability ist HDS- und ISO 27001-zertifiziert. Es ist in die SecNumCloud-qualifizierten und C5-konformen Dienste eingeschlossen.
 
 ## Reversibilität
 
-| Vorgang                           | Mittel                                             | Kosten    |
-|-----------------------------------|----------------------------------------------------|-----------|
-| Export der Metriken               | Prometheus-Erfassung in Ihren Tools, im Self-Service | Inklusive |
-| Export der Aktivitätsprotokolle   | Activity-API der Konsole                           | Inklusive |
+| Operation                         | Mittel                                              | Kosten   |
+|-----------------------------------|----------------------------------------------------|--------|
+| Export der Metriken              | Prometheus-Sammlung in Ihren Tools, im Selbstbedienungsbetrieb | Enthalten |
+| Export der Aktivitätsprotokolle    | Activity-API der Console                         | Enthalten |
 
-## Preise
+## Preisgestaltung
 
-Observability ist ohne Aufpreis in jedem Cloud Temple-Abonnement enthalten. Siehe die Produktseite auf der Cloud Temple-Website:
+Observability ist ohne Aufpreis in jede Cloud Temple-Abonnement enthalten. Siehe die Produktseite der Cloud Temple-Website:
 [Observability](https://www.cloud-temple.com/produits/observability/).

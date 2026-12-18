@@ -12,7 +12,7 @@ The Cloud Temple Console is the management interface of your cloud platform. You
 
 Two paths should be kept apart:
 
-- **Management.** Your teams connect to the Console from a browser, at [shiva.cloud-temple.com](https://shiva.cloud-temple.com). Access is restricted to the [public IP addresses you have allowed](./onboarding.md#add-an-ip-address) and [two-factor authentication](./onboarding.md#two-factor-authentication-is-mandatory) is mandatory. Your scripts and Terraform go through the API, authenticated with an API key (*Personal Access Token*).
+- **Management.** Your teams connect to the Console from a browser, at [shiva.cloud-temple.com](https://shiva.cloud-temple.com). Access is restricted to the [public IP addresses you have allowed](./onboarding.md#adding-an-ip-address) and [two-factor authentication](./onboarding.md#two-factor-authentication-is-mandatory) is mandatory. Your scripts and Terraform go through the API, authenticated with an API key (*Personal Access Token*).
 - **Usage.** The users of your applications reach your machines and services through the [Network](../network/network_overview.md) offerings, such as Internet or Private Network. This traffic does not go through the Console: the Console manages your infrastructure, it does not serve it.
 
 Your resources are organised in **tenants**, isolated environments within your organisation, and deployed in [regions and availability zones](../additional_content/concepts_regional.md). The [concepts](./concepts.md) page describes this model.
@@ -24,7 +24,7 @@ Your resources are organised in **tenants**, isolated environments within your o
 - **[Track your costs](./console/billing/concepts)**: Consumption by product, by service and by tenant.
 - **[Monitor your resources](./console/metrics/concepts)**: Metrics in Prometheus format, available in the Console or in your own tooling.
 - **[Follow operations and incidents](./console/status)**: Scheduled interventions on the platform and ongoing incidents.
-- **[Contact support](./console/console_quickstart#access-to-technical-support)**: Advice, account assistance, incidents or professional services: all your requests to support.
+- **[Contact support](./console/console_quickstart#technical-support-access)**: Advice, account assistance, incidents or professional services: all your requests to support.
 - **[Order resources](./console/orders)**: Availability zones, clusters, storage and networks, with order tracking.
 - **[Automate](./console/api)**: Every Console function through the API, and your infrastructure as code with Terraform.
 

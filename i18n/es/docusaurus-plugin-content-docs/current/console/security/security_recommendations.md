@@ -129,7 +129,7 @@ Para garantizar un monitoreo eficaz de su entorno cloud y reaccionar rápidament
 
 - **Monitorear la disponibilidad de los servicios** a través de la [Status page | Cloud Temple](https://status.cloud-temple.com/), para ser alertado en caso de incidentes o interrupciones generales ;
 - **Activar las notificaciones temáticas** pertinentes para su uso desde la Consola, para recibir en tiempo real las alertas importantes (ver [Suscripción a notificaciones temáticas | Documentación Cloud Temple](../../console/iam/concepts#suscripción-a-notificaciones-temáticas)) ;
-- **Aprovechar los registros de actividad de Cloud** para identificar acciones sensibles o sospechosas en sus recursos (ver la sección « Registro - Seguimiento de actividades » de la [Guía de inicio | Documentación Cloud Temple](../console_quickstart.md#registro---seguimiento-de-actividades)). La recopilación y el análisis de los registros de actividad pueden automatizarse mediante las API de la Consola, para integrar los eventos en sus herramientas de supervisión o detección de incidentes.
+- **Aprovechar los registros de actividad de Cloud** para identificar acciones sensibles o sospechosas en sus recursos (ver la sección « Registro - Seguimiento de actividades » de la [Guía de inicio | Documentación Cloud Temple](../console_quickstart.md#registro---seguimiento-de-las-actividades)). La recopilación y el análisis de los registros de actividad pueden automatizarse mediante las API de la Consola, para integrar los eventos en sus herramientas de supervisión o detección de incidentes.
 
 ## Asegurar los recursos alojados
 

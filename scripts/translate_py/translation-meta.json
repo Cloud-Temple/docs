@@ -85,10 +85,10 @@
       "it": "2567de9b243206213f471629eab86e1313836deb248045e369d96afa390adcd9"
     },
     "console/console_quickstart.md": {
-      "en": "32a95da8a93e1240eb5605c5e7e42e49463b4dcc7698dd54d229dd1543d4d6d4",
-      "de": "32a95da8a93e1240eb5605c5e7e42e49463b4dcc7698dd54d229dd1543d4d6d4",
-      "es": "32a95da8a93e1240eb5605c5e7e42e49463b4dcc7698dd54d229dd1543d4d6d4",
-      "it": "32a95da8a93e1240eb5605c5e7e42e49463b4dcc7698dd54d229dd1543d4d6d4"
+      "en": "73702b626d271dfc78b6c3c9c76b28a3e9b4847dc98f7e578a3d3fd9cb3b4829",
+      "de": "73702b626d271dfc78b6c3c9c76b28a3e9b4847dc98f7e578a3d3fd9cb3b4829",
+      "es": "73702b626d271dfc78b6c3c9c76b28a3e9b4847dc98f7e578a3d3fd9cb3b4829",
+      "it": "73702b626d271dfc78b6c3c9c76b28a3e9b4847dc98f7e578a3d3fd9cb3b4829"
     },
     "console/iam/concepts.md": {
       "en": "75a8c7fa430c0b584e0049f2293579d284ae90d8083c4c07bfa31dda0d3e7ae9",
@@ -139,16 +139,16 @@
       "it": "b9e1449d21bb7d2e6bab9be31e04de4fb56ae69e3528f20e36e25341f22c8bab"
     },
     "console/metrics/concepts.md": {
-      "en": "4bdfac58c1ed25945f96471c3652735cd36e392d4c788d496fecdc01983f678c",
-      "de": "4bdfac58c1ed25945f96471c3652735cd36e392d4c788d496fecdc01983f678c",
-      "es": "4bdfac58c1ed25945f96471c3652735cd36e392d4c788d496fecdc01983f678c",
-      "it": "4bdfac58c1ed25945f96471c3652735cd36e392d4c788d496fecdc01983f678c"
+      "en": "b52d9ed994ef654e6e1b801f93b2758a977b0438fea13d5059e827e0b595b524",
+      "de": "b52d9ed994ef654e6e1b801f93b2758a977b0438fea13d5059e827e0b595b524",
+      "es": "b52d9ed994ef654e6e1b801f93b2758a977b0438fea13d5059e827e0b595b524",
+      "it": "b52d9ed994ef654e6e1b801f93b2758a977b0438fea13d5059e827e0b595b524"
     },
     "console/onboarding.md": {
-      "en": "47f94b040464887088be2ef11fd3a3c1c578d34637cfb5f574533068b520b7bc",
-      "de": "47f94b040464887088be2ef11fd3a3c1c578d34637cfb5f574533068b520b7bc",
-      "es": "47f94b040464887088be2ef11fd3a3c1c578d34637cfb5f574533068b520b7bc",
-      "it": "47f94b040464887088be2ef11fd3a3c1c578d34637cfb5f574533068b520b7bc"
+      "en": "0e108e2e78d0e6fad88f40ddc322d339c0ee53480f397d6504ab64c96a9a9b26",
+      "de": "0e108e2e78d0e6fad88f40ddc322d339c0ee53480f397d6504ab64c96a9a9b26",
+      "es": "0e108e2e78d0e6fad88f40ddc322d339c0ee53480f397d6504ab64c96a9a9b26",
+      "it": "0e108e2e78d0e6fad88f40ddc322d339c0ee53480f397d6504ab64c96a9a9b26"
     },
     "console/orders.md": {
       "en": "bf9da606a705ced7b5666c9ac0a8c6278ea88df43446422b146e00782a35021d",
@@ -169,10 +169,10 @@
       "it": "537125fc661eb6a6c269b6ee173369f513f6298a892038e44f02f719651b437a"
     },
     "console/status.md": {
-      "en": "8b1c1ce62958e9efb902dbbf2fdfe523cbe5c51944105a350c68b763a4d45512",
-      "de": "8b1c1ce62958e9efb902dbbf2fdfe523cbe5c51944105a350c68b763a4d45512",
-      "es": "8b1c1ce62958e9efb902dbbf2fdfe523cbe5c51944105a350c68b763a4d45512",
-      "it": "8b1c1ce62958e9efb902dbbf2fdfe523cbe5c51944105a350c68b763a4d45512"
+      "en": "a91b519921db0944df63d7a6508fc966e25bdea1c1440e7320be73bdfd5bccd7",
+      "de": "a91b519921db0944df63d7a6508fc966e25bdea1c1440e7320be73bdfd5bccd7",
+      "es": "a91b519921db0944df63d7a6508fc966e25bdea1c1440e7320be73bdfd5bccd7",
+      "it": "a91b519921db0944df63d7a6508fc966e25bdea1c1440e7320be73bdfd5bccd7"
     },
     "containers_overview.md": {
       "en": "0fe779f5eb474a9d30f02419b57c39ec91b713b1952e91464c4467ab4bb11279",
@@ -391,10 +391,10 @@
       "it": "7b9d4ab0e38a8e04e0427a59758d89eb29aba49afe1493d63124cbc6cd38e5f6"
     },
     "iaas_vmware/quickstart.md": {
-      "en": "e76b97b4f191b6a269deca146003b60da48aeabb82e51faefef7b23e8ad4b546",
-      "de": "e76b97b4f191b6a269deca146003b60da48aeabb82e51faefef7b23e8ad4b546",
-      "es": "e76b97b4f191b6a269deca146003b60da48aeabb82e51faefef7b23e8ad4b546",
-      "it": "e76b97b4f191b6a269deca146003b60da48aeabb82e51faefef7b23e8ad4b546"
+      "en": "d27d933fa66d38277673bfbb963edf2d627645cb24d4ce1ebc70aaefb3d91e39",
+      "de": "d27d933fa66d38277673bfbb963edf2d627645cb24d4ce1ebc70aaefb3d91e39",
+      "es": "d27d933fa66d38277673bfbb963edf2d627645cb24d4ce1ebc70aaefb3d91e39",
+      "it": "d27d933fa66d38277673bfbb963edf2d627645cb24d4ce1ebc70aaefb3d91e39"
     },
     "iaas_vmware/tutorials/backup/iaas_backup.md": {
       "en": "bc4a7561b71c398acc71c6199488c4009c74e0151cba9aa6f98717f122faff2b",
@@ -901,10 +901,10 @@
       "it": "72b2768972968f4e2a05daf7e7bf756a9cde74f81360fa21a9cfa8b9dd626296"
     },
     "paas_openshift/quickstart.md": {
-      "en": "151388a5e940737aa2bab7ac98c01191e13114614931c83868f5cf6512f4af7e",
-      "de": "151388a5e940737aa2bab7ac98c01191e13114614931c83868f5cf6512f4af7e",
-      "es": "151388a5e940737aa2bab7ac98c01191e13114614931c83868f5cf6512f4af7e",
-      "it": "151388a5e940737aa2bab7ac98c01191e13114614931c83868f5cf6512f4af7e"
+      "en": "e92f9267bd3755f3d693d2aba224d4ec87651139a3194eabc9e043772c8b1b3e",
+      "de": "e92f9267bd3755f3d693d2aba224d4ec87651139a3194eabc9e043772c8b1b3e",
+      "es": "e92f9267bd3755f3d693d2aba224d4ec87651139a3194eabc9e043772c8b1b3e",
+      "it": "e92f9267bd3755f3d693d2aba224d4ec87651139a3194eabc9e043772c8b1b3e"
     },
     "paas_openshift/tutorials/deploy-through-helmfile.md": {
       "en": "b2ccf69a00f26e7e169f10a6bfd6259add4c3ff0a30a181c6e775c4c183e6b8d",
@@ -943,10 +943,10 @@
       "it": "8105088d188409aa0b60a8736417441e055f0f4f46254f089238b6373fd594ea"
     },
     "public_cloud/vm_instances/quickstart.md": {
-      "en": "665da825dfed5ec412f374339a0cc5680867abf2e5fe1ecc7f6424f30a43e2d4",
-      "de": "665da825dfed5ec412f374339a0cc5680867abf2e5fe1ecc7f6424f30a43e2d4",
-      "es": "665da825dfed5ec412f374339a0cc5680867abf2e5fe1ecc7f6424f30a43e2d4",
-      "it": "665da825dfed5ec412f374339a0cc5680867abf2e5fe1ecc7f6424f30a43e2d4"
+      "en": "73ed0df5995040d30b9f99d7acd785e09dc7a19e5f6cbef9498c89b0fb0f327f",
+      "de": "73ed0df5995040d30b9f99d7acd785e09dc7a19e5f6cbef9498c89b0fb0f327f",
+      "es": "73ed0df5995040d30b9f99d7acd785e09dc7a19e5f6cbef9498c89b0fb0f327f",
+      "it": "73ed0df5995040d30b9f99d7acd785e09dc7a19e5f6cbef9498c89b0fb0f327f"
     },
     "public_cloud/vm_instances/tutorials/create_vm.md": {
       "en": "632f2b8abec0ac1a80a1cec484103f426c2600bea788abd8131e5f6c5a7ca902",
@@ -1247,8 +1247,14 @@
       "de": "615323818470df4039c88577e8d48ba8d440c0153a143cd288d4ac878c1beb8b",
       "it": "615323818470df4039c88577e8d48ba8d440c0153a143cd288d4ac878c1beb8b",
       "es": "615323818470df4039c88577e8d48ba8d440c0153a143cd288d4ac878c1beb8b"
+    },
+    "console/dashboard.md": {
+      "en": "16e76ae8f039610d7a4bac80115e806def83a95dba350b6b0af53aa4684bd741",
+      "de": "16e76ae8f039610d7a4bac80115e806def83a95dba350b6b0af53aa4684bd741",
+      "es": "16e76ae8f039610d7a4bac80115e806def83a95dba350b6b0af53aa4684bd741",
+      "it": "16e76ae8f039610d7a4bac80115e806def83a95dba350b6b0af53aa4684bd741"
     }
   },
-  "last_update": "2026-12-15T17:29:35.457100",
+  "last_update": "2026-12-18T11:45:09.055969",
   "version": "2.0"
 }

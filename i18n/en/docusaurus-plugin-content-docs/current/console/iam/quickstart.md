@@ -30,7 +30,7 @@ By invitation, from __'Administration > Users'__, __'New user'__ button. Credent
 
 *__Note__ : To add a user, you must have the __'iam_write'__ permission.*
 
-See [Invite your collaborators](../onboarding.md#step-4-invite-your-collaborators) and the [reference](concepts.md#creating-a-user-account-in-your-organization).
+See [Invite your collaborators](../onboarding.md#step-4-invite-your-team-members) and the [reference](concepts.md#creating-a-user-account-in-your-organization).
 
 <a id="affectation-des-permissions-à-un-utilisateur"></a>
 
@@ -96,7 +96,7 @@ Generating an API key, also called a __Personal Access Token (PAT)__, is a secur
 
 Since the Console is hosted on a SecNumCloud-qualified infrastructure, its access is limited to authorized public IP addresses. The list is at the __organization__ level: it can be viewed and enriched from __'Administration > Access'__, with the `console_public_access_read` and `console_public_access_write` permissions. Deleting an address is done through a support request in the Console.
 
-See [Add an IP address](../onboarding.md#add-an-ip-address).
+See [Add an IP address](../onboarding.md#adding-an-ip-address).
 
 ## How to federate authentication with our directory?
 

@@ -5,7 +5,7 @@ import shivaInterventionMenu01 from '@site/docs/console/images/shiva_interventio
 import shivaInterventionMenu03 from '@site/docs/console/images/shiva_intervention_menu03.png'
 import shivaInterventionMenu04 from '@site/docs/console/images/shiva_intervention_menu04.png'
 import shivaInterventionMenu05 from '@site/docs/console/images/shiva_intervention_menu05.png'
-import shivaIncident_001 from '@site/docs/console/images/shiva_incident_001.png'
+import consoleIncidentsAcces from '@site/docs/console/images/console_incidents_acces.jpg'
 import shivaIncident_002 from '@site/docs/console/images/shiva_incident_002.png'
 import shivaIncident_003 from '@site/docs/console/images/shiva_incident_003.png'
 import shivaIncident_004 from '@site/docs/console/images/shiva_incident_004.png'
@@ -48,7 +48,9 @@ Deux types d'incidents sont à distinguer : les incidents globaux, qui affectent
 
 La récupération des informations concernant les incidents globaux ne nécessite aucune permission particulière. Un bandeau rouge est affiché dès la connexion à la console pour avertir de la présence d'un incident global en cours de résolution. L'utilisateur a la possibilité de masquer ce bandeau temporairement durant sa session, mais celui-ci réapparaîtra à chaque nouvelle connexion ou lors d'un rafraîchissement de la page, tant que l'incident reste non résolu.
 
-<img src={shivaIncident_001} />
+L'icône d'alerte dans le bandeau supérieur donne accès aux informations sur les incidents globaux.
+
+<img src={consoleIncidentsAcces} alt="Icône d'alerte des incidents globaux dans le bandeau supérieur" />
 
 Un bouton __'En savoir plus'__ redirige vers la page publique de suivi des incidents, permettant d'accéder à des informations supplémentaires sur l'incident en cours :
 

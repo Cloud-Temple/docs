@@ -12,7 +12,7 @@ Die Cloud Temple Console ist die Verwaltungsoberfläche Ihrer Cloud-Plattform. D
 
 Zwei Wege sind zu unterscheiden:
 
-- **Die Steuerung.** Ihre Teams verbinden sich mit der Console über einen Browser unter [shiva.cloud-temple.com](https://shiva.cloud-temple.com). Der Zugriff ist auf die [von Ihnen erlaubten öffentlichen IP-Adressen](./onboarding.md#eine-ip-adresse-hinzufügen) beschränkt, und die [Zwei-Faktor-Authentifizierung](./onboarding.md#die-zwei-faktor-authentifizierung-ist-verpflichtend) ist Pflicht. Ihre Skripte und Terraform nutzen die API und authentifizieren sich mit einem API-Schlüssel (*Personal Access Token*).
+- **Die Steuerung.** Ihre Teams verbinden sich mit der Console über einen Browser unter [shiva.cloud-temple.com](https://shiva.cloud-temple.com). Der Zugriff ist auf die [von Ihnen erlaubten öffentlichen IP-Adressen](./onboarding.md#ip-adresse-hinzufügen) beschränkt, und die [Zwei-Faktor-Authentifizierung](./onboarding.md#der-zwei-faktor-schutz-ist-obligatorisch) ist Pflicht. Ihre Skripte und Terraform nutzen die API und authentifizieren sich mit einem API-Schlüssel (*Personal Access Token*).
 - **Die Nutzung.** Die Nutzer Ihrer Anwendungen erreichen Ihre Maschinen und Dienste über die [Netzwerk](../network/network_overview.md)-Angebote, etwa Internet oder Private Network. Dieser Datenverkehr läuft nicht über die Console: Sie dient der Steuerung Ihrer Infrastruktur, nicht deren Bereitstellung für Ihre Nutzer.
 
 Ihre Ressourcen sind in **Tenants** organisiert, voneinander abgeschotteten Umgebungen Ihrer Organisation, und werden in [Regionen und Verfügbarkeitszonen](../additional_content/concepts_regional.md) bereitgestellt. Die [Konzepte](./concepts.md) beschreiben dieses Modell.
@@ -24,7 +24,7 @@ Ihre Ressourcen sind in **Tenants** organisiert, voneinander abgeschotteten Umge
 - **[Kosten verfolgen](./console/billing/concepts)**: Verbrauch nach Produkt, Dienst und Tenant.
 - **[Ressourcen überwachen](./console/metrics/concepts)**: Metriken im Prometheus-Format, in der Console oder in Ihren eigenen Werkzeugen.
 - **[Vorgänge und Incidents verfolgen](./console/status)**: Geplante Eingriffe auf der Plattform und laufende Incidents.
-- **[Support kontaktieren](./console/console_quickstart#zugriff-auf-den-technischen-support)**: Beratung, Unterstützung zu Ihrem Konto, Incidents oder Professional Services: alle Ihre Anfragen an den Support.
+- **[Support kontaktieren](./console/console_quickstart#zugang-zum-technischen-support)**: Beratung, Unterstützung zu Ihrem Konto, Incidents oder Professional Services: alle Ihre Anfragen an den Support.
 - **[Ressourcen bestellen](./console/orders)**: Verfügbarkeitszonen, Cluster, Speicher und Netzwerke, mit Verfolgung der Bestellungen.
 - **[Automatisieren](./console/api)**: Alle Funktionen der Console über die API, und Ihre Infrastruktur as code mit Terraform.
 

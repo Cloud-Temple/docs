@@ -2,6 +2,9 @@
 title: Guide de démarrage
 ---
 
+import dashboardQuotas from '@site/docs/console/images/dashboard_quotas_options.jpg'
+import consoleNavigation from '@site/docs/console/images/console_navigation.jpg'
+
 ## Prérequis
 
 Avant de commencer, assurez-vous de disposer des éléments suivants :
@@ -14,13 +17,13 @@ Avant de commencer, assurez-vous de disposer des éléments suivants :
 
 Connectez-vous à la **Console Cloud Temple** et naviguez vers **VM Instances** depuis le menu principal.
 
-![Dashboard Console Cloud Temple](@site/docs/public_cloud/vm_instances/images/vm_instances_dashboard_overview.png)
+Le [tableau de bord du tenant](../../console/dashboard.md) peut être personnalisé pour suivre VM Instances. Ajoutez une carte **Quotas** et cochez **VM Instances** dans ses paramètres pour afficher l'utilisation des quotas. Une carte **Mes ressources** permet d'afficher le compteur de machines virtuelles. Les informations disponibles dépendent de vos permissions.
 
-Le tableau de bord vous présente un aperçu des ressources VM Instances consommées (stockage, CPU, RAM) ainsi que le nombre de machines virtuelles actives.
+<img src={dashboardQuotas} alt="Paramètres de la carte Quotas, avec le produit VM Instances sélectionné" style={{maxWidth: 380}} />
 
 Sélectionnez **VM Instances** dans la sidebar gauche.
 
-![Navigation vers VM Instances](@site/docs/public_cloud/vm_instances/images/vm_instances_navigation_cloud_public.png)
+<img src={consoleNavigation} alt="Menu de la Console contenant l'entrée VM Instances" style={{maxWidth: 270}} />
 
 Vous arrivez sur la liste de vos VM Instances :
 

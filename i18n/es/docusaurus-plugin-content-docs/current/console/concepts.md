@@ -136,7 +136,7 @@ El acceso a la Consola está protegido en dos niveles:
 - **las direcciones IP autorizadas**: solo las direcciones IP públicas declaradas por su organización pueden conectar con la Consola. La lista es única para toda la organización, sea cual sea el tenant desde el que se modifica;
 - **el doble factor**: es obligatorio para todas las cuentas de la Consola. Si su organización está federada en su propio directorio, ver los [mecanismos de autenticación](./iam/concepts.md#mecanismos-de-autenticación).
 
-El procedimiento se describe en [Conectarse y asegurar sus accesos](./onboarding.md#etapa-2-conectarse-y-proteger-sus-accesos).
+El procedimiento se describe en [Conectarse y asegurar sus accesos](./onboarding.md#etapa-2-conectarse-y-asegurar-sus-accesos).
 
 ### Trazabilidad
 
