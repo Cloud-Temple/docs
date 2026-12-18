@@ -7,7 +7,8 @@ displayed_sidebar: docSidebar
 
 ### 16 dicembre 2026 – DBaaS PostgreSQL
 
-- La [guida rapida](./dbaas/quickstart.md) illustra la creazione di Solo e la prima connessione. I [tutorial](./dbaas/tutorials.md) trattano privilegi, rete, accesso SQL e ripristino.
+- Confronta le sette [configurazioni PostgreSQL Solo](./dbaas/concepts.md#gabarits), da S a 8XL, poi [crea un’istanza](./dbaas/quickstart.md) e connettiti tramite TLS.
+- Scopri come [gestire i privilegi SQL e le origini consentite](./dbaas/tutorials.md), [verificare letture e scritture con psql e Sequelize](./dbaas/tutorials/connexion.md) e [ripristinare un’istanza a un istante preciso](./dbaas/tutorials/restauration.md).
 
 ### 16 Dicembre 2026 : Migrazione dei nodi del VPC
 

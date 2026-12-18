@@ -7,7 +7,8 @@ displayed_sidebar: docSidebar
 
 ### 16 Décembre 2026 : DBaaS PostgreSQL
 
-- Le [guide de démarrage](./dbaas/quickstart.md) vous accompagne de la création d’une instance Solo à la première connexion PostgreSQL. Les [tutoriels](./dbaas/tutorials.md) expliquent comment accorder des droits, modifier les sources autorisées et récupérer une base à partir d’une restauration.
+- Comparez les sept [gabarits PostgreSQL Solo](./dbaas/concepts.md#gabarits), de S à 8XL, puis [déployez une instance](./dbaas/quickstart.md) et connectez-vous en TLS.
+- Apprenez à [gérer les droits SQL et les sources autorisées](./dbaas/tutorials.md), à [tester les lectures et écritures avec psql et Sequelize](./dbaas/tutorials/connexion.md) et à [restaurer une instance à un instant précis](./dbaas/tutorials/restauration.md).
 
 ### 16 Décembre 2026 : Migration des nœuds du VPC
 

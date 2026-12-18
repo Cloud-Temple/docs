@@ -49,10 +49,10 @@
       "it": "b737063da4fc7f7cf539d14c21fdd7259e1cc1ec1c9fdee4545c623232f2a46b"
     },
     "changelog.md": {
-      "en": "23417d1c9b6e7bc167988fa1a2b02f22e4154c2e89ef6db1bff2152f345e6776",
-      "de": "23417d1c9b6e7bc167988fa1a2b02f22e4154c2e89ef6db1bff2152f345e6776",
-      "es": "23417d1c9b6e7bc167988fa1a2b02f22e4154c2e89ef6db1bff2152f345e6776",
-      "it": "23417d1c9b6e7bc167988fa1a2b02f22e4154c2e89ef6db1bff2152f345e6776"
+      "en": "1ceb152c7ca690c151c0fa1a983193c7ecc8b99e96e12b5c641781891d3aafe1",
+      "de": "1ceb152c7ca690c151c0fa1a983193c7ecc8b99e96e12b5c641781891d3aafe1",
+      "es": "1ceb152c7ca690c151c0fa1a983193c7ecc8b99e96e12b5c641781891d3aafe1",
+      "it": "1ceb152c7ca690c151c0fa1a983193c7ecc8b99e96e12b5c641781891d3aafe1"
     },
     "changelog_produits.md": {
       "en": "afdee0742418f5999c9553d1e2d83d53ba37fe55f320aecdc97d79893223a78d",
@@ -1291,6 +1291,6 @@
       "it": "294e8ad81d232a6e9ed196721b8df19e85705a65bb0444a0d7412fa6f1673755"
     }
   },
-  "last_update": "2026-12-17T11:09:18.687462",
+  "last_update": "2026-12-18T17:28:55.363242",
   "version": "2.0"
 }

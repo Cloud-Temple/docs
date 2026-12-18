@@ -7,7 +7,8 @@ displayed_sidebar: docSidebar
 
 ### December 16, 2026 – DBaaS PostgreSQL
 
-- The [quickstart](./dbaas/quickstart.md) covers Solo deployment and your first connection. The [tutorials](./dbaas/tutorials.md) cover permissions, network access, SQL access and recovery.
+- Compare the seven [PostgreSQL Solo sizes](./dbaas/concepts.md#gabarits), from S to 8XL, then [deploy an instance](./dbaas/quickstart.md) and connect over TLS.
+- Learn how to [manage SQL privileges and allowed sources](./dbaas/tutorials.md), [test reads and writes with psql and Sequelize](./dbaas/tutorials/connexion.md) and [restore an instance to a point in time](./dbaas/tutorials/restauration.md).
 
 ### December 16, 2026: VPC node migration
 
