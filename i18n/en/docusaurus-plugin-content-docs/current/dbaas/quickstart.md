@@ -1,5 +1,5 @@
 ---
-title: Deploy an instance
+title: Deploy a PostgreSQL instance
 description: Deploy PostgreSQL Solo in the Console and test a TLS connection to app.
 ---
 

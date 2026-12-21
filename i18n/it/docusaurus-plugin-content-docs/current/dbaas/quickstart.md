@@ -1,5 +1,5 @@
 ---
-title: Creare un’istanza
+title: Creare un’istanza PostgreSQL
 description: Crea PostgreSQL Solo nella Console e verifica la connessione TLS ad app.
 ---
 

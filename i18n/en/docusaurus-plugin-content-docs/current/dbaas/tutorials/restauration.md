@@ -1,5 +1,5 @@
 ---
-title: Restore an instance
+title: Restore a PostgreSQL instance
 description: Choose a recovery time, compare the copy with the source and retrieve the data you need.
 ---
 
@@ -56,3 +56,23 @@ Your instance hosts `commandes` and `facturation`. Only `commandes` needs recove
 4. Check data and privileges. Decide how to handle later writes before redirecting the application.
 
 The original `facturation` stays current. Delete the temporary copy when finished.
+
+### Example using pg_dump and pg_restore
+
+In this example, export `commandes` from **the restored copy**. Then import the archive into `commandes_recuperees`, an empty database created in the Console on **the original instance**. Both existing databases remain in place.
+
+Use client tools with the same major version as the server. In a private directory, replace the placeholders in angle brackets with each instance’s [connection settings](../quickstart.md#connexion). When prompted, enter the password for that instance’s primary account.
+
+```bash
+umask 077
+pg_dump --format=custom --file=commandes.dump \
+  --dbname="host=<copy-host> port=<copy-port> dbname=commandes user=app_owner sslmode=verify-full sslrootcert=<copy-ca> channel_binding=require"
+
+pg_restore --single-transaction --no-owner --no-acl \
+  --dbname="host=<original-host> port=<original-port> dbname=commandes_recuperees user=app_owner sslmode=verify-full sslrootcert=<original-ca> channel_binding=require" \
+  commandes.dump
+```
+
+The import runs in a single transaction. The objects belong to `app_owner` and the original privileges are not copied. Check that `commandes_recuperees` contains the values from before the incident and that `facturation` retains its more recent writes. Grant the required privileges before connecting the application. Protect the archive, which contains the database contents.
+
+If a column uses a sequence, check that a new insert generates a unique identifier. After recovery, the sequence may have advanced beyond the last identifier in the table. A gap in numbering alone does not indicate missing rows.

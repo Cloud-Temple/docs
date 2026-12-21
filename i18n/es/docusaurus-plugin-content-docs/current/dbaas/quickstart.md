@@ -1,5 +1,5 @@
 ---
-title: Desplegar una instancia
+title: Desplegar una instancia de PostgreSQL
 description: Despliegue PostgreSQL Solo en la consola y pruebe una conexión TLS a app.
 ---
 

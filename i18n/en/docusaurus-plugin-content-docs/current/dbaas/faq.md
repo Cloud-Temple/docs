@@ -49,6 +49,8 @@ Backups run automatically and are retained for seven days. To keep a copy of a d
 
 ## Why is recovery unavailable after a successful backup?
 
+On a new instance, the initial backup may already be verified while the backup inventory is still unavailable. Wait for the recovery window to appear before selecting a point in time.
+
 A backup confirms a copy exists. Recovery also needs the transaction log. Check the **Recovery window** and WAL archiving alerts. Contact support if the window remains unavailable.
 
 ## Can I go back exactly one week?

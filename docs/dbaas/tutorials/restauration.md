@@ -1,5 +1,5 @@
 ---
-title: Restaurer une instance
+title: Restaurer une instance PostgreSQL
 description: Choisissez un instant de restauration, comparez la copie à la source et récupérez les données utiles.
 ---
 
@@ -56,3 +56,23 @@ Supposons que l’instance héberge `commandes` et `facturation`. Seule la base 
 4. Vérifiez les données et les droits. Décidez du traitement des écritures intervenues depuis l’instant restauré avant de rediriger l’application.
 
 La base `facturation` d’origine reste à jour. Lorsque vous n’avez plus besoin de la copie temporaire, supprimez-la.
+
+### Exemple avec pg_dump et pg_restore
+
+Dans cet exemple, vous exportez `commandes` depuis **la copie restaurée**. Vous importez ensuite l’archive dans `commandes_recuperees`, une base vide créée dans la Console sur **l’instance d’origine**. Les deux bases existantes restent en place.
+
+Utilisez les outils clients de la même version majeure que le serveur. Dans un répertoire privé, remplacez les valeurs entre chevrons par les [paramètres de connexion](../quickstart.md#connexion) de chaque instance. Saisissez le mot de passe de son compte principal à l’invite.
+
+```bash
+umask 077
+pg_dump --format=custom --file=commandes.dump \
+  --dbname="host=<copy-host> port=<copy-port> dbname=commandes user=app_owner sslmode=verify-full sslrootcert=<copy-ca> channel_binding=require"
+
+pg_restore --single-transaction --no-owner --no-acl \
+  --dbname="host=<original-host> port=<original-port> dbname=commandes_recuperees user=app_owner sslmode=verify-full sslrootcert=<original-ca> channel_binding=require" \
+  commandes.dump
+```
+
+L’import s’exécute dans une seule transaction. Les objets appartiennent à `app_owner` et les droits d’origine ne sont pas repris. Vérifiez que `commandes_recuperees` contient les valeurs antérieures à l’incident et que `facturation` conserve ses écritures plus récentes. Réattribuez les droits nécessaires avant de connecter l’application. Protégez l’archive, qui contient les données de la base.
+
+Si une colonne utilise une séquence, vérifiez qu’une nouvelle insertion génère un identifiant unique. Après une restauration, la séquence peut avoir avancé au-delà du dernier identifiant présent dans la table. Un écart dans la numérotation ne suffit pas à conclure à une perte de lignes.

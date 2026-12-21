@@ -49,6 +49,8 @@ Les sauvegardes sont automatiques et leur durée de conservation est fixée à s
 
 ## Une sauvegarde a réussi. Pourquoi la restauration est-elle indisponible ?
 
+Après la création d’une instance, la sauvegarde initiale peut déjà être vérifiée alors que l’inventaire des sauvegardes n’est pas encore disponible. Attendez que la période de restauration apparaisse avant de choisir un instant.
+
 La dernière sauvegarde indique qu’une copie a été réalisée. Pour proposer un instant de restauration, le service doit aussi disposer du journal de transactions nécessaire. Vérifiez la **Période de restauration** et les alertes d’archivage WAL. Si la période reste indisponible, contactez le support.
 
 ## Puis-je revenir exactement une semaine en arrière ?

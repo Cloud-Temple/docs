@@ -1,5 +1,5 @@
 ---
-title: psql und Sequelize verwenden
+title: Mit psql und Sequelize auf PostgreSQL zugreifen
 description: Prüfen Sie Anwendungsrechte und testen Sie PostgreSQL-Lese- und Schreibzugriffe per Kommandozeile und Node.js.
 ---
 

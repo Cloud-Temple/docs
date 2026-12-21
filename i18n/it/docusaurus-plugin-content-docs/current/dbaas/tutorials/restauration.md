@@ -1,5 +1,5 @@
 ---
-title: Ripristinare un’istanza
+title: Ripristinare un’istanza PostgreSQL
 description: Scegli un istante, confronta la copia con l’origine e recupera i dati necessari.
 ---
 
@@ -56,3 +56,23 @@ L’istanza ospita `commandes` e `facturation`. Vuoi recuperare solo `commandes`
 4. Verifica dati e privilegi. Decidi come gestire le scritture successive prima di reindirizzare l’applicazione.
 
 Il database originale `facturation` resta aggiornato. Al termine elimina la copia temporanea.
+
+### Esempio con pg_dump e pg_restore
+
+In questo esempio, esporta `commandes` dalla **copia ripristinata**. Importa l’archivio in `commandes_recuperees`, un database vuoto creato nella Console sull’**istanza originale**. Entrambi i database esistenti rimangono invariati.
+
+Usa strumenti client della stessa versione principale del server. In una directory privata, sostituisci i valori tra parentesi angolari con i [parametri di connessione](../quickstart.md#connexion) di ciascuna istanza. Quando richiesto, inserisci la password dell’account principale della relativa istanza.
+
+```bash
+umask 077
+pg_dump --format=custom --file=commandes.dump \
+  --dbname="host=<copy-host> port=<copy-port> dbname=commandes user=app_owner sslmode=verify-full sslrootcert=<copy-ca> channel_binding=require"
+
+pg_restore --single-transaction --no-owner --no-acl \
+  --dbname="host=<original-host> port=<original-port> dbname=commandes_recuperees user=app_owner sslmode=verify-full sslrootcert=<original-ca> channel_binding=require" \
+  commandes.dump
+```
+
+L’importazione avviene in un’unica transazione. Gli oggetti appartengono ad `app_owner` e i permessi originali non vengono copiati. Verifica che `commandes_recuperees` contenga i valori precedenti all’incidente e che `facturation` conservi le modifiche successive. Assegna i permessi necessari prima di collegare l’applicazione. Proteggi l’archivio perché contiene i dati del database.
+
+Se una colonna usa una sequenza, verifica che l’inserimento di una nuova riga generi un identificativo univoco. Dopo il ripristino, la sequenza può essere avanzata oltre l’ultimo identificativo della tabella. Un salto nella numerazione da solo non indica la perdita di righe.

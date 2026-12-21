@@ -434,7 +434,7 @@ const sidebars: SidebarsConfig = {
       items: [
         {
           type: 'category',
-          label: 'PostgreSQL',
+          label: 'DBaaS',
           link: { type: 'doc', id: 'dbaas/dbaas' },
           items: [
             page('dbaas', 'overview', 'dbaas/dbaas'),

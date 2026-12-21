@@ -49,6 +49,8 @@ I backup sono automatici e vengono conservati per sette giorni. Per conservare u
 
 ## Perché non posso ripristinare dopo un backup riuscito?
 
+Su una nuova istanza, il primo backup può essere già verificato mentre l’inventario dei backup non è ancora disponibile. Attendi che compaia il periodo di ripristino prima di scegliere un istante.
+
 Il backup conferma l’esistenza di una copia. Serve anche il registro delle transazioni. Controlla il **Periodo di ripristino** e gli avvisi di archiviazione WAL. Se il periodo resta indisponibile, contatta l’assistenza.
 
 ## Posso tornare indietro di una settimana esatta?

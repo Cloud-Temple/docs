@@ -8,6 +8,7 @@ displayed_sidebar: docSidebar
 ### 21 de diciembre de 2026 – DBaaS PostgreSQL
 
 - Consulte las [características de PostgreSQL Solo](./dbaas/concepts.md) y las [preguntas frecuentes](./dbaas/faq.md) para configurar el acceso a la red, prever interrupciones del servicio y conservar una copia de sus datos más de siete días.
+- Siga el [ejemplo de exportación e importación](./dbaas/tutorials/restauration.md#une-base) para recuperar una sola base de datos desde una copia restaurada.
 
 ### 16 de diciembre de 2026 – DBaaS PostgreSQL
 

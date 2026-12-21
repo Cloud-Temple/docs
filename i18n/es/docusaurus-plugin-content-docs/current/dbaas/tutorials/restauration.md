@@ -1,5 +1,5 @@
 ---
-title: Restaurar una instancia
+title: Restaurar una instancia de PostgreSQL
 description: Elija un instante, compare la copia con el origen y recupere los datos necesarios.
 ---
 
@@ -56,3 +56,23 @@ Su instancia aloja `commandes` y `facturation`. Solo necesita recuperar `command
 4. Verifique datos y permisos. Decida cómo tratar las escrituras posteriores antes de redirigir la aplicación.
 
 La base original `facturation` sigue al día. Elimine la copia temporal al terminar.
+
+### Ejemplo con pg_dump y pg_restore
+
+En este ejemplo, exporte `commandes` desde **la copia restaurada**. Importe el archivo en `commandes_recuperees`, una base vacía creada en la consola en **la instancia original**. Las dos bases existentes se conservan.
+
+Use herramientas cliente de la misma versión principal que el servidor. En un directorio privado, sustituya los valores entre signos de menor y mayor por los [parámetros de conexión](../quickstart.md#connexion) de cada instancia. Cuando se le solicite, introduzca la contraseña de la cuenta principal de esa instancia.
+
+```bash
+umask 077
+pg_dump --format=custom --file=commandes.dump \
+  --dbname="host=<copy-host> port=<copy-port> dbname=commandes user=app_owner sslmode=verify-full sslrootcert=<copy-ca> channel_binding=require"
+
+pg_restore --single-transaction --no-owner --no-acl \
+  --dbname="host=<original-host> port=<original-port> dbname=commandes_recuperees user=app_owner sslmode=verify-full sslrootcert=<original-ca> channel_binding=require" \
+  commandes.dump
+```
+
+La importación se ejecuta en una sola transacción. Los objetos pertenecen a `app_owner` y los permisos originales no se copian. Compruebe que `commandes_recuperees` contiene los valores anteriores al incidente y que `facturation` conserva los cambios posteriores. Asigne los permisos necesarios antes de conectar la aplicación. Proteja el archivo, que contiene los datos de la base.
+
+Si una columna utiliza una secuencia, compruebe que al insertar una fila se genera un identificador único. Tras la restauración, la secuencia puede haber avanzado más allá del último identificador de la tabla. Un salto en la numeración por sí solo no implica que falten filas.

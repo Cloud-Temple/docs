@@ -1,5 +1,5 @@
 ---
-title: Instanz bereitstellen
+title: PostgreSQL-Instanz bereitstellen
 description: Erstellen Sie PostgreSQL Solo in der Console und testen Sie die TLS-Verbindung zu app.
 ---
 

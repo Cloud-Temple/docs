@@ -1,5 +1,5 @@
 ---
-title: Instanz wiederherstellen
+title: PostgreSQL-Instanz wiederherstellen
 description: Wählen Sie den Zeitpunkt, vergleichen Sie Kopie und Quelle und holen Sie die benötigten Daten zurück.
 ---
 
@@ -56,3 +56,23 @@ Ihre Instanz enthält `commandes` und `facturation`. Nur `commandes` soll wieder
 4. Prüfen Sie Daten und Rechte. Klären Sie vor der Umstellung den Umgang mit späteren Schreibvorgängen.
 
 Die ursprüngliche Datenbank `facturation` bleibt aktuell. Löschen Sie anschließend die temporäre Kopie.
+
+### Beispiel mit pg_dump und pg_restore
+
+Exportieren Sie in diesem Beispiel `commandes` aus **der wiederhergestellten Kopie**. Importieren Sie das Archiv in `commandes_recuperees`, eine leere Datenbank, die Sie in der Konsole auf **der ursprünglichen Instanz** erstellt haben. Beide vorhandenen Datenbanken bleiben erhalten.
+
+Verwenden Sie Clientprogramme mit derselben Hauptversion wie der Server. Arbeiten Sie in einem privaten Verzeichnis und ersetzen Sie die Platzhalter in spitzen Klammern durch die [Verbindungsparameter](../quickstart.md#connexion) der jeweiligen Instanz. Geben Sie auf Aufforderung das Passwort des jeweiligen Hauptkontos ein.
+
+```bash
+umask 077
+pg_dump --format=custom --file=commandes.dump \
+  --dbname="host=<copy-host> port=<copy-port> dbname=commandes user=app_owner sslmode=verify-full sslrootcert=<copy-ca> channel_binding=require"
+
+pg_restore --single-transaction --no-owner --no-acl \
+  --dbname="host=<original-host> port=<original-port> dbname=commandes_recuperees user=app_owner sslmode=verify-full sslrootcert=<original-ca> channel_binding=require" \
+  commandes.dump
+```
+
+Der Import erfolgt in einer einzigen Transaktion. Die Objekte gehören `app_owner`. Die ursprünglichen Berechtigungen werden nicht übernommen. Prüfen Sie, ob `commandes_recuperees` die Werte vor dem Vorfall enthält und die neueren Änderungen in `facturation` erhalten sind. Vergeben Sie die erforderlichen Rechte, bevor Sie die Anwendung verbinden. Schützen Sie das Archiv, da es die Daten der Datenbank enthält.
+
+Verwendet eine Spalte eine Sequenz, prüfen Sie, ob beim Einfügen einer neuen Zeile eine eindeutige ID erzeugt wird. Nach der Wiederherstellung kann die Sequenz über die letzte ID in der Tabelle hinaus fortgeschritten sein. Eine Lücke in der Nummerierung allein ist kein Beleg für fehlende Zeilen.

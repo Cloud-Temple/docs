@@ -49,6 +49,8 @@ Las copias de seguridad son automáticas y se conservan durante siete días. Par
 
 ## ¿Por qué no puedo restaurar si la copia se completó?
 
+Al crear una instancia, la primera copia de seguridad puede estar verificada antes de que esté disponible el inventario de copias. Espere a que aparezca el periodo de restauración antes de elegir un instante.
+
 La copia confirma que se guardaron los datos. También hace falta el registro de transacciones. Revise el **Periodo de restauración** y las alertas de archivado WAL. Si sigue sin aparecer el periodo, contacte con soporte.
 
 ## ¿Puedo volver exactamente una semana atrás?

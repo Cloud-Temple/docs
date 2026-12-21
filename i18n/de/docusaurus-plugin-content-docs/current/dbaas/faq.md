@@ -49,6 +49,8 @@ Sicherungen erfolgen automatisch und werden sieben Tage lang aufbewahrt. Wenn Si
 
 ## Warum ist trotz erfolgreicher Sicherung keine Wiederherstellung möglich?
 
+Bei einer neuen Instanz kann die erste Sicherung bereits geprüft sein, während das Sicherungsverzeichnis noch nicht verfügbar ist. Warten Sie, bis das Wiederherstellungsfenster angezeigt wird, bevor Sie einen Zeitpunkt auswählen.
+
 Die Sicherung bestätigt eine Kopie. Zur Wiederherstellung ist auch das Transaktionsprotokoll erforderlich. Prüfen Sie das **Wiederherstellungsfenster** und WAL-Archivierungswarnungen. Fehlt das Fenster weiterhin, kontaktieren Sie den Support.
 
 ## Kann ich genau eine Woche zurückgehen?

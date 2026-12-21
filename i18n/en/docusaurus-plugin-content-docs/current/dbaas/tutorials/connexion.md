@@ -1,5 +1,5 @@
 ---
-title: Use psql and Sequelize
+title: Access PostgreSQL with psql and Sequelize
 description: Check application privileges and test PostgreSQL reads and writes from the command line and Node.js.
 ---
 
