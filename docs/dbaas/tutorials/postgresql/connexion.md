@@ -1,7 +1,8 @@
 ---
 slug: /dbaas/tutorials/connexion
 title: Accéder à PostgreSQL avec psql et Sequelize
-description: Vérifiez les droits d’un compte applicatif et testez les lectures et écritures PostgreSQL en ligne de commande et depuis Node.js.
+sidebar_label: Connexion SQL
+description: Avec psql et Sequelize
 ---
 
 # Accéder à PostgreSQL avec psql et Sequelize

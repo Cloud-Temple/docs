@@ -1,7 +1,8 @@
 ---
 slug: /dbaas/tutorials/restauration
 title: PostgreSQL-Instanz wiederherstellen
-description: Wählen Sie den Zeitpunkt, vergleichen Sie Kopie und Quelle und holen Sie die benötigten Daten zurück.
+sidebar_label: Rücksicherung
+description: Zeitpunkt auswählen
 ---
 
 import fiche from '@site/docs/dbaas/images/dbaas_fiche_001.png';

@@ -1,7 +1,8 @@
 ---
 slug: /dbaas/tutorials
 title: Administrer une instance PostgreSQL Solo
-description: Gérez les comptes SQL et le réseau, suivez les métriques et restaurez une instance PostgreSQL Solo à un instant précis.
+sidebar_label: Administration
+description: Gérer les accès
 ---
 
 import base from '@site/docs/dbaas/images/dbaas_base_001.png';

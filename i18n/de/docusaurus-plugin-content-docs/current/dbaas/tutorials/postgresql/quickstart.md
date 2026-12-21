@@ -1,7 +1,8 @@
 ---
 slug: /dbaas/quickstart
 title: PostgreSQL-Instanz bereitstellen
-description: Erstellen Sie PostgreSQL Solo in der Console und testen Sie die TLS-Verbindung zu app.
+sidebar_label: Einrichtung
+description: Solo-Instanz erstellen
 ---
 
 import Link from '@docusaurus/Link';

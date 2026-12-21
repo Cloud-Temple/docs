@@ -1,7 +1,8 @@
 ---
 slug: /dbaas/tutorials/restauration
 title: Ripristinare un’istanza PostgreSQL
-description: Scegli un istante, confronta la copia con l’origine e recupera i dati necessari.
+sidebar_label: Ripristino
+description: Scegliere data e ora
 ---
 
 import fiche from '@site/docs/dbaas/images/dbaas_fiche_001.png';

@@ -1,7 +1,8 @@
 ---
 slug: /dbaas/tutorials/restauration
 title: Restore a PostgreSQL instance
-description: Choose a recovery time, compare the copy with the source and retrieve the data you need.
+sidebar_label: Recovery
+description: Choose a date and time
 ---
 
 import fiche from '@site/docs/dbaas/images/dbaas_fiche_001.png';

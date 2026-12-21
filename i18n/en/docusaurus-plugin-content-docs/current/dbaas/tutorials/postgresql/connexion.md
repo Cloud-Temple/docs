@@ -1,7 +1,8 @@
 ---
 slug: /dbaas/tutorials/connexion
 title: Access PostgreSQL with psql and Sequelize
-description: Check application privileges and test PostgreSQL reads and writes from the command line and Node.js.
+sidebar_label: SQL connection
+description: Use psql and Sequelize
 ---
 
 # Access PostgreSQL with psql and Sequelize
