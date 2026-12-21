@@ -1,17 +1,17 @@
 ---
 title: Häufige Fragen
-description: Hilfe bei Problemen mit Erstellung, Verbindung, SQL-Rechten und Wiederherstellung von PostgreSQL Solo.
+description: Hilfe bei Problemen mit Erstellung, Verbindung, SQL-Rechten und Wiederherstellung von PostgreSQL Solo und Duo.
 ---
 
 # Häufige Fragen zu DBaaS PostgreSQL
 
 ## Ich kann keine Instanz erstellen. Was sollte ich prüfen?
 
-Prüfen Sie den ausgewählten Mandanten in der Console. Fehlt der Menüpunkt oder können Sie Instanzen nur anzeigen, lassen Sie die Freischaltung von DBaaS und Ihre [Berechtigungen](../console/iam/iam.md) von der Administration prüfen. Zum Anzeigen ist `dbaas_read` erforderlich, zum Erstellen `dbaas_write`. Ist ein Angebot ausgegraut, prüfen Sie, ob es für Ihre Organisation verfügbar ist. Schreibrechte allein ermöglichen keinen Zugang zum Pilotbetrieb.
+Prüfen Sie den ausgewählten Mandanten in der Console. Fehlt der Menüpunkt oder können Sie Instanzen nur anzeigen, lassen Sie die Freischaltung von DBaaS und Ihre [Berechtigungen](../console/iam/concepts.md) von der Administration prüfen. Zum Anzeigen ist `dbaas_read` erforderlich, zum Erstellen `dbaas_write`. Ist ein Angebot ausgegraut, prüfen Sie, ob es für Ihre Organisation verfügbar ist. Schreibrechte allein ermöglichen keinen Zugang zum Pilotbetrieb.
 
 ## Was bedeutet „Automatisch“ bei der Verfügbarkeitszone?
 
-Der Dienst wählt bei der Erstellung eine Zone aus. Sie finden sie unter **Informationen**. Solo bleibt in einer Zone. **Automatisch** aktiviert keine zonenübergreifende Replikation.
+**Automatisch** wählt für Solo eine Zone und für Duo zwei verschiedene Zonen aus. Die Umschaltung ist davon unabhängig und erfolgt im Pilotbetrieb manuell.
 
 ## Warum ist eine Größe nicht verfügbar?
 
@@ -45,7 +45,9 @@ Prüfen Sie die öffentliche Ausgangs-IP des SQL-Clients, **Zugelassene Quellen*
 
 ## Warum wird das Zertifikat abgelehnt?
 
-Verwenden Sie den DNS-Namen unter **Verbindung**. IP oder Alias passen eventuell nicht zum Zertifikat. Prüfen Sie die [Zertifizierungsstelle](./tutorials/postgresql/quickstart.md#connexion). Liest der Client `system` als Datei, prüfen Sie seine Version und richten Sie einen unterstützten Zertifikatsspeicher ein. Lassen Sie `verify-full` aktiviert.
+**Solo** — Verwenden Sie den DNS-Namen unter **Verbindung**. IP oder Alias passen eventuell nicht zum Zertifikat. Prüfen Sie die [Zertifizierungsstelle](./tutorials/postgresql/quickstart.md#connexion). Liest der Client `system` als Datei, prüfen Sie seine Version und richten Sie einen unterstützten Zertifikatsspeicher ein. Lassen Sie `verify-full` aktiviert.
+
+Verwenden Sie im Duo-Pilotbetrieb die Verbindungsdaten der jeweiligen Instanz. Der Modus `verify-ca` prüft die Zertifikatskette ohne Abgleich des Hostnamens. Falls Ihre Anwendung `verify-full` benötigt, klären Sie die Kompatibilität vor der Bereitstellung mit dem Support.
 
 ## Kann ich ein Passwort erneut anzeigen?
 
@@ -60,6 +62,16 @@ Passwörter erscheinen nur einmal. Haben Sie das Fenster vor dem Speichern gesch
 Bei Verlust des Solo-Servers stellt Cloud Temple den Dienst aus Sicherungen wieder her. Währenddessen sind alle Datenbanken der Instanz nicht verfügbar. Auch Wartungsarbeiten an PostgreSQL können Verbindungen unterbrechen. Richten Sie Ihre Anwendungen so ein, dass sie die Verbindung wiederherstellen.
 
 Bei Verlust des Servers können Schreibvorgänge nach dem letzten wiederherstellbaren Zeitpunkt verloren gehen. Prüfen Sie vor der Wiederaufnahme die Verbindungsparameter in der Console und die letzten Transaktionen Ihrer Anwendung.
+
+**Duo** — Wenden Sie sich im Pilotbetrieb bei Ausfall des Primärservers an den Support. Prüfen Sie vor der manuellen Umschaltung gemeinsam, ob das Replikat aktuell ist. Andernfalls können die letzten Schreibvorgänge verloren gehen.
+
+## Wie nehme ich nach einer Duo-Umschaltung Schreibzugriffe wieder auf? {/* #duo */}
+
+Bei einer Umschaltung wechselt der Primärserver. SQL-Sitzungen können abbrechen. Prüfen Sie nach bestätigter Umschaltung die Verbindungsdaten der Instanz und öffnen Sie neue Sitzungen. Prüfen Sie die zuletzt bestätigten Transaktionen, bevor Sie einen Schreibvorgang mit unklarem Ergebnis wiederholen.
+
+## Was passiert bei der Wiederherstellung einer Duo-Instanz?
+
+Wenn die Wiederherstellung für Ihre Duo-Instanz verfügbar ist, entsteht eine neue Duo-Instanz gleicher Größe und Speicherkapazität. Der Dienst wählt automatisch zwei verschiedene Zonen. Die Quelle bleibt unverändert. Verwenden Sie für die Kopie deren eigene Verbindungsdaten.
 
 ## Kann ich eine Sicherung manuell starten oder die Aufbewahrungsfrist verlängern?
 

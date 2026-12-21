@@ -11,6 +11,7 @@ displayed_sidebar: docSidebar
 - Das [Beispiel für Export und Import](./dbaas/tutorials/postgresql/restauration.md#une-base) zeigt, wie Sie eine einzelne Datenbank aus einer wiederhergestellten Kopie übernehmen.
 - Vergleichen Sie [PostgreSQL Solo und Duo](./dbaas/concepts.md#offres) und erfahren Sie, welche Einschränkungen bei der manuellen Umschaltung im Pilotbetrieb gelten.
 - Erfahren Sie, wie Sie [Kapazitätsänderungen planen](./dbaas/faq.md#capacite), [laufende Vorgänge prüfen](./dbaas/faq.md#suivi) und [eine Anwendung nach der Wiederherstellung verbinden](./dbaas/tutorials/postgresql/restauration.md#reconnexion).
+- Vergleichen Sie die [Größen von Solo und Duo](./dbaas/concepts.md#gabarits) und prüfen Sie die erforderlichen [DBaaS-Berechtigungen](./console/iam/concepts.md) in Ihrem Tenant.
 
 ### 16. Dezember 2026 – DBaaS PostgreSQL
 

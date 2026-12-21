@@ -21,7 +21,7 @@ Al momento è disponibile solo **PostgreSQL**. Le impostazioni seguenti si appli
 
 | Impostazione | Ambito | Esempio |
 | --- | --- | --- |
-| Zona di disponibilità | Istanza | Scegli una zona proposta o il posizionamento automatico (Solo) |
+| Zona di disponibilità | Istanza | Una zona per Solo, due zone distinte per Duo |
 | Dimensione e spazio | Tutti i database | Due database condividono il volume scelto alla creazione |
 | Origini autorizzate | Tutte le connessioni all’istanza | Autorizza l’IP pubblico in uscita dell’applicazione |
 | Permessi SQL | Account e database | Concedi la lettura su un database e la lettura e scrittura su un altro |
@@ -39,27 +39,27 @@ La **dimensione dell’istanza** determina le CPU virtuali e la memoria. Lo **sp
 
 Anche le eliminazioni accidentali vengono replicate. Per recuperare i dati precedenti, usa il ripristino a un istante preciso quando la Console mostra un periodo di ripristino.
 
-La configurazione di un’istanza Duo si applica a ciascuno dei due server. Il progetto pilota prevede le configurazioni da M a 8XL. Consulta il catalogo della tua organizzazione per conoscere le configurazioni disponibili.
-
 ## Regioni e zone di disponibilità
 
-Con **Solo**, il server risiede in una zona. Con **Duo**, ciascun server risiede in una zona diversa. Per Solo, scegli una zona durante la creazione o seleziona **Automatica** per lasciare la scelta al servizio.
+Per Solo il servizio sceglie una zona, per Duo ne seleziona due distinte. Se scegli tu le zone di Duo, seleziona due zone diverse dal catalogo. Il posizionamento automatico determina dove vengono creati i server. Durante il progetto pilota Duo, il failover rimane manuale.
 
 ## Specifiche tecniche
 
-### Configurazioni PostgreSQL Solo {/* #gabarits */}
+### Configurazioni PostgreSQL Solo e Duo {/* #gabarits */}
 
-Lo spazio di archiviazione si sceglie separatamente per tutte e sette le configurazioni. Verifica nel modulo di creazione quali sono disponibili per la tua organizzazione nella zona scelta.
+La configurazione determina le risorse di ciascun server. Un’istanza Duo M dispone di due server con 2 vCPU e 4 GiB ciascuno. Le query dell’applicazione vengono eseguite sul server primario.
 
-| Configurazione | vCPU | Memoria |
-| --- | --- | --- |
-| Solo S | 1 | 2 GiB |
-| Solo M | 2 | 4 GiB |
-| Solo L | 2 | 8 GiB |
-| Solo XL | 4 | 16 GiB |
-| Solo 2XL | 8 | 32 GiB |
-| Solo 4XL | 16 | 64 GiB |
-| Solo 8XL | 32 | 128 GiB |
+| Solo | Duo (progetto pilota) | vCPU per server | Memoria per server |
+| --- | --- | --- | --- |
+| Solo S | — | 1 | 2 GiB |
+| Solo M | Duo M | 2 | 4 GiB |
+| Solo L | Duo L | 2 | 8 GiB |
+| Solo XL | Duo XL | 4 | 16 GiB |
+| Solo 2XL | Duo 2XL | 8 | 32 GiB |
+| Solo 4XL | Duo 4XL | 16 | 64 GiB |
+| Solo 8XL | Duo 8XL | 32 | 128 GiB |
+
+Scegli il volume indipendentemente dalla configurazione. In un’istanza Duo da 100 GiB ogni server conserva una copia degli stessi dati. Hai a disposizione 100 GiB per i database. Consulta le offerte disponibili per la tua organizzazione nel catalogo.
 
 Per ogni configurazione è possibile scegliere un volume da 5 a 1024 GiB con incrementi di 1 GiB, esclusi 32 GiB.
 
@@ -84,10 +84,10 @@ Consulta il [tutorial sul ripristino](./tutorials/postgresql/restauration.md).
 ### Tre requisiti per accedere ai dati
 
 1. **Rete.** L’IPv4 pubblico in uscita del client SQL deve rientrare in un intervallo autorizzato. Se usi un gateway, indica l’indirizzo dopo la traduzione degli indirizzi (NAT).
-2. **Connessione cifrata.** Il client verifica il certificato e il nome host del server con i parametri dell’istanza.
+2. **Connessione cifrata.** Usa host, porta, autorità di certificazione e modalità TLS indicati per l’istanza.
 3. **Account SQL.** L’account deve essere attivo e disporre dei permessi necessari sul database.
 
-I <Link to="/console/iam">permessi della Console</Link> consentono di gestire il servizio. Per connetterti a PostgreSQL usa un account SQL dell’istanza.
+I <Link to="/console/iam/concepts">permessi della Console</Link> consentono di gestire il servizio. Per connetterti a PostgreSQL usa un account SQL dell’istanza.
 
 ### Account principale e account applicativi (PostgreSQL)
 

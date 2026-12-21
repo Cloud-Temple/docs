@@ -21,7 +21,7 @@ Le seul moteur disponible actuellement est **PostgreSQL**. Les réglages ci-dess
 
 | Réglage | Portée | Exemple |
 | --- | --- | --- |
-| Zone de disponibilité | Instance | Choisir une zone proposée ou laisser le placement automatique (Solo) |
+| Zone de disponibilité | Instance | Une zone pour Solo, deux zones distinctes pour Duo |
 | Gabarit et stockage | Toutes les bases | Deux bases se partagent le volume choisi à la création |
 | Sources autorisées | Toutes les connexions à l’instance | Autoriser la sortie Internet de votre application |
 | Droits SQL | Compte et base | Accorder la lecture sur une base et la lecture/écriture sur une autre |
@@ -39,27 +39,27 @@ Le **gabarit** détermine le nombre de processeurs virtuels et la mémoire du se
 
 Une suppression accidentelle de données est également répliquée. Pour retrouver les données à un instant antérieur, utilisez la restauration à un instant précis lorsque la Console propose une période de restauration.
 
-Le gabarit d’une instance Duo s’applique à chacun des deux serveurs. Le pilote prévoit les gabarits M à 8XL. Consultez le catalogue de votre organisation pour connaître les configurations disponibles.
-
 ## Régions et zones de disponibilité
 
-Avec **Solo**, le serveur est hébergé dans une zone. Avec **Duo**, chaque serveur est hébergé dans une zone distincte. Pour une Solo, choisissez une zone à la création ou sélectionnez **Automatique** pour laisser le service choisir parmi les zones proposées.
+Avec le placement automatique, le service choisit une zone pour Solo et deux zones distinctes pour Duo. Si vous choisissez vous-même les zones d’une Duo, indiquez deux zones différentes proposées dans le catalogue. Le placement automatique détermine où les serveurs sont créés. Pendant le pilote Duo, la bascule reste manuelle.
 
 ## Caractéristiques techniques
 
-### Gabarits PostgreSQL Solo {/* #gabarits */}
+### Gabarits PostgreSQL Solo et Duo {/* #gabarits */}
 
-Pour les sept gabarits, vous choisissez séparément la taille du volume. Consultez le formulaire de création pour vérifier les gabarits proposés à votre organisation dans la zone souhaitée.
+Le gabarit fixe les ressources de chaque serveur. Une instance Duo M dispose de deux serveurs de 2 vCPU et 4 Gio chacun. Les requêtes de votre application s’exécutent sur le serveur principal.
 
-| Gabarit | vCPU | Mémoire |
-| --- | --- | --- |
-| Solo S | 1 | 2 Gio |
-| Solo M | 2 | 4 Gio |
-| Solo L | 2 | 8 Gio |
-| Solo XL | 4 | 16 Gio |
-| Solo 2XL | 8 | 32 Gio |
-| Solo 4XL | 16 | 64 Gio |
-| Solo 8XL | 32 | 128 Gio |
+| Solo | Duo (pilote) | vCPU par serveur | Mémoire par serveur |
+| --- | --- | --- | --- |
+| Solo S | — | 1 | 2 Gio |
+| Solo M | Duo M | 2 | 4 Gio |
+| Solo L | Duo L | 2 | 8 Gio |
+| Solo XL | Duo XL | 4 | 16 Gio |
+| Solo 2XL | Duo 2XL | 8 | 32 Gio |
+| Solo 4XL | Duo 4XL | 16 | 64 Gio |
+| Solo 8XL | Duo 8XL | 32 | 128 Gio |
+
+Vous choisissez le volume indépendamment du gabarit. Sur une Duo de 100 Gio, chaque serveur conserve une copie des mêmes données. Vous disposez de 100 Gio pour vos bases. Vérifiez les offres accessibles à votre organisation dans le catalogue.
 
 Pour chaque gabarit, vous pouvez choisir un volume de 5 à 1 024 Gio par pas de 1 Gio. La taille de 32 Gio est exclue.
 
@@ -84,10 +84,10 @@ Consultez le [tutoriel de restauration](./tutorials/postgresql/restauration.md).
 ### Trois conditions pour accéder aux données
 
 1. **Réseau.** L’adresse IPv4 publique de sortie du client SQL doit appartenir à une plage autorisée sur l’instance. Si le client passe par une passerelle, c’est l’adresse après traduction d’adresse (NAT) qui compte.
-2. **Connexion chiffrée.** Le client vérifie le certificat du serveur et son nom d’hôte avec les paramètres fournis pour l’instance.
+2. **Connexion chiffrée.** Utilisez l’hôte, le port, l’autorité de certification et le mode TLS indiqués pour votre instance.
 3. **Compte SQL.** Le compte doit être actif et disposer des droits nécessaires sur la base demandée.
 
-Les <Link to="/console/iam">permissions de la Console</Link> permettent d’administrer le service. Pour ouvrir une session PostgreSQL, utilisez un compte SQL de l’instance.
+Les <Link to="/console/iam/concepts">permissions de la Console</Link> permettent d’administrer le service. Pour ouvrir une session PostgreSQL, utilisez un compte SQL de l’instance.
 
 ### Compte principal et comptes applicatifs (PostgreSQL)
 

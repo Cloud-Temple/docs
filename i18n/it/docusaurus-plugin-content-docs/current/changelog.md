@@ -11,6 +11,7 @@ displayed_sidebar: docSidebar
 - Segui l’[esempio di esportazione e importazione](./dbaas/tutorials/postgresql/restauration.md#une-base) per recuperare un singolo database da una copia ripristinata.
 - Confronta [PostgreSQL Solo e Duo](./dbaas/concepts.md#offres) e scopri i limiti del passaggio manuale durante il progetto pilota.
 - Scopri come [pianificare le variazioni di capacità](./dbaas/faq.md#capacite), [controllare un’operazione in corso](./dbaas/faq.md#suivi) e [ricollegare un’applicazione dopo il ripristino](./dbaas/tutorials/postgresql/restauration.md#reconnexion).
+- Confronta le [configurazioni Solo e Duo](./dbaas/concepts.md#gabarits) e verifica le [autorizzazioni DBaaS](./console/iam/concepts.md) da assegnare nel tenant.
 
 ### 16 dicembre 2026 – DBaaS PostgreSQL
 

@@ -11,6 +11,7 @@ displayed_sidebar: docSidebar
 - Follow the [export and import example](./dbaas/tutorials/postgresql/restauration.md#une-base) to recover a single database from a restored copy.
 - Compare [PostgreSQL Solo and Duo](./dbaas/concepts.md#offres) and learn about the limits of manual failover during the pilot.
 - Learn how to [plan for capacity changes](./dbaas/faq.md#capacite), [check a running operation](./dbaas/faq.md#suivi) and [reconnect an application after recovery](./dbaas/tutorials/postgresql/restauration.md#reconnexion).
+- Compare [Solo and Duo sizes](./dbaas/concepts.md#gabarits) and check which [DBaaS permissions](./console/iam/concepts.md) to assign in your tenant.
 
 ### December 16, 2026 – DBaaS PostgreSQL
 

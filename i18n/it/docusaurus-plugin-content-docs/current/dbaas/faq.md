@@ -1,17 +1,17 @@
 ---
 title: Domande frequenti
-description: Risolvi problemi di creazione, connessione, privilegi SQL e ripristino di PostgreSQL Solo.
+description: Risolvi problemi di creazione, connessione, privilegi SQL e ripristino di PostgreSQL Solo e Duo.
 ---
 
 # Domande frequenti su DBaaS PostgreSQL
 
 ## Non riesco a creare un’istanza. Cosa devo controllare?
 
-Verifica il tenant selezionato nella Console. Se la voce di menu non compare o puoi solo visualizzare le istanze, chiedi all’amministratore di controllare l’attivazione di DBaaS e le tue [autorizzazioni](../console/iam/iam.md). Per visualizzare le istanze serve `dbaas_read`, per crearle serve `dbaas_write`. Se un’offerta è disattivata, verificane la disponibilità per la tua organizzazione. Il solo permesso di scrittura non dà accesso al progetto pilota.
+Verifica il tenant selezionato nella Console. Se la voce di menu non compare o puoi solo visualizzare le istanze, chiedi all’amministratore di controllare l’attivazione di DBaaS e le tue [autorizzazioni](../console/iam/concepts.md). Per visualizzare le istanze serve `dbaas_read`, per crearle serve `dbaas_write`. Se un’offerta è disattivata, verificane la disponibilità per la tua organizzazione. Il solo permesso di scrittura non dà accesso al progetto pilota.
 
 ## Cosa succede se scelgo «Automatica» per la zona di disponibilità?
 
-Il servizio sceglie una zona alla creazione. Puoi consultarla in **Informazioni**. Solo rimane in una zona. L’opzione **Automatica** non attiva la replica tra zone.
+**Automatica** seleziona una zona per Solo e due zone distinte per Duo. Il failover è indipendente e rimane manuale durante il progetto pilota.
 
 ## Perché una configurazione non è disponibile?
 
@@ -45,7 +45,9 @@ Controlla l’IP pubblico in uscita del client SQL, le **Origini consentite** e 
 
 ## Perché il certificato viene rifiutato?
 
-Usa il nome DNS in **Connessione**. Un IP o alias potrebbe non corrispondere al certificato. Verifica l’[autorità di certificazione](./tutorials/postgresql/quickstart.md#connexion). Se il client interpreta `system` come file, controlla la versione e configura un archivio di fiducia supportato dal driver. Mantieni attivo `verify-full`.
+**Solo** — Usa il nome DNS in **Connessione**. Un IP o alias potrebbe non corrispondere al certificato. Verifica l’[autorità di certificazione](./tutorials/postgresql/quickstart.md#connexion). Se il client interpreta `system` come file, controlla la versione e configura un archivio di fiducia supportato dal driver. Mantieni attivo `verify-full`.
+
+Per una Duo del progetto pilota usa i parametri di connessione dell’istanza. La modalità `verify-ca` convalida la catena dei certificati senza verificare il nome host. Se la tua applicazione richiede `verify-full`, verifica la compatibilità con il supporto prima della distribuzione.
 
 ## Posso rivedere una password?
 
@@ -60,6 +62,16 @@ La password appare una volta sola. Se hai chiuso la finestra senza salvarla, rin
 In caso di perdita del server Solo, Cloud Temple ripristina il servizio dai backup. Tutti i database dell’istanza restano indisponibili durante il ripristino. Anche la manutenzione del motore può interrompere le connessioni. Configura le applicazioni per la riconnessione.
 
 In caso di perdita del server, le scritture successive all’ultimo istante recuperabile potrebbero andare perse. Prima di riprendere le scritture, verifica i parametri di connessione nella Console e le ultime transazioni dell’applicazione.
+
+**Duo** — Se il server primario non è disponibile durante il progetto pilota, contatta il supporto. Prima del failover manuale, verifica con il supporto che la replica sia aggiornata. In caso contrario, le ultime scritture potrebbero andare perse.
+
+## Come riprendo le scritture dopo un failover Duo? {/* #duo */}
+
+Il failover cambia il server primario e può interrompere le sessioni SQL. Dopo la conferma, verifica i parametri di connessione dell’istanza, apri nuove sessioni e controlla le ultime transazioni confermate prima di ripetere una scrittura dall’esito incerto.
+
+## Cosa succede quando ripristino un’istanza Duo?
+
+Se il ripristino è disponibile per la tua Duo, viene creata una nuova Duo con la stessa configurazione e lo stesso volume. Il servizio seleziona automaticamente due zone distinte. L’origine resta invariata. Per usare la copia, utilizza i suoi parametri di connessione.
 
 ## Posso avviare un backup su richiesta o estendere il periodo di conservazione?
 

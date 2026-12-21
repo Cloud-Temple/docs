@@ -23,10 +23,11 @@ A PostgreSQL instance can host multiple databases. They share compute resources,
 
 | Goal | Guide |
 | --- | --- |
-| Choose a size and understand shared resources | [Concepts](./concepts.md) |
+| Compare Solo and Duo sizes | [Concepts](./concepts.md#gabarits) |
 | Deploy Solo and establish an encrypted connection | [Quickstart](./tutorials/postgresql/quickstart.md) |
 | Add a database, manage privileges and access or recover data | [Tutorials](./tutorials/postgresql/administration.md) |
 | Troubleshoot a refused connection or recover one database | [FAQ](./faq.md) |
+| Prepare for Duo failover or recovery | [FAQ](./faq.md#duo) |
 
 ## Track usage
 
