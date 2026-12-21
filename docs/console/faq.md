@@ -35,3 +35,11 @@ Pour conserver une copie de vos journaux, exportez-les avant la fermeture du ser
 ## Les activités couvrent-elles les événements d'infrastructure ?
 
 Non. Elles tracent les opérations réalisées sur la Console et son API, pas les événements de l'infrastructure sous-jacente.
+
+## Pourquoi Mon Assistant n'apparaît-il pas dans ma Console ?
+
+Mon Assistant est en bêta et n'est activé que sur certains tenants. Sur un tenant où il n'est pas activé, l'icône bouée ouvre le formulaire de demande de support. Sur un tenant où il est activé, la permission `support_assistant_read` est nécessaire pour l'ouvrir, et `support_assistant_write` pour y écrire : demandez-les à l'administrateur de votre tenant. Voir [Mon Assistant](./console_quickstart.md#mon-assistant).
+
+## Les autres utilisateurs du tenant voient-ils mes conversations avec Mon Assistant ?
+
+Non. Vos conversations et vos dossiers vous sont propres. Lorsqu'une conversation donne lieu à un ticket, vos messages sont transmis à l'équipe de support Cloud Temple comme commentaires de ce ticket.

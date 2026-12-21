@@ -209,7 +209,100 @@ La configuration est faite pour chaque tenant [tenant](iam/concepts.md#tenant).
 
 ## Accès au support technique
 
-À tout moment, vous pouvez contacter __l'équipe de support Cloud Temple__ via __l'icône 'bouée'__ situé en haut à droite de l'écran.
+À tout moment, vous pouvez contacter __l'équipe de support Cloud Temple__ via __l'icône 'bouée'__ située en haut à droite de l'écran. Selon votre tenant, elle ouvre :
+
+- **Mon Assistant**, sur les tenants où il est activé : voir [Mon Assistant](#mon-assistant) ;
+- le **formulaire de demande de support** sur les autres tenants : voir [Formulaire de demande de support](#formulaire-de-demande-de-support).
+
+### Mon Assistant (bêta) {/* #mon-assistant */}
+
+:::info[Fonctionnalité en bêta]
+Mon Assistant est en bêta. Il remplace la page **Support** sur les tenants où il est activé. Les autres tenants conservent le [formulaire de demande de support](#formulaire-de-demande-de-support).
+:::
+
+Mon Assistant réunit dans une même interface un assistant IA et vos échanges avec l'équipe de support Cloud Temple :
+
+- l'assistant IA répond en direct à vos questions sur la Console et sur vos ressources. Il fonctionne en **lecture seule** : il ne modifie pas vos ressources ;
+- si l'assistant ne peut pas régler votre demande, il ouvre un ticket au support. La conversation devient alors le fil de ce ticket : les réponses de l'équipe y arrivent et vous y répondez directement.
+
+Toutes vos demandes de support passent par Mon Assistant sur les tenants où il est activé. Une visite guidée est disponible dans la page **Tutoriels** : **Visite guidée de Mon Assistant**.
+
+#### Ouvrir Mon Assistant
+
+- **Icône bouée**, en haut à droite : entrées **Nouvelle conversation** et **Mes conversations**. Un badge indique le nombre de conversations qui attendent une action de votre part.
+- **Menu latéral** : entrée **Mon Assistant** du groupe **Administration**, pour les utilisateurs qui ont accès à ce groupe.
+- **Boutons « Contacter le support »** des messages d'erreur de la Console : ils ouvrent une conversation sans quitter la page en cours.
+
+Une conversation reste ouverte quand vous changez de page : vous la retrouvez dans les onglets en bas à droite de l'écran, d'où vous pouvez aussi l'ouvrir en pleine page.
+
+Lorsque vous ouvrez une conversation depuis une page de la Console, l'assistant connaît la page d'où vous venez. Le premier message se termine par un bloc **Contexte transmis par la console** : la page, le produit, les identifiants de ressource présents dans l'adresse de la page et, le cas échéant, la dernière requête en échec.
+
+#### Démarrer une conversation
+
+L'écran d'accueil, **Comment pouvons-nous vous aider ?**, vous propose de saisir directement votre question ou de partir d'un modèle :
+
+- **J'ai un incident**
+- **Je n'arrive pas à accéder à…**
+- **Performances dégradées**
+- **Comment faire… dans la console ?**
+- **J'ai un feedback** : votre avis sur la Console.
+
+Un modèle vous pose quelques questions (produit, ressource, depuis quand, impact sur la production…). Vos réponses composent le premier message de la conversation.
+
+L'écran d'accueil affiche aussi vos contacts Cloud Temple. Hors heures ouvrées, il affiche le numéro de l'**astreinte technique**, à utiliser pour un incident qui impacte votre production.
+
+Dans une conversation :
+
+- un message compte au plus 10 000 caractères ;
+- vous pouvez dicter votre message : relisez la transcription avant de l'envoyer ;
+- vous pouvez joindre **un fichier par message**, accompagné d'un texte. Taille maximale : 10 Mo. Formats acceptés : `txt`, `md`, `csv`, `json`, `pdf`, `png`, `jpg`, `jpeg`, `webp`, `gif`.
+
+Pour un incident de sécurité, précisez dans votre message son niveau de criticité, de P1 à P5 : voir les [niveaux de criticité](#niveaux-de-criticité).
+
+#### Suivre un ticket depuis la conversation
+
+Un ticket est ouvert dans deux cas :
+
+- **par l'assistant**, s'il ne peut pas régler votre demande : la conversation affiche **Ticket #… créé.** ;
+- **à votre initiative**, si l'assistant ne peut pas répondre. Il vous propose alors d'ouvrir une demande auprès du support : choisissez **Créer une demande de support** ou **Déclarer un incident**, puis décrivez votre demande. Votre message devient la description du ticket.
+
+Une fois le ticket ouvert :
+
+- vos messages sont transmis à l'équipe de support comme commentaires du ticket. Le bandeau de saisie l'indique : **Vous écrivez au support Cloud Temple · commentaire du ticket #… · IA en pause** ;
+- les réponses de l'équipe arrivent dans la conversation, signées **Support Cloud Temple** ;
+- la carte **Contexte du ticket** affiche l'objet, le statut du ticket et la partie dont une action est attendue ;
+- le bouton **Fermer le ticket** reste disponible à tout moment ;
+- le lien des courriels de suivi du ticket ouvre directement la conversation.
+
+Lorsque l'équipe de support vous demande de valider la résolution, la conversation affiche **Le problème est-il résolu ?**. Si vous confirmez, une note de satisfaction de 1 à 4 est demandée, accompagnée d'un motif si la note est inférieure à 3.
+
+Une conversation fermée reste consultable, avec l'historique de son ticket.
+
+#### Retrouver et organiser vos conversations
+
+La page **Mon Assistant** classe vos conversations en trois sections : **Épinglées**, **Dossiers** et **Récentes**. Leur titre est généré automatiquement.
+
+- **Rechercher** : recherche d'une conversation par son titre.
+- **Filtres** : type (**Assistant IA** ou **Support**), statut du ticket, nature (**Incident** ou **Demande**), produit et priorité. L'interrupteur **Conversations fermées** affiche ou masque les conversations fermées.
+- **Épingler** : garde en tête de liste les conversations que vous suivez.
+- **Dossiers** : jusqu'à 10 dossiers pour classer vos conversations. Une conversation appartient au plus à un dossier. Supprimer un dossier ne supprime pas ses conversations : elles restent dans les récentes.
+
+Vos conversations et vos dossiers vous sont propres : les autres utilisateurs du tenant ne les voient pas.
+
+#### Permissions
+
+Mon Assistant utilise ses propres permissions, distinctes de celles du formulaire de demande de support :
+
+| Permission | Accès |
+|---|---|
+| `support_assistant_read` | Consulter Mon Assistant et vos conversations |
+| `support_assistant_write` | Écrire à l'assistant et au support, joindre des fichiers, organiser vos conversations |
+
+Sans la permission `support_assistant_write`, Mon Assistant s'affiche en lecture seule. Les permissions s'attribuent par tenant : voir [Permissions disponibles](iam/concepts.md#permissions-disponibles-pour-les-utilisateurs-de-votre-organisation).
+
+### Formulaire de demande de support {/* #formulaire-de-demande-de-support */}
+
+Sur les tenants où Mon Assistant n'est pas activé, l'icône bouée ouvre le formulaire de demande de support.
 
 <img src={shivaSupport} />
 
@@ -226,7 +319,9 @@ La première étape est l'identification du type de demande de support :
 
 Vous avez ensuite la possibilité de donner des précisions et d'inclure des fichiers (image ou journaux par exemple).
 
-Le commanditaire peut également préciser un niveau de criticité (P1 à P5) dans la description du ticket, dans le cas d'un incident de sécurité, tel que:
+Dans le cas d'un incident de sécurité, le commanditaire peut également préciser un niveau de criticité (P1 à P5) dans la description du ticket, selon les niveaux ci-dessous.
+
+#### Niveaux de criticité {/* #niveaux-de-criticité */}
 
 <img src={shivaSupportCriticities} />
 
