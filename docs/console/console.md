@@ -24,7 +24,7 @@ Vos ressources sont rangées dans des **tenants**, des environnements cloisonné
 - **[Suivre vos coûts](./console/billing/concepts)** : Consommation par produit, par service et par tenant.
 - **[Superviser vos ressources](./console/metrics/concepts)** : Métriques au format Prometheus, consultables dans la Console ou dans votre outillage.
 - **[Suivre les opérations et les incidents](./console/status)** : Interventions planifiées sur la plateforme et incidents en cours.
-- **[Contacter le support](./console/console_quickstart#accès-au-support-technique)** : Conseil, assistance sur votre compte, incident ou service professionnel : toutes vos demandes au support, et Mon Assistant (bêta), l'assistant IA de la Console.
+- **[Contacter le support](./console/console_quickstart#accès-au-support-technique)** : Mon Assistant (bêta), l'assistant IA de la Console, répond à vos questions et ouvre un ticket au support si besoin.
 - **[Commander des ressources](./console/orders)** : Zones de disponibilité, clusters, stockage et réseaux, avec le suivi des commandes.
 - **[Automatiser](./console/api)** : Toutes les fonctions de la Console par l'API, et votre infrastructure as code avec Terraform.
 
