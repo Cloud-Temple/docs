@@ -23,10 +23,11 @@ Eine PostgreSQL-Instanz kann mehrere Datenbanken enthalten. Diese teilen sich Re
 
 | Ziel | Anleitung |
 | --- | --- |
-| Größe wählen und gemeinsame Ressourcen verstehen | [Konzepte](./concepts.md) |
+| Größen von Solo und Duo vergleichen | [Konzepte](./concepts.md#gabarits) |
 | Solo bereitstellen und verschlüsselt verbinden | [Schnellstart](./tutorials/postgresql/quickstart.md) |
 | Datenbank hinzufügen, Rechte und Zugriffe verwalten oder Daten wiederherstellen | [Tutorials](./tutorials/postgresql/administration.md) |
 | Verbindungsprobleme lösen oder eine einzelne Datenbank wiederherstellen | [Häufige Fragen](./faq.md) |
+| Umschaltung oder Wiederherstellung von Duo vorbereiten | [FAQ](./faq.md#duo) |
 
 ## Verbrauch verfolgen
 

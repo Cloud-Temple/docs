@@ -23,10 +23,11 @@ Une instance PostgreSQL peut héberger plusieurs bases. Elles partagent les ress
 
 | Votre objectif | Guide |
 | --- | --- |
-| Choisir un gabarit et comprendre ce qui est partagé | [Concepts](./concepts.md) |
+| Comparer les gabarits Solo et Duo | [Concepts](./concepts.md#gabarits) |
 | Déployer une Solo et établir la première connexion chiffrée | [Guide de démarrage](./tutorials/postgresql/quickstart.md) |
 | Ajouter une base, donner des droits, modifier les accès ou restaurer les données | [Tutoriels](./tutorials/postgresql/administration.md) |
 | Diagnostiquer un refus de connexion ou récupérer une seule base | [Questions fréquentes](./faq.md) |
+| Préparer une bascule ou une restauration Duo | [FAQ](./faq.md#duo) |
 
 ## Suivre la consommation
 

@@ -21,7 +21,7 @@ Aktuell steht nur **PostgreSQL** zur Verfügung. Die folgenden Einstellungen gel
 
 | Einstellung | Geltungsbereich | Beispiel |
 | --- | --- | --- |
-| Verfügbarkeitszone | Instanz | Eine angebotene Zone oder die automatische Platzierung wählen (Solo) |
+| Verfügbarkeitszone | Instanz | Eine Zone für Solo, zwei verschiedene Zonen für Duo |
 | Größe und Speicherplatz | Alle Datenbanken | Zwei Datenbanken teilen sich das beim Erstellen gewählte Volume |
 | Zugelassene Quellen | Alle Verbindungen zur Instanz | Die öffentliche Ausgangs-IP der Anwendung zulassen |
 | SQL-Rechte | Konto und Datenbank | Leserechte für eine Datenbank und Lese- und Schreibrechte für eine andere vergeben |
@@ -39,27 +39,27 @@ Die **Instanzgröße** bestimmt die Anzahl der vCPUs und den Arbeitsspeicher. De
 
 Auch versehentliche Löschungen werden repliziert. Um frühere Daten wiederherzustellen, verwenden Sie die zeitpunktbezogene Wiederherstellung, sofern die Console ein Wiederherstellungsfenster anzeigt.
 
-Die Größe einer Duo-Instanz gilt für jeden der beiden Server. Im Pilotbetrieb sind die Größen M bis 8XL vorgesehen. Die verfügbaren Konfigurationen finden Sie im Katalog Ihrer Organisation.
-
 ## Regionen und Verfügbarkeitszonen
 
-Bei **Solo** befindet sich der Server in einer Zone. Bei **Duo** befinden sich die beiden Server in unterschiedlichen Zonen. Wählen Sie für Solo bei der Erstellung eine Zone oder überlassen Sie die Auswahl mit **Automatisch** dem Dienst.
+Bei Solo wählt der Dienst eine Zone, bei Duo zwei verschiedene Zonen. Wenn Sie die Zonen für Duo selbst festlegen, wählen Sie zwei unterschiedliche Zonen aus dem Katalog. Die automatische Platzierung bestimmt den Standort der Server. Im Duo-Pilotbetrieb erfolgt die Umschaltung manuell.
 
 ## Technische Spezifikationen
 
-### PostgreSQL Solo – Größen {/* #gabarits */}
+### Größen für PostgreSQL Solo und Duo {/* #gabarits */}
 
-Bei allen sieben Größen wählen Sie den Speicherplatz separat. Das Erstellungsformular zeigt, welche Größen Ihrer Organisation in der gewünschten Zone zur Verfügung stehen.
+Die Größe bestimmt die Ressourcen je Server. Eine Duo-M-Instanz hat zwei Server mit jeweils 2 vCPUs und 4 GiB Arbeitsspeicher. Ihre Anwendung führt Abfragen auf dem Primärserver aus.
 
-| Größe | vCPU | Arbeitsspeicher |
-| --- | --- | --- |
-| Solo S | 1 | 2 GiB |
-| Solo M | 2 | 4 GiB |
-| Solo L | 2 | 8 GiB |
-| Solo XL | 4 | 16 GiB |
-| Solo 2XL | 8 | 32 GiB |
-| Solo 4XL | 16 | 64 GiB |
-| Solo 8XL | 32 | 128 GiB |
+| Solo | Duo (Pilotbetrieb) | vCPUs je Server | Arbeitsspeicher je Server |
+| --- | --- | --- | --- |
+| Solo S | — | 1 | 2 GiB |
+| Solo M | Duo M | 2 | 4 GiB |
+| Solo L | Duo L | 2 | 8 GiB |
+| Solo XL | Duo XL | 4 | 16 GiB |
+| Solo 2XL | Duo 2XL | 8 | 32 GiB |
+| Solo 4XL | Duo 4XL | 16 | 64 GiB |
+| Solo 8XL | Duo 8XL | 32 | 128 GiB |
+
+Sie wählen die Speicherkapazität unabhängig von der Größe. Bei einer Duo-Instanz mit 100 GiB hält jeder Server eine Kopie derselben Daten. Für Ihre Datenbanken stehen 100 GiB zur Verfügung. Die verfügbaren Angebote finden Sie im Katalog Ihrer Organisation.
 
 Für jede Größe können Sie ein Volume von 5 bis 1.024 GiB in Schritten von 1 GiB wählen. Ausgenommen sind 32 GiB.
 
@@ -84,10 +84,10 @@ Siehe [Anleitung zur Wiederherstellung](./tutorials/postgresql/restauration.md).
 ### Drei Voraussetzungen für den Datenzugriff
 
 1. **Netzwerk.** Die öffentliche Ausgangs-IPv4-Adresse des SQL-Clients muss in einem zugelassenen Bereich liegen. Bei einem Gateway zählt die Adresse nach der Netzwerkadressübersetzung (NAT).
-2. **Verschlüsselte Verbindung.** Der Client prüft Serverzertifikat und Hostnamen mit den Verbindungsdaten der Instanz.
+2. **Verschlüsselte Verbindung.** Verwenden Sie Host, Port, Zertifizierungsstelle und TLS-Modus Ihrer Instanz.
 3. **SQL-Konto.** Das Konto muss aktiv sein und die erforderlichen Rechte für die Datenbank besitzen.
 
-Mit den <Link to="/console/iam">Console-Berechtigungen</Link> verwalten Sie den Dienst. Melden Sie sich mit einem SQL-Konto der Instanz bei PostgreSQL an.
+Mit den <Link to="/console/iam/concepts">Console-Berechtigungen</Link> verwalten Sie den Dienst. Melden Sie sich mit einem SQL-Konto der Instanz bei PostgreSQL an.
 
 ### Hauptkonto und Anwendungskonten (PostgreSQL)
 

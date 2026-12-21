@@ -1,17 +1,17 @@
 ---
 title: Preguntas frecuentes
-description: Resuelva problemas de creación, conexión, permisos SQL y restauración en PostgreSQL Solo.
+description: Resuelva problemas de creación, conexión, permisos SQL y restauración en PostgreSQL Solo y Duo.
 ---
 
 # Preguntas frecuentes sobre DBaaS PostgreSQL
 
 ## No puedo crear una instancia. ¿Qué debo comprobar?
 
-Compruebe el tenant seleccionado en la Console. Si no aparece el menú o solo puede consultar las instancias, pida al administrador que compruebe la activación de DBaaS y sus [permisos](../console/iam/iam.md). La consulta requiere `dbaas_read` y la creación requiere `dbaas_write`. Si una oferta aparece deshabilitada, compruebe su disponibilidad para su organización. El permiso de escritura por sí solo no da acceso a un piloto.
+Compruebe el tenant seleccionado en la Console. Si no aparece el menú o solo puede consultar las instancias, pida al administrador que compruebe la activación de DBaaS y sus [permisos](../console/iam/concepts.md). La consulta requiere `dbaas_read` y la creación requiere `dbaas_write`. Si una oferta aparece deshabilitada, compruebe su disponibilidad para su organización. El permiso de escritura por sí solo no da acceso a un piloto.
 
 ## ¿Qué ocurre si elijo «Automática» como zona de disponibilidad?
 
-El servicio elige una zona al crear la instancia. Puede consultarla en **Información**. Solo permanece en una zona. La opción **Automática** no activa la replicación entre zonas.
+**Automática** selecciona una zona para Solo y dos distintas para Duo. La conmutación es independiente y sigue siendo manual durante el piloto.
 
 ## ¿Por qué no está disponible un tamaño?
 
@@ -45,7 +45,9 @@ Revise la IP pública de salida del cliente SQL, los **Orígenes permitidos** y 
 
 ## ¿Por qué se rechaza el certificado?
 
-Use el nombre DNS de **Conexión**. Una IP o un alias puede no coincidir con el certificado. Revise la [autoridad de certificación](./tutorials/postgresql/quickstart.md#connexion). Si el cliente interpreta `system` como archivo, compruebe su versión y configure un almacén de confianza compatible con el controlador. Mantenga `verify-full` activo.
+**Solo** — Use el nombre DNS de **Conexión**. Una IP o un alias puede no coincidir con el certificado. Revise la [autoridad de certificación](./tutorials/postgresql/quickstart.md#connexion). Si el cliente interpreta `system` como archivo, compruebe su versión y configure un almacén de confianza compatible con el controlador. Mantenga `verify-full` activo.
+
+Para una instancia Duo del piloto, use sus parámetros de conexión. El modo `verify-ca` valida la cadena de certificados sin comprobar el nombre del host. Si su aplicación requiere `verify-full`, consulte la compatibilidad con el soporte antes del despliegue.
 
 ## ¿Puedo volver a ver una contraseña?
 
@@ -60,6 +62,16 @@ La contraseña se muestra una sola vez. Si cerró la ventana sin guardarla, renu
 Si se pierde el servidor Solo, Cloud Temple restablece el servicio a partir de las copias de seguridad. Todas las bases de datos de la instancia permanecen inaccesibles durante la recuperación. El mantenimiento del motor también puede interrumpir las conexiones. Configure sus aplicaciones para que vuelvan a conectarse.
 
 Si se pierde el servidor, pueden perderse las escrituras posteriores al último instante recuperable. Antes de reanudar las escrituras, compruebe los parámetros de conexión en la Console y las últimas transacciones de la aplicación.
+
+**Duo** — Si el servidor principal no está disponible durante el piloto, contacte con el soporte. Antes de la conmutación manual, compruebe con el equipo si la réplica está al día. De lo contrario, se pueden perder las últimas escrituras.
+
+## ¿Cómo reanudo las escrituras tras una conmutación de Duo? {/* #duo */}
+
+La conmutación cambia el servidor principal y puede interrumpir las sesiones SQL. Una vez confirmada, verifique los parámetros de conexión de la instancia, abra nuevas sesiones y compruebe las últimas transacciones confirmadas antes de repetir una escritura de resultado incierto.
+
+## ¿Qué ocurre al restaurar una instancia Duo?
+
+Si la restauración está disponible para su instancia Duo, se crea otra Duo con el mismo tamaño y volumen. El servicio elige automáticamente dos zonas distintas. El origen permanece intacto. Use los parámetros de conexión de la copia para trabajar con ella.
 
 ## ¿Puedo iniciar una copia de seguridad bajo demanda o ampliar el periodo de retención?
 

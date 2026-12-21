@@ -21,7 +21,7 @@ You can select the instance size and storage independently. Automatic backups le
 
 | Setting | Scope | Example |
 | --- | --- | --- |
-| Availability zone | Instance | Select a listed zone or use automatic placement (Solo) |
+| Availability zone | Instance | One zone for Solo, two distinct zones for Duo |
 | Size and storage | All databases | Two databases share the volume selected at creation |
 | Allowed sources | All connections to the instance | Allow your application’s public egress IP address |
 | SQL privileges | Account and database | Grant read access on one database and read/write access on another |
@@ -39,27 +39,27 @@ The **instance size** sets the number of vCPUs and the amount of RAM. **Storage*
 
 Accidental deletions are also replicated. To recover earlier data, use point-in-time recovery when a recovery window is available in the Console.
 
-The size of a Duo instance applies to each of its two servers. The pilot covers sizes M through 8XL. Check your organization’s catalog for available configurations.
-
 ## Regions and availability zones
 
-With **Solo**, the server runs in one zone. With **Duo**, each server runs in a different zone. For Solo, select a zone at creation or choose **Automatic** to let the service select an available zone.
+For Solo, the service chooses one zone. For Duo, it selects two distinct zones. If you select zones for Duo yourself, choose two different zones from the catalog. Automatic placement determines where servers are created. Failover remains manual during the Duo pilot.
 
 ## Technical specifications
 
-### PostgreSQL Solo sizes {/* #gabarits */}
+### PostgreSQL Solo and Duo sizes {/* #gabarits */}
 
-Choose storage separately for any of the seven sizes. Check the creation form for the sizes offered to your organization in the selected zone.
+The size defines the resources of each server. A Duo M instance has two servers with 2 vCPUs and 4 GiB each. Your application runs queries on the primary server.
 
-| Size | vCPU | Memory |
-| --- | --- | --- |
-| Solo S | 1 | 2 GiB |
-| Solo M | 2 | 4 GiB |
-| Solo L | 2 | 8 GiB |
-| Solo XL | 4 | 16 GiB |
-| Solo 2XL | 8 | 32 GiB |
-| Solo 4XL | 16 | 64 GiB |
-| Solo 8XL | 32 | 128 GiB |
+| Solo | Duo (pilot) | vCPUs per server | Memory per server |
+| --- | --- | --- | --- |
+| Solo S | — | 1 | 2 GiB |
+| Solo M | Duo M | 2 | 4 GiB |
+| Solo L | Duo L | 2 | 8 GiB |
+| Solo XL | Duo XL | 4 | 16 GiB |
+| Solo 2XL | Duo 2XL | 8 | 32 GiB |
+| Solo 4XL | Duo 4XL | 16 | 64 GiB |
+| Solo 8XL | Duo 8XL | 32 | 128 GiB |
+
+Choose storage independently of size. On a 100 GiB Duo, each server holds a copy of the same data. You have 100 GiB for your databases. Check the catalog for offers available to your organization.
 
 For each size, you can select a volume from 5 to 1,024 GiB in 1 GiB increments, excluding 32 GiB.
 
@@ -84,10 +84,10 @@ See the [restore tutorial](./tutorials/postgresql/restauration.md).
 ### Three requirements for data access
 
 1. **Network.** The SQL client’s public egress IPv4 address must be in an allowed range. If you use a gateway, use the address after network address translation (NAT).
-2. **Encrypted connection.** The client checks the server certificate and hostname using the instance settings.
+2. **Encrypted connection.** Use the host, port, certificate authority and TLS mode specified for your instance.
 3. **SQL account.** The account must be active and have the required privileges on the database.
 
-<Link to="/console/iam">Console permissions</Link> let you manage the service. To connect to PostgreSQL, use an SQL account on the instance.
+<Link to="/console/iam/concepts">Console permissions</Link> let you manage the service. To connect to PostgreSQL, use an SQL account on the instance.
 
 ### Primary and application accounts (PostgreSQL)
 

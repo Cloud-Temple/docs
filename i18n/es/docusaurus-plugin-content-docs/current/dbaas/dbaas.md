@@ -23,10 +23,11 @@ Una instancia de PostgreSQL puede alojar varias bases de datos. Comparten recurs
 
 | Objetivo | Guía |
 | --- | --- |
-| Elegir un tamaño y entender qué se comparte | [Conceptos](./concepts.md) |
+| Comparar tamaños Solo y Duo | [Conceptos](./concepts.md#gabarits) |
 | Desplegar Solo y establecer una conexión cifrada | [Inicio rápido](./tutorials/postgresql/quickstart.md) |
 | Añadir una base, gestionar permisos y accesos o restaurar datos | [Tutoriales](./tutorials/postgresql/administration.md) |
 | Diagnosticar una conexión rechazada o recuperar una sola base | [Preguntas frecuentes](./faq.md) |
+| Preparar una conmutación o restauración de Duo | [FAQ](./faq.md#duo) |
 
 ## Control del consumo
 

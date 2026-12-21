@@ -388,6 +388,8 @@ Zuletzt aktualisiert am: 01.12.2026
 | compute_iaas_vmware_virtual_machine_power     | VMware-Angebot - Stromverwaltung einer virtuellen Maschine                                                                           |
 | console_public_access_read                    | Anzeige der für den Zugriff auf die Konsole zugelassenen IP-Adressen                                                                 |
 | console_public_access_write                   | Hinzufügen von für den Zugriff auf die Konsole zugelassenen IP-Adressen                                                              |
+| dbaas_read                                    | DBaaS - Katalog, Instanzen, Datenbanken, SQL-Konten und Metriken anzeigen |
+| dbaas_write                                   | DBaaS - Instanzen, Datenbanken, Netzwerkzugriffe und SQL-Konten verwalten sowie Passwörter abrufen |
 | documentation_read                            | Anzeige der auf Confluence gehosteten Dokumentation                                                                                  |
 | housing_read                                  | Anzeige der Colocation-Ressourcen                                                                                                    |
 | iam_offline_access                            | Erstellung und Löschung der persönlichen Zugriffstoken (PAT)                                                                         |
