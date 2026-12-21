@@ -1,15 +1,15 @@
 ---
 title: Konzepte
-description: Erfahren Sie, wie eine PostgreSQL-Solo-Instanz, ihre Datenbanken, SQL-Zugriffe und das Wiederherstellungsfenster zusammenhängen.
+description: Erfahren Sie mehr über DBaaS, die PostgreSQL-Angebote Solo und Duo und die gemeinsam genutzten Ressourcen einer Instanz.
 ---
 
 import Link from '@docusaurus/Link';
 
-# PostgreSQL-Solo-Instanzen verstehen
+# DBaaS-Instanzen verstehen
 
 ## Einführung
 
-Eine PostgreSQL-Solo-Instanz stellt eine oder mehrere Datenbanken auf einem Server bereit. Sie eignet sich für Entwicklungs- und Testumgebungen sowie für Anwendungen, die Unterbrechungen verkraften.
+Eine **Instanz** ist die Ressource, die Sie in der Konsole erstellen, konfigurieren und löschen. Das **Datenbanksystem** bestimmt, wie Ihre Anwendungen auf die Daten zugreifen. Das **Angebot** legt die Anzahl der Server und deren Verteilung auf die Verfügbarkeitszonen fest.
 
 ## Vorteile
 
@@ -17,9 +17,11 @@ Sie wählen die Instanzgröße und den Speicherplatz unabhängig voneinander. Au
 
 ## Funktionen
 
+Aktuell steht nur **PostgreSQL** zur Verfügung. Die folgenden Einstellungen gelten für die Instanz oder für einzelne Datenbanken.
+
 | Einstellung | Geltungsbereich | Beispiel |
 | --- | --- | --- |
-| Verfügbarkeitszone | Instanz | Eine angebotene Zone oder die automatische Platzierung wählen |
+| Verfügbarkeitszone | Instanz | Eine angebotene Zone oder die automatische Platzierung wählen (Solo) |
 | Größe und Speicherplatz | Alle Datenbanken | Zwei Datenbanken teilen sich das beim Erstellen gewählte Volume |
 | Zugelassene Quellen | Alle Verbindungen zur Instanz | Die öffentliche Ausgangs-IP der Anwendung zulassen |
 | SQL-Rechte | Konto und Datenbank | Leserechte für eine Datenbank und Lese- und Schreibrechte für eine andere vergeben |
@@ -29,11 +31,19 @@ Sie wählen die Instanzgröße und den Speicherplatz unabhängig voneinander. Au
 
 Die **Instanzgröße** bestimmt die Anzahl der vCPUs und den Arbeitsspeicher. Der **Speicherplatz** steht allen Datenbanken gemeinsam zur Verfügung. Eine zusätzliche Datenbank erhält weder eigenen Arbeitsspeicher noch ein eigenes Volume.
 
-Solo nutzt einen Server ohne Ersatzserver. Bei einem Ausfall können alle Datenbanken der Instanz ausfallen.
+### PostgreSQL-Angebote {/* #offres */}
+
+**Solo** stellt Ihre Datenbanken auf einem Server bereit. Bei einem Ausfall können sie bis zur Wiederherstellung des Dienstes nicht verfügbar sein. Solo eignet sich für Entwicklung, Tests und Anwendungen, die Unterbrechungen verkraften.
+
+**Duo (Pilotbetrieb)** umfasst zwei Server in einer Instanz. Der Primärserver nimmt Schreibvorgänge entgegen und repliziert sie auf den zweiten Server. Im Pilotbetrieb erfolgt die Umschaltung manuell. Fällt der Primärserver aus, übernimmt der zweite Server nicht automatisch.
+
+Auch versehentliche Löschungen werden repliziert. Um frühere Daten wiederherzustellen, verwenden Sie die zeitpunktbezogene Wiederherstellung, sofern die Konsole ein Wiederherstellungsfenster anzeigt.
+
+Die Größe einer Duo-Instanz gilt für jeden der beiden Server. Im Pilotbetrieb sind die Größen M bis 8XL vorgesehen. Die verfügbaren Konfigurationen finden Sie im Katalog Ihrer Organisation.
 
 ## Regionen und Verfügbarkeitszonen
 
-Jede Solo-Instanz läuft in einer einzigen Verfügbarkeitszone. Wählen Sie bei der Erstellung eine der in der Konsole angebotenen Zonen oder überlassen Sie die Auswahl mit **Automatisch** dem Dienst.
+Bei **Solo** befindet sich der Server in einer Zone. Bei **Duo** befinden sich die beiden Server in unterschiedlichen Zonen. Wählen Sie für Solo bei der Erstellung eine Zone oder überlassen Sie die Auswahl mit **Automatisch** dem Dienst.
 
 ## Technische Spezifikationen
 
@@ -55,7 +65,7 @@ Für jede Größe können Sie ein Volume von 5 bis 1.024 GiB in Schritten von 1 
 
 Bei hohem Arbeitsspeicherbedarf bietet L gegenüber M doppelt so viel Arbeitsspeicher bei gleicher vCPU-Anzahl. XL ist die kleinste Größe mit mehr als zwei vCPUs.
 
-### Sicherungen und Wiederherstellungsfenster
+### Sicherungen und Wiederherstellungsfenster (PostgreSQL Solo)
 
 Automatische Sicherungen sind täglich zwischen **03:00 und 03:30 Uhr UTC** geplant. Einmal pro Woche erfolgt eine Vollsicherung, an den übrigen Tagen eine differenzielle Sicherung. Die Aufbewahrungsfrist beträgt **sieben Tage**.
 
@@ -79,7 +89,7 @@ Siehe [Anleitung zur Wiederherstellung](./tutorials/restauration.md).
 
 Mit den <Link to="/console/iam">Console-Berechtigungen</Link> verwalten Sie den Dienst. Melden Sie sich mit einem SQL-Konto der Instanz bei PostgreSQL an.
 
-### Hauptkonto und Anwendungskonten
+### Hauptkonto und Anwendungskonten (PostgreSQL)
 
 Die erste Datenbank heißt `app`. Mit dem Hauptkonto `app_owner` können Sie Schemas, Tabellen und Indizes in den verwalteten Datenbanken der Instanz erstellen. Es hat keine PostgreSQL-Superuser-Rechte.
 

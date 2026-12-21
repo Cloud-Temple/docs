@@ -1,15 +1,15 @@
 ---
 title: Concepts
-description: Learn how a PostgreSQL Solo instance, its databases, SQL access and recovery window work.
+description: Learn about DBaaS, the PostgreSQL Solo and Duo configurations and the resources shared by databases on an instance.
 ---
 
 import Link from '@docusaurus/Link';
 
-# Understanding PostgreSQL Solo instances
+# Understanding a DBaaS instance
 
 ## Introduction
 
-A PostgreSQL Solo instance hosts one or more databases on a single server. It is suitable for development and testing environments and for applications that can tolerate downtime.
+An **instance** is the resource you create, configure and delete in the Console. The **engine** determines how your applications access the data. The **offer** determines the number of servers and how they are distributed across availability zones.
 
 ## Benefits
 
@@ -17,9 +17,11 @@ You can select the instance size and storage independently. Automatic backups le
 
 ## Features
 
+**PostgreSQL** is currently the only available engine. The following settings apply to the instance or to individual databases.
+
 | Setting | Scope | Example |
 | --- | --- | --- |
-| Availability zone | Instance | Select a listed zone or use automatic placement |
+| Availability zone | Instance | Select a listed zone or use automatic placement (Solo) |
 | Size and storage | All databases | Two databases share the volume selected at creation |
 | Allowed sources | All connections to the instance | Allow your application’s public egress IP address |
 | SQL privileges | Account and database | Grant read access on one database and read/write access on another |
@@ -29,11 +31,19 @@ You can select the instance size and storage independently. Automatic backups le
 
 The **instance size** sets the number of vCPUs and the amount of RAM. **Storage** is the space available to all databases combined. Adding a database does not reserve separate memory or storage.
 
-Solo runs on one server with no standby server. An outage can make all its databases unavailable.
+### PostgreSQL configurations {/* #offres */}
+
+**Solo** hosts your databases on one server. In the event of a failure, the databases may be unavailable while service is restored. Solo is suitable for development, testing and applications that can tolerate downtime.
+
+**Duo (pilot)** runs two servers as a single instance. The primary server receives writes and replicates them to the second server. Failover is manual during the pilot. If the primary becomes unavailable, the second server does not take over automatically.
+
+Accidental deletions are also replicated. To recover earlier data, use point-in-time recovery when a recovery window is available in the Console.
+
+The size of a Duo instance applies to each of its two servers. The pilot covers sizes M through 8XL. Check your organization’s catalog for available configurations.
 
 ## Regions and availability zones
 
-Each Solo instance runs in one availability zone. When creating the instance, select a zone in the Console or choose **Automatic** to let the service select one.
+With **Solo**, the server runs in one zone. With **Duo**, each server runs in a different zone. For Solo, select a zone at creation or choose **Automatic** to let the service select an available zone.
 
 ## Technical specifications
 
@@ -55,7 +65,7 @@ For each size, you can select a volume from 5 to 1,024 GiB in 1 GiB increments, 
 
 For memory-intensive workloads, choosing L instead of M doubles the memory with the same vCPU count. XL is the smallest size with more than two vCPUs.
 
-### Backups and recovery window
+### Backups and recovery window (PostgreSQL Solo)
 
 Automatic backups are scheduled daily between **03:00 and 03:30 UTC**. A full backup runs once a week, with differential backups on other days. Backups are retained for **seven days**.
 
@@ -79,7 +89,7 @@ See the [restore tutorial](./tutorials/restauration.md).
 
 <Link to="/console/iam">Console permissions</Link> let you manage the service. To connect to PostgreSQL, use an SQL account on the instance.
 
-### Primary and application accounts
+### Primary and application accounts (PostgreSQL)
 
 The initial database is called `app`. The primary account `app_owner` can create schemas, tables and indexes in the instance’s managed databases. It has no PostgreSQL superuser privileges.
 

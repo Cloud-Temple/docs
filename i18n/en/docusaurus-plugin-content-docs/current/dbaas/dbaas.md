@@ -1,19 +1,21 @@
 ---
-title: DBaaS PostgreSQL overview
-description: Create a PostgreSQL Solo instance in the Cloud Temple Console, connect your applications and recover data to a specific time.
+title: DBaaS overview
+description: Learn about DBaaS, the PostgreSQL Solo and Duo configurations and the resources shared by databases on an instance.
 ---
 
 import Link from '@docusaurus/Link';
 
-# DBaaS PostgreSQL
+# DBaaS
 
-With **DBaaS PostgreSQL**, create an instance in the Cloud Temple Console and connect with a PostgreSQL client. Cloud Temple runs the server, installs PostgreSQL and manages backups. You control network access, create databases and SQL accounts and manage application data.
+Use **DBaaS** (*Database as a Service*) to create and manage database instances in the Cloud Temple Console. Cloud Temple operates the servers, maintains the database engine and runs backups. You manage your databases, data and application access.
 
-This guide covers **Solo** under **Databases → Instances**. For PostgreSQL on Kubernetes, see <Link to="/managed_postgresql">Managed PostgreSQL</Link>.
+**PostgreSQL** is currently the only database engine offered. **Solo** is available to order. **Duo** is restricted to organizations participating in the pilot. [Compare Solo and Duo](./concepts.md#offres).
+
+The tutorials cover **PostgreSQL Solo** under **Databases → Instances**. For PostgreSQL on Kubernetes, see <Link to="/managed_postgresql">Managed PostgreSQL</Link>.
 
 ## Which databases should share an instance?
 
-A Solo instance runs one PostgreSQL server in one availability zone. Multiple databases can share its resources, storage volume and allowed network sources. You can set different SQL privileges for each database.
+A PostgreSQL instance can host multiple databases. They share compute resources, storage and allowed network sources. You can assign different SQL privileges to each database.
 
 **Recovery covers every database on the instance.** Use separate instances for applications with different recovery or network requirements.
 

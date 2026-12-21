@@ -1,15 +1,15 @@
 ---
 title: Concetti
-description: Scopri come funzionano l’istanza PostgreSQL Solo, i database, gli accessi SQL e il periodo di ripristino.
+description: Scopri DBaaS, le offerte PostgreSQL Solo e Duo e le risorse condivise dai database di un’istanza.
 ---
 
 import Link from '@docusaurus/Link';
 
-# Come funziona un’istanza PostgreSQL Solo
+# Come funziona un’istanza DBaaS
 
 ## Presentazione
 
-Un’istanza PostgreSQL Solo ospita uno o più database su un unico server. È adatta agli ambienti di sviluppo e di test e alle applicazioni che tollerano interruzioni del servizio.
+Un’**istanza** è la risorsa che crei, configuri ed elimini nella Console. Il **motore** determina come le applicazioni accedono ai dati. L’**offerta** definisce il numero di server e la loro distribuzione tra le zone di disponibilità.
 
 ## Vantaggi
 
@@ -17,9 +17,11 @@ Un’istanza PostgreSQL Solo ospita uno o più database su un unico server. È a
 
 ## Funzionalità
 
+Al momento è disponibile solo **PostgreSQL**. Le impostazioni seguenti si applicano all’istanza o ai singoli database.
+
 | Impostazione | Ambito | Esempio |
 | --- | --- | --- |
-| Zona di disponibilità | Istanza | Scegli una zona proposta o il posizionamento automatico |
+| Zona di disponibilità | Istanza | Scegli una zona proposta o il posizionamento automatico (Solo) |
 | Dimensione e spazio | Tutti i database | Due database condividono il volume scelto alla creazione |
 | Origini autorizzate | Tutte le connessioni all’istanza | Autorizza l’IP pubblico in uscita dell’applicazione |
 | Permessi SQL | Account e database | Concedi la lettura su un database e la lettura e scrittura su un altro |
@@ -29,11 +31,19 @@ Un’istanza PostgreSQL Solo ospita uno o più database su un unico server. È a
 
 La **dimensione dell’istanza** determina le CPU virtuali e la memoria. Lo **spazio di archiviazione** è condiviso da tutti i database. Aggiungere un database non riserva memoria né un volume separato.
 
-Solo usa un unico server senza server di riserva. Un’interruzione può rendere indisponibili tutti i database.
+### Offerte PostgreSQL {/* #offres */}
+
+**Solo** ospita i database su un unico server. In caso di guasto, i database possono restare indisponibili fino al ripristino del servizio. Solo è adatto allo sviluppo, ai test e alle applicazioni che tollerano interruzioni.
+
+**Duo (progetto pilota)** comprende due server in un’unica istanza. Il server primario riceve le scritture e le replica sul secondo server. Durante il progetto pilota il passaggio è manuale. Se il primario non è disponibile, il secondo server non subentra automaticamente.
+
+Anche le eliminazioni accidentali vengono replicate. Per recuperare i dati precedenti, usa il ripristino a un istante preciso quando la Console mostra un periodo di ripristino.
+
+La configurazione di un’istanza Duo si applica a ciascuno dei due server. Il progetto pilota prevede le configurazioni da M a 8XL. Consulta il catalogo della tua organizzazione per conoscere le configurazioni disponibili.
 
 ## Regioni e zone di disponibilità
 
-Ogni istanza Solo risiede in una sola zona di disponibilità. Durante la creazione, scegli una delle zone proposte nella Console o seleziona **Automatica** per lasciare la scelta al servizio.
+Con **Solo**, il server risiede in una zona. Con **Duo**, ciascun server risiede in una zona diversa. Per Solo, scegli una zona durante la creazione o seleziona **Automatica** per lasciare la scelta al servizio.
 
 ## Specifiche tecniche
 
@@ -55,7 +65,7 @@ Per ogni configurazione è possibile scegliere un volume da 5 a 1024 GiB con inc
 
 Se serve più memoria, scegliendo L invece di M ottieni il doppio della memoria a parità di vCPU. XL è la prima configurazione con più di due vCPU.
 
-### Backup e periodo di ripristino
+### Backup e periodo di ripristino (PostgreSQL Solo)
 
 Il backup automatico è pianificato ogni giorno tra le **03:00 e le 03:30 UTC**. È completo una volta alla settimana e differenziale negli altri giorni. I backup vengono conservati per **sette giorni**.
 
@@ -79,7 +89,7 @@ Consulta il [tutorial sul ripristino](./tutorials/restauration.md).
 
 I <Link to="/console/iam">permessi della Console</Link> consentono di gestire il servizio. Per connetterti a PostgreSQL usa un account SQL dell’istanza.
 
-### Account principale e account applicativi
+### Account principale e account applicativi (PostgreSQL)
 
 Il database iniziale si chiama `app`. L’account principale `app_owner` può creare schemi, tabelle e indici nei database gestiti dell’istanza. Non dispone dei privilegi di superutente PostgreSQL.
 

@@ -1,15 +1,15 @@
 ---
 title: Conceptos
-description: Descubra cómo funcionan la instancia PostgreSQL Solo, sus bases de datos, los accesos SQL y el periodo de restauración.
+description: Conozca DBaaS, las modalidades Solo y Duo de PostgreSQL y los recursos que comparten las bases de datos de una instancia.
 ---
 
 import Link from '@docusaurus/Link';
 
-# Cómo funciona una instancia PostgreSQL Solo
+# Cómo funciona una instancia de DBaaS
 
 ## Presentación
 
-Una instancia PostgreSQL Solo aloja una o varias bases de datos en un único servidor. Es adecuada para entornos de desarrollo y pruebas y para aplicaciones que toleran interrupciones del servicio.
+Una **instancia** es el recurso que crea, configura y elimina en la consola. El **motor** determina cómo acceden sus aplicaciones a los datos. La **modalidad** determina el número de servidores y su distribución entre las zonas de disponibilidad.
 
 ## Ventajas
 
@@ -17,9 +17,11 @@ Puede elegir el tamaño de la instancia y el almacenamiento por separado. Las co
 
 ## Funcionalidades
 
+Actualmente, el único motor disponible es **PostgreSQL**. Los siguientes ajustes se aplican a la instancia o a cada base de datos.
+
 | Ajuste | Ámbito | Ejemplo |
 | --- | --- | --- |
-| Zona de disponibilidad | Instancia | Elegir una zona de la lista o la asignación automática |
+| Zona de disponibilidad | Instancia | Elegir una zona de la lista o la asignación automática (Solo) |
 | Tamaño y almacenamiento | Todas las bases | Dos bases comparten el volumen elegido al crear la instancia |
 | Orígenes autorizados | Todas las conexiones a la instancia | Autorizar la IP pública de salida de la aplicación |
 | Permisos SQL | Cuenta y base de datos | Dar acceso de lectura a una base y de lectura y escritura a otra |
@@ -29,11 +31,19 @@ Puede elegir el tamaño de la instancia y el almacenamiento por separado. Las co
 
 El **tamaño de instancia** determina las CPU virtuales y la memoria. El **almacenamiento** se comparte entre todas las bases. Añadir una base no reserva memoria ni un volumen independiente.
 
-Solo utiliza un único servidor sin servidor de reserva. Una interrupción puede afectar a todas sus bases de datos.
+### Modalidades de PostgreSQL {/* #offres */}
+
+**Solo** aloja las bases de datos en un servidor. En caso de fallo, pueden quedar inaccesibles hasta que se restablezca el servicio. Solo es adecuado para desarrollo, pruebas y aplicaciones que toleran interrupciones.
+
+**Duo (piloto)** reúne dos servidores en una misma instancia. El servidor principal recibe las escrituras y las replica en el segundo servidor. Durante el piloto, la conmutación es manual. Si el principal deja de estar disponible, el segundo servidor no asume su función automáticamente.
+
+Las eliminaciones accidentales también se replican. Para recuperar datos anteriores, utilice la restauración a un momento concreto cuando la consola muestre un periodo de restauración.
+
+El tamaño de una instancia Duo se aplica a cada uno de sus dos servidores. El piloto contempla los tamaños M a 8XL. Consulte el catálogo de su organización para conocer las configuraciones disponibles.
 
 ## Regiones y zonas de disponibilidad
 
-Cada instancia Solo se aloja en una única zona de disponibilidad. Al crearla, elija una de las zonas que ofrece la consola o seleccione **Automática** para que el servicio elija la zona.
+Con **Solo**, el servidor se aloja en una zona. Con **Duo**, cada servidor se aloja en una zona distinta. Para Solo, elija una zona al crear la instancia o seleccione **Automática** para que el servicio elija la zona.
 
 ## Especificaciones técnicas
 
@@ -55,7 +65,7 @@ Para cada tamaño puede elegir un volumen de 5 a 1024 GiB en incrementos de 1 Gi
 
 Si necesita más memoria, al elegir L en lugar de M obtiene el doble de memoria con las mismas vCPU. XL es el primer tamaño con más de dos vCPU.
 
-### Copias de seguridad y periodo de restauración
+### Copias de seguridad y periodo de restauración (PostgreSQL Solo)
 
 Se programa una copia automática diaria entre las **03:00 y las 03:30 UTC**. La copia es completa una vez por semana y diferencial los demás días. Las copias se conservan **siete días**.
 
@@ -79,7 +89,7 @@ Consulte el [tutorial de restauración](./tutorials/restauration.md).
 
 Los <Link to="/console/iam">permisos de la Console</Link> permiten administrar el servicio. Para conectarse a PostgreSQL, utilice una cuenta SQL de la instancia.
 
-### Cuenta principal y cuentas de aplicación
+### Cuenta principal y cuentas de aplicación (PostgreSQL)
 
 La base inicial se llama `app`. La cuenta principal `app_owner` permite crear esquemas, tablas e índices en las bases gestionadas de la instancia. Carece de privilegios de superusuario de PostgreSQL.
 

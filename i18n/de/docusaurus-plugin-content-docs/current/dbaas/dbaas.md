@@ -1,19 +1,21 @@
 ---
-title: DBaaS PostgreSQL im Überblick
-description: Erstellen Sie eine PostgreSQL Solo-Instanz in der Cloud Temple Console, verbinden Sie Anwendungen und stellen Sie Daten zu einem gewählten Zeitpunkt wieder her.
+title: DBaaS im Überblick
+description: Erfahren Sie mehr über DBaaS, die PostgreSQL-Angebote Solo und Duo und die gemeinsam genutzten Ressourcen einer Instanz.
 ---
 
 import Link from '@docusaurus/Link';
 
-# DBaaS PostgreSQL
+# DBaaS
 
-Mit **DBaaS PostgreSQL** erstellen Sie eine Instanz in der Cloud Temple Console und greifen per PostgreSQL-Client darauf zu. Cloud Temple betreibt den Server, installiert PostgreSQL und erstellt Sicherungen. Sie regeln den Netzwerkzugriff, erstellen Datenbanken und SQL-Konten und verwalten Ihre Anwendungsdaten.
+Mit **DBaaS** (*Database as a Service*) erstellen und verwalten Sie Datenbankinstanzen in der Cloud Temple-Konsole. Cloud Temple betreibt die Server, wartet die Datenbanksoftware und führt Sicherungen durch. Sie verwalten Ihre Datenbanken, Ihre Daten und die Zugriffe Ihrer Anwendungen.
 
-Dieser Leitfaden behandelt **Solo** unter **Datenbanken → Instanzen**. Für PostgreSQL auf Kubernetes siehe <Link to="/managed_postgresql">Managed PostgreSQL</Link>.
+**PostgreSQL** ist derzeit das einzige angebotene Datenbanksystem. **Solo** ist bestellbar. **Duo** ist den am Pilotprojekt teilnehmenden Organisationen vorbehalten. [Solo und Duo vergleichen](./concepts.md#offres).
+
+Die Tutorials behandeln **PostgreSQL Solo** unter **Datenbanken → Instanzen**. Für PostgreSQL auf Kubernetes siehe <Link to="/managed_postgresql">Managed PostgreSQL</Link>.
 
 ## Welche Datenbanken gehören auf dieselbe Instanz?
 
-Eine Solo-Instanz betreibt einen PostgreSQL-Server in einer Verfügbarkeitszone. Mehrere Datenbanken können Serverressourcen, Speicher und zugelassene Netzwerkquellen gemeinsam nutzen. SQL-Rechte vergeben Sie je Datenbank.
+Eine PostgreSQL-Instanz kann mehrere Datenbanken enthalten. Diese teilen sich Rechenressourcen, Speicher und zugelassene Netzwerkquellen. Sie können für jede Datenbank eigene SQL-Rechte vergeben.
 
 **Die Wiederherstellung umfasst alle Datenbanken der Instanz.** Verwenden Sie getrennte Instanzen bei unterschiedlichen Anforderungen an Wiederherstellung oder Netzwerkzugriff.
 

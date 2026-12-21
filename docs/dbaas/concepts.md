@@ -1,15 +1,15 @@
 ---
 title: Concepts
-description: Distinguez l’instance PostgreSQL Solo, ses bases, les accès SQL et la période de restauration.
+description: Découvrez DBaaS, les offres PostgreSQL Solo et Duo et les ressources partagées par les bases d’une instance.
 ---
 
 import Link from '@docusaurus/Link';
 
-# Comprendre une instance PostgreSQL Solo
+# Comprendre une instance DBaaS
 
 ## Présentation
 
-Une instance PostgreSQL Solo héberge une ou plusieurs bases sur un seul serveur. Elle convient aux environnements de développement et de recette ainsi qu’aux applications qui peuvent tolérer une interruption de service.
+Une **instance** est la ressource que vous créez, configurez et supprimez dans la Console. Le **moteur** détermine comment vos applications accèdent aux données. L’**offre** définit le nombre de serveurs et leur répartition entre les zones de disponibilité.
 
 ## Avantages
 
@@ -17,9 +17,11 @@ Vous choisissez le gabarit et le stockage indépendamment. Les sauvegardes autom
 
 ## Fonctionnalités
 
+Le seul moteur disponible actuellement est **PostgreSQL**. Les réglages ci-dessous s’appliquent à l’instance ou à chacune de ses bases.
+
 | Réglage | Portée | Exemple |
 | --- | --- | --- |
-| Zone de disponibilité | Instance | Choisir une zone proposée ou laisser le placement automatique |
+| Zone de disponibilité | Instance | Choisir une zone proposée ou laisser le placement automatique (Solo) |
 | Gabarit et stockage | Toutes les bases | Deux bases se partagent le volume choisi à la création |
 | Sources autorisées | Toutes les connexions à l’instance | Autoriser la sortie Internet de votre application |
 | Droits SQL | Compte et base | Accorder la lecture sur une base et la lecture/écriture sur une autre |
@@ -29,11 +31,19 @@ Vous choisissez le gabarit et le stockage indépendamment. Les sauvegardes autom
 
 Le **gabarit** détermine le nombre de processeurs virtuels et la mémoire du serveur. Le **stockage** détermine l’espace disponible pour l’ensemble des bases. Ajouter une base sur une instance existante ne lui réserve ni mémoire ni volume séparé.
 
-L’offre Solo utilise un seul serveur. Elle ne dispose pas d’un second serveur prêt à prendre le relais. Une interruption du serveur peut donc rendre toutes ses bases indisponibles.
+### Offres PostgreSQL {/* #offres */}
+
+**Solo** héberge vos bases sur un seul serveur. En cas de panne, elles peuvent rester indisponibles pendant la remise en service. Cette offre convient notamment au développement, à la recette et aux applications qui tolèrent une interruption.
+
+**Duo (pilote)** réunit deux serveurs dans une même instance. Le serveur principal reçoit les écritures et les réplique sur le second serveur. Pendant le pilote, la bascule est manuelle. Si le serveur principal devient indisponible, le second ne prend pas automatiquement le relais.
+
+Une suppression accidentelle de données est également répliquée. Pour retrouver les données à un instant antérieur, utilisez la restauration à un instant précis lorsque la Console propose une période de restauration.
+
+Le gabarit d’une instance Duo s’applique à chacun des deux serveurs. Le pilote prévoit les gabarits M à 8XL. Consultez le catalogue de votre organisation pour connaître les configurations disponibles.
 
 ## Régions et zones de disponibilité
 
-Chaque instance Solo réside dans une seule zone de disponibilité. À la création, choisissez une zone parmi celles proposées dans la Console ou sélectionnez **Automatique** pour laisser le service choisir la zone.
+Avec **Solo**, le serveur est hébergé dans une zone. Avec **Duo**, chaque serveur est hébergé dans une zone distincte. Pour une Solo, choisissez une zone à la création ou sélectionnez **Automatique** pour laisser le service choisir parmi les zones proposées.
 
 ## Caractéristiques techniques
 
@@ -55,7 +65,7 @@ Pour chaque gabarit, vous pouvez choisir un volume de 5 à 1 024 Gio par pas de 
 
 Si votre application a besoin de plus de mémoire, le gabarit L offre deux fois plus de mémoire que le M avec le même nombre de vCPU. Le gabarit XL est le premier à proposer plus de deux vCPU.
 
-### Sauvegardes et période de restauration
+### Sauvegardes et période de restauration (PostgreSQL Solo)
 
 Une sauvegarde automatique est planifiée chaque jour entre **03 h 00 et 03 h 30 UTC**. Une sauvegarde complète est prévue chaque semaine, puis des sauvegardes différentielles les autres jours. La rétention est configurée à **sept jours**.
 
@@ -79,7 +89,7 @@ Consultez le [tutoriel de restauration](./tutorials/restauration.md).
 
 Les <Link to="/console/iam">permissions de la Console</Link> permettent d’administrer le service. Pour ouvrir une session PostgreSQL, utilisez un compte SQL de l’instance.
 
-### Compte principal et comptes applicatifs
+### Compte principal et comptes applicatifs (PostgreSQL)
 
 La base initiale s’appelle `app`. Le compte principal `app_owner` permet de créer des schémas, des tables et des index dans les bases gérées de l’instance. Il ne dispose pas des privilèges de superutilisateur PostgreSQL.
 
