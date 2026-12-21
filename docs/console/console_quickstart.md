@@ -158,7 +158,7 @@ Le montant du mois en cours est **prévisionnel** : il est estimé à partir des
 ### Journalisation et support
 
 - **Logs** — la page **Activités** retrace les opérations de lecture et d'écriture de l'organisation (onglets **Récents** / **Archivés**, filtres, export CSV) à des fins de traçabilité. Voir la section [Journalisation — Suivi des Activités](#journalisation---suivi-des-activités) ci-dessous.
-- **Support** — la page **Support** centralise les **tickets de l'organisation** (indicateurs, création de ticket, filtres, export). La création et le suivi des demandes sont décrits dans la section [Accès au support technique](#accès-au-support-technique) ci-dessous.
+- **Support** — la page **Support** liste les **tickets de l'organisation** (indicateurs, filtres, export). Pour ouvrir une demande et échanger avec l'équipe de support, passez par **Mon Assistant** depuis un tenant : voir [Accès au support technique](#accès-au-support-technique) ci-dessous.
 
 ## Accès aux fonctionnalités utilisateur via l'interface web
 
