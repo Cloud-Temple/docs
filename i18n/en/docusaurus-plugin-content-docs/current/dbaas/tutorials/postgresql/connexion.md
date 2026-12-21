@@ -1,7 +1,7 @@
 ---
 slug: /dbaas/tutorials/connexion
 title: Access PostgreSQL with psql and Sequelize
-sidebar_label: SQL connection
+sidebar_label: SQL access
 description: Use psql and Sequelize
 ---
 
