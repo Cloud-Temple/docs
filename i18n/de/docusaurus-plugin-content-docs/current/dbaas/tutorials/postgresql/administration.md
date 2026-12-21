@@ -1,7 +1,8 @@
 ---
 slug: /dbaas/tutorials
 title: PostgreSQL Solo verwalten
-description: Verwalten Sie SQL-Konten und Netzwerk, prüfen Sie Metriken und stellen Sie PostgreSQL Solo zu einem bestimmten Zeitpunkt wieder her.
+sidebar_label: Verwaltung
+description: Zugriffe verwalten
 ---
 
 import base from '@site/docs/dbaas/images/dbaas_base_001.png';

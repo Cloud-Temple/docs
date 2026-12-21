@@ -1,7 +1,8 @@
 ---
 slug: /dbaas/tutorials
 title: Gestire un’istanza PostgreSQL Solo
-description: Gestisci account SQL e rete, consulta le metriche e ripristina PostgreSQL Solo a un istante preciso.
+sidebar_label: Gestione
+description: Gestire gli accessi
 ---
 
 import base from '@site/docs/dbaas/images/dbaas_base_001.png';

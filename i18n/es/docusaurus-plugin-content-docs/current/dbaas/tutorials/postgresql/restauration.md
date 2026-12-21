@@ -1,7 +1,8 @@
 ---
 slug: /dbaas/tutorials/restauration
 title: Restaurar una instancia de PostgreSQL
-description: Elija un instante, compare la copia con el origen y recupere los datos necesarios.
+sidebar_label: Restauración
+description: Elegir fecha y hora
 ---
 
 import fiche from '@site/docs/dbaas/images/dbaas_fiche_001.png';

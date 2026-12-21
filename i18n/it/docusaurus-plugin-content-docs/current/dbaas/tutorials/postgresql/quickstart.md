@@ -1,7 +1,8 @@
 ---
 slug: /dbaas/quickstart
 title: Creare un’istanza PostgreSQL
-description: Crea PostgreSQL Solo nella Console e verifica la connessione TLS ad app.
+sidebar_label: Distribuzione
+description: Creare un’istanza Solo
 ---
 
 import Link from '@docusaurus/Link';

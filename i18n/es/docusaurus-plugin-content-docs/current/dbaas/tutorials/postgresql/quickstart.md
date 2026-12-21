@@ -1,7 +1,8 @@
 ---
 slug: /dbaas/quickstart
 title: Desplegar una instancia de PostgreSQL
-description: Despliegue PostgreSQL Solo en la Console y pruebe una conexión TLS a app.
+sidebar_label: Despliegue
+description: Crear una instancia Solo
 ---
 
 import Link from '@docusaurus/Link';

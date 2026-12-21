@@ -1,7 +1,8 @@
 ---
 slug: /dbaas/quickstart
 title: Déployer une instance PostgreSQL
-description: Déployez PostgreSQL Solo dans la Console et vérifiez une première connexion TLS à la base app.
+sidebar_label: Déploiement
+description: Créer une instance Solo
 ---
 
 import Link from '@docusaurus/Link';

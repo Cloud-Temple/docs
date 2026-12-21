@@ -1267,30 +1267,30 @@
       "it": "2c2e60f2269ad1849e851313697fc0573dd0117fc923c05c2c99208ee96492ab"
     },
     "dbaas/tutorials/postgresql/quickstart.md": {
-      "en": "88e4d3ad76d3661dca8acb5491bc1a21d6bd48fa116fecedc721b9939291c177",
-      "de": "88e4d3ad76d3661dca8acb5491bc1a21d6bd48fa116fecedc721b9939291c177",
-      "it": "88e4d3ad76d3661dca8acb5491bc1a21d6bd48fa116fecedc721b9939291c177",
-      "es": "88e4d3ad76d3661dca8acb5491bc1a21d6bd48fa116fecedc721b9939291c177"
+      "en": "463ff2b534a769dd3d636c14b6c77477ee0f9fd70926dbee62f17d4bac1f730f",
+      "de": "463ff2b534a769dd3d636c14b6c77477ee0f9fd70926dbee62f17d4bac1f730f",
+      "it": "463ff2b534a769dd3d636c14b6c77477ee0f9fd70926dbee62f17d4bac1f730f",
+      "es": "463ff2b534a769dd3d636c14b6c77477ee0f9fd70926dbee62f17d4bac1f730f"
     },
     "dbaas/tutorials/postgresql/administration.md": {
-      "en": "a466d63f32a4c88ae884fc9b44de3ad9149394384faa0328e02652fcc642146a",
-      "de": "a466d63f32a4c88ae884fc9b44de3ad9149394384faa0328e02652fcc642146a",
-      "it": "a466d63f32a4c88ae884fc9b44de3ad9149394384faa0328e02652fcc642146a",
-      "es": "a466d63f32a4c88ae884fc9b44de3ad9149394384faa0328e02652fcc642146a"
+      "en": "8430b633a67712159a24e3f2ebeef16530004165974c1ebecc2c18ef8e15b089",
+      "de": "8430b633a67712159a24e3f2ebeef16530004165974c1ebecc2c18ef8e15b089",
+      "it": "8430b633a67712159a24e3f2ebeef16530004165974c1ebecc2c18ef8e15b089",
+      "es": "8430b633a67712159a24e3f2ebeef16530004165974c1ebecc2c18ef8e15b089"
     },
     "dbaas/tutorials/postgresql/connexion.md": {
-      "en": "80c630358c86bc7490a12fbfd3e19f88f129effcd3f1e473deb46a6fce44bd3e",
-      "de": "80c630358c86bc7490a12fbfd3e19f88f129effcd3f1e473deb46a6fce44bd3e",
-      "it": "80c630358c86bc7490a12fbfd3e19f88f129effcd3f1e473deb46a6fce44bd3e",
-      "es": "80c630358c86bc7490a12fbfd3e19f88f129effcd3f1e473deb46a6fce44bd3e"
+      "en": "d1eb809371d04e672d7b728367aaa5f5579c1a28880b07f62e4be594641383c2",
+      "de": "d1eb809371d04e672d7b728367aaa5f5579c1a28880b07f62e4be594641383c2",
+      "it": "d1eb809371d04e672d7b728367aaa5f5579c1a28880b07f62e4be594641383c2",
+      "es": "d1eb809371d04e672d7b728367aaa5f5579c1a28880b07f62e4be594641383c2"
     },
     "dbaas/tutorials/postgresql/restauration.md": {
-      "en": "887abef258b2e5f4dc26cd1bd87b7ca87943e8ac126ee7e612bf00cef4687f62",
-      "de": "887abef258b2e5f4dc26cd1bd87b7ca87943e8ac126ee7e612bf00cef4687f62",
-      "it": "887abef258b2e5f4dc26cd1bd87b7ca87943e8ac126ee7e612bf00cef4687f62",
-      "es": "887abef258b2e5f4dc26cd1bd87b7ca87943e8ac126ee7e612bf00cef4687f62"
+      "en": "fcfbf12e10c8bce56ccb695f2c30b2c28a432b0f58c962d63552b2ce9c605888",
+      "de": "fcfbf12e10c8bce56ccb695f2c30b2c28a432b0f58c962d63552b2ce9c605888",
+      "it": "fcfbf12e10c8bce56ccb695f2c30b2c28a432b0f58c962d63552b2ce9c605888",
+      "es": "fcfbf12e10c8bce56ccb695f2c30b2c28a432b0f58c962d63552b2ce9c605888"
     }
   },
-  "last_update": "2026-12-21T13:16:29.747245",
+  "last_update": "2026-12-21T14:30:49.175379",
   "version": "2.0"
 }
