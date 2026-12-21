@@ -1,7 +1,7 @@
 ---
 slug: /dbaas/tutorials/connexion
 title: Mit psql und Sequelize auf PostgreSQL zugreifen
-sidebar_label: SQL-Verbindung
+sidebar_label: SQL-Zugriff
 description: Mit psql und Sequelize
 ---
 
