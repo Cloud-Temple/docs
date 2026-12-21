@@ -1,4 +1,5 @@
 ---
+slug: /dbaas/tutorials/connexion
 title: Accéder à PostgreSQL avec psql et Sequelize
 description: Vérifiez les droits d’un compte applicatif et testez les lectures et écritures PostgreSQL en ligne de commande et depuis Node.js.
 ---
@@ -9,9 +10,9 @@ Avant de raccorder une application, vérifiez que son compte peut lire et écrir
 
 ## Préparer la connexion
 
-Sur une [instance de test](../quickstart.md), [créez une base et un compte dédié](../tutorials.md#compte). Les exemples reprennent les noms des captures, `commandes` et `service_commandes`. Accordez **Lecture/écriture** sur cette seule base.
+Sur une [instance de test](./quickstart.md), [créez une base et un compte dédié](./administration.md#compte). Les exemples reprennent les noms des captures, `commandes` et `service_commandes`. Accordez **Lecture/écriture** sur cette seule base.
 
-Dans un terminal macOS ou Linux avec `psql`, reprenez l’hôte et le port affichés sous **Informations → Connexion**. Pour `PGSSLROOTCERT`, indiquez le chemin du [certificat racine DBaaS](../quickstart.md#connexion) ou `system` pour une autorité publique avec libpq 16 ou plus récent. Conservez ce terminal pour la suite.
+Dans un terminal macOS ou Linux avec `psql`, reprenez l’hôte et le port affichés sous **Informations → Connexion**. Pour `PGSSLROOTCERT`, indiquez le chemin du [certificat racine DBaaS](./quickstart.md#connexion) ou `system` pour une autorité publique avec libpq 16 ou plus récent. Conservez ce terminal pour la suite.
 
 ```bash
 export PGHOST="<host>"
@@ -134,7 +135,7 @@ psql -X -W -c "SELECT source, latence_ms FROM public.mesures_demo ORDER BY sourc
  node   |         18
 ```
 
-La seconde ligne confirme que l’écriture de l’application est visible depuis une autre session. Si vous conservez la base, supprimez uniquement la table créée pour cet exercice avec `app_owner`. Si l’instance était réservée au test, [supprimez l’instance](../tutorials.md#suppression).
+La seconde ligne confirme que l’écriture de l’application est visible depuis une autre session. Si vous conservez la base, supprimez uniquement la table créée pour cet exercice avec `app_owner`. Si l’instance était réservée au test, [supprimez l’instance](./administration.md#suppression).
 
 ```bash
 psql -X -U app_owner -W -c "DROP TABLE public.mesures_demo"

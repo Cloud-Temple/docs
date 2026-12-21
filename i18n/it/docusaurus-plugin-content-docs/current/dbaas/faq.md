@@ -21,7 +21,7 @@ Se l’esito è **in verifica**, controlla prima l’elenco delle istanze e l’
 
 ## L’attività è ancora in corso. Devo ripetere la richiesta? {/* #suivi */}
 
-Aggiorna l’elenco delle istanze e apri la scheda della risorsa. Dopo una creazione o un ripristino, cerca il nome richiesto. Se l’istanza è in funzione, [prova la connessione](./quickstart.md#connexion) e verifica i dati attesi. Per un database o un account, consulta il relativo elenco sull’istanza.
+Aggiorna l’elenco delle istanze e apri la scheda della risorsa. Dopo una creazione o un ripristino, cerca il nome richiesto. Se l’istanza è in funzione, [prova la connessione](./tutorials/postgresql/quickstart.md#connexion) e verifica i dati attesi. Per un database o un account, consulta il relativo elenco sull’istanza.
 
 Evita di ripetere la richiesta finché l’esito è incerto. Se la discrepanza persiste, comunica all’assistenza il tenant, il nome dell’istanza, l’azione, l’ora con il fuso orario e l’identificativo dell’attività, se disponibile. Non includere password o token.
 
@@ -33,7 +33,7 @@ Il catalogo può escludere valori come 32 GiB nell’intervallo da 5 a 1024 GiB.
 
 La Console non consente ancora queste modifiche su un’istanza esistente. Per PostgreSQL Solo, prevedi spazio per i dati, gli indici e la loro crescita. Aggiungere un database sulla stessa istanza non libera spazio sul volume.
 
-Per cambiare configurazione, [crea un’istanza](./quickstart.md) con le risorse necessarie. Pianifica il trasferimento di ogni database e la ripresa delle scritture. Il ripristino a un istante preciso mantiene la configurazione e il volume originali. Per cambiare dimensioni, usa [l’esportazione e l’importazione](./tutorials/restauration.md#une-base).
+Per cambiare configurazione, [crea un’istanza](./tutorials/postgresql/quickstart.md) con le risorse necessarie. Pianifica il trasferimento di ogni database e la ripresa delle scritture. Il ripristino a un istante preciso mantiene la configurazione e il volume originali. Per cambiare dimensioni, usa [l’esportazione e l’importazione](./tutorials/postgresql/restauration.md#une-base).
 
 ## Come si collega un’applicazione ospitata su una rete privata?
 
@@ -45,7 +45,7 @@ Controlla l’IP pubblico in uscita del client SQL, le **Origini consentite** e 
 
 ## Perché il certificato viene rifiutato?
 
-Usa il nome DNS in **Connessione**. Un IP o alias potrebbe non corrispondere al certificato. Verifica l’[autorità di certificazione](./quickstart.md#connexion). Se il client interpreta `system` come file, controlla la versione e configura un archivio di fiducia supportato dal driver. Mantieni attivo `verify-full`.
+Usa il nome DNS in **Connessione**. Un IP o alias potrebbe non corrispondere al certificato. Verifica l’[autorità di certificazione](./tutorials/postgresql/quickstart.md#connexion). Se il client interpreta `system` come file, controlla la versione e configura un archivio di fiducia supportato dal driver. Mantieni attivo `verify-full`.
 
 ## Posso rivedere una password?
 
@@ -63,7 +63,7 @@ In caso di perdita del server, le scritture successive all’ultimo istante recu
 
 ## Posso avviare un backup su richiesta o estendere il periodo di conservazione?
 
-I backup sono automatici e vengono conservati per sette giorni. Per conservare una copia di un database più a lungo o prima di una modifica, [esportalo con `pg_dump`](./tutorials/restauration.md#une-base). L’esportazione non estende il periodo di ripristino nella Console.
+I backup sono automatici e vengono conservati per sette giorni. Per conservare una copia di un database più a lungo o prima di una modifica, [esportalo con `pg_dump`](./tutorials/postgresql/restauration.md#une-base). L’esportazione non estende il periodo di ripristino nella Console.
 
 ## Perché non posso ripristinare dopo un backup riuscito?
 
@@ -77,7 +77,7 @@ Solo se l’istante rientra nel periodo. Sette giorni di conservazione non garan
 
 ## Come ripristino un solo database?
 
-Ripristina una copia dell’intera istanza, [esporta il database necessario](./tutorials/restauration.md#une-base) e importalo separatamente. Le applicazioni restano connesse all’origine finché non le riconfiguri.
+Ripristina una copia dell’intera istanza, [esporta il database necessario](./tutorials/postgresql/restauration.md#une-base) e importalo separatamente. Le applicazioni restano connesse all’origine finché non le riconfiguri.
 
 ## Perché non posso eliminare un database o un account?
 

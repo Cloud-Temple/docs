@@ -21,7 +21,7 @@ If the result is **being verified**, check the instance list and activity first.
 
 ## The activity is still running. Should I submit the request again? {/* #suivi */}
 
-Refresh the instance list and open the resource details. After creation or recovery, look for the requested name. If the instance is running, [test the connection](./quickstart.md#connexion) and check the expected data. For a database or account, check the corresponding list on the instance.
+Refresh the instance list and open the resource details. After creation or recovery, look for the requested name. If the instance is running, [test the connection](./tutorials/postgresql/quickstart.md#connexion) and check the expected data. For a database or account, check the corresponding list on the instance.
 
 Avoid repeating the request while the outcome is uncertain. If the discrepancy persists, give support the tenant, instance name, action, time and time zone, and activity ID if available. Never include passwords or tokens.
 
@@ -33,7 +33,7 @@ The catalog can exclude sizes within a range, such as 32 GiB within 5–1,024 Gi
 
 The Console does not yet support these changes on an existing instance. For PostgreSQL Solo, allow room for data, indexes and growth. If the volume is nearly full, adding a database on the same instance will not free up space.
 
-To change the configuration, [create an instance](./quickstart.md) with the required resources. Plan how to transfer each database and resume writes. Point-in-time recovery keeps the original size and storage. To use a different size, [export and import the data](./tutorials/restauration.md#une-base).
+To change the configuration, [create an instance](./tutorials/postgresql/quickstart.md) with the required resources. Plan how to transfer each database and resume writes. Point-in-time recovery keeps the original size and storage. To use a different size, [export and import the data](./tutorials/postgresql/restauration.md#une-base).
 
 ## How do I connect an application hosted on a private network?
 
@@ -45,7 +45,7 @@ Check the SQL client machine’s public egress IP, **Allowed sources** and outbo
 
 ## Why is the certificate rejected?
 
-Use the DNS name under **Connection**. An IP or alias may not match the certificate. Check the [certificate authority](./quickstart.md#connexion). If the client treats `system` as a file, check its version and configure a trust store supported by the driver. Keep `verify-full` enabled.
+Use the DNS name under **Connection**. An IP or alias may not match the certificate. Check the [certificate authority](./tutorials/postgresql/quickstart.md#connexion). If the client treats `system` as a file, check its version and configure a trust store supported by the driver. Keep `verify-full` enabled.
 
 ## Can I view a password again?
 
@@ -63,7 +63,7 @@ If the server is lost, writes after the last recoverable point in time may be lo
 
 ## Can I run a backup on demand or extend the retention period?
 
-Backups run automatically and are retained for seven days. To keep a copy of a database for longer or before making a change, [export it with `pg_dump`](./tutorials/restauration.md#une-base). This export does not extend the recovery window in the Console.
+Backups run automatically and are retained for seven days. To keep a copy of a database for longer or before making a change, [export it with `pg_dump`](./tutorials/postgresql/restauration.md#une-base). This export does not extend the recovery window in the Console.
 
 ## Why is recovery unavailable after a successful backup?
 
@@ -77,7 +77,7 @@ Only if the time is within the window. Seven-day retention does not guarantee se
 
 ## How do I restore just one database?
 
-Restore the entire instance to a copy, then [export the database you need](./tutorials/restauration.md#une-base) and import it separately. Applications stay on the source until you reconfigure them.
+Restore the entire instance to a copy, then [export the database you need](./tutorials/postgresql/restauration.md#une-base) and import it separately. Applications stay on the source until you reconfigure them.
 
 ## Why can’t I delete a database or account?
 

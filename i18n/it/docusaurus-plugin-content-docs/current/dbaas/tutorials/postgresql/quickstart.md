@@ -1,4 +1,5 @@
 ---
+slug: /dbaas/quickstart
 title: Creare un’istanza PostgreSQL
 description: Crea PostgreSQL Solo nella Console e verifica la connessione TLS ad app.
 ---
@@ -34,7 +35,7 @@ Ti collegherai al database iniziale `app` da un computer autorizzato.
 
 <img src={placement} alt="Posizionamento automatico e zone disponibili" loading="lazy" />
 
-**Passaggio 4.** In **Configurazione**, scegli **Solo** se ci sono più offerte. Seleziona la configurazione e indica lo spazio entro i limiti mostrati. [Confronta le configurazioni](./concepts.md#gabarits).
+**Passaggio 4.** In **Configurazione**, scegli **Solo** se ci sono più offerte. Seleziona la configurazione e indica lo spazio entro i limiti mostrati. [Confronta le configurazioni](../../concepts.md#gabarits).
 
 <img src={configuration} alt="PostgreSQL Solo S con 5 GiB di spazio" loading="lazy" />
 
@@ -90,4 +91,4 @@ Per una CA pubblica con libpq 16 o successiva sostituisci `sslrootcert=<root-ca-
 
 In `psql` esegui `\conninfo`. Verifica TLS, database `app` e account `app_owner`. Per cambiare esci con `\q` e ripeti il comando adattando `dbname` e `user`.
 
-Ora puoi [verificare l’accesso con psql e Sequelize](./tutorials/connexion.md). Se l’istanza serve solo per il test, [eliminala](./tutorials.md#suppression) al termine.
+Ora puoi [verificare l’accesso con psql e Sequelize](./connexion.md). Se l’istanza serve solo per il test, [eliminala](./administration.md#suppression) al termine.

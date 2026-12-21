@@ -1,4 +1,5 @@
 ---
+slug: /dbaas/tutorials/connexion
 title: Access PostgreSQL with psql and Sequelize
 description: Check application privileges and test PostgreSQL reads and writes from the command line and Node.js.
 ---
@@ -9,9 +10,9 @@ Before connecting an application, check that its account can read and write in t
 
 ## Prepare the connection
 
-On a [test instance](../quickstart.md), [create a database and dedicated account](../tutorials.md#compte). The examples use `commandes` and `service_commandes` as in the screenshots. Grant **Read/write** on this database only.
+On a [test instance](./quickstart.md), [create a database and dedicated account](./administration.md#compte). The examples use `commandes` and `service_commandes` as in the screenshots. Grant **Read/write** on this database only.
 
-In a macOS or Linux terminal with `psql`, use the host and port under **Information → Connection**. Set `PGSSLROOTCERT` to the [DBaaS root certificate](../quickstart.md#connexion) path or use `system` for a public CA with libpq 16 or later. Keep this terminal open.
+In a macOS or Linux terminal with `psql`, use the host and port under **Information → Connection**. Set `PGSSLROOTCERT` to the [DBaaS root certificate](./quickstart.md#connexion) path or use `system` for a public CA with libpq 16 or later. Keep this terminal open.
 
 ```bash
 export PGHOST="<host>"
@@ -134,7 +135,7 @@ psql -X -W -c "SELECT source, latence_ms FROM public.mesures_demo ORDER BY sourc
  node   |         18
 ```
 
-The second row confirms that another session can see the application write. If keeping the database, use `app_owner` to drop only the test table. If the instance was for testing only, [delete the instance](../tutorials.md#suppression).
+The second row confirms that another session can see the application write. If keeping the database, use `app_owner` to drop only the test table. If the instance was for testing only, [delete the instance](./administration.md#suppression).
 
 ```bash
 psql -X -U app_owner -W -c "DROP TABLE public.mesures_demo"

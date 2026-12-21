@@ -24,8 +24,8 @@ Un’istanza PostgreSQL può ospitare più database. Condividono le risorse di c
 | Obiettivo | Guida |
 | --- | --- |
 | Scegliere la configurazione e conoscere le risorse condivise | [Concetti](./concepts.md) |
-| Creare una Solo e stabilire una connessione cifrata | [Guida rapida](./quickstart.md) |
-| Aggiungere un database, gestire privilegi e accessi o ripristinare dati | [Tutorial](./tutorials.md) |
+| Creare una Solo e stabilire una connessione cifrata | [Guida rapida](./tutorials/postgresql/quickstart.md) |
+| Aggiungere un database, gestire privilegi e accessi o ripristinare dati | [Tutorial](./tutorials/postgresql/administration.md) |
 | Risolvere problemi di connessione o recuperare un singolo database | [Domande frequenti](./faq.md) |
 
 ## Monitorare i consumi

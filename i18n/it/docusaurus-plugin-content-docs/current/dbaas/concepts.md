@@ -77,7 +77,7 @@ Il **periodo di ripristino** nella Console indica gli istanti selezionabili. L�
 Se hai confermato per errore un’eliminazione alle 14:12 e il periodo include le 14:11, puoi ripristinare alle 14:11 anche se il backup risale a diverse ore prima. La copia conserva i dati eliminati ed esclude tutte le modifiche successive alle 14:11.
 :::
 
-Consulta il [tutorial sul ripristino](./tutorials/restauration.md).
+Consulta il [tutorial sul ripristino](./tutorials/postgresql/restauration.md).
 
 ## Sicurezza e conformità
 

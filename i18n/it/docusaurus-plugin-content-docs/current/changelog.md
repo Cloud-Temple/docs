@@ -8,14 +8,14 @@ displayed_sidebar: docSidebar
 ### 21 dicembre 2026 – DBaaS
 
 - Consulta le [caratteristiche di PostgreSQL Solo](./dbaas/concepts.md) e le [domande frequenti](./dbaas/faq.md) per configurare l’accesso alla rete, prepararsi alle interruzioni del servizio e conservare una copia dei dati per più di sette giorni.
-- Segui l’[esempio di esportazione e importazione](./dbaas/tutorials/restauration.md#une-base) per recuperare un singolo database da una copia ripristinata.
+- Segui l’[esempio di esportazione e importazione](./dbaas/tutorials/postgresql/restauration.md#une-base) per recuperare un singolo database da una copia ripristinata.
 - Confronta [PostgreSQL Solo e Duo](./dbaas/concepts.md#offres) e scopri i limiti del passaggio manuale durante il progetto pilota.
-- Scopri come [pianificare le variazioni di capacità](./dbaas/faq.md#capacite), [controllare un’operazione in corso](./dbaas/faq.md#suivi) e [ricollegare un’applicazione dopo il ripristino](./dbaas/tutorials/restauration.md#reconnexion).
+- Scopri come [pianificare le variazioni di capacità](./dbaas/faq.md#capacite), [controllare un’operazione in corso](./dbaas/faq.md#suivi) e [ricollegare un’applicazione dopo il ripristino](./dbaas/tutorials/postgresql/restauration.md#reconnexion).
 
 ### 16 dicembre 2026 – DBaaS PostgreSQL
 
-- Confronta le sette [configurazioni PostgreSQL Solo](./dbaas/concepts.md#gabarits), da S a 8XL, poi [crea un’istanza](./dbaas/quickstart.md) e connettiti tramite TLS.
-- Scopri come [gestire i privilegi SQL e le origini consentite](./dbaas/tutorials.md), [verificare letture e scritture con psql e Sequelize](./dbaas/tutorials/connexion.md) e [ripristinare un’istanza a un istante preciso](./dbaas/tutorials/restauration.md).
+- Confronta le sette [configurazioni PostgreSQL Solo](./dbaas/concepts.md#gabarits), da S a 8XL, poi [crea un’istanza](./dbaas/tutorials/postgresql/quickstart.md) e connettiti tramite TLS.
+- Scopri come [gestire i privilegi SQL e le origini consentite](./dbaas/tutorials/postgresql/administration.md), [verificare letture e scritture con psql e Sequelize](./dbaas/tutorials/postgresql/connexion.md) e [ripristinare un’istanza a un istante preciso](./dbaas/tutorials/postgresql/restauration.md).
 
 ### 16 Dicembre 2026 : Migrazione dei nodi del VPC
 

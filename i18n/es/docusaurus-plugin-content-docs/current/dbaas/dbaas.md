@@ -24,8 +24,8 @@ Una instancia de PostgreSQL puede alojar varias bases de datos. Comparten recurs
 | Objetivo | Guía |
 | --- | --- |
 | Elegir un tamaño y entender qué se comparte | [Conceptos](./concepts.md) |
-| Desplegar Solo y establecer una conexión cifrada | [Inicio rápido](./quickstart.md) |
-| Añadir una base, gestionar permisos y accesos o restaurar datos | [Tutoriales](./tutorials.md) |
+| Desplegar Solo y establecer una conexión cifrada | [Inicio rápido](./tutorials/postgresql/quickstart.md) |
+| Añadir una base, gestionar permisos y accesos o restaurar datos | [Tutoriales](./tutorials/postgresql/administration.md) |
 | Diagnosticar una conexión rechazada o recuperar una sola base | [Preguntas frecuentes](./faq.md) |
 
 ## Control del consumo

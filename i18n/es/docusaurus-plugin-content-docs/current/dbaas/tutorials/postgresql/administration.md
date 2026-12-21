@@ -1,5 +1,6 @@
 ---
-title: Tutoriales
+slug: /dbaas/tutorials
+title: Administrar una instancia PostgreSQL Solo
 description: Gestione cuentas SQL y red, consulte métricas y restaure PostgreSQL Solo a un instante concreto.
 ---
 
@@ -15,8 +16,8 @@ import metriques from '@site/docs/dbaas/images/dbaas_metriques_001.png';
 En **Bases de datos → Instancias**, abra una instancia **En funcionamiento**. Espere a que termine cada operación antes de iniciar otra en la misma instancia. Con los permisos adecuados, consulte **Actividades de la Console** en **Información**.
 
 - [Desplegar una instancia y conectarse](./quickstart.md)
-- [Probar el acceso con psql y Sequelize](./tutorials/connexion.md)
-- [Restaurar una instancia a un momento concreto](./tutorials/restauration.md)
+- [Probar el acceso con psql y Sequelize](./connexion.md)
+- [Restaurar una instancia a un momento concreto](./restauration.md)
 
 ## Crear una base y una cuenta de aplicación {/* #compte */}
 
@@ -46,7 +47,7 @@ En **Acciones** de `service_commandes`, elija **Renovar contraseña**. Guárdela
 
 <img src={rotation} alt="Menú de renovación de contraseña" loading="lazy" />
 
-Use el host, puerto y [ajustes TLS](./quickstart.md#connexion) de la instancia. Sustituya `app` por `commandes` y `app_owner` por `service_commandes` en la aplicación. Compruebe el acceso con el [tutorial de psql y Sequelize](./tutorials/connexion.md).
+Use el host, puerto y [ajustes TLS](./quickstart.md#connexion) de la instancia. Sustituya `app` por `commandes` y `app_owner` por `service_commandes` en la aplicación. Compruebe el acceso con el [tutorial de psql y Sequelize](./connexion.md).
 
 Los nombres de bases y cuentas empiezan por minúscula. Use minúsculas, dígitos o `_` hasta 63 caracteres.
 

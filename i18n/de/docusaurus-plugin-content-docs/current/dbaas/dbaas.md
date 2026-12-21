@@ -24,8 +24,8 @@ Eine PostgreSQL-Instanz kann mehrere Datenbanken enthalten. Diese teilen sich Re
 | Ziel | Anleitung |
 | --- | --- |
 | Größe wählen und gemeinsame Ressourcen verstehen | [Konzepte](./concepts.md) |
-| Solo bereitstellen und verschlüsselt verbinden | [Schnellstart](./quickstart.md) |
-| Datenbank hinzufügen, Rechte und Zugriffe verwalten oder Daten wiederherstellen | [Tutorials](./tutorials.md) |
+| Solo bereitstellen und verschlüsselt verbinden | [Schnellstart](./tutorials/postgresql/quickstart.md) |
+| Datenbank hinzufügen, Rechte und Zugriffe verwalten oder Daten wiederherstellen | [Tutorials](./tutorials/postgresql/administration.md) |
 | Verbindungsprobleme lösen oder eine einzelne Datenbank wiederherstellen | [Häufige Fragen](./faq.md) |
 
 ## Verbrauch verfolgen

@@ -1,4 +1,5 @@
 ---
+slug: /dbaas/tutorials/restauration
 title: Restore a PostgreSQL instance
 description: Choose a recovery time, compare the copy with the source and retrieve the data you need.
 ---
@@ -40,7 +41,7 @@ If recovery to that time fails, the service automatically deletes the new instan
 
 ## Check the copy
 
-Connect for reading with the [copy’s TLS settings](../quickstart.md#connexion). In `psql`, check host, port and database with `\conninfo` first.
+Connect for reading with the [copy’s TLS settings](./quickstart.md#connexion). In `psql`, check host, port and database with `\conninfo` first.
 
 Compare an affected product on both instances. The copy should show its old price. Check that a change made before the selected time is present too.
 
@@ -72,7 +73,7 @@ The original `facturation` stays current.
 
 In this example, export `commandes` from **the restored copy**. Then import the archive into `commandes_recuperees`, an empty database created in the Console on **the original instance**. Both existing databases remain in place.
 
-Use client tools with the same major version as the server. In a private directory, replace the placeholders in angle brackets with each instance’s [connection settings](../quickstart.md#connexion). When prompted, enter the password for that instance’s primary account.
+Use client tools with the same major version as the server. In a private directory, replace the placeholders in angle brackets with each instance’s [connection settings](./quickstart.md#connexion). When prompted, enter the password for that instance’s primary account.
 
 ```bash
 umask 077
@@ -92,4 +93,4 @@ If a column uses a sequence, check that a new insert generates a unique identifi
 
 If you need to recover to a time before the copy was created, keep the source and monitor its recovery window. Deleting the source also deletes its recovery history. An export only recovers the data it contains.
 
-If you only used the copy to extract data, [delete the temporary copy](../tutorials.md#suppression) after verifying the import. If your applications now use the copy, keep it. Check the instance name and each application’s connections before deleting anything.
+If you only used the copy to extract data, [delete the temporary copy](./administration.md#suppression) after verifying the import. If your applications now use the copy, keep it. Check the instance name and each application’s connections before deleting anything.

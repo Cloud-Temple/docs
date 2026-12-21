@@ -77,7 +77,7 @@ Das **Wiederherstellungsfenster** in der Console zeigt die wählbaren Zeitpunkte
 Eine Löschung wurde versehentlich um 14:12 Uhr bestätigt. Liegt 14:11 Uhr im Fenster, können Sie diesen Zeitpunkt wählen, auch wenn die tägliche Sicherung Stunden zurückliegt. Die Kopie enthält die gelöschten Daten und keine Änderungen nach 14:11 Uhr.
 :::
 
-Siehe [Anleitung zur Wiederherstellung](./tutorials/restauration.md).
+Siehe [Anleitung zur Wiederherstellung](./tutorials/postgresql/restauration.md).
 
 ## Sicherheit und Compliance
 

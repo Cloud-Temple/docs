@@ -21,7 +21,7 @@ Si le résultat est **en cours de vérification**, consultez d’abord la liste 
 
 ## L’activité reste en cours. Dois-je relancer la demande ? {/* #suivi */}
 
-Actualisez la liste des instances et ouvrez la fiche de la ressource concernée. Après une création ou une restauration, recherchez le nom demandé. Si l’instance est en fonctionnement, [testez la connexion](./quickstart.md#connexion) et vérifiez les données attendues. Pour une base ou un compte, consultez la liste correspondante sur l’instance.
+Actualisez la liste des instances et ouvrez la fiche de la ressource concernée. Après une création ou une restauration, recherchez le nom demandé. Si l’instance est en fonctionnement, [testez la connexion](./tutorials/postgresql/quickstart.md#connexion) et vérifiez les données attendues. Pour une base ou un compte, consultez la liste correspondante sur l’instance.
 
 Tant que le résultat est incertain, évitez de répéter la demande. Si l’écart persiste, communiquez au support le tenant, le nom de l’instance, l’action, l’heure avec son fuseau et l’identifiant de l’activité si vous y avez accès. Ne joignez aucun mot de passe ni jeton.
 
@@ -33,7 +33,7 @@ Le catalogue peut exclure certaines tailles à l’intérieur de la plage autori
 
 La Console ne propose pas encore ces changements sur une instance existante. Pour PostgreSQL Solo, prévoyez de la place pour les données, les index et leur croissance. Si le volume approche de sa limite, ajouter une base sur la même instance ne libère aucun espace.
 
-Pour changer de configuration, [créez une instance](./quickstart.md) avec les ressources nécessaires. Planifiez le transfert de chaque base et la reprise des écritures. La restauration à un instant précis reprend le gabarit et le volume de la source. Pour choisir une autre taille, utilisez plutôt un [export et un import](./tutorials/restauration.md#une-base).
+Pour changer de configuration, [créez une instance](./tutorials/postgresql/quickstart.md) avec les ressources nécessaires. Planifiez le transfert de chaque base et la reprise des écritures. La restauration à un instant précis reprend le gabarit et le volume de la source. Pour choisir une autre taille, utilisez plutôt un [export et un import](./tutorials/postgresql/restauration.md#une-base).
 
 ## Comment connecter une application hébergée sur un réseau privé ?
 
@@ -45,7 +45,7 @@ L’état de l’instance ne garantit pas que votre réseau permet la connexion.
 
 ## Pourquoi mon client refuse-t-il le certificat ?
 
-Conservez le nom DNS indiqué dans **Connexion**. Une adresse IP ou un alias peut ne pas correspondre au nom du certificat. Vérifiez ensuite que le client utilise la [bonne autorité de certification](./quickstart.md#connexion). Si le client interprète `system` comme un nom de fichier, contrôlez sa version et configurez le magasin de confiance pris en charge par votre pilote. Gardez `verify-full` activé.
+Conservez le nom DNS indiqué dans **Connexion**. Une adresse IP ou un alias peut ne pas correspondre au nom du certificat. Vérifiez ensuite que le client utilise la [bonne autorité de certification](./tutorials/postgresql/quickstart.md#connexion). Si le client interprète `system` comme un nom de fichier, contrôlez sa version et configurez le magasin de confiance pris en charge par votre pilote. Gardez `verify-full` activé.
 
 ## Puis-je réafficher un mot de passe ?
 
@@ -63,7 +63,7 @@ En cas de perte du serveur, les écritures postérieures au dernier instant réc
 
 ## Puis-je lancer une sauvegarde à la demande ou prolonger la rétention ?
 
-Les sauvegardes sont automatiques et leur durée de conservation est fixée à sept jours. Pour conserver une copie d’une base plus longtemps ou avant une modification, [exportez-la avec `pg_dump`](./tutorials/restauration.md#une-base). Cet export ne prolonge pas la période de restauration dans la Console.
+Les sauvegardes sont automatiques et leur durée de conservation est fixée à sept jours. Pour conserver une copie d’une base plus longtemps ou avant une modification, [exportez-la avec `pg_dump`](./tutorials/postgresql/restauration.md#une-base). Cet export ne prolonge pas la période de restauration dans la Console.
 
 ## Une sauvegarde a réussi. Pourquoi la restauration est-elle indisponible ?
 
@@ -77,7 +77,7 @@ Seulement si l’instant recherché figure dans la période affichée. La réten
 
 ## Comment restaurer une base sans toucher aux autres ?
 
-La restauration crée une copie de toute l’instance. Vous pouvez ensuite [extraire la seule base nécessaire](./tutorials/restauration.md#une-base) et l’importer séparément. Les applications restent connectées à la source tant que vous ne modifiez pas leur configuration.
+La restauration crée une copie de toute l’instance. Vous pouvez ensuite [extraire la seule base nécessaire](./tutorials/postgresql/restauration.md#une-base) et l’importer séparément. Les applications restent connectées à la source tant que vous ne modifiez pas leur configuration.
 
 ## Pourquoi la suppression d’une base ou d’un compte est-elle refusée ?
 

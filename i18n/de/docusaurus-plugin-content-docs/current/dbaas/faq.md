@@ -21,7 +21,7 @@ Bei **Überprüfung läuft** prüfen Sie zuerst Instanzliste und Aktivität. Ein
 
 ## Die Aktivität läuft noch. Soll ich die Anfrage erneut senden? {/* #suivi */}
 
-Aktualisieren Sie die Instanzliste und öffnen Sie die Detailansicht. Suchen Sie nach der Erstellung oder Wiederherstellung nach dem angegebenen Namen. Wenn die Instanz läuft, [testen Sie die Verbindung](./quickstart.md#connexion) und prüfen Sie die erwarteten Daten. Prüfen Sie bei Datenbanken oder Konten die entsprechende Liste der Instanz.
+Aktualisieren Sie die Instanzliste und öffnen Sie die Detailansicht. Suchen Sie nach der Erstellung oder Wiederherstellung nach dem angegebenen Namen. Wenn die Instanz läuft, [testen Sie die Verbindung](./tutorials/postgresql/quickstart.md#connexion) und prüfen Sie die erwarteten Daten. Prüfen Sie bei Datenbanken oder Konten die entsprechende Liste der Instanz.
 
 Wiederholen Sie die Anfrage nicht, solange das Ergebnis unklar ist. Teilen Sie dem Support bei anhaltenden Abweichungen den Mandanten, den Instanznamen, die Aktion, die Uhrzeit mit Zeitzone und gegebenenfalls die Aktivitäts-ID mit. Übermitteln Sie keine Passwörter oder Token.
 
@@ -33,7 +33,7 @@ Der Katalog kann einzelne Werte ausschließen, etwa 32 GiB im Bereich 5–1.024 
 
 Die Console unterstützt diese Änderungen an bestehenden Instanzen derzeit nicht. Planen Sie bei PostgreSQL Solo Platz für Daten, Indizes und deren Wachstum ein. Eine weitere Datenbank auf derselben Instanz schafft keinen zusätzlichen Speicherplatz.
 
-[Erstellen Sie eine Instanz](./quickstart.md) mit den benötigten Ressourcen. Planen Sie die Übertragung jeder Datenbank und die Wiederaufnahme der Schreibvorgänge. Die zeitpunktbezogene Wiederherstellung übernimmt die ursprüngliche Instanz- und Volumegröße. Für eine andere Größe verwenden Sie [Export und Import](./tutorials/restauration.md#une-base).
+[Erstellen Sie eine Instanz](./tutorials/postgresql/quickstart.md) mit den benötigten Ressourcen. Planen Sie die Übertragung jeder Datenbank und die Wiederaufnahme der Schreibvorgänge. Die zeitpunktbezogene Wiederherstellung übernimmt die ursprüngliche Instanz- und Volumegröße. Für eine andere Größe verwenden Sie [Export und Import](./tutorials/postgresql/restauration.md#une-base).
 
 ## Wie verbinde ich eine Anwendung aus einem privaten Netzwerk?
 
@@ -45,7 +45,7 @@ Prüfen Sie die öffentliche Ausgangs-IP des SQL-Clients, **Zugelassene Quellen*
 
 ## Warum wird das Zertifikat abgelehnt?
 
-Verwenden Sie den DNS-Namen unter **Verbindung**. IP oder Alias passen eventuell nicht zum Zertifikat. Prüfen Sie die [Zertifizierungsstelle](./quickstart.md#connexion). Liest der Client `system` als Datei, prüfen Sie seine Version und richten Sie einen unterstützten Zertifikatsspeicher ein. Lassen Sie `verify-full` aktiviert.
+Verwenden Sie den DNS-Namen unter **Verbindung**. IP oder Alias passen eventuell nicht zum Zertifikat. Prüfen Sie die [Zertifizierungsstelle](./tutorials/postgresql/quickstart.md#connexion). Liest der Client `system` als Datei, prüfen Sie seine Version und richten Sie einen unterstützten Zertifikatsspeicher ein. Lassen Sie `verify-full` aktiviert.
 
 ## Kann ich ein Passwort erneut anzeigen?
 
@@ -63,7 +63,7 @@ Bei Verlust des Servers können Schreibvorgänge nach dem letzten wiederherstell
 
 ## Kann ich eine Sicherung manuell starten oder die Aufbewahrungsfrist verlängern?
 
-Sicherungen erfolgen automatisch und werden sieben Tage lang aufbewahrt. Wenn Sie eine Kopie einer Datenbank länger aufbewahren oder vor einer Änderung erstellen möchten, [exportieren Sie die Datenbank mit `pg_dump`](./tutorials/restauration.md#une-base). Der Export verlängert das Wiederherstellungsfenster in der Console nicht.
+Sicherungen erfolgen automatisch und werden sieben Tage lang aufbewahrt. Wenn Sie eine Kopie einer Datenbank länger aufbewahren oder vor einer Änderung erstellen möchten, [exportieren Sie die Datenbank mit `pg_dump`](./tutorials/postgresql/restauration.md#une-base). Der Export verlängert das Wiederherstellungsfenster in der Console nicht.
 
 ## Warum ist trotz erfolgreicher Sicherung keine Wiederherstellung möglich?
 
@@ -77,7 +77,7 @@ Nur innerhalb des angezeigten Fensters. Sieben Tage Aufbewahrung garantieren kei
 
 ## Wie stelle ich eine einzelne Datenbank wieder her?
 
-Stellen Sie die gesamte Instanz als Kopie wieder her. [Exportieren Sie die gewünschte Datenbank](./tutorials/restauration.md#une-base) und importieren Sie sie separat. Anwendungen bleiben bis zur Umstellung mit der Quelle verbunden.
+Stellen Sie die gesamte Instanz als Kopie wieder her. [Exportieren Sie die gewünschte Datenbank](./tutorials/postgresql/restauration.md#une-base) und importieren Sie sie separat. Anwendungen bleiben bis zur Umstellung mit der Quelle verbunden.
 
 ## Warum kann ich eine Datenbank oder ein Konto nicht löschen?
 

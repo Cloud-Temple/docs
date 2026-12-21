@@ -77,7 +77,7 @@ El **periodo de restauración** de la Console indica qué instantes puede elegir
 Si confirmó una eliminación accidental a las 14:12 y el periodo incluye las 14:11, puede restaurar a las 14:11 aunque la copia diaria se realizara horas antes. La copia conserva los datos eliminados y excluye todos los cambios posteriores a las 14:11.
 :::
 
-Consulte el [tutorial de restauración](./tutorials/restauration.md).
+Consulte el [tutorial de restauración](./tutorials/postgresql/restauration.md).
 
 ## Seguridad y cumplimiento
 

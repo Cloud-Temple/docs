@@ -77,7 +77,7 @@ The **recovery window** in the Console shows which times you can select. Its sta
 An accidental deletion was committed at 14:12. If the window includes 14:11, you can restore to 14:11 even if the daily backup ran hours earlier. The copy retains the deleted data and excludes all changes made after 14:11.
 :::
 
-See the [restore tutorial](./tutorials/restauration.md).
+See the [restore tutorial](./tutorials/postgresql/restauration.md).
 
 ## Security and compliance
 

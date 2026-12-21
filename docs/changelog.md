@@ -8,14 +8,14 @@ displayed_sidebar: docSidebar
 ### 21 Décembre 2026 : DBaaS
 
 - Consultez les [caractéristiques de PostgreSQL Solo](./dbaas/concepts.md) et la [FAQ](./dbaas/faq.md) pour préparer les accès réseau, anticiper les interruptions de service et conserver une copie de vos données au-delà de sept jours.
-- Suivez l’[exemple d’export et d’import](./dbaas/tutorials/restauration.md#une-base) pour récupérer une seule base depuis une copie restaurée.
+- Suivez l’[exemple d’export et d’import](./dbaas/tutorials/postgresql/restauration.md#une-base) pour récupérer une seule base depuis une copie restaurée.
 - Comparez [PostgreSQL Solo et Duo](./dbaas/concepts.md#offres) et découvrez les limites de la bascule manuelle pendant le pilote.
-- Découvrez comment [anticiper un besoin de capacité supplémentaire](./dbaas/faq.md#capacite), [contrôler une opération en cours](./dbaas/faq.md#suivi) et [reconnecter une application après restauration](./dbaas/tutorials/restauration.md#reconnexion).
+- Découvrez comment [anticiper un besoin de capacité supplémentaire](./dbaas/faq.md#capacite), [contrôler une opération en cours](./dbaas/faq.md#suivi) et [reconnecter une application après restauration](./dbaas/tutorials/postgresql/restauration.md#reconnexion).
 
 ### 16 Décembre 2026 : DBaaS PostgreSQL
 
-- Comparez les sept [gabarits PostgreSQL Solo](./dbaas/concepts.md#gabarits), de S à 8XL, puis [déployez une instance](./dbaas/quickstart.md) et connectez-vous en TLS.
-- Apprenez à [gérer les droits SQL et les sources autorisées](./dbaas/tutorials.md), à [tester les lectures et écritures avec psql et Sequelize](./dbaas/tutorials/connexion.md) et à [restaurer une instance à un instant précis](./dbaas/tutorials/restauration.md).
+- Comparez les sept [gabarits PostgreSQL Solo](./dbaas/concepts.md#gabarits), de S à 8XL, puis [déployez une instance](./dbaas/tutorials/postgresql/quickstart.md) et connectez-vous en TLS.
+- Apprenez à [gérer les droits SQL et les sources autorisées](./dbaas/tutorials/postgresql/administration.md), à [tester les lectures et écritures avec psql et Sequelize](./dbaas/tutorials/postgresql/connexion.md) et à [restaurer une instance à un instant précis](./dbaas/tutorials/postgresql/restauration.md).
 
 ### 16 Décembre 2026 : Migration des nœuds du VPC
 

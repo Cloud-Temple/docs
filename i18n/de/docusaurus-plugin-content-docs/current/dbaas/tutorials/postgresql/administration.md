@@ -1,5 +1,6 @@
 ---
-title: Tutorials
+slug: /dbaas/tutorials
+title: PostgreSQL Solo verwalten
 description: Verwalten Sie SQL-Konten und Netzwerk, prüfen Sie Metriken und stellen Sie PostgreSQL Solo zu einem bestimmten Zeitpunkt wieder her.
 ---
 
@@ -15,8 +16,8 @@ import metriques from '@site/docs/dbaas/images/dbaas_metriques_001.png';
 Öffnen Sie unter **Datenbanken → Instanzen** eine Instanz mit Status **In Betrieb**. Warten Sie vor jedem weiteren Vorgang auf dessen Vorgänger. Mit entsprechenden Rechten finden Sie die **Console-Aktivitäten** unter **Informationen**.
 
 - [Instanz bereitstellen und verbinden](./quickstart.md)
-- [Zugriff mit psql und Sequelize prüfen](./tutorials/connexion.md)
-- [Instanz zu einem bestimmten Zeitpunkt wiederherstellen](./tutorials/restauration.md)
+- [Zugriff mit psql und Sequelize prüfen](./connexion.md)
+- [Instanz zu einem bestimmten Zeitpunkt wiederherstellen](./restauration.md)
 
 ## Datenbank und Anwendungskonto erstellen {/* #compte */}
 
@@ -46,7 +47,7 @@ Wählen Sie unter **Aktionen** für `service_commandes` die Option **Passwort er
 
 <img src={rotation} alt="Menü für die Passworterneuerung" loading="lazy" />
 
-Nutzen Sie Host, Port und [TLS-Einstellungen](./quickstart.md#connexion) der Instanz. Ersetzen Sie in der Anwendung `app` durch `commandes` und `app_owner` durch `service_commandes`. Testen Sie den Zugriff im [Tutorial zu psql und Sequelize](./tutorials/connexion.md).
+Nutzen Sie Host, Port und [TLS-Einstellungen](./quickstart.md#connexion) der Instanz. Ersetzen Sie in der Anwendung `app` durch `commandes` und `app_owner` durch `service_commandes`. Testen Sie den Zugriff im [Tutorial zu psql und Sequelize](./connexion.md).
 
 Datenbank- und Kontonamen beginnen mit einem Kleinbuchstaben. Erlaubt sind bis zu 63 Kleinbuchstaben, Ziffern oder `_`.
 

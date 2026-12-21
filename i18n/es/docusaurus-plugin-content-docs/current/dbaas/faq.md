@@ -21,7 +21,7 @@ Si el resultado está **en verificación**, revise primero la lista de instancia
 
 ## La actividad sigue en curso. ¿Debo repetir la solicitud? {/* #suivi */}
 
-Actualice la lista de instancias y abra la ficha del recurso. Tras una creación o restauración, busque el nombre solicitado. Si la instancia está en funcionamiento, [pruebe la conexión](./quickstart.md#connexion) y compruebe los datos esperados. Para una base o una cuenta, consulte la lista correspondiente en la instancia.
+Actualice la lista de instancias y abra la ficha del recurso. Tras una creación o restauración, busque el nombre solicitado. Si la instancia está en funcionamiento, [pruebe la conexión](./tutorials/postgresql/quickstart.md#connexion) y compruebe los datos esperados. Para una base o una cuenta, consulte la lista correspondiente en la instancia.
 
 Evite repetir la solicitud mientras el resultado sea incierto. Si persiste la discrepancia, indique al soporte el tenant, el nombre de la instancia, la acción, la hora con su zona horaria y el identificador de actividad si está disponible. No incluya contraseñas ni tokens.
 
@@ -33,7 +33,7 @@ El catálogo puede excluir valores como 32 GiB dentro del intervalo de 5 a 1024 
 
 La Console aún no permite estos cambios en una instancia existente. En PostgreSQL Solo, reserve espacio para los datos, los índices y su crecimiento. Añadir una base de datos a la misma instancia no libera espacio en el volumen.
 
-Para cambiar la configuración, [cree una instancia](./quickstart.md) con los recursos necesarios. Planifique la transferencia de cada base y la reanudación de las escrituras. La restauración a un momento concreto conserva el tamaño y el volumen originales. Para cambiar el tamaño, [exporte e importe los datos](./tutorials/restauration.md#une-base).
+Para cambiar la configuración, [cree una instancia](./tutorials/postgresql/quickstart.md) con los recursos necesarios. Planifique la transferencia de cada base y la reanudación de las escrituras. La restauración a un momento concreto conserva el tamaño y el volumen originales. Para cambiar el tamaño, [exporte e importe los datos](./tutorials/postgresql/restauration.md#une-base).
 
 ## ¿Cómo conecto una aplicación alojada en una red privada?
 
@@ -45,7 +45,7 @@ Revise la IP pública de salida del cliente SQL, los **Orígenes permitidos** y 
 
 ## ¿Por qué se rechaza el certificado?
 
-Use el nombre DNS de **Conexión**. Una IP o un alias puede no coincidir con el certificado. Revise la [autoridad de certificación](./quickstart.md#connexion). Si el cliente interpreta `system` como archivo, compruebe su versión y configure un almacén de confianza compatible con el controlador. Mantenga `verify-full` activo.
+Use el nombre DNS de **Conexión**. Una IP o un alias puede no coincidir con el certificado. Revise la [autoridad de certificación](./tutorials/postgresql/quickstart.md#connexion). Si el cliente interpreta `system` como archivo, compruebe su versión y configure un almacén de confianza compatible con el controlador. Mantenga `verify-full` activo.
 
 ## ¿Puedo volver a ver una contraseña?
 
@@ -63,7 +63,7 @@ Si se pierde el servidor, pueden perderse las escrituras posteriores al último 
 
 ## ¿Puedo iniciar una copia de seguridad bajo demanda o ampliar el periodo de retención?
 
-Las copias de seguridad son automáticas y se conservan durante siete días. Para guardar una copia de una base de datos durante más tiempo o antes de un cambio, [expórtela con `pg_dump`](./tutorials/restauration.md#une-base). La exportación no amplía el periodo de restauración en la Console.
+Las copias de seguridad son automáticas y se conservan durante siete días. Para guardar una copia de una base de datos durante más tiempo o antes de un cambio, [expórtela con `pg_dump`](./tutorials/postgresql/restauration.md#une-base). La exportación no amplía el periodo de restauración en la Console.
 
 ## ¿Por qué no puedo restaurar si la copia se completó?
 
@@ -77,7 +77,7 @@ Solo si el instante está dentro del periodo. Siete días de retención no garan
 
 ## ¿Cómo restauro una sola base?
 
-Restaure una copia de toda la instancia, [exporte la base que necesita](./tutorials/restauration.md#une-base) e impórtela por separado. Las aplicaciones siguen conectadas al origen hasta que las reconfigure.
+Restaure una copia de toda la instancia, [exporte la base que necesita](./tutorials/postgresql/restauration.md#une-base) e impórtela por separado. Las aplicaciones siguen conectadas al origen hasta que las reconfigure.
 
 ## ¿Por qué no puedo eliminar una base o cuenta?
 

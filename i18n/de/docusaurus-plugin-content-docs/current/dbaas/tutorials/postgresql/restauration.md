@@ -1,4 +1,5 @@
 ---
+slug: /dbaas/tutorials/restauration
 title: PostgreSQL-Instanz wiederherstellen
 description: Wählen Sie den Zeitpunkt, vergleichen Sie Kopie und Quelle und holen Sie die benötigten Daten zurück.
 ---
@@ -40,7 +41,7 @@ Scheitert die Wiederherstellung zum gewählten Zeitpunkt, löscht der Dienst die
 
 ## Kopie prüfen
 
-Verbinden Sie sich lesend mit den [TLS-Einstellungen der Kopie](../quickstart.md#connexion). Prüfen Sie zuerst in `psql` mit `\conninfo` Host, Port und Datenbank.
+Verbinden Sie sich lesend mit den [TLS-Einstellungen der Kopie](./quickstart.md#connexion). Prüfen Sie zuerst in `psql` mit `\conninfo` Host, Port und Datenbank.
 
 Vergleichen Sie ein betroffenes Produkt auf beiden Instanzen. Die Kopie sollte den alten Preis zeigen. Prüfen Sie auch eine Änderung vor dem gewählten Zeitpunkt.
 
@@ -72,7 +73,7 @@ Die ursprüngliche Datenbank `facturation` bleibt aktuell.
 
 Exportieren Sie in diesem Beispiel `commandes` aus **der wiederhergestellten Kopie**. Importieren Sie das Archiv in `commandes_recuperees`, eine leere Datenbank, die Sie in der Console auf **der ursprünglichen Instanz** erstellt haben. Beide vorhandenen Datenbanken bleiben erhalten.
 
-Verwenden Sie Clientprogramme mit derselben Hauptversion wie der Server. Arbeiten Sie in einem privaten Verzeichnis und ersetzen Sie die Platzhalter in spitzen Klammern durch die [Verbindungsparameter](../quickstart.md#connexion) der jeweiligen Instanz. Geben Sie auf Aufforderung das Passwort des jeweiligen Hauptkontos ein.
+Verwenden Sie Clientprogramme mit derselben Hauptversion wie der Server. Arbeiten Sie in einem privaten Verzeichnis und ersetzen Sie die Platzhalter in spitzen Klammern durch die [Verbindungsparameter](./quickstart.md#connexion) der jeweiligen Instanz. Geben Sie auf Aufforderung das Passwort des jeweiligen Hauptkontos ein.
 
 ```bash
 umask 077
@@ -92,4 +93,4 @@ Verwendet eine Spalte eine Sequenz, prüfen Sie, ob beim Einfügen einer neuen Z
 
 Wenn Sie einen Zeitpunkt vor der Erstellung der Kopie benötigen, behalten Sie die Quelle und überwachen Sie deren Wiederherstellungsfenster. Mit der Quelle löschen Sie auch ihren Wiederherstellungsverlauf. Ein Export enthält nur die zum Exportzeitpunkt gesicherten Daten.
 
-Wenn Sie die Kopie nur zum Datenexport verwendet haben, [löschen Sie die temporäre Kopie](../tutorials.md#suppression) nach Prüfung des Imports. Behalten Sie die Kopie, falls Ihre Anwendungen sie jetzt nutzen. Prüfen Sie vor dem Löschen den Instanznamen und die Verbindungen aller Anwendungen.
+Wenn Sie die Kopie nur zum Datenexport verwendet haben, [löschen Sie die temporäre Kopie](./administration.md#suppression) nach Prüfung des Imports. Behalten Sie die Kopie, falls Ihre Anwendungen sie jetzt nutzen. Prüfen Sie vor dem Löschen den Instanznamen und die Verbindungen aller Anwendungen.

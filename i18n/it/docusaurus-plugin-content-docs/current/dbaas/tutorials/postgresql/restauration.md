@@ -1,4 +1,5 @@
 ---
+slug: /dbaas/tutorials/restauration
 title: Ripristinare un’istanza PostgreSQL
 description: Scegli un istante, confronta la copia con l’origine e recupera i dati necessari.
 ---
@@ -40,7 +41,7 @@ Se il ripristino all’istante scelto fallisce, il servizio elimina automaticame
 
 ## Verificare la copia
 
-Collegati in lettura con i [parametri TLS della copia](../quickstart.md#connexion). In `psql` verifica prima host, porta e database con `\conninfo`.
+Collegati in lettura con i [parametri TLS della copia](./quickstart.md#connexion). In `psql` verifica prima host, porta e database con `\conninfo`.
 
 Confronta un prodotto interessato sulle due istanze. La copia deve mostrare il vecchio prezzo. Verifica anche una modifica precedente all’istante scelto.
 
@@ -72,7 +73,7 @@ Il database originale `facturation` resta aggiornato.
 
 In questo esempio, esporta `commandes` dalla **copia ripristinata**. Importa l’archivio in `commandes_recuperees`, un database vuoto creato nella Console sull’**istanza originale**. Entrambi i database esistenti rimangono invariati.
 
-Usa strumenti client della stessa versione principale del server. In una directory privata, sostituisci i valori tra parentesi angolari con i [parametri di connessione](../quickstart.md#connexion) di ciascuna istanza. Quando richiesto, inserisci la password dell’account principale della relativa istanza.
+Usa strumenti client della stessa versione principale del server. In una directory privata, sostituisci i valori tra parentesi angolari con i [parametri di connessione](./quickstart.md#connexion) di ciascuna istanza. Quando richiesto, inserisci la password dell’account principale della relativa istanza.
 
 ```bash
 umask 077
@@ -92,4 +93,4 @@ Se una colonna usa una sequenza, verifica che l’inserimento di una nuova riga 
 
 Se devi tornare a un istante precedente alla creazione della copia, conserva l’istanza originale e controlla il suo periodo di ripristino. Eliminandola perdi anche la sua cronologia di ripristino. Un’esportazione consente di recuperare solo i dati che contiene.
 
-Se hai usato la copia solo per estrarre dati, [elimina la copia temporanea](../tutorials.md#suppression) dopo aver verificato l’importazione. Se le applicazioni ora usano la copia, conservala. Verifica il nome dell’istanza e le connessioni di ogni applicazione prima di procedere con qualsiasi eliminazione.
+Se hai usato la copia solo per estrarre dati, [elimina la copia temporanea](./administration.md#suppression) dopo aver verificato l’importazione. Se le applicazioni ora usano la copia, conservala. Verifica il nome dell’istanza e le connessioni di ogni applicazione prima di procedere con qualsiasi eliminazione.

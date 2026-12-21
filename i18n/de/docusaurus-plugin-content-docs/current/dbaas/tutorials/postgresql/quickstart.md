@@ -1,4 +1,5 @@
 ---
+slug: /dbaas/quickstart
 title: PostgreSQL-Instanz bereitstellen
 description: Erstellen Sie PostgreSQL Solo in der Console und testen Sie die TLS-Verbindung zu app.
 ---
@@ -34,7 +35,7 @@ Sie verbinden sich von einem zugelassenen Rechner mit der initialen Datenbank `a
 
 <img src={placement} alt="Automatische Platzierung und verfügbare Zonen" loading="lazy" />
 
-**Schritt 4.** Wählen Sie unter **Konfiguration** bei mehreren Angeboten **Solo**. Wählen Sie die Größe und geben Sie den Speicher innerhalb der angezeigten Grenzen an. [Größen vergleichen](./concepts.md#gabarits).
+**Schritt 4.** Wählen Sie unter **Konfiguration** bei mehreren Angeboten **Solo**. Wählen Sie die Größe und geben Sie den Speicher innerhalb der angezeigten Grenzen an. [Größen vergleichen](../../concepts.md#gabarits).
 
 <img src={configuration} alt="PostgreSQL Solo S mit 5 GiB Speicher" loading="lazy" />
 
@@ -90,4 +91,4 @@ Bei öffentlicher CA und libpq ab 16 ersetzen Sie `sslrootcert=<root-ca-path>` d
 
 Führen Sie in `psql` den Befehl `\conninfo` aus. Prüfen Sie TLS, Datenbank `app` und Konto `app_owner`. Zum Wechsel mit `\q` beenden und `dbname` und `user` anpassen.
 
-Jetzt können Sie [den Zugriff mit psql und Sequelize prüfen](./tutorials/connexion.md). [Löschen Sie die Testinstanz](./tutorials.md#suppression) nach der Prüfung, wenn sie nur für diesen Test bestimmt war.
+Jetzt können Sie [den Zugriff mit psql und Sequelize prüfen](./connexion.md). [Löschen Sie die Testinstanz](./administration.md#suppression) nach der Prüfung, wenn sie nur für diesen Test bestimmt war.

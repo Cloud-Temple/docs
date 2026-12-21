@@ -1,4 +1,5 @@
 ---
+slug: /dbaas/tutorials/restauration
 title: Restaurer une instance PostgreSQL
 description: Choisissez un instant de restauration, comparez la copie à la source et récupérez les données utiles.
 ---
@@ -40,7 +41,7 @@ Si le service ne peut pas restaurer l’instant choisi, il supprime automatiquem
 
 ## Vérifier la copie
 
-Ouvrez une connexion en lecture sur la copie avec les [paramètres TLS de cette instance](../quickstart.md#connexion). Dans `psql`, utilisez `\conninfo` pour vérifier l’hôte, le port et la base avant toute manipulation.
+Ouvrez une connexion en lecture sur la copie avec les [paramètres TLS de cette instance](./quickstart.md#connexion). Dans `psql`, utilisez `\conninfo` pour vérifier l’hôte, le port et la base avant toute manipulation.
 
 Dans notre exemple, comparez le prix d’un produit modifié par l’import sur la source et sur la copie. La copie doit afficher l’ancien prix. Vérifiez aussi qu’une modification antérieure à l’instant choisi est présente.
 
@@ -72,7 +73,7 @@ La base `facturation` d’origine reste à jour.
 
 Dans cet exemple, vous exportez `commandes` depuis **la copie restaurée**. Vous importez ensuite l’archive dans `commandes_recuperees`, une base vide créée dans la Console sur **l’instance d’origine**. Les deux bases existantes restent en place.
 
-Utilisez les outils clients de la même version majeure que le serveur. Dans un répertoire privé, remplacez les valeurs entre chevrons par les [paramètres de connexion](../quickstart.md#connexion) de chaque instance. Saisissez le mot de passe de son compte principal à l’invite.
+Utilisez les outils clients de la même version majeure que le serveur. Dans un répertoire privé, remplacez les valeurs entre chevrons par les [paramètres de connexion](./quickstart.md#connexion) de chaque instance. Saisissez le mot de passe de son compte principal à l’invite.
 
 ```bash
 umask 077
@@ -92,4 +93,4 @@ Si une colonne utilise une séquence, vérifiez qu’une nouvelle insertion gén
 
 Si vous avez besoin de revenir à un instant antérieur à la création de la copie, conservez la source et surveillez sa période de restauration. Supprimer la source supprime aussi son historique de restauration. Un export ne permet de retrouver que les données qu’il contient.
 
-Si la copie servait uniquement à extraire des données, [supprimez la copie temporaire](../tutorials.md#suppression) après validation de l’import. Si vos applications utilisent désormais la copie, conservez-la. Vérifiez le nom de l’instance et les connexions de chaque application avant toute suppression.
+Si la copie servait uniquement à extraire des données, [supprimez la copie temporaire](./administration.md#suppression) après validation de l’import. Si vos applications utilisent désormais la copie, conservez-la. Vérifiez le nom de l’instance et les connexions de chaque application avant toute suppression.

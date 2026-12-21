@@ -1,4 +1,5 @@
 ---
+slug: /dbaas/tutorials/restauration
 title: Restaurar una instancia de PostgreSQL
 description: Elija un instante, compare la copia con el origen y recupere los datos necesarios.
 ---
@@ -40,7 +41,7 @@ Si no se puede restaurar ese instante, el servicio elimina la nueva instancia au
 
 ## Comprobar la copia
 
-Conéctese en lectura con los [parámetros TLS de la copia](../quickstart.md#connexion). En `psql` compruebe primero host, puerto y base con `\conninfo`.
+Conéctese en lectura con los [parámetros TLS de la copia](./quickstart.md#connexion). En `psql` compruebe primero host, puerto y base con `\conninfo`.
 
 Compare un producto afectado en ambas instancias. La copia debe mostrar el precio anterior. Verifique también un cambio previo al instante elegido.
 
@@ -72,7 +73,7 @@ La base original `facturation` sigue al día.
 
 En este ejemplo, exporte `commandes` desde **la copia restaurada**. Importe el archivo en `commandes_recuperees`, una base vacía creada en la Console en **la instancia original**. Las dos bases existentes se conservan.
 
-Use herramientas cliente de la misma versión principal que el servidor. En un directorio privado, sustituya los valores entre signos de menor y mayor por los [parámetros de conexión](../quickstart.md#connexion) de cada instancia. Cuando se le solicite, introduzca la contraseña de la cuenta principal de esa instancia.
+Use herramientas cliente de la misma versión principal que el servidor. En un directorio privado, sustituya los valores entre signos de menor y mayor por los [parámetros de conexión](./quickstart.md#connexion) de cada instancia. Cuando se le solicite, introduzca la contraseña de la cuenta principal de esa instancia.
 
 ```bash
 umask 077
@@ -92,4 +93,4 @@ Si una columna utiliza una secuencia, compruebe que al insertar una fila se gene
 
 Si necesita volver a un instante anterior a la creación de la copia, conserve el origen y vigile su periodo de restauración. Al eliminar el origen se elimina también su historial de restauración. Una exportación solo permite recuperar los datos que contiene.
 
-Si solo utilizó la copia para extraer datos, [elimine la copia temporal](../tutorials.md#suppression) tras verificar la importación. Si sus aplicaciones ya utilizan la copia, consérvela. Compruebe el nombre de la instancia y las conexiones de cada aplicación antes de eliminar nada.
+Si solo utilizó la copia para extraer datos, [elimine la copia temporal](./administration.md#suppression) tras verificar la importación. Si sus aplicaciones ya utilizan la copia, consérvela. Compruebe el nombre de la instancia y las conexiones de cada aplicación antes de eliminar nada.

@@ -1,5 +1,6 @@
 ---
-title: Tutorials
+slug: /dbaas/tutorials
+title: Manage a PostgreSQL Solo instance
 description: Manage SQL accounts and networking, check metrics and recover PostgreSQL Solo to a point in time.
 ---
 
@@ -15,8 +16,8 @@ import metriques from '@site/docs/dbaas/images/dbaas_metriques_001.png';
 Under **Databases → Instances**, open a **Running** instance. Wait for each operation to finish before starting another on that instance. With the appropriate permissions, check **Console activities** under **Information**.
 
 - [Deploy an instance and connect](./quickstart.md)
-- [Test access with psql and Sequelize](./tutorials/connexion.md)
-- [Restore an instance to a point in time](./tutorials/restauration.md)
+- [Test access with psql and Sequelize](./connexion.md)
+- [Restore an instance to a point in time](./restauration.md)
 
 ## Create a database and application account {/* #compte */}
 
@@ -46,7 +47,7 @@ Under **Actions** for `service_commandes`, select **Rotate password**. Save it a
 
 <img src={rotation} alt="Application account password rotation menu" loading="lazy" />
 
-Use the instance host, port and [TLS settings](./quickstart.md#connexion). Replace `app` with `commandes` and `app_owner` with `service_commandes` in the application. Check access with the [psql and Sequelize tutorial](./tutorials/connexion.md).
+Use the instance host, port and [TLS settings](./quickstart.md#connexion). Replace `app` with `commandes` and `app_owner` with `service_commandes` in the application. Check access with the [psql and Sequelize tutorial](./connexion.md).
 
 Database and account names start with a lowercase letter. Use lowercase letters, digits or `_`, up to 63 characters.
 

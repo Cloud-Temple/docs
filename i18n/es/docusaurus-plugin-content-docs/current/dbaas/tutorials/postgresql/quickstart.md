@@ -1,4 +1,5 @@
 ---
+slug: /dbaas/quickstart
 title: Desplegar una instancia de PostgreSQL
 description: Despliegue PostgreSQL Solo en la Console y pruebe una conexión TLS a app.
 ---
@@ -34,7 +35,7 @@ Se conectará a la base inicial `app` desde un equipo autorizado.
 
 <img src={placement} alt="Ubicación automática y zonas disponibles" loading="lazy" />
 
-**Paso 4.** En **Configuración**, elija **Solo** si hay varias ofertas. Seleccione el tamaño e indique el almacenamiento dentro de los límites mostrados. [Comparar tamaños](./concepts.md#gabarits).
+**Paso 4.** En **Configuración**, elija **Solo** si hay varias ofertas. Seleccione el tamaño e indique el almacenamiento dentro de los límites mostrados. [Comparar tamaños](../../concepts.md#gabarits).
 
 <img src={configuration} alt="PostgreSQL Solo S con 5 GiB de almacenamiento" loading="lazy" />
 
@@ -90,4 +91,4 @@ Para una autoridad pública con libpq 16 o superior sustituya `sslrootcert=<root
 
 En `psql` ejecute `\conninfo`. Verifique TLS, la base `app` y la cuenta `app_owner`. Para cambiar, salga con `\q` y ajuste `dbname` y `user` al repetir el comando.
 
-Ya puede [comprobar el acceso con psql y Sequelize](./tutorials/connexion.md). Si solo quería probar la instancia, [elimínela](./tutorials.md#suppression) al terminar.
+Ya puede [comprobar el acceso con psql y Sequelize](./connexion.md). Si solo quería probar la instancia, [elimínela](./administration.md#suppression) al terminar.

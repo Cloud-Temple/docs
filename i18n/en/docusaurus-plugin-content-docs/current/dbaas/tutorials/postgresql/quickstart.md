@@ -1,4 +1,5 @@
 ---
+slug: /dbaas/quickstart
 title: Deploy a PostgreSQL instance
 description: Deploy PostgreSQL Solo in the Console and test a TLS connection to app.
 ---
@@ -34,7 +35,7 @@ This guide connects you to the initial `app` database from an allowed machine.
 
 <img src={placement} alt="Automatic placement and available zones" loading="lazy" />
 
-**Step 4.** Under **Configuration**, select **Solo** if several offers appear. Choose a size and enter storage within the limits shown. [Compare sizes](./concepts.md#gabarits).
+**Step 4.** Under **Configuration**, select **Solo** if several offers appear. Choose a size and enter storage within the limits shown. [Compare sizes](../../concepts.md#gabarits).
 
 <img src={configuration} alt="PostgreSQL Solo S with 5 GiB of storage" loading="lazy" />
 
@@ -90,4 +91,4 @@ For a public CA with libpq 16+, replace `sslrootcert=<root-ca-path>` with `sslro
 
 In `psql`, run `\conninfo`. Check TLS, database `app` and account `app_owner`. To switch, exit with `\q` and rerun with the desired `dbname` and `user`.
 
-Next, [test access with psql and Sequelize](./tutorials/connexion.md). If this was a temporary instance, [delete it](./tutorials.md#suppression) after testing.
+Next, [test access with psql and Sequelize](./connexion.md). If this was a temporary instance, [delete it](./administration.md#suppression) after testing.
