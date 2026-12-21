@@ -5,10 +5,17 @@ displayed_sidebar: docSidebar
 
 # Dokumentationshistorie
 
+### 21. Dezember 2026 – DBaaS
+
+- Die [technischen Daten von PostgreSQL Solo](./dbaas/concepts.md) und die [FAQ](./dbaas/faq.md) erläutern, wie Sie den Netzwerkzugriff einrichten, sich auf Unterbrechungen vorbereiten und eine Kopie Ihrer Daten länger als sieben Tage aufbewahren.
+- Das [Beispiel für Export und Import](./dbaas/tutorials/postgresql/restauration.md#une-base) zeigt, wie Sie eine einzelne Datenbank aus einer wiederhergestellten Kopie übernehmen.
+- Vergleichen Sie [PostgreSQL Solo und Duo](./dbaas/concepts.md#offres) und erfahren Sie, welche Einschränkungen bei der manuellen Umschaltung im Pilotbetrieb gelten.
+- Erfahren Sie, wie Sie [Kapazitätsänderungen planen](./dbaas/faq.md#capacite), [laufende Vorgänge prüfen](./dbaas/faq.md#suivi) und [eine Anwendung nach der Wiederherstellung verbinden](./dbaas/tutorials/postgresql/restauration.md#reconnexion).
+
 ### 16. Dezember 2026 – DBaaS PostgreSQL
 
-- Vergleichen Sie die sieben [PostgreSQL Solo-Größen](./dbaas/concepts.md#gabarits) von S bis 8XL. [Stellen Sie eine Instanz bereit](./dbaas/quickstart.md) und verbinden Sie sich über TLS.
-- Erfahren Sie, wie Sie [SQL-Rechte und zugelassene Quellen verwalten](./dbaas/tutorials.md), [Lese- und Schreibzugriffe mit psql und Sequelize testen](./dbaas/tutorials/connexion.md) und [eine Instanz zu einem bestimmten Zeitpunkt wiederherstellen](./dbaas/tutorials/restauration.md).
+- Vergleichen Sie die sieben [PostgreSQL Solo-Größen](./dbaas/concepts.md#gabarits) von S bis 8XL. [Stellen Sie eine Instanz bereit](./dbaas/tutorials/postgresql/quickstart.md) und verbinden Sie sich über TLS.
+- Erfahren Sie, wie Sie [SQL-Rechte und zugelassene Quellen verwalten](./dbaas/tutorials/postgresql/administration.md), [Lese- und Schreibzugriffe mit psql und Sequelize testen](./dbaas/tutorials/postgresql/connexion.md) und [eine Instanz zu einem bestimmten Zeitpunkt wiederherstellen](./dbaas/tutorials/postgresql/restauration.md).
 
 ### 16. Dezember 2026: Migration der VPC-Knoten
 

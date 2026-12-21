@@ -1,27 +1,53 @@
 ---
 title: Concepts
-description: Distinguez l’instance PostgreSQL Solo, ses bases, les accès SQL et la période de restauration.
+description: Découvrez DBaaS, les offres PostgreSQL Solo et Duo et les ressources partagées par les bases d’une instance.
 ---
 
 import Link from '@docusaurus/Link';
 
-# Comprendre une instance PostgreSQL Solo
+# Comprendre une instance DBaaS
 
-## Serveur, stockage et bases
+## Présentation
 
-Le **gabarit** détermine le nombre de processeurs virtuels et la mémoire du serveur. Le **stockage** détermine l’espace disponible pour l’ensemble des bases. Ajouter une base sur une instance existante ne lui réserve ni mémoire ni volume séparé.
+Une **instance** est la ressource que vous créez, configurez et supprimez dans la Console. Le **moteur** détermine comment vos applications accèdent aux données. L’**offre** définit le nombre de serveurs et leur répartition entre les zones de disponibilité.
 
-L’offre Solo utilise un seul serveur. Elle ne dispose pas d’un second serveur prêt à prendre le relais. Une interruption du serveur peut donc rendre toutes ses bases indisponibles.
+## Avantages
+
+Vous choisissez le gabarit et le stockage indépendamment. Les sauvegardes automatiques permettent de retrouver les données à un instant précis, y compris entre deux sauvegardes quotidiennes.
+
+## Fonctionnalités
+
+Le seul moteur disponible actuellement est **PostgreSQL**. Les réglages ci-dessous s’appliquent à l’instance ou à chacune de ses bases.
 
 | Réglage | Portée | Exemple |
 | --- | --- | --- |
-| Zone de disponibilité | Instance | Choisir une zone proposée ou laisser le placement automatique |
+| Zone de disponibilité | Instance | Choisir une zone proposée ou laisser le placement automatique (Solo) |
 | Gabarit et stockage | Toutes les bases | Deux bases se partagent le volume choisi à la création |
 | Sources autorisées | Toutes les connexions à l’instance | Autoriser la sortie Internet de votre application |
 | Droits SQL | Compte et base | Accorder la lecture sur une base et la lecture/écriture sur une autre |
 | Restauration | Instance entière | Retrouver toutes les bases au même instant dans une nouvelle instance |
 
-## Gabarits PostgreSQL Solo {/* #gabarits */}
+## Architecture
+
+Le **gabarit** détermine le nombre de processeurs virtuels et la mémoire du serveur. Le **stockage** détermine l’espace disponible pour l’ensemble des bases. Ajouter une base sur une instance existante ne lui réserve ni mémoire ni volume séparé.
+
+### Offres PostgreSQL {/* #offres */}
+
+**Solo** héberge vos bases sur un seul serveur. En cas de panne, elles peuvent rester indisponibles pendant la remise en service. Cette offre convient notamment au développement, à la recette et aux applications qui tolèrent une interruption.
+
+**Duo (pilote)** réunit deux serveurs dans une même instance. Le serveur principal reçoit les écritures et les réplique sur le second serveur. Pendant le pilote, la bascule est manuelle. Si le serveur principal devient indisponible, contactez le support Cloud Temple pour évaluer la bascule avec l’équipe du pilote. Si le second serveur n’est pas à jour, les écritures non répliquées risquent d’être perdues.
+
+Une suppression accidentelle de données est également répliquée. Pour retrouver les données à un instant antérieur, utilisez la restauration à un instant précis lorsque la Console propose une période de restauration.
+
+Le gabarit d’une instance Duo s’applique à chacun des deux serveurs. Le pilote prévoit les gabarits M à 8XL. Consultez le catalogue de votre organisation pour connaître les configurations disponibles.
+
+## Régions et zones de disponibilité
+
+Avec **Solo**, le serveur est hébergé dans une zone. Avec **Duo**, chaque serveur est hébergé dans une zone distincte. Pour une Solo, choisissez une zone à la création ou sélectionnez **Automatique** pour laisser le service choisir parmi les zones proposées.
+
+## Caractéristiques techniques
+
+### Gabarits PostgreSQL Solo {/* #gabarits */}
 
 Pour les sept gabarits, vous choisissez séparément la taille du volume. Consultez le formulaire de création pour vérifier les gabarits proposés à votre organisation dans la zone souhaitée.
 
@@ -35,25 +61,11 @@ Pour les sept gabarits, vous choisissez séparément la taille du volume. Consul
 | Solo 4XL | 16 | 64 Gio |
 | Solo 8XL | 32 | 128 Gio |
 
-Pour chaque gabarit, le stockage peut varier de 5 à 1 024 Gio. La taille de 32 Gio est exclue.
+Pour chaque gabarit, vous pouvez choisir un volume de 5 à 1 024 Gio par pas de 1 Gio. La taille de 32 Gio est exclue.
 
 Si votre application a besoin de plus de mémoire, le gabarit L offre deux fois plus de mémoire que le M avec le même nombre de vCPU. Le gabarit XL est le premier à proposer plus de deux vCPU.
 
-## Trois conditions pour accéder aux données
-
-1. **Réseau.** L’adresse IPv4 publique de sortie du client SQL doit appartenir à une plage autorisée sur l’instance. Si le client passe par une passerelle, c’est l’adresse après traduction d’adresse (NAT) qui compte.
-2. **Connexion chiffrée.** Le client vérifie le certificat du serveur et son nom d’hôte avec les paramètres fournis pour l’instance.
-3. **Compte SQL.** Le compte doit être actif et disposer des droits nécessaires sur la base demandée.
-
-Les <Link to="/console/iam">permissions de la Console</Link> permettent d’administrer le service. Pour ouvrir une session PostgreSQL, utilisez un compte SQL de l’instance.
-
-## Compte principal et comptes applicatifs
-
-La base initiale s’appelle `app`. Le compte principal `app_owner` permet de créer des schémas, des tables et des index dans les bases gérées de l’instance. Il ne dispose pas des privilèges de superutilisateur PostgreSQL.
-
-Pour l’exécution courante, créez un compte par application et accordez-lui les droits nécessaires sur chaque base. **Lecture** permet de consulter les données. **Lecture/écriture** permet aussi de les insérer, de les modifier et de les supprimer. Ces deux profils ne permettent pas de créer une table.
-
-## Sauvegardes et période de restauration
+### Sauvegardes et période de restauration (PostgreSQL Solo)
 
 Une sauvegarde automatique est planifiée chaque jour entre **03 h 00 et 03 h 30 UTC**. Une sauvegarde complète est prévue chaque semaine, puis des sauvegardes différentielles les autres jours. La rétention est configurée à **sept jours**.
 
@@ -65,4 +77,28 @@ La **période de restauration** affichée dans la Console indique les instants q
 Une suppression accidentelle a été validée à 14 h 12. Si la période proposée couvre 14 h 11, vous pouvez restaurer l’instance à 14 h 11, même si la sauvegarde quotidienne a été effectuée plusieurs heures auparavant. La copie conserve les données supprimées et exclut toutes les modifications intervenues après 14 h 11.
 :::
 
-Consultez le [tutoriel de restauration](./tutorials/restauration.md).
+Consultez le [tutoriel de restauration](./tutorials/postgresql/restauration.md).
+
+## Sécurité et conformité
+
+### Trois conditions pour accéder aux données
+
+1. **Réseau.** L’adresse IPv4 publique de sortie du client SQL doit appartenir à une plage autorisée sur l’instance. Si le client passe par une passerelle, c’est l’adresse après traduction d’adresse (NAT) qui compte.
+2. **Connexion chiffrée.** Le client vérifie le certificat du serveur et son nom d’hôte avec les paramètres fournis pour l’instance.
+3. **Compte SQL.** Le compte doit être actif et disposer des droits nécessaires sur la base demandée.
+
+Les <Link to="/console/iam">permissions de la Console</Link> permettent d’administrer le service. Pour ouvrir une session PostgreSQL, utilisez un compte SQL de l’instance.
+
+### Compte principal et comptes applicatifs (PostgreSQL)
+
+La base initiale s’appelle `app`. Le compte principal `app_owner` permet de créer des schémas, des tables et des index dans les bases gérées de l’instance. Il ne dispose pas des privilèges de superutilisateur PostgreSQL.
+
+Pour l’exécution courante, créez un compte par application et accordez-lui les droits nécessaires sur chaque base. **Lecture** permet de consulter les données. **Lecture/écriture** permet aussi de les insérer, de les modifier et de les supprimer. Ces deux profils ne permettent pas de créer une table.
+
+Les droits s’appliquent aussi aux tables que `app_owner` crée ensuite dans la base concernée, aussi bien dans `public` que dans les schémas créés par `app_owner`. Le profil **Lecture/écriture** permet également d’utiliser les séquences créées par ce compte, par exemple pour générer un identifiant lors d’une insertion.
+
+## Responsabilités
+
+Cloud Temple assure la maintenance du serveur et du moteur PostgreSQL, les sauvegardes automatiques et la remise en service en cas de perte du serveur.
+
+Vous gérez les sources autorisées, les comptes SQL et leurs droits, les schémas, les tables et les données. Surveillez l’espace disponible sur le volume partagé par vos bases.

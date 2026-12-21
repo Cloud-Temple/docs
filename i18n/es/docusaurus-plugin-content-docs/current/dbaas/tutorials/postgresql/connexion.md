@@ -1,5 +1,6 @@
 ---
-title: Usar psql y Sequelize
+slug: /dbaas/tutorials/connexion
+title: Acceder a PostgreSQL con psql y Sequelize
 description: Verifique permisos de aplicación y pruebe lecturas y escrituras en PostgreSQL desde la línea de comandos y Node.js.
 ---
 
@@ -9,9 +10,9 @@ Antes de conectar una aplicación, compruebe que su cuenta pueda leer y escribir
 
 ## Preparar la conexión
 
-En una [instancia de prueba](../quickstart.md), [cree una base y una cuenta dedicada](../tutorials.md#compte). Usamos `commandes` y `service_commandes` como en las capturas. Conceda **Lectura/escritura** solo en esa base.
+En una [instancia de prueba](./quickstart.md), [cree una base y una cuenta dedicada](./administration.md#compte). Usamos `commandes` y `service_commandes` como en las capturas. Conceda **Lectura/escritura** solo en esa base.
 
-En un terminal macOS o Linux con `psql`, use el host y puerto de **Información → Conexión**. En `PGSSLROOTCERT` indique la ruta del [certificado raíz DBaaS](../quickstart.md#connexion) o `system` para una autoridad pública con libpq 16 o posterior. Mantenga el terminal abierto.
+En un terminal macOS o Linux con `psql`, use el host y puerto de **Información → Conexión**. En `PGSSLROOTCERT` indique la ruta del [certificado raíz DBaaS](./quickstart.md#connexion) o `system` para una autoridad pública con libpq 16 o posterior. Mantenga el terminal abierto.
 
 ```bash
 export PGHOST="<host>"
@@ -134,7 +135,7 @@ psql -X -W -c "SELECT source, latence_ms FROM public.mesures_demo ORDER BY sourc
  node   |         18
 ```
 
-La segunda fila confirma que otra sesión ve la escritura de la aplicación. Si conserva la base, elimine solo la tabla de prueba con `app_owner`. Si la instancia era solo de prueba, [elimine la instancia](../tutorials.md#suppression).
+La segunda fila confirma que otra sesión ve la escritura de la aplicación. Si conserva la base, elimine solo la tabla de prueba con `app_owner`. Si la instancia era solo de prueba, [elimine la instancia](./administration.md#suppression).
 
 ```bash
 psql -X -U app_owner -W -c "DROP TABLE public.mesures_demo"

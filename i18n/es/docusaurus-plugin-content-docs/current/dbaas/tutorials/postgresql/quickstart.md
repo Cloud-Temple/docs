@@ -1,6 +1,7 @@
 ---
-title: Desplegar una instancia
-description: Despliegue PostgreSQL Solo en la consola y pruebe una conexión TLS a app.
+slug: /dbaas/quickstart
+title: Desplegar una instancia de PostgreSQL
+description: Despliegue PostgreSQL Solo en la Console y pruebe una conexión TLS a app.
 ---
 
 import Link from '@docusaurus/Link';
@@ -24,7 +25,7 @@ Se conectará a la base inicial `app` desde un equipo autorizado.
 
 ## 1. Crear la instancia
 
-**Paso 1.** Abra **Bases de datos → Instancias** y luego **Nueva instancia** en la consola.
+**Paso 1.** Abra **Bases de datos → Instancias** y luego **Nueva instancia** en la Console.
 
 **Paso 2.** Asigne un nombre como `commandes-exemple`. Elija **PostgreSQL** y una versión disponible. Los nombres eliminados quedan reservados.
 
@@ -34,7 +35,7 @@ Se conectará a la base inicial `app` desde un equipo autorizado.
 
 <img src={placement} alt="Ubicación automática y zonas disponibles" loading="lazy" />
 
-**Paso 4.** En **Configuración**, elija **Solo** si hay varias ofertas. Seleccione el tamaño e indique el almacenamiento dentro de los límites mostrados. [Comparar tamaños](./concepts.md#gabarits).
+**Paso 4.** En **Configuración**, elija **Solo** si hay varias ofertas. Seleccione el tamaño e indique el almacenamiento dentro de los límites mostrados. [Comparar tamaños](../../concepts.md#gabarits).
 
 <img src={configuration} alt="PostgreSQL Solo S con 5 GiB de almacenamiento" loading="lazy" />
 
@@ -64,14 +65,14 @@ Consulte **Información → Conexión**. Si su cliente admite el **URI de conexi
 
 | Parámetro | Valor |
 | --- | --- |
-| Host | Nombre DNS exacto de la consola para verificar el certificado |
+| Host | Nombre DNS exacto de la Console para verificar el certificado |
 | Puerto | Puerto de la instancia |
 | Base de datos | `app` |
 | Cuenta | `app_owner` para la primera conexión |
 | Modo SSL | `verify-full` verifica la cadena de certificados y el host |
 | Vinculación de canal TLS | `channel_binding=require` |
 
-Consulte `trust` en la respuesta a `GET /v1/instances/{id}/connection` de la <Link to="/console/api">API de la consola</Link> para identificar la autoridad de certificación. La consulta no devuelve contraseñas.
+En la URI de la Console, `sslrootcert=system` indica una autoridad pública. Si falta este parámetro, la URI por sí sola no indica qué certificado usar. Consulte el campo `trust` de la respuesta a `GET /v1/instances/{id}/connection` en la <Link to="/console/api">API de la Console</Link> o pregunte a su administrador. Mantenga activada la verificación del certificado.
 
 - **Autoridad pública** (`public-ca`). Con libpq 16 o posterior, `sslrootcert=system` usa el almacén de confianza del sistema.
 - **Autoridad DBaaS** (`dbaas-ca`). Descargue el [certificado raíz de DBaaS](https://pki.dbaas.cloud-temple.app/pki/ca/root.pem) e indique su ruta en `sslrootcert`.
@@ -90,4 +91,4 @@ Para una autoridad pública con libpq 16 o superior sustituya `sslrootcert=<root
 
 En `psql` ejecute `\conninfo`. Verifique TLS, la base `app` y la cuenta `app_owner`. Para cambiar, salga con `\q` y ajuste `dbname` y `user` al repetir el comando.
 
-Ya puede [comprobar el acceso con psql y Sequelize](./tutorials/connexion.md). Si solo quería probar la instancia, [elimínela](./tutorials.md#suppression) al terminar.
+Ya puede [comprobar el acceso con psql y Sequelize](./connexion.md). Si solo quería probar la instancia, [elimínela](./administration.md#suppression) al terminar.

@@ -5,6 +5,10 @@ description: Troubleshoot PostgreSQL Solo creation, connectivity, SQL privileges
 
 # DBaaS PostgreSQL FAQ
 
+## I can’t create an instance. What should I check?
+
+Check the tenant selected in the Console. If the menu is missing or you can only view instances, ask your administrator to check that DBaaS is enabled and review your [permissions](../console/iam/iam.md). Viewing instances requires `dbaas_read` and creating them requires `dbaas_write`. If an offer is greyed out, check whether it is available to your organization. Write permission alone does not grant access to a pilot.
+
 ## What happens if I select Automatic for the availability zone?
 
 The service selects a zone at creation. Check **Information** to see which one. Solo stays in one zone. **Automatic** does not enable replication across zones.
@@ -15,9 +19,25 @@ Options depend on your organization, PostgreSQL version and zone. Check the form
 
 If the result is **being verified**, check the instance list and activity first. A new request could create a second instance.
 
+## The activity is still running. Should I submit the request again? {/* #suivi */}
+
+Refresh the instance list and open the resource details. After creation or recovery, look for the requested name. If the instance is running, [test the connection](./tutorials/postgresql/quickstart.md#connexion) and check the expected data. For a database or account, check the corresponding list on the instance.
+
+Avoid repeating the request while the outcome is uncertain. If the discrepancy persists, give support the tenant, instance name, action, time and time zone, and activity ID if available. Never include passwords or tokens.
+
 ## Why can’t I select 32 GiB?
 
 The catalog can exclude sizes within a range, such as 32 GiB within 5–1,024 GiB. If you need at least 32 GiB, select 33 GiB if available.
+
+## Can I add storage or change the instance size after creation? {/* #capacite */}
+
+The Console does not yet support these changes on an existing instance. For PostgreSQL Solo, allow room for data, indexes and growth. If the volume is nearly full, adding a database on the same instance will not free up space.
+
+To change the configuration, [create an instance](./tutorials/postgresql/quickstart.md) with the required resources. Plan how to transfer each database and resume writes. Point-in-time recovery keeps the original size and storage. To use a different size, [export and import the data](./tutorials/postgresql/restauration.md#une-base).
+
+## How do I connect an application hosted on a private network?
+
+PostgreSQL connections use TLS over the Internet. The instance has no private endpoint. If your application uses a NAT gateway, add the gateway’s public outbound IPv4 address to **Allowed sources**.
 
 ## Why does my connection time out on a ready instance?
 
@@ -25,7 +45,7 @@ Check the SQL client machine’s public egress IP, **Allowed sources** and outbo
 
 ## Why is the certificate rejected?
 
-Use the DNS name under **Connection**. An IP or alias may not match the certificate. Check the [certificate authority](./quickstart.md#connexion). If the client treats `system` as a file, check its version and configure a trust store supported by the driver. Keep `verify-full` enabled.
+Use the DNS name under **Connection**. An IP or alias may not match the certificate. Check the [certificate authority](./tutorials/postgresql/quickstart.md#connexion). If the client treats `system` as a file, check its version and configure a trust store supported by the driver. Keep `verify-full` enabled.
 
 ## Can I view a password again?
 
@@ -35,7 +55,19 @@ Passwords appear once. If you closed the window without saving yours, rotate it 
 
 **Read/write** applies to data. Check the selected database in your SQL client and use `app_owner` to create tables and schemas.
 
+## What happens during an outage or maintenance?
+
+If the Solo server is lost, Cloud Temple restores service from backups. All databases on the instance remain unavailable during recovery. Engine maintenance can also interrupt connections. Configure your applications to reconnect.
+
+If the server is lost, writes after the last recoverable point in time may be lost. Before resuming writes, check the connection settings in the Console and verify your application’s latest transactions.
+
+## Can I run a backup on demand or extend the retention period?
+
+Backups run automatically and are retained for seven days. To keep a copy of a database for longer or before making a change, [export it with `pg_dump`](./tutorials/postgresql/restauration.md#une-base). This export does not extend the recovery window in the Console.
+
 ## Why is recovery unavailable after a successful backup?
+
+On a new instance, the initial backup may already be verified while the backup inventory is still unavailable. Wait for the recovery window to appear before selecting a point in time.
 
 A backup confirms a copy exists. Recovery also needs the transaction log. Check the **Recovery window** and WAL archiving alerts. Contact support if the window remains unavailable.
 
@@ -45,7 +77,7 @@ Only if the time is within the window. Seven-day retention does not guarantee se
 
 ## How do I restore just one database?
 
-Restore the entire instance to a copy, then [export the database you need](./tutorials/restauration.md#une-base) and import it separately. Applications stay on the source until you reconfigure them.
+Restore the entire instance to a copy, then [export the database you need](./tutorials/postgresql/restauration.md#une-base) and import it separately. Applications stay on the source until you reconfigure them.
 
 ## Why can’t I delete a database or account?
 

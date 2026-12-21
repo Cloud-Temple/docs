@@ -434,15 +434,24 @@ const sidebars: SidebarsConfig = {
       items: [
         {
           type: 'category',
-          label: 'PostgreSQL',
+          label: 'DBaaS',
           link: { type: 'doc', id: 'dbaas/dbaas' },
           items: [
             page('dbaas', 'overview', 'dbaas/dbaas'),
             page('dbaas', 'concepts', 'dbaas/concepts'),
-            tutorials('dbaas', { type: 'doc', id: 'dbaas/tutorials' }, [
-              'dbaas/quickstart',
-              'dbaas/tutorials/connexion',
-              'dbaas/tutorials/restauration',
+            tutorials('dbaas', undefined, [
+              {
+                type: 'category',
+                label: 'PostgreSQL',
+                key: 'dbaas_postgresql',
+                link: { type: 'generated-index', slug: '/dbaas/tutorials/postgresql' },
+                items: [
+                  'dbaas/tutorials/postgresql/quickstart',
+                  'dbaas/tutorials/postgresql/administration',
+                  'dbaas/tutorials/postgresql/connexion',
+                  'dbaas/tutorials/postgresql/restauration',
+                ],
+              },
             ]),
             page('dbaas', 'faq', 'dbaas/faq'),
           ],

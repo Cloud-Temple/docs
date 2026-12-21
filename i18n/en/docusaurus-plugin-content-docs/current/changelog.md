@@ -5,10 +5,17 @@ displayed_sidebar: docSidebar
 
 # Documentation Changelog
 
+### December 21, 2026 – DBaaS
+
+- See the [PostgreSQL Solo specifications](./dbaas/concepts.md) and [FAQ](./dbaas/faq.md) to plan network access, prepare for service interruptions and keep a copy of your data for more than seven days.
+- Follow the [export and import example](./dbaas/tutorials/postgresql/restauration.md#une-base) to recover a single database from a restored copy.
+- Compare [PostgreSQL Solo and Duo](./dbaas/concepts.md#offres) and learn about the limits of manual failover during the pilot.
+- Learn how to [plan for capacity changes](./dbaas/faq.md#capacite), [check a running operation](./dbaas/faq.md#suivi) and [reconnect an application after recovery](./dbaas/tutorials/postgresql/restauration.md#reconnexion).
+
 ### December 16, 2026 – DBaaS PostgreSQL
 
-- Compare the seven [PostgreSQL Solo sizes](./dbaas/concepts.md#gabarits), from S to 8XL, then [deploy an instance](./dbaas/quickstart.md) and connect over TLS.
-- Learn how to [manage SQL privileges and allowed sources](./dbaas/tutorials.md), [test reads and writes with psql and Sequelize](./dbaas/tutorials/connexion.md) and [restore an instance to a point in time](./dbaas/tutorials/restauration.md).
+- Compare the seven [PostgreSQL Solo sizes](./dbaas/concepts.md#gabarits), from S to 8XL, then [deploy an instance](./dbaas/tutorials/postgresql/quickstart.md) and connect over TLS.
+- Learn how to [manage SQL privileges and allowed sources](./dbaas/tutorials/postgresql/administration.md), [test reads and writes with psql and Sequelize](./dbaas/tutorials/postgresql/connexion.md) and [restore an instance to a point in time](./dbaas/tutorials/postgresql/restauration.md).
 
 ### December 16, 2026: VPC node migration
 

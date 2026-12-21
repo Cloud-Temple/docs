@@ -1,19 +1,21 @@
 ---
-title: Panoramica di DBaaS PostgreSQL
-description: Crea un’istanza PostgreSQL Solo nella Console Cloud Temple, collega le applicazioni e ripristina i dati a un istante preciso.
+title: Panoramica di DBaaS
+description: Scopri DBaaS, le offerte PostgreSQL Solo e Duo e le risorse condivise dai database di un’istanza.
 ---
 
 import Link from '@docusaurus/Link';
 
-# DBaaS PostgreSQL
+# DBaaS
 
-Con **DBaaS PostgreSQL** crei un’istanza nella Console Cloud Temple e accedi con un client PostgreSQL. Cloud Temple gestisce il server, installa PostgreSQL ed esegue i backup. Tu controlli gli accessi di rete, crei database e account SQL e gestisci i dati delle applicazioni.
+Con **DBaaS** (*Database as a Service*) puoi creare e amministrare istanze di database dalla Console Cloud Temple. Cloud Temple gestisce i server, cura la manutenzione del motore ed esegue i backup. Tu gestisci i database, i dati e l’accesso delle applicazioni.
 
-Questa guida riguarda **Solo** in **Database → Istanze**. Per PostgreSQL su Kubernetes consulta <Link to="/managed_postgresql">PostgreSQL gestito</Link>.
+**PostgreSQL** è attualmente l’unico motore disponibile. Puoi ordinare **Solo**. **Duo** è riservato alle organizzazioni che partecipano al progetto pilota. [Confronta Solo e Duo](./concepts.md#offres).
+
+I tutorial riguardano **PostgreSQL Solo** in **Database → Istanze**. Per PostgreSQL su Kubernetes consulta <Link to="/managed_postgresql">PostgreSQL gestito</Link>.
 
 ## Quali database raggruppare in un’istanza?
 
-Un’istanza Solo include un server PostgreSQL in una zona di disponibilità. Può ospitare più database che condividono risorse, volume e origini di rete consentite. Puoi assegnare privilegi SQL diversi a ciascun database.
+Un’istanza PostgreSQL può ospitare più database. Condividono le risorse di calcolo, lo spazio di archiviazione e le origini di rete autorizzate. Puoi assegnare privilegi SQL diversi a ciascun database.
 
 **Il ripristino include tutti i database dell’istanza.** Usa istanze separate per applicazioni con esigenze diverse di ripristino o accesso di rete.
 
@@ -22,8 +24,8 @@ Un’istanza Solo include un server PostgreSQL in una zona di disponibilità. Pu
 | Obiettivo | Guida |
 | --- | --- |
 | Scegliere la configurazione e conoscere le risorse condivise | [Concetti](./concepts.md) |
-| Creare una Solo e stabilire una connessione cifrata | [Guida rapida](./quickstart.md) |
-| Aggiungere un database, gestire privilegi e accessi o ripristinare dati | [Tutorial](./tutorials.md) |
+| Creare una Solo e stabilire una connessione cifrata | [Guida rapida](./tutorials/postgresql/quickstart.md) |
+| Aggiungere un database, gestire privilegi e accessi o ripristinare dati | [Tutorial](./tutorials/postgresql/administration.md) |
 | Risolvere problemi di connessione o recuperare un singolo database | [Domande frequenti](./faq.md) |
 
 ## Monitorare i consumi

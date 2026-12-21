@@ -1,5 +1,6 @@
 ---
-title: Instanz bereitstellen
+slug: /dbaas/quickstart
+title: PostgreSQL-Instanz bereitstellen
 description: Erstellen Sie PostgreSQL Solo in der Console und testen Sie die TLS-Verbindung zu app.
 ---
 
@@ -34,7 +35,7 @@ Sie verbinden sich von einem zugelassenen Rechner mit der initialen Datenbank `a
 
 <img src={placement} alt="Automatische Platzierung und verfügbare Zonen" loading="lazy" />
 
-**Schritt 4.** Wählen Sie unter **Konfiguration** bei mehreren Angeboten **Solo**. Wählen Sie die Größe und geben Sie den Speicher innerhalb der angezeigten Grenzen an. [Größen vergleichen](./concepts.md#gabarits).
+**Schritt 4.** Wählen Sie unter **Konfiguration** bei mehreren Angeboten **Solo**. Wählen Sie die Größe und geben Sie den Speicher innerhalb der angezeigten Grenzen an. [Größen vergleichen](../../concepts.md#gabarits).
 
 <img src={configuration} alt="PostgreSQL Solo S mit 5 GiB Speicher" loading="lazy" />
 
@@ -71,7 +72,7 @@ Unter **Informationen → Verbindung** finden Sie die Einstellungen. Kopieren Si
 | SSL-Modus | `verify-full` prüft Zertifikatskette und Hostnamen |
 | TLS-Kanalbindung | `channel_binding=require` |
 
-Die Zertifizierungsstelle steht im Feld `trust` der Antwort auf `GET /v1/instances/{id}/connection` der <Link to="/console/api">Console-API</Link>. Dieser Abruf liefert kein Passwort.
+In der URI der Console weist `sslrootcert=system` auf eine öffentliche Zertifizierungsstelle hin. Fehlt der Parameter, ist das benötigte Zertifikat aus der URI allein nicht ersichtlich. Prüfen Sie das Feld `trust` in der Antwort auf `GET /v1/instances/{id}/connection` über die <Link to="/console/api">Console-API</Link> oder fragen Sie Ihre Administration. Lassen Sie die Zertifikatsprüfung aktiviert.
 
 - **Öffentliche CA** (`public-ca`). Ab libpq 16 nutzt `sslrootcert=system` den Zertifikatsspeicher des Systems.
 - **DBaaS-CA** (`dbaas-ca`). Laden Sie das [DBaaS-Stammzertifikat](https://pki.dbaas.cloud-temple.app/pki/ca/root.pem) herunter und setzen Sie `sslrootcert` auf dessen Pfad.
@@ -90,4 +91,4 @@ Bei öffentlicher CA und libpq ab 16 ersetzen Sie `sslrootcert=<root-ca-path>` d
 
 Führen Sie in `psql` den Befehl `\conninfo` aus. Prüfen Sie TLS, Datenbank `app` und Konto `app_owner`. Zum Wechsel mit `\q` beenden und `dbname` und `user` anpassen.
 
-Jetzt können Sie [den Zugriff mit psql und Sequelize prüfen](./tutorials/connexion.md). [Löschen Sie die Testinstanz](./tutorials.md#suppression) nach der Prüfung, wenn sie nur für diesen Test bestimmt war.
+Jetzt können Sie [den Zugriff mit psql und Sequelize prüfen](./connexion.md). [Löschen Sie die Testinstanz](./administration.md#suppression) nach der Prüfung, wenn sie nur für diesen Test bestimmt war.

@@ -5,6 +5,10 @@ description: Hilfe bei Problemen mit Erstellung, Verbindung, SQL-Rechten und Wie
 
 # Häufige Fragen zu DBaaS PostgreSQL
 
+## Ich kann keine Instanz erstellen. Was sollte ich prüfen?
+
+Prüfen Sie den ausgewählten Mandanten in der Console. Fehlt der Menüpunkt oder können Sie Instanzen nur anzeigen, lassen Sie die Freischaltung von DBaaS und Ihre [Berechtigungen](../console/iam/iam.md) von der Administration prüfen. Zum Anzeigen ist `dbaas_read` erforderlich, zum Erstellen `dbaas_write`. Ist ein Angebot ausgegraut, prüfen Sie, ob es für Ihre Organisation verfügbar ist. Schreibrechte allein ermöglichen keinen Zugang zum Pilotbetrieb.
+
 ## Was bedeutet „Automatisch“ bei der Verfügbarkeitszone?
 
 Der Dienst wählt bei der Erstellung eine Zone aus. Sie finden sie unter **Informationen**. Solo bleibt in einer Zone. **Automatisch** aktiviert keine zonenübergreifende Replikation.
@@ -15,9 +19,25 @@ Die Auswahl im Formular hängt von Organisation, PostgreSQL-Version und Zone ab.
 
 Bei **Überprüfung läuft** prüfen Sie zuerst Instanzliste und Aktivität. Eine neue Anfrage könnte eine zweite Instanz erzeugen.
 
+## Die Aktivität läuft noch. Soll ich die Anfrage erneut senden? {/* #suivi */}
+
+Aktualisieren Sie die Instanzliste und öffnen Sie die Detailansicht. Suchen Sie nach der Erstellung oder Wiederherstellung nach dem angegebenen Namen. Wenn die Instanz läuft, [testen Sie die Verbindung](./tutorials/postgresql/quickstart.md#connexion) und prüfen Sie die erwarteten Daten. Prüfen Sie bei Datenbanken oder Konten die entsprechende Liste der Instanz.
+
+Wiederholen Sie die Anfrage nicht, solange das Ergebnis unklar ist. Teilen Sie dem Support bei anhaltenden Abweichungen den Mandanten, den Instanznamen, die Aktion, die Uhrzeit mit Zeitzone und gegebenenfalls die Aktivitäts-ID mit. Übermitteln Sie keine Passwörter oder Token.
+
 ## Warum sind 32 GiB nicht zulässig?
 
 Der Katalog kann einzelne Werte ausschließen, etwa 32 GiB im Bereich 5–1.024 GiB. Wenn Sie mindestens 32 GiB brauchen, wählen Sie nach Möglichkeit 33 GiB.
+
+## Kann ich nach der Erstellung den Speicher erweitern oder die Instanzgröße ändern? {/* #capacite */}
+
+Die Console unterstützt diese Änderungen an bestehenden Instanzen derzeit nicht. Planen Sie bei PostgreSQL Solo Platz für Daten, Indizes und deren Wachstum ein. Eine weitere Datenbank auf derselben Instanz schafft keinen zusätzlichen Speicherplatz.
+
+[Erstellen Sie eine Instanz](./tutorials/postgresql/quickstart.md) mit den benötigten Ressourcen. Planen Sie die Übertragung jeder Datenbank und die Wiederaufnahme der Schreibvorgänge. Die zeitpunktbezogene Wiederherstellung übernimmt die ursprüngliche Instanz- und Volumegröße. Für eine andere Größe verwenden Sie [Export und Import](./tutorials/postgresql/restauration.md#une-base).
+
+## Wie verbinde ich eine Anwendung aus einem privaten Netzwerk?
+
+Die Verbindung zu PostgreSQL erfolgt über das Internet mit TLS. Die Instanz hat keinen privaten Endpunkt. Wenn Ihre Anwendung ein NAT-Gateway nutzt, geben Sie dessen öffentliche ausgehende IPv4-Adresse als zulässige Quelle an.
 
 ## Warum läuft die Verbindung trotz bereiter Instanz in ein Timeout?
 
@@ -25,7 +45,7 @@ Prüfen Sie die öffentliche Ausgangs-IP des SQL-Clients, **Zugelassene Quellen*
 
 ## Warum wird das Zertifikat abgelehnt?
 
-Verwenden Sie den DNS-Namen unter **Verbindung**. IP oder Alias passen eventuell nicht zum Zertifikat. Prüfen Sie die [Zertifizierungsstelle](./quickstart.md#connexion). Liest der Client `system` als Datei, prüfen Sie seine Version und richten Sie einen unterstützten Zertifikatsspeicher ein. Lassen Sie `verify-full` aktiviert.
+Verwenden Sie den DNS-Namen unter **Verbindung**. IP oder Alias passen eventuell nicht zum Zertifikat. Prüfen Sie die [Zertifizierungsstelle](./tutorials/postgresql/quickstart.md#connexion). Liest der Client `system` als Datei, prüfen Sie seine Version und richten Sie einen unterstützten Zertifikatsspeicher ein. Lassen Sie `verify-full` aktiviert.
 
 ## Kann ich ein Passwort erneut anzeigen?
 
@@ -35,7 +55,19 @@ Passwörter erscheinen nur einmal. Haben Sie das Fenster vor dem Speichern gesch
 
 **Lesen/Schreiben** gilt für Daten. Prüfen Sie die gewählte Datenbank im SQL-Client und erstellen Sie Tabellen und Schemas mit `app_owner`.
 
+## Was passiert bei einem Ausfall oder während der Wartung?
+
+Bei Verlust des Solo-Servers stellt Cloud Temple den Dienst aus Sicherungen wieder her. Währenddessen sind alle Datenbanken der Instanz nicht verfügbar. Auch Wartungsarbeiten an PostgreSQL können Verbindungen unterbrechen. Richten Sie Ihre Anwendungen so ein, dass sie die Verbindung wiederherstellen.
+
+Bei Verlust des Servers können Schreibvorgänge nach dem letzten wiederherstellbaren Zeitpunkt verloren gehen. Prüfen Sie vor der Wiederaufnahme die Verbindungsparameter in der Console und die letzten Transaktionen Ihrer Anwendung.
+
+## Kann ich eine Sicherung manuell starten oder die Aufbewahrungsfrist verlängern?
+
+Sicherungen erfolgen automatisch und werden sieben Tage lang aufbewahrt. Wenn Sie eine Kopie einer Datenbank länger aufbewahren oder vor einer Änderung erstellen möchten, [exportieren Sie die Datenbank mit `pg_dump`](./tutorials/postgresql/restauration.md#une-base). Der Export verlängert das Wiederherstellungsfenster in der Console nicht.
+
 ## Warum ist trotz erfolgreicher Sicherung keine Wiederherstellung möglich?
+
+Bei einer neuen Instanz kann die erste Sicherung bereits geprüft sein, während das Sicherungsverzeichnis noch nicht verfügbar ist. Warten Sie, bis das Wiederherstellungsfenster angezeigt wird, bevor Sie einen Zeitpunkt auswählen.
 
 Die Sicherung bestätigt eine Kopie. Zur Wiederherstellung ist auch das Transaktionsprotokoll erforderlich. Prüfen Sie das **Wiederherstellungsfenster** und WAL-Archivierungswarnungen. Fehlt das Fenster weiterhin, kontaktieren Sie den Support.
 
@@ -45,7 +77,7 @@ Nur innerhalb des angezeigten Fensters. Sieben Tage Aufbewahrung garantieren kei
 
 ## Wie stelle ich eine einzelne Datenbank wieder her?
 
-Stellen Sie die gesamte Instanz als Kopie wieder her. [Exportieren Sie die gewünschte Datenbank](./tutorials/restauration.md#une-base) und importieren Sie sie separat. Anwendungen bleiben bis zur Umstellung mit der Quelle verbunden.
+Stellen Sie die gesamte Instanz als Kopie wieder her. [Exportieren Sie die gewünschte Datenbank](./tutorials/postgresql/restauration.md#une-base) und importieren Sie sie separat. Anwendungen bleiben bis zur Umstellung mit der Quelle verbunden.
 
 ## Warum kann ich eine Datenbank oder ein Konto nicht löschen?
 

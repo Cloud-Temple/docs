@@ -1,5 +1,6 @@
 ---
-title: Tutorial
+slug: /dbaas/tutorials
+title: Gestire un’istanza PostgreSQL Solo
 description: Gestisci account SQL e rete, consulta le metriche e ripristina PostgreSQL Solo a un istante preciso.
 ---
 
@@ -15,8 +16,8 @@ import metriques from '@site/docs/dbaas/images/dbaas_metriques_001.png';
 In **Database → Istanze** apri un’istanza **In funzione**. Attendi la fine di ogni operazione prima di avviarne un’altra sulla stessa istanza. Con i permessi necessari consulta **Attività della Console** in **Informazioni**.
 
 - [Creare un’istanza e connettersi](./quickstart.md)
-- [Verificare l’accesso con psql e Sequelize](./tutorials/connexion.md)
-- [Ripristinare un’istanza a un istante preciso](./tutorials/restauration.md)
+- [Verificare l’accesso con psql e Sequelize](./connexion.md)
+- [Ripristinare un’istanza a un istante preciso](./restauration.md)
 
 ## Creare un database e un account applicativo {/* #compte */}
 
@@ -46,7 +47,7 @@ In **Azioni** per `service_commandes` scegli **Rinnova password**. Salvala appen
 
 <img src={rotation} alt="Menu di rinnovo della password" loading="lazy" />
 
-Usa host, porta e [impostazioni TLS](./quickstart.md#connexion) dell’istanza. Sostituisci `app` con `commandes` e `app_owner` con `service_commandes` nell’applicazione. Verifica l’accesso con il [tutorial di psql e Sequelize](./tutorials/connexion.md).
+Usa host, porta e [impostazioni TLS](./quickstart.md#connexion) dell’istanza. Sostituisci `app` con `commandes` e `app_owner` con `service_commandes` nell’applicazione. Verifica l’accesso con il [tutorial di psql e Sequelize](./connexion.md).
 
 I nomi di database e account iniziano con una minuscola. Usa minuscole, cifre o `_` fino a 63 caratteri.
 
@@ -62,6 +63,10 @@ In **Account** scegli **Modifica privilegi**. Aggiungi un database, cambia il pr
 2. In **Account** scegli **Rinnova password** per l’account.
 3. Conferma e salva la password nel gestore di segreti prima di chiudere la finestra.
 4. Aggiorna le applicazioni e prova una **nuova connessione**. Le sessioni precedenti possono continuare a funzionare.
+
+:::warning
+Se sospetti che un account sia stato compromesso, disattivalo se l’opzione è disponibile. La disattivazione e il cambio della password non chiudono le sessioni aperte. Chiudi le connessioni che controlli e contatta subito l’assistenza per le sessioni sospette. Prima di riattivare l’account, cambia la password e verifica le autorizzazioni.
+:::
 
 ## Modificare le origini consentite
 

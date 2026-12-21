@@ -1,5 +1,6 @@
 ---
-title: Déployer une instance
+slug: /dbaas/quickstart
+title: Déployer une instance PostgreSQL
 description: Déployez PostgreSQL Solo dans la Console et vérifiez une première connexion TLS à la base app.
 ---
 
@@ -34,7 +35,7 @@ import suivi from '@site/docs/dbaas/images/dbaas_suivi_001.png';
 
 <img src={placement} alt="Placement automatique et zones de disponibilité proposées" loading="lazy" />
 
-**Étape 4.** Dans **Configuration**, sélectionnez **Solo** si plusieurs offres sont proposées. Choisissez un gabarit et indiquez le stockage souhaité. Le formulaire précise les limites applicables au gabarit. [Comparer les gabarits](./concepts.md#gabarits).
+**Étape 4.** Dans **Configuration**, sélectionnez **Solo** si plusieurs offres sont proposées. Choisissez un gabarit et indiquez le stockage souhaité. Le formulaire précise les limites applicables au gabarit. [Comparer les gabarits](../../concepts.md#gabarits).
 
 <img src={configuration} alt="Configuration de PostgreSQL Solo avec un gabarit S et 5 Gio de stockage" loading="lazy" />
 
@@ -71,7 +72,7 @@ Dans **Informations → Connexion**, relevez les paramètres de l’instance. Vo
 | Mode SSL | `verify-full` pour vérifier la chaîne de certification et le nom du serveur |
 | Liaison au canal TLS | `channel_binding=require` |
 
-Pour identifier l’autorité de certification, consultez le champ `trust` de la réponse à `GET /v1/instances/{id}/connection` dans l’<Link to="/console/api">API de la Console</Link>. Cette opération de lecture ne renvoie aucun mot de passe.
+Dans l’URI affichée par la Console, `sslrootcert=system` indique une autorité publique. Si ce paramètre est absent, l’URI seule ne précise pas le certificat à utiliser. Vérifiez le champ `trust` de la réponse à `GET /v1/instances/{id}/connection` dans l’<Link to="/console/api">API de la Console</Link> ou demandez cette information à votre administrateur. Ne désactivez pas la vérification du certificat.
 
 - **Autorité publique** (`public-ca`). Avec libpq 16 ou une version ultérieure, `sslrootcert=system` utilise le magasin de confiance du système.
 - **Autorité DBaaS** (`dbaas-ca`). Téléchargez le [certificat racine DBaaS](https://pki.dbaas.cloud-temple.app/pki/ca/root.pem). Indiquez le chemin de ce fichier dans le paramètre `sslrootcert` du client.
@@ -90,4 +91,4 @@ Pour une autorité publique avec libpq 16 ou plus récent, remplacez `sslrootcer
 
 Dans `psql`, saisissez `\conninfo`. Vérifiez que la connexion utilise TLS, que la base est `app` et que le compte est `app_owner`. Pour changer de base ou de compte, quittez avec `\q` et reprenez la commande en adaptant `dbname` et `user`.
 
-Vous pouvez maintenant [tester les accès avec psql et Sequelize](./tutorials/connexion.md). Si vous avez créé l’instance uniquement pour cet essai, pensez à [la supprimer](./tutorials.md#suppression) après vos vérifications.
+Vous pouvez maintenant [tester les accès avec psql et Sequelize](./connexion.md). Si vous avez créé l’instance uniquement pour cet essai, pensez à [la supprimer](./administration.md#suppression) après vos vérifications.

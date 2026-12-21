@@ -1,5 +1,6 @@
 ---
-title: Deploy an instance
+slug: /dbaas/quickstart
+title: Deploy a PostgreSQL instance
 description: Deploy PostgreSQL Solo in the Console and test a TLS connection to app.
 ---
 
@@ -34,7 +35,7 @@ This guide connects you to the initial `app` database from an allowed machine.
 
 <img src={placement} alt="Automatic placement and available zones" loading="lazy" />
 
-**Step 4.** Under **Configuration**, select **Solo** if several offers appear. Choose a size and enter storage within the limits shown. [Compare sizes](./concepts.md#gabarits).
+**Step 4.** Under **Configuration**, select **Solo** if several offers appear. Choose a size and enter storage within the limits shown. [Compare sizes](../../concepts.md#gabarits).
 
 <img src={configuration} alt="PostgreSQL Solo S with 5 GiB of storage" loading="lazy" />
 
@@ -71,7 +72,7 @@ Find the settings under **Information → Connection**. You can copy the **Conne
 | SSL mode | `verify-full` checks the certificate chain and hostname |
 | TLS channel binding | `channel_binding=require` |
 
-To identify the certificate authority, check `trust` in the `GET /v1/instances/{id}/connection` response from the <Link to="/console/api">Console API</Link>. This read returns no password.
+In the URI shown in the Console, `sslrootcert=system` indicates a public CA. If the parameter is missing, the URI alone does not identify the certificate to use. Check the `trust` field returned by `GET /v1/instances/{id}/connection` in the <Link to="/console/api">Console API</Link> or ask your administrator. Keep certificate verification enabled.
 
 - **Public CA** (`public-ca`). With libpq 16 or later, `sslrootcert=system` uses the system trust store.
 - **DBaaS CA** (`dbaas-ca`). Download the [DBaaS root certificate](https://pki.dbaas.cloud-temple.app/pki/ca/root.pem) and set `sslrootcert` to its path.
@@ -90,4 +91,4 @@ For a public CA with libpq 16+, replace `sslrootcert=<root-ca-path>` with `sslro
 
 In `psql`, run `\conninfo`. Check TLS, database `app` and account `app_owner`. To switch, exit with `\q` and rerun with the desired `dbname` and `user`.
 
-Next, [test access with psql and Sequelize](./tutorials/connexion.md). If this was a temporary instance, [delete it](./tutorials.md#suppression) after testing.
+Next, [test access with psql and Sequelize](./connexion.md). If this was a temporary instance, [delete it](./administration.md#suppression) after testing.

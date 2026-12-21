@@ -49,10 +49,10 @@
       "it": "b737063da4fc7f7cf539d14c21fdd7259e1cc1ec1c9fdee4545c623232f2a46b"
     },
     "changelog.md": {
-      "en": "1ceb152c7ca690c151c0fa1a983193c7ecc8b99e96e12b5c641781891d3aafe1",
-      "de": "1ceb152c7ca690c151c0fa1a983193c7ecc8b99e96e12b5c641781891d3aafe1",
-      "es": "1ceb152c7ca690c151c0fa1a983193c7ecc8b99e96e12b5c641781891d3aafe1",
-      "it": "1ceb152c7ca690c151c0fa1a983193c7ecc8b99e96e12b5c641781891d3aafe1"
+      "en": "684f12a12345e885d339a98560d28813e73463a00923e464ae07d6f4ceb46add",
+      "de": "684f12a12345e885d339a98560d28813e73463a00923e464ae07d6f4ceb46add",
+      "es": "684f12a12345e885d339a98560d28813e73463a00923e464ae07d6f4ceb46add",
+      "it": "684f12a12345e885d339a98560d28813e73463a00923e464ae07d6f4ceb46add"
     },
     "changelog_produits.md": {
       "en": "afdee0742418f5999c9553d1e2d83d53ba37fe55f320aecdc97d79893223a78d",
@@ -1249,48 +1249,48 @@
       "es": "615323818470df4039c88577e8d48ba8d440c0153a143cd288d4ac878c1beb8b"
     },
     "dbaas/concepts.md": {
-      "en": "0bee81634c61743a16e2c8069a58b8e450d8fb4534527682d03166236d04f97b",
-      "de": "0bee81634c61743a16e2c8069a58b8e450d8fb4534527682d03166236d04f97b",
-      "es": "0bee81634c61743a16e2c8069a58b8e450d8fb4534527682d03166236d04f97b",
-      "it": "0bee81634c61743a16e2c8069a58b8e450d8fb4534527682d03166236d04f97b"
+      "en": "ab02a2f1842e19b0b71aa8409253b0f0cc41f491ef36560033badc29836db04a",
+      "de": "ab02a2f1842e19b0b71aa8409253b0f0cc41f491ef36560033badc29836db04a",
+      "es": "ab02a2f1842e19b0b71aa8409253b0f0cc41f491ef36560033badc29836db04a",
+      "it": "ab02a2f1842e19b0b71aa8409253b0f0cc41f491ef36560033badc29836db04a"
     },
     "dbaas/dbaas.md": {
-      "en": "15d39c5e11cf8e376da95e649e137af165d5a881b4d828c86864c4b56bb7bec4",
-      "de": "15d39c5e11cf8e376da95e649e137af165d5a881b4d828c86864c4b56bb7bec4",
-      "es": "15d39c5e11cf8e376da95e649e137af165d5a881b4d828c86864c4b56bb7bec4",
-      "it": "15d39c5e11cf8e376da95e649e137af165d5a881b4d828c86864c4b56bb7bec4"
+      "en": "9c476a3743e5dd93494f9de72db369ce3f04f22b1ef4a8f5dc15edb3154ae185",
+      "de": "9c476a3743e5dd93494f9de72db369ce3f04f22b1ef4a8f5dc15edb3154ae185",
+      "es": "9c476a3743e5dd93494f9de72db369ce3f04f22b1ef4a8f5dc15edb3154ae185",
+      "it": "9c476a3743e5dd93494f9de72db369ce3f04f22b1ef4a8f5dc15edb3154ae185"
     },
     "dbaas/faq.md": {
-      "en": "dbb7febf29d2ccaf44bfdd68175446facba38756f8750f57a53622d8b6ac1106",
-      "de": "dbb7febf29d2ccaf44bfdd68175446facba38756f8750f57a53622d8b6ac1106",
-      "es": "dbb7febf29d2ccaf44bfdd68175446facba38756f8750f57a53622d8b6ac1106",
-      "it": "dbb7febf29d2ccaf44bfdd68175446facba38756f8750f57a53622d8b6ac1106"
+      "en": "2c2e60f2269ad1849e851313697fc0573dd0117fc923c05c2c99208ee96492ab",
+      "de": "2c2e60f2269ad1849e851313697fc0573dd0117fc923c05c2c99208ee96492ab",
+      "es": "2c2e60f2269ad1849e851313697fc0573dd0117fc923c05c2c99208ee96492ab",
+      "it": "2c2e60f2269ad1849e851313697fc0573dd0117fc923c05c2c99208ee96492ab"
     },
-    "dbaas/quickstart.md": {
-      "en": "a8d65c7b96c3017c0504b156c81e3618ceb2a750ecfc58597853c5d853d664e4",
-      "de": "a8d65c7b96c3017c0504b156c81e3618ceb2a750ecfc58597853c5d853d664e4",
-      "es": "a8d65c7b96c3017c0504b156c81e3618ceb2a750ecfc58597853c5d853d664e4",
-      "it": "a8d65c7b96c3017c0504b156c81e3618ceb2a750ecfc58597853c5d853d664e4"
+    "dbaas/tutorials/postgresql/quickstart.md": {
+      "en": "88e4d3ad76d3661dca8acb5491bc1a21d6bd48fa116fecedc721b9939291c177",
+      "de": "88e4d3ad76d3661dca8acb5491bc1a21d6bd48fa116fecedc721b9939291c177",
+      "it": "88e4d3ad76d3661dca8acb5491bc1a21d6bd48fa116fecedc721b9939291c177",
+      "es": "88e4d3ad76d3661dca8acb5491bc1a21d6bd48fa116fecedc721b9939291c177"
     },
-    "dbaas/tutorials/restauration.md": {
-      "en": "eac4c025aaf4348d14fc2fbaee470c8a68d702145a55a0932ebd47b806615d91",
-      "de": "eac4c025aaf4348d14fc2fbaee470c8a68d702145a55a0932ebd47b806615d91",
-      "es": "eac4c025aaf4348d14fc2fbaee470c8a68d702145a55a0932ebd47b806615d91",
-      "it": "eac4c025aaf4348d14fc2fbaee470c8a68d702145a55a0932ebd47b806615d91"
+    "dbaas/tutorials/postgresql/administration.md": {
+      "en": "a466d63f32a4c88ae884fc9b44de3ad9149394384faa0328e02652fcc642146a",
+      "de": "a466d63f32a4c88ae884fc9b44de3ad9149394384faa0328e02652fcc642146a",
+      "it": "a466d63f32a4c88ae884fc9b44de3ad9149394384faa0328e02652fcc642146a",
+      "es": "a466d63f32a4c88ae884fc9b44de3ad9149394384faa0328e02652fcc642146a"
     },
-    "dbaas/tutorials.md": {
-      "en": "45b83b595024d45c9e4820c0d37ecfa7f0afffa00e5355708d2c2af22c43cfed",
-      "de": "45b83b595024d45c9e4820c0d37ecfa7f0afffa00e5355708d2c2af22c43cfed",
-      "es": "45b83b595024d45c9e4820c0d37ecfa7f0afffa00e5355708d2c2af22c43cfed",
-      "it": "45b83b595024d45c9e4820c0d37ecfa7f0afffa00e5355708d2c2af22c43cfed"
+    "dbaas/tutorials/postgresql/connexion.md": {
+      "en": "80c630358c86bc7490a12fbfd3e19f88f129effcd3f1e473deb46a6fce44bd3e",
+      "de": "80c630358c86bc7490a12fbfd3e19f88f129effcd3f1e473deb46a6fce44bd3e",
+      "it": "80c630358c86bc7490a12fbfd3e19f88f129effcd3f1e473deb46a6fce44bd3e",
+      "es": "80c630358c86bc7490a12fbfd3e19f88f129effcd3f1e473deb46a6fce44bd3e"
     },
-    "dbaas/tutorials/connexion.md": {
-      "en": "294e8ad81d232a6e9ed196721b8df19e85705a65bb0444a0d7412fa6f1673755",
-      "de": "294e8ad81d232a6e9ed196721b8df19e85705a65bb0444a0d7412fa6f1673755",
-      "es": "294e8ad81d232a6e9ed196721b8df19e85705a65bb0444a0d7412fa6f1673755",
-      "it": "294e8ad81d232a6e9ed196721b8df19e85705a65bb0444a0d7412fa6f1673755"
+    "dbaas/tutorials/postgresql/restauration.md": {
+      "en": "887abef258b2e5f4dc26cd1bd87b7ca87943e8ac126ee7e612bf00cef4687f62",
+      "de": "887abef258b2e5f4dc26cd1bd87b7ca87943e8ac126ee7e612bf00cef4687f62",
+      "it": "887abef258b2e5f4dc26cd1bd87b7ca87943e8ac126ee7e612bf00cef4687f62",
+      "es": "887abef258b2e5f4dc26cd1bd87b7ca87943e8ac126ee7e612bf00cef4687f62"
     }
   },
-  "last_update": "2026-12-18T17:28:55.363242",
+  "last_update": "2026-12-21T13:16:29.747245",
   "version": "2.0"
 }

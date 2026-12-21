@@ -1,5 +1,6 @@
 ---
-title: Tutoriales
+slug: /dbaas/tutorials
+title: Administrar una instancia PostgreSQL Solo
 description: Gestione cuentas SQL y red, consulte métricas y restaure PostgreSQL Solo a un instante concreto.
 ---
 
@@ -12,11 +13,11 @@ import metriques from '@site/docs/dbaas/images/dbaas_metriques_001.png';
 
 # Administrar una instancia PostgreSQL Solo
 
-En **Bases de datos → Instancias**, abra una instancia **En funcionamiento**. Espere a que termine cada operación antes de iniciar otra en la misma instancia. Con los permisos adecuados, consulte **Actividades de la consola** en **Información**.
+En **Bases de datos → Instancias**, abra una instancia **En funcionamiento**. Espere a que termine cada operación antes de iniciar otra en la misma instancia. Con los permisos adecuados, consulte **Actividades de la Console** en **Información**.
 
 - [Desplegar una instancia y conectarse](./quickstart.md)
-- [Probar el acceso con psql y Sequelize](./tutorials/connexion.md)
-- [Restaurar una instancia a un momento concreto](./tutorials/restauration.md)
+- [Probar el acceso con psql y Sequelize](./connexion.md)
+- [Restaurar una instancia a un momento concreto](./restauration.md)
 
 ## Crear una base y una cuenta de aplicación {/* #compte */}
 
@@ -46,7 +47,7 @@ En **Acciones** de `service_commandes`, elija **Renovar contraseña**. Guárdela
 
 <img src={rotation} alt="Menú de renovación de contraseña" loading="lazy" />
 
-Use el host, puerto y [ajustes TLS](./quickstart.md#connexion) de la instancia. Sustituya `app` por `commandes` y `app_owner` por `service_commandes` en la aplicación. Compruebe el acceso con el [tutorial de psql y Sequelize](./tutorials/connexion.md).
+Use el host, puerto y [ajustes TLS](./quickstart.md#connexion) de la instancia. Sustituya `app` por `commandes` y `app_owner` por `service_commandes` en la aplicación. Compruebe el acceso con el [tutorial de psql y Sequelize](./connexion.md).
 
 Los nombres de bases y cuentas empiezan por minúscula. Use minúsculas, dígitos o `_` hasta 63 caracteres.
 
@@ -62,6 +63,10 @@ En **Cuentas**, seleccione **Editar permisos**. Añada una base, cambie su perfi
 2. En **Cuentas**, elija **Renovar contraseña** para esa cuenta.
 3. Confirme y guarde la contraseña en el gestor de secretos antes de cerrar la ventana.
 4. Actualice las aplicaciones y pruebe una **nueva conexión**. Las sesiones anteriores pueden seguir funcionando.
+
+:::warning
+Si sospecha que una cuenta se ha visto comprometida, desactívela si la opción está disponible. Desactivar la cuenta o cambiar la contraseña no cierra las sesiones abiertas. Cierre las conexiones bajo su control y contacte inmediatamente con el soporte si hay sesiones sospechosas. Antes de reactivar la cuenta, cambie la contraseña y revise los permisos.
+:::
 
 ## Modificar los orígenes permitidos
 
@@ -90,7 +95,7 @@ Abra **Métricas** y revise la fecha. En instancias nuevas los gráficos pueden 
 ## Eliminar una instancia {/* #suppression */}
 
 :::danger[Eliminación definitiva]
-Tras eliminarla no podrá restaurarla desde la consola. Exporte los datos necesarios y compruebe que pueda leerlos.
+Tras eliminarla no podrá restaurarla desde la Console. Exporte los datos necesarios y compruebe que pueda leerlos.
 :::
 
 Verifique el nombre, especialmente si hay una copia. Detenga las aplicaciones y espere a que terminen las operaciones. Pulse **Eliminar instancia**, confirme y compruebe que la actividad finaliza y la instancia desaparece de la lista.

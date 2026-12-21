@@ -1,5 +1,6 @@
 ---
-title: Tutoriels
+slug: /dbaas/tutorials
+title: Administrer une instance PostgreSQL Solo
 description: Gérez les comptes SQL et le réseau, suivez les métriques et restaurez une instance PostgreSQL Solo à un instant précis.
 ---
 
@@ -15,8 +16,8 @@ import metriques from '@site/docs/dbaas/images/dbaas_metriques_001.png';
 Dans **Bases de données → Instances**, ouvrez une instance dont le statut est **En fonctionnement**. Sur une même instance, attendez la fin de chaque opération avant de lancer la suivante. L’onglet **Informations** permet de consulter les **Activités de la console** si vous disposez des droits correspondants.
 
 - [Déployer une instance et se connecter](./quickstart.md)
-- [Tester les accès avec psql et Sequelize](./tutorials/connexion.md)
-- [Restaurer une instance à un instant choisi](./tutorials/restauration.md)
+- [Tester les accès avec psql et Sequelize](./connexion.md)
+- [Restaurer une instance à un instant choisi](./restauration.md)
 
 ## Créer une base et un compte applicatif {/* #compte */}
 
@@ -46,7 +47,7 @@ Dans le menu **Actions**, sélectionnez **Renouveler le mot de passe** sur la li
 
 <img src={rotation} alt="Menu Actions du compte applicatif et option de renouvellement du mot de passe" loading="lazy" />
 
-Dans la configuration de l’application, reprenez l’hôte, le port et les [paramètres TLS](./quickstart.md#connexion) de l’instance. Remplacez la base `app` par `commandes` et le compte `app_owner` par `service_commandes`. Le [tutoriel psql et Sequelize](./tutorials/connexion.md) montre comment vérifier cet accès.
+Dans la configuration de l’application, reprenez l’hôte, le port et les [paramètres TLS](./quickstart.md#connexion) de l’instance. Remplacez la base `app` par `commandes` et le compte `app_owner` par `service_commandes`. Le [tutoriel psql et Sequelize](./connexion.md) montre comment vérifier cet accès.
 
 Pour les noms de bases et de comptes, commencez par une lettre minuscule. Utilisez ensuite des lettres minuscules, des chiffres ou le caractère `_`, dans la limite de 63 caractères.
 
@@ -62,6 +63,10 @@ Pour suspendre les nouvelles connexions d’un compte, sélectionnez **Désactiv
 2. Dans **Comptes**, sélectionnez **Renouveler le mot de passe** pour ce compte.
 3. Confirmez et gardez la fenêtre ouverte. Copiez le mot de passe dans votre gestionnaire de secrets avant de fermer la fenêtre.
 4. Mettez à jour les applications concernées et testez une **nouvelle connexion**. Une session ouverte avant le renouvellement peut continuer à fonctionner avec son authentification initiale.
+
+:::warning
+En cas de suspicion de compromission, désactivez le compte concerné si cette action est disponible. La désactivation et le renouvellement du mot de passe ne ferment pas les sessions ouvertes. Fermez les connexions que vous contrôlez et contactez immédiatement le support pour les sessions suspectes. Avant de réactiver le compte, renouvelez son mot de passe et vérifiez les accès autorisés.
+:::
 
 ## Modifier les sources autorisées
 

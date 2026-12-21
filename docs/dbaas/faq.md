@@ -5,6 +5,10 @@ description: Résolvez les problèmes courants de création, de connexion, de dr
 
 # Questions fréquentes sur DBaaS PostgreSQL
 
+## Je ne peux pas créer d’instance. Que vérifier ?
+
+Vérifiez le tenant sélectionné dans la Console. Si la rubrique est absente ou si vous pouvez uniquement consulter les instances, demandez à votre administrateur de vérifier l’activation de DBaaS et vos [permissions](../console/iam/iam.md). La consultation nécessite `dbaas_read` et la création nécessite `dbaas_write`. Si une offre apparaît en grisé, vérifiez sa disponibilité pour votre organisation. Un droit d’écriture ne donne pas accès à une offre en pilote.
+
 ## Que se passe-t-il si je choisis « Automatique » pour la zone de disponibilité ?
 
 Le service choisit une zone pour votre instance au moment de la création. Vous pouvez ensuite consulter la zone retenue dans l’onglet **Informations**. Une instance Solo reste hébergée dans une seule zone. Le choix **Automatique** ne met pas en place de réplication entre plusieurs zones.
@@ -15,9 +19,25 @@ La disponibilité dépend de votre organisation, de la version PostgreSQL et de 
 
 Si le résultat est **en cours de vérification**, consultez d’abord la liste des instances et l’activité. Une nouvelle demande pourrait créer une seconde instance.
 
+## L’activité reste en cours. Dois-je relancer la demande ? {/* #suivi */}
+
+Actualisez la liste des instances et ouvrez la fiche de la ressource concernée. Après une création ou une restauration, recherchez le nom demandé. Si l’instance est en fonctionnement, [testez la connexion](./tutorials/postgresql/quickstart.md#connexion) et vérifiez les données attendues. Pour une base ou un compte, consultez la liste correspondante sur l’instance.
+
+Tant que le résultat est incertain, évitez de répéter la demande. Si l’écart persiste, communiquez au support le tenant, le nom de l’instance, l’action, l’heure avec son fuseau et l’identifiant de l’activité si vous y avez accès. Ne joignez aucun mot de passe ni jeton.
+
 ## Pourquoi le formulaire refuse-t-il 32 Gio ?
 
 Le catalogue peut exclure certaines tailles à l’intérieur de la plage autorisée. Ainsi, un gabarit qui accepte de 5 à 1 024 Gio peut exclure 32 Gio. Si vous avez besoin d’au moins 32 Gio, choisissez 33 Gio si le formulaire le permet.
+
+## Puis-je augmenter le stockage ou changer de gabarit après la création ? {/* #capacite */}
+
+La Console ne propose pas encore ces changements sur une instance existante. Pour PostgreSQL Solo, prévoyez de la place pour les données, les index et leur croissance. Si le volume approche de sa limite, ajouter une base sur la même instance ne libère aucun espace.
+
+Pour changer de configuration, [créez une instance](./tutorials/postgresql/quickstart.md) avec les ressources nécessaires. Planifiez le transfert de chaque base et la reprise des écritures. La restauration à un instant précis reprend le gabarit et le volume de la source. Pour choisir une autre taille, utilisez plutôt un [export et un import](./tutorials/postgresql/restauration.md#une-base).
+
+## Comment connecter une application hébergée sur un réseau privé ?
+
+La connexion à PostgreSQL passe par Internet en TLS. L’instance ne dispose pas de point d’accès privé. Si votre application utilise une passerelle NAT, ajoutez l’IPv4 publique de sortie de cette passerelle aux **Sources autorisées**.
 
 ## Pourquoi la connexion expire-t-elle alors que l’instance est prête ?
 
@@ -25,7 +45,7 @@ L’état de l’instance ne garantit pas que votre réseau permet la connexion.
 
 ## Pourquoi mon client refuse-t-il le certificat ?
 
-Conservez le nom DNS indiqué dans **Connexion**. Une adresse IP ou un alias peut ne pas correspondre au nom du certificat. Vérifiez ensuite que le client utilise la [bonne autorité de certification](./quickstart.md#connexion). Si le client interprète `system` comme un nom de fichier, contrôlez sa version et configurez le magasin de confiance pris en charge par votre pilote. Gardez `verify-full` activé.
+Conservez le nom DNS indiqué dans **Connexion**. Une adresse IP ou un alias peut ne pas correspondre au nom du certificat. Vérifiez ensuite que le client utilise la [bonne autorité de certification](./tutorials/postgresql/quickstart.md#connexion). Si le client interprète `system` comme un nom de fichier, contrôlez sa version et configurez le magasin de confiance pris en charge par votre pilote. Gardez `verify-full` activé.
 
 ## Puis-je réafficher un mot de passe ?
 
@@ -35,7 +55,19 @@ Le mot de passe s’affiche une seule fois. Si vous avez fermé la fenêtre sans
 
 Le profil **Lecture/écriture** porte sur les données. Utilisez `app_owner` pour créer les tables et les schémas dans la base voulue. Vérifiez aussi que vous avez sélectionné la bonne base dans votre client SQL.
 
+## Que se passe-t-il en cas de panne ou de maintenance ?
+
+En cas de perte du serveur Solo, Cloud Temple rétablit le service à partir des sauvegardes. Toutes les bases de l’instance restent indisponibles pendant cette intervention. Une maintenance du moteur peut également interrompre les connexions. Prévoyez la reconnexion de vos applications.
+
+En cas de perte du serveur, les écritures postérieures au dernier instant récupérable peuvent être perdues. Avant de reprendre les écritures, vérifiez les paramètres de connexion dans la Console et contrôlez les dernières transactions de l’application.
+
+## Puis-je lancer une sauvegarde à la demande ou prolonger la rétention ?
+
+Les sauvegardes sont automatiques et leur durée de conservation est fixée à sept jours. Pour conserver une copie d’une base plus longtemps ou avant une modification, [exportez-la avec `pg_dump`](./tutorials/postgresql/restauration.md#une-base). Cet export ne prolonge pas la période de restauration dans la Console.
+
 ## Une sauvegarde a réussi. Pourquoi la restauration est-elle indisponible ?
+
+Après la création d’une instance, la sauvegarde initiale peut déjà être vérifiée alors que l’inventaire des sauvegardes n’est pas encore disponible. Attendez que la période de restauration apparaisse avant de choisir un instant.
 
 La dernière sauvegarde indique qu’une copie a été réalisée. Pour proposer un instant de restauration, le service doit aussi disposer du journal de transactions nécessaire. Vérifiez la **Période de restauration** et les alertes d’archivage WAL. Si la période reste indisponible, contactez le support.
 
@@ -45,7 +77,7 @@ Seulement si l’instant recherché figure dans la période affichée. La réten
 
 ## Comment restaurer une base sans toucher aux autres ?
 
-La restauration crée une copie de toute l’instance. Vous pouvez ensuite [extraire la seule base nécessaire](./tutorials/restauration.md#une-base) et l’importer séparément. Les applications restent connectées à la source tant que vous ne modifiez pas leur configuration.
+La restauration crée une copie de toute l’instance. Vous pouvez ensuite [extraire la seule base nécessaire](./tutorials/postgresql/restauration.md#une-base) et l’importer séparément. Les applications restent connectées à la source tant que vous ne modifiez pas leur configuration.
 
 ## Pourquoi la suppression d’une base ou d’un compte est-elle refusée ?
 

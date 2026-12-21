@@ -1,5 +1,6 @@
 ---
-title: Usare psql e Sequelize
+slug: /dbaas/tutorials/connexion
+title: Accedere a PostgreSQL con psql e Sequelize
 description: Verifica i privilegi applicativi e prova letture e scritture PostgreSQL dalla riga di comando e da Node.js.
 ---
 
@@ -9,9 +10,9 @@ Prima di collegare un’applicazione verifica che il suo account possa leggere e
 
 ## Preparare la connessione
 
-Su un’[istanza di prova](../quickstart.md), [crea un database e un account dedicato](../tutorials.md#compte). Gli esempi usano `commandes` e `service_commandes` come nelle immagini. Concedi **Lettura/scrittura** solo su questo database.
+Su un’[istanza di prova](./quickstart.md), [crea un database e un account dedicato](./administration.md#compte). Gli esempi usano `commandes` e `service_commandes` come nelle immagini. Concedi **Lettura/scrittura** solo su questo database.
 
-In un terminale macOS o Linux con `psql` usa host e porta da **Informazioni → Connessione**. Imposta `PGSSLROOTCERT` sul percorso del [certificato radice DBaaS](../quickstart.md#connexion) o su `system` per una CA pubblica con libpq 16 o successiva. Mantieni aperto il terminale.
+In un terminale macOS o Linux con `psql` usa host e porta da **Informazioni → Connessione**. Imposta `PGSSLROOTCERT` sul percorso del [certificato radice DBaaS](./quickstart.md#connexion) o su `system` per una CA pubblica con libpq 16 o successiva. Mantieni aperto il terminale.
 
 ```bash
 export PGHOST="<host>"
@@ -134,7 +135,7 @@ psql -X -W -c "SELECT source, latence_ms FROM public.mesures_demo ORDER BY sourc
  node   |         18
 ```
 
-La seconda riga conferma che un’altra sessione vede la scrittura dell’applicazione. Se mantieni il database elimina solo la tabella di prova con `app_owner`. Se l’istanza serviva solo per il test, [elimina l’istanza](../tutorials.md#suppression).
+La seconda riga conferma che un’altra sessione vede la scrittura dell’applicazione. Se mantieni il database elimina solo la tabella di prova con `app_owner`. Se l’istanza serviva solo per il test, [elimina l’istanza](./administration.md#suppression).
 
 ```bash
 psql -X -U app_owner -W -c "DROP TABLE public.mesures_demo"
