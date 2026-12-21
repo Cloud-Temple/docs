@@ -19,6 +19,10 @@ Si el resultado está **en verificación**, revise primero la lista de instancia
 
 El catálogo puede excluir valores como 32 GiB dentro del intervalo de 5 a 1024 GiB. Si necesita al menos 32 GiB, elija 33 GiB si está disponible.
 
+## ¿Cómo conecto una aplicación alojada en una red privada?
+
+La conexión a PostgreSQL se realiza por Internet mediante TLS. La instancia no dispone de un punto de conexión privado. Si su aplicación utiliza una puerta de enlace NAT, añada la dirección IPv4 pública de salida de la puerta de enlace a los orígenes permitidos.
+
 ## ¿Por qué se agota el tiempo de conexión si la instancia está lista?
 
 Revise la IP pública de salida del cliente SQL, los **Orígenes permitidos** y las reglas de salida del cortafuegos. Use el puerto de la ficha, que puede diferir del habitual de PostgreSQL.
@@ -34,6 +38,14 @@ La contraseña se muestra una sola vez. Si cerró la ventana sin guardarla, renu
 ## ¿Por qué una cuenta de lectura y escritura no puede crear tablas?
 
 **Lectura/escritura** se aplica a los datos. Compruebe la base seleccionada en el cliente SQL y use `app_owner` para crear tablas y esquemas.
+
+## ¿Qué ocurre en caso de fallo o durante el mantenimiento?
+
+Si se pierde el servidor Solo, Cloud Temple restablece el servicio a partir de las copias de seguridad. Todas las bases de datos de la instancia permanecen inaccesibles durante la recuperación. El mantenimiento del motor también puede interrumpir las conexiones. Configure sus aplicaciones para que vuelvan a conectarse.
+
+## ¿Puedo iniciar una copia de seguridad bajo demanda o ampliar el periodo de retención?
+
+Las copias de seguridad son automáticas y se conservan durante siete días. Para guardar una copia de una base de datos durante más tiempo o antes de un cambio, [expórtela con `pg_dump`](./tutorials/restauration.md#une-base). La exportación no amplía el periodo de restauración en la consola.
 
 ## ¿Por qué no puedo restaurar si la copia se completó?
 

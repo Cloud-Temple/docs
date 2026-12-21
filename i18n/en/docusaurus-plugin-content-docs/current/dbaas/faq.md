@@ -19,6 +19,10 @@ If the result is **being verified**, check the instance list and activity first.
 
 The catalog can exclude sizes within a range, such as 32 GiB within 5–1,024 GiB. If you need at least 32 GiB, select 33 GiB if available.
 
+## How do I connect an application hosted on a private network?
+
+PostgreSQL connections use TLS over the Internet. The instance has no private endpoint. If your application uses a NAT gateway, add the gateway’s public outbound IPv4 address to **Allowed sources**.
+
 ## Why does my connection time out on a ready instance?
 
 Check the SQL client machine’s public egress IP, **Allowed sources** and outbound firewall rules. Use the port on the instance page. It may differ from the PostgreSQL default.
@@ -34,6 +38,14 @@ Passwords appear once. If you closed the window without saving yours, rotate it 
 ## Why can’t a read/write account create tables?
 
 **Read/write** applies to data. Check the selected database in your SQL client and use `app_owner` to create tables and schemas.
+
+## What happens during an outage or maintenance?
+
+If the Solo server is lost, Cloud Temple restores service from backups. All databases on the instance remain unavailable during recovery. Engine maintenance can also interrupt connections. Configure your applications to reconnect.
+
+## Can I run a backup on demand or extend the retention period?
+
+Backups run automatically and are retained for seven days. To keep a copy of a database for longer or before making a change, [export it with `pg_dump`](./tutorials/restauration.md#une-base). This export does not extend the recovery window in the Console.
 
 ## Why is recovery unavailable after a successful backup?
 

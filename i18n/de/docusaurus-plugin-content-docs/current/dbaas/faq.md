@@ -19,6 +19,10 @@ Bei **Überprüfung läuft** prüfen Sie zuerst Instanzliste und Aktivität. Ein
 
 Der Katalog kann einzelne Werte ausschließen, etwa 32 GiB im Bereich 5–1.024 GiB. Wenn Sie mindestens 32 GiB brauchen, wählen Sie nach Möglichkeit 33 GiB.
 
+## Wie verbinde ich eine Anwendung aus einem privaten Netzwerk?
+
+Die Verbindung zu PostgreSQL erfolgt über das Internet mit TLS. Die Instanz hat keinen privaten Endpunkt. Wenn Ihre Anwendung ein NAT-Gateway nutzt, geben Sie dessen öffentliche ausgehende IPv4-Adresse als zulässige Quelle an.
+
 ## Warum läuft die Verbindung trotz bereiter Instanz in ein Timeout?
 
 Prüfen Sie die öffentliche Ausgangs-IP des SQL-Clients, **Zugelassene Quellen** und ausgehende Firewallregeln. Der auf der Instanzseite angegebene Port kann vom PostgreSQL-Standard abweichen.
@@ -34,6 +38,14 @@ Passwörter erscheinen nur einmal. Haben Sie das Fenster vor dem Speichern gesch
 ## Warum kann ein Lese-/Schreibkonto keine Tabellen anlegen?
 
 **Lesen/Schreiben** gilt für Daten. Prüfen Sie die gewählte Datenbank im SQL-Client und erstellen Sie Tabellen und Schemas mit `app_owner`.
+
+## Was passiert bei einem Ausfall oder während der Wartung?
+
+Bei Verlust des Solo-Servers stellt Cloud Temple den Dienst aus Sicherungen wieder her. Währenddessen sind alle Datenbanken der Instanz nicht verfügbar. Auch Wartungsarbeiten an PostgreSQL können Verbindungen unterbrechen. Richten Sie Ihre Anwendungen so ein, dass sie die Verbindung wiederherstellen.
+
+## Kann ich eine Sicherung manuell starten oder die Aufbewahrungsfrist verlängern?
+
+Sicherungen erfolgen automatisch und werden sieben Tage lang aufbewahrt. Wenn Sie eine Kopie einer Datenbank länger aufbewahren oder vor einer Änderung erstellen möchten, [exportieren Sie die Datenbank mit `pg_dump`](./tutorials/restauration.md#une-base). Der Export verlängert das Wiederherstellungsfenster in der Konsole nicht.
 
 ## Warum ist trotz erfolgreicher Sicherung keine Wiederherstellung möglich?
 

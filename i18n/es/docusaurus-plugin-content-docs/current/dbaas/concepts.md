@@ -7,11 +7,15 @@ import Link from '@docusaurus/Link';
 
 # Cómo funciona una instancia PostgreSQL Solo
 
-## Servidor, almacenamiento y bases de datos
+## Presentación
 
-El **tamaño de instancia** determina las CPU virtuales y la memoria. El **almacenamiento** se comparte entre todas las bases. Añadir una base no reserva memoria ni un volumen independiente.
+Una instancia PostgreSQL Solo aloja una o varias bases de datos en un único servidor. Es adecuada para entornos de desarrollo y pruebas y para aplicaciones que toleran interrupciones del servicio.
 
-Solo utiliza un único servidor sin servidor de reserva. Una interrupción puede afectar a todas sus bases de datos.
+## Ventajas
+
+Puede elegir el tamaño de la instancia y el almacenamiento por separado. Las copias automáticas permiten recuperar los datos en un momento concreto, incluso entre dos copias diarias.
+
+## Funcionalidades
 
 | Ajuste | Ámbito | Ejemplo |
 | --- | --- | --- |
@@ -21,7 +25,19 @@ Solo utiliza un único servidor sin servidor de reserva. Una interrupción puede
 | Permisos SQL | Cuenta y base de datos | Dar acceso de lectura a una base y de lectura y escritura a otra |
 | Restauración | Instancia completa | Recuperar todas las bases en el mismo instante en una instancia nueva |
 
-## Tamaños de PostgreSQL Solo {/* #gabarits */}
+## Arquitectura
+
+El **tamaño de instancia** determina las CPU virtuales y la memoria. El **almacenamiento** se comparte entre todas las bases. Añadir una base no reserva memoria ni un volumen independiente.
+
+Solo utiliza un único servidor sin servidor de reserva. Una interrupción puede afectar a todas sus bases de datos.
+
+## Regiones y zonas de disponibilidad
+
+Cada instancia Solo se aloja en una única zona de disponibilidad. Al crearla, elija una de las zonas que ofrece la consola o seleccione **Automática** para que el servicio elija la zona.
+
+## Especificaciones técnicas
+
+### Tamaños de PostgreSQL Solo {/* #gabarits */}
 
 El almacenamiento se elige por separado en los siete tamaños. Consulte en el formulario de creación los tamaños disponibles para su organización en la zona elegida.
 
@@ -35,25 +51,11 @@ El almacenamiento se elige por separado en los siete tamaños. Consulte en el fo
 | Solo 4XL | 16 | 64 GiB |
 | Solo 8XL | 32 | 128 GiB |
 
-Cada tamaño admite de 5 a 1024 GiB de almacenamiento, excepto 32 GiB.
+Para cada tamaño puede elegir un volumen de 5 a 1024 GiB en incrementos de 1 GiB, excepto 32 GiB.
 
 Si necesita más memoria, al elegir L en lugar de M obtiene el doble de memoria con las mismas vCPU. XL es el primer tamaño con más de dos vCPU.
 
-## Tres requisitos para acceder a los datos
-
-1. **Red.** La IPv4 pública de salida del cliente SQL debe pertenecer a un rango autorizado. Si utiliza una puerta de enlace, indique la dirección tras la traducción de direcciones (NAT).
-2. **Conexión cifrada.** El cliente verifica el certificado y el nombre del servidor con los parámetros de la instancia.
-3. **Cuenta SQL.** La cuenta debe estar activa y tener los permisos necesarios en la base de datos.
-
-Los <Link to="/console/iam">permisos de la Console</Link> permiten administrar el servicio. Para conectarse a PostgreSQL, utilice una cuenta SQL de la instancia.
-
-## Cuenta principal y cuentas de aplicación
-
-La base inicial se llama `app`. La cuenta principal `app_owner` permite crear esquemas, tablas e índices en las bases gestionadas de la instancia. Carece de privilegios de superusuario de PostgreSQL.
-
-Cree una cuenta por aplicación y otorgue solo los permisos necesarios en cada base. **Lectura** permite consultar datos. **Lectura/escritura** también permite insertar, modificar y eliminar datos. Ningún perfil permite crear tablas.
-
-## Copias de seguridad y periodo de restauración
+### Copias de seguridad y periodo de restauración
 
 Se programa una copia automática diaria entre las **03:00 y las 03:30 UTC**. La copia es completa una vez por semana y diferencial los demás días. Las copias se conservan **siete días**.
 
@@ -66,3 +68,25 @@ Si confirmó una eliminación accidental a las 14:12 y el periodo incluye las 14
 :::
 
 Consulte el [tutorial de restauración](./tutorials/restauration.md).
+
+## Seguridad y cumplimiento
+
+### Tres requisitos para acceder a los datos
+
+1. **Red.** La IPv4 pública de salida del cliente SQL debe pertenecer a un rango autorizado. Si utiliza una puerta de enlace, indique la dirección tras la traducción de direcciones (NAT).
+2. **Conexión cifrada.** El cliente verifica el certificado y el nombre del servidor con los parámetros de la instancia.
+3. **Cuenta SQL.** La cuenta debe estar activa y tener los permisos necesarios en la base de datos.
+
+Los <Link to="/console/iam">permisos de la Console</Link> permiten administrar el servicio. Para conectarse a PostgreSQL, utilice una cuenta SQL de la instancia.
+
+### Cuenta principal y cuentas de aplicación
+
+La base inicial se llama `app`. La cuenta principal `app_owner` permite crear esquemas, tablas e índices en las bases gestionadas de la instancia. Carece de privilegios de superusuario de PostgreSQL.
+
+Cree una cuenta por aplicación y otorgue solo los permisos necesarios en cada base. **Lectura** permite consultar datos. **Lectura/escritura** también permite insertar, modificar y eliminar datos. Ningún perfil permite crear tablas.
+
+## Responsabilidades
+
+Cloud Temple se encarga del mantenimiento del servidor y del motor PostgreSQL, de las copias automáticas y del restablecimiento del servicio en caso de pérdida del servidor.
+
+Usted gestiona los orígenes permitidos, las cuentas SQL y sus permisos, los esquemas, las tablas y los datos. Supervise el espacio disponible en el volumen que comparten sus bases de datos.

@@ -19,6 +19,10 @@ Se l’esito è **in verifica**, controlla prima l’elenco delle istanze e l’
 
 Il catalogo può escludere valori come 32 GiB nell’intervallo da 5 a 1024 GiB. Se ti servono almeno 32 GiB, scegli 33 GiB se disponibile.
 
+## Come si collega un’applicazione ospitata su una rete privata?
+
+La connessione a PostgreSQL avviene tramite Internet con TLS. L’istanza non dispone di un endpoint privato. Se l’applicazione utilizza un gateway NAT, aggiungi l’indirizzo IPv4 pubblico di uscita del gateway alle origini autorizzate.
+
 ## Perché la connessione scade se l’istanza è pronta?
 
 Controlla l’IP pubblico in uscita del client SQL, le **Origini consentite** e le regole del firewall in uscita. Usa la porta della scheda, che può differire da quella standard di PostgreSQL.
@@ -34,6 +38,14 @@ La password appare una volta sola. Se hai chiuso la finestra senza salvarla, rin
 ## Perché un account di lettura e scrittura non può creare tabelle?
 
 **Lettura/scrittura** riguarda i dati. Controlla il database selezionato nel client SQL e usa `app_owner` per creare tabelle e schemi.
+
+## Cosa succede in caso di guasto o manutenzione?
+
+In caso di perdita del server Solo, Cloud Temple ripristina il servizio dai backup. Tutti i database dell’istanza restano indisponibili durante il ripristino. Anche la manutenzione del motore può interrompere le connessioni. Configura le applicazioni per la riconnessione.
+
+## Posso avviare un backup su richiesta o estendere il periodo di conservazione?
+
+I backup sono automatici e vengono conservati per sette giorni. Per conservare una copia di un database più a lungo o prima di una modifica, [esportalo con `pg_dump`](./tutorials/restauration.md#une-base). L’esportazione non estende il periodo di ripristino nella Console.
 
 ## Perché non posso ripristinare dopo un backup riuscito?
 

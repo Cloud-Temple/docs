@@ -19,6 +19,10 @@ Si le résultat est **en cours de vérification**, consultez d’abord la liste 
 
 Le catalogue peut exclure certaines tailles à l’intérieur de la plage autorisée. Ainsi, un gabarit qui accepte de 5 à 1 024 Gio peut exclure 32 Gio. Si vous avez besoin d’au moins 32 Gio, choisissez 33 Gio si le formulaire le permet.
 
+## Comment connecter une application hébergée sur un réseau privé ?
+
+La connexion à PostgreSQL passe par Internet en TLS. L’instance ne dispose pas de point d’accès privé. Si votre application utilise une passerelle NAT, ajoutez l’IPv4 publique de sortie de cette passerelle aux **Sources autorisées**.
+
 ## Pourquoi la connexion expire-t-elle alors que l’instance est prête ?
 
 L’état de l’instance ne garantit pas que votre réseau permet la connexion. Vérifiez l’adresse publique de sortie depuis la machine qui ouvre la session SQL, les **Sources autorisées** et les règles de sortie de votre pare-feu. Utilisez le port affiché sur la fiche de l’instance, qui peut différer du port PostgreSQL habituel.
@@ -34,6 +38,14 @@ Le mot de passe s’affiche une seule fois. Si vous avez fermé la fenêtre sans
 ## Pourquoi mon compte en lecture/écriture ne peut-il pas créer une table ?
 
 Le profil **Lecture/écriture** porte sur les données. Utilisez `app_owner` pour créer les tables et les schémas dans la base voulue. Vérifiez aussi que vous avez sélectionné la bonne base dans votre client SQL.
+
+## Que se passe-t-il en cas de panne ou de maintenance ?
+
+En cas de perte du serveur Solo, Cloud Temple rétablit le service à partir des sauvegardes. Toutes les bases de l’instance restent indisponibles pendant cette intervention. Une maintenance du moteur peut également interrompre les connexions. Prévoyez la reconnexion de vos applications.
+
+## Puis-je lancer une sauvegarde à la demande ou prolonger la rétention ?
+
+Les sauvegardes sont automatiques et leur durée de conservation est fixée à sept jours. Pour conserver une copie d’une base plus longtemps ou avant une modification, [exportez-la avec `pg_dump`](./tutorials/restauration.md#une-base). Cet export ne prolonge pas la période de restauration dans la Console.
 
 ## Une sauvegarde a réussi. Pourquoi la restauration est-elle indisponible ?
 

@@ -5,6 +5,10 @@ displayed_sidebar: docSidebar
 
 # Historial de la documentación
 
+### 21 de diciembre de 2026 – DBaaS PostgreSQL
+
+- Consulte las [características de PostgreSQL Solo](./dbaas/concepts.md) y las [preguntas frecuentes](./dbaas/faq.md) para configurar el acceso a la red, prever interrupciones del servicio y conservar una copia de sus datos más de siete días.
+
 ### 16 de diciembre de 2026 – DBaaS PostgreSQL
 
 - Compare los siete [tamaños de PostgreSQL Solo](./dbaas/concepts.md#gabarits), de S a 8XL. Después, [despliegue una instancia](./dbaas/quickstart.md) y conéctese mediante TLS.

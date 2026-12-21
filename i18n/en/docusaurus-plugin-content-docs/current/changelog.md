@@ -5,6 +5,10 @@ displayed_sidebar: docSidebar
 
 # Documentation Changelog
 
+### December 21, 2026 – DBaaS PostgreSQL
+
+- See the [PostgreSQL Solo specifications](./dbaas/concepts.md) and [FAQ](./dbaas/faq.md) to plan network access, prepare for service interruptions and keep a copy of your data for more than seven days.
+
 ### December 16, 2026 – DBaaS PostgreSQL
 
 - Compare the seven [PostgreSQL Solo sizes](./dbaas/concepts.md#gabarits), from S to 8XL, then [deploy an instance](./dbaas/quickstart.md) and connect over TLS.
