@@ -71,7 +71,7 @@ Find the settings under **Information → Connection**. You can copy the **Conne
 | SSL mode | `verify-full` checks the certificate chain and hostname |
 | TLS channel binding | `channel_binding=require` |
 
-To identify the certificate authority, check `trust` in the `GET /v1/instances/{id}/connection` response from the <Link to="/console/api">Console API</Link>. This read returns no password.
+In the URI shown in the Console, `sslrootcert=system` indicates a public CA. If the parameter is missing, the URI alone does not identify the certificate to use. Check the `trust` field returned by `GET /v1/instances/{id}/connection` in the <Link to="/console/api">Console API</Link> or ask your administrator. Keep certificate verification enabled.
 
 - **Public CA** (`public-ca`). With libpq 16 or later, `sslrootcert=system` uses the system trust store.
 - **DBaaS CA** (`dbaas-ca`). Download the [DBaaS root certificate](https://pki.dbaas.cloud-temple.app/pki/ca/root.pem) and set `sslrootcert` to its path.

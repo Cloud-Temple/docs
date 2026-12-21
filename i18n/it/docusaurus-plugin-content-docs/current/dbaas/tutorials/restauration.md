@@ -57,12 +57,16 @@ Se recuperi [un solo database](#une-base), passa alla sezione successiva. Prima 
 
 L’istanza ospita `commandes` e `facturation`. Vuoi recuperare solo `commandes`.
 
+:::warning
+Prima di importare, controlla in **Metriche** lo spazio libero sul volume di destinazione. Prevedi spazio per dati, indici e file temporanei. La dimensione dell’archivio compresso non basta per stimare lo spazio necessario. Se lo spazio è insufficiente, usa un’altra istanza per evitare di saturare il volume condiviso con `facturation`.
+:::
+
 1. Ripristina l’istanza all’istante scelto e verifica `commandes` sulla copia.
 2. Esporta solo questo database con [pg_dump](https://www.postgresql.org/docs/current/app-pgdump.html) in formato personalizzato.
 3. Crea a destinazione un database vuoto con un nuovo nome come `commandes_recuperees`. Importa con [pg_restore](https://www.postgresql.org/docs/current/app-pgrestore.html) e l’account principale. Se mancano i ruoli originali usa `--no-owner` e `--no-acl` e assegna i privilegi dalla Console.
 4. Verifica dati e privilegi. Decidi come gestire le scritture successive prima di reindirizzare l’applicazione.
 
-Il database originale `facturation` resta aggiornato. Al termine elimina la copia temporanea.
+Il database originale `facturation` resta aggiornato.
 
 ### Esempio con pg_dump e pg_restore
 
@@ -85,5 +89,7 @@ L’importazione avviene in un’unica transazione. Gli oggetti appartengono ad 
 Se una colonna usa una sequenza, verifica che l’inserimento di una nuova riga generi un identificativo univoco. Dopo il ripristino, la sequenza può essere avanzata oltre l’ultimo identificativo della tabella. Un salto nella numerazione da solo non indica la perdita di righe.
 
 ## Dopo il ripristino
+
+Se devi tornare a un istante precedente alla creazione della copia, conserva l’istanza originale e controlla il suo periodo di ripristino. Eliminandola perdi anche la sua cronologia di ripristino. Un’esportazione consente di recuperare solo i dati che contiene.
 
 Se hai usato la copia solo per estrarre dati, [elimina la copia temporanea](../tutorials.md#suppression) dopo aver verificato l’importazione. Se le applicazioni ora usano la copia, conservala. Verifica il nome dell’istanza e le connessioni di ogni applicazione prima di procedere con qualsiasi eliminazione.

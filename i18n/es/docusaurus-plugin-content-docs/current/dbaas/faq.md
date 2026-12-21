@@ -7,7 +7,7 @@ description: Resuelva problemas de creación, conexión, permisos SQL y restaura
 
 ## No puedo crear una instancia. ¿Qué debo comprobar?
 
-Compruebe el tenant seleccionado en la consola. Si no aparece el menú o solo puede consultar las instancias, pida al administrador que compruebe la activación de DBaaS y sus [permisos](../console/iam/iam.md). La consulta requiere `dbaas_read` y la creación requiere `dbaas_write`. Si una oferta aparece deshabilitada, compruebe su disponibilidad para su organización. El permiso de escritura por sí solo no da acceso a un piloto.
+Compruebe el tenant seleccionado en la Console. Si no aparece el menú o solo puede consultar las instancias, pida al administrador que compruebe la activación de DBaaS y sus [permisos](../console/iam/iam.md). La consulta requiere `dbaas_read` y la creación requiere `dbaas_write`. Si una oferta aparece deshabilitada, compruebe su disponibilidad para su organización. El permiso de escritura por sí solo no da acceso a un piloto.
 
 ## ¿Qué ocurre si elijo «Automática» como zona de disponibilidad?
 
@@ -31,7 +31,7 @@ El catálogo puede excluir valores como 32 GiB dentro del intervalo de 5 a 1024 
 
 ## ¿Puedo ampliar el almacenamiento o cambiar el tamaño de la instancia después de crearla? {/* #capacite */}
 
-La consola aún no permite estos cambios en una instancia existente. En PostgreSQL Solo, reserve espacio para los datos, los índices y su crecimiento. Añadir una base de datos a la misma instancia no libera espacio en el volumen.
+La Console aún no permite estos cambios en una instancia existente. En PostgreSQL Solo, reserve espacio para los datos, los índices y su crecimiento. Añadir una base de datos a la misma instancia no libera espacio en el volumen.
 
 Para cambiar la configuración, [cree una instancia](./quickstart.md) con los recursos necesarios. Planifique la transferencia de cada base y la reanudación de las escrituras. La restauración a un momento concreto conserva el tamaño y el volumen originales. Para cambiar el tamaño, [exporte e importe los datos](./tutorials/restauration.md#une-base).
 
@@ -59,9 +59,11 @@ La contraseña se muestra una sola vez. Si cerró la ventana sin guardarla, renu
 
 Si se pierde el servidor Solo, Cloud Temple restablece el servicio a partir de las copias de seguridad. Todas las bases de datos de la instancia permanecen inaccesibles durante la recuperación. El mantenimiento del motor también puede interrumpir las conexiones. Configure sus aplicaciones para que vuelvan a conectarse.
 
+Si se pierde el servidor, pueden perderse las escrituras posteriores al último instante recuperable. Antes de reanudar las escrituras, compruebe los parámetros de conexión en la Console y las últimas transacciones de la aplicación.
+
 ## ¿Puedo iniciar una copia de seguridad bajo demanda o ampliar el periodo de retención?
 
-Las copias de seguridad son automáticas y se conservan durante siete días. Para guardar una copia de una base de datos durante más tiempo o antes de un cambio, [expórtela con `pg_dump`](./tutorials/restauration.md#une-base). La exportación no amplía el periodo de restauración en la consola.
+Las copias de seguridad son automáticas y se conservan durante siete días. Para guardar una copia de una base de datos durante más tiempo o antes de un cambio, [expórtela con `pg_dump`](./tutorials/restauration.md#une-base). La exportación no amplía el periodo de restauración en la Console.
 
 ## ¿Por qué no puedo restaurar si la copia se completó?
 

@@ -35,7 +35,7 @@ The **instance size** sets the number of vCPUs and the amount of RAM. **Storage*
 
 **Solo** hosts your databases on one server. In the event of a failure, the databases may be unavailable while service is restored. Solo is suitable for development, testing and applications that can tolerate downtime.
 
-**Duo (pilot)** runs two servers as a single instance. The primary server receives writes and replicates them to the second server. Failover is manual during the pilot. If the primary becomes unavailable, the second server does not take over automatically.
+**Duo (pilot)** runs two servers as a single instance. The primary server receives writes and replicates them to the second server. Failover is manual during the pilot. If the primary becomes unavailable, contact Cloud Temple support to assess failover with the pilot team. If the second server is behind, writes that have not been replicated could be lost.
 
 Accidental deletions are also replicated. To recover earlier data, use point-in-time recovery when a recovery window is available in the Console.
 
@@ -94,6 +94,8 @@ See the [restore tutorial](./tutorials/restauration.md).
 The initial database is called `app`. The primary account `app_owner` can create schemas, tables and indexes in the instance’s managed databases. It has no PostgreSQL superuser privileges.
 
 Create one account per application and grant only the required privileges on each database. **Read** lets you query data. **Read/write** also lets you insert, update and delete data. Neither profile allows table creation.
+
+Privileges also apply to tables that `app_owner` subsequently creates in that database, both in `public` and in schemas created by `app_owner`. The **Read/write** profile also allows the use of sequences created by this account, for example to generate an identifier when inserting a row.
 
 ## Responsibilities
 

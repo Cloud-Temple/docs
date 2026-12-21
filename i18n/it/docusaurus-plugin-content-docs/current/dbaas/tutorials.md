@@ -63,6 +63,10 @@ In **Account** scegli **Modifica privilegi**. Aggiungi un database, cambia il pr
 3. Conferma e salva la password nel gestore di segreti prima di chiudere la finestra.
 4. Aggiorna le applicazioni e prova una **nuova connessione**. Le sessioni precedenti possono continuare a funzionare.
 
+:::warning
+Se sospetti che un account sia stato compromesso, disattivalo se l’opzione è disponibile. La disattivazione e il cambio della password non chiudono le sessioni aperte. Chiudi le connessioni che controlli e contatta subito l’assistenza per le sessioni sospette. Prima di riattivare l’account, cambia la password e verifica le autorizzazioni.
+:::
+
 ## Modificare le origini consentite
 
 Cambia gateway senza interrompere le riconnessioni.

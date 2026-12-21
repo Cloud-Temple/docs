@@ -35,7 +35,7 @@ La **dimensione dell’istanza** determina le CPU virtuali e la memoria. Lo **sp
 
 **Solo** ospita i database su un unico server. In caso di guasto, i database possono restare indisponibili fino al ripristino del servizio. Solo è adatto allo sviluppo, ai test e alle applicazioni che tollerano interruzioni.
 
-**Duo (progetto pilota)** comprende due server in un’unica istanza. Il server primario riceve le scritture e le replica sul secondo server. Durante il progetto pilota il passaggio è manuale. Se il primario non è disponibile, il secondo server non subentra automaticamente.
+**Duo (progetto pilota)** comprende due server in un’unica istanza. Il server primario riceve le scritture e le replica sul secondo server. Durante il progetto pilota il passaggio è manuale. Se il server primario non è disponibile, contatta l’assistenza Cloud Temple per valutare il passaggio al secondo server con il team del progetto pilota. Se il secondo server non è aggiornato, le scritture non replicate potrebbero andare perse.
 
 Anche le eliminazioni accidentali vengono replicate. Per recuperare i dati precedenti, usa il ripristino a un istante preciso quando la Console mostra un periodo di ripristino.
 
@@ -94,6 +94,8 @@ I <Link to="/console/iam">permessi della Console</Link> consentono di gestire il
 Il database iniziale si chiama `app`. L’account principale `app_owner` può creare schemi, tabelle e indici nei database gestiti dell’istanza. Non dispone dei privilegi di superutente PostgreSQL.
 
 Crea un account per applicazione e assegna solo i permessi necessari su ciascun database. **Lettura** consente di consultare i dati. **Lettura/scrittura** consente anche di inserirli, modificarli ed eliminarli. Nessuno dei due profili consente di creare tabelle.
+
+I permessi valgono anche per le tabelle che `app_owner` crea successivamente nel database interessato, sia in `public` sia negli schemi creati da `app_owner`. Il profilo **Lettura/scrittura** consente anche di usare le sequenze create da questo account, ad esempio per generare un identificativo durante un inserimento.
 
 ## Responsabilità
 

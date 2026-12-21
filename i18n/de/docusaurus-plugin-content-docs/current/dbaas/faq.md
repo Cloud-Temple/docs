@@ -7,7 +7,7 @@ description: Hilfe bei Problemen mit Erstellung, Verbindung, SQL-Rechten und Wie
 
 ## Ich kann keine Instanz erstellen. Was sollte ich prüfen?
 
-Prüfen Sie den ausgewählten Mandanten in der Konsole. Fehlt der Menüpunkt oder können Sie Instanzen nur anzeigen, lassen Sie die Freischaltung von DBaaS und Ihre [Berechtigungen](../console/iam/iam.md) von der Administration prüfen. Zum Anzeigen ist `dbaas_read` erforderlich, zum Erstellen `dbaas_write`. Ist ein Angebot ausgegraut, prüfen Sie, ob es für Ihre Organisation verfügbar ist. Schreibrechte allein ermöglichen keinen Zugang zum Pilotbetrieb.
+Prüfen Sie den ausgewählten Mandanten in der Console. Fehlt der Menüpunkt oder können Sie Instanzen nur anzeigen, lassen Sie die Freischaltung von DBaaS und Ihre [Berechtigungen](../console/iam/iam.md) von der Administration prüfen. Zum Anzeigen ist `dbaas_read` erforderlich, zum Erstellen `dbaas_write`. Ist ein Angebot ausgegraut, prüfen Sie, ob es für Ihre Organisation verfügbar ist. Schreibrechte allein ermöglichen keinen Zugang zum Pilotbetrieb.
 
 ## Was bedeutet „Automatisch“ bei der Verfügbarkeitszone?
 
@@ -31,7 +31,7 @@ Der Katalog kann einzelne Werte ausschließen, etwa 32 GiB im Bereich 5–1.024 
 
 ## Kann ich nach der Erstellung den Speicher erweitern oder die Instanzgröße ändern? {/* #capacite */}
 
-Die Konsole unterstützt diese Änderungen an bestehenden Instanzen derzeit nicht. Planen Sie bei PostgreSQL Solo Platz für Daten, Indizes und deren Wachstum ein. Eine weitere Datenbank auf derselben Instanz schafft keinen zusätzlichen Speicherplatz.
+Die Console unterstützt diese Änderungen an bestehenden Instanzen derzeit nicht. Planen Sie bei PostgreSQL Solo Platz für Daten, Indizes und deren Wachstum ein. Eine weitere Datenbank auf derselben Instanz schafft keinen zusätzlichen Speicherplatz.
 
 [Erstellen Sie eine Instanz](./quickstart.md) mit den benötigten Ressourcen. Planen Sie die Übertragung jeder Datenbank und die Wiederaufnahme der Schreibvorgänge. Die zeitpunktbezogene Wiederherstellung übernimmt die ursprüngliche Instanz- und Volumegröße. Für eine andere Größe verwenden Sie [Export und Import](./tutorials/restauration.md#une-base).
 
@@ -59,9 +59,11 @@ Passwörter erscheinen nur einmal. Haben Sie das Fenster vor dem Speichern gesch
 
 Bei Verlust des Solo-Servers stellt Cloud Temple den Dienst aus Sicherungen wieder her. Währenddessen sind alle Datenbanken der Instanz nicht verfügbar. Auch Wartungsarbeiten an PostgreSQL können Verbindungen unterbrechen. Richten Sie Ihre Anwendungen so ein, dass sie die Verbindung wiederherstellen.
 
+Bei Verlust des Servers können Schreibvorgänge nach dem letzten wiederherstellbaren Zeitpunkt verloren gehen. Prüfen Sie vor der Wiederaufnahme die Verbindungsparameter in der Console und die letzten Transaktionen Ihrer Anwendung.
+
 ## Kann ich eine Sicherung manuell starten oder die Aufbewahrungsfrist verlängern?
 
-Sicherungen erfolgen automatisch und werden sieben Tage lang aufbewahrt. Wenn Sie eine Kopie einer Datenbank länger aufbewahren oder vor einer Änderung erstellen möchten, [exportieren Sie die Datenbank mit `pg_dump`](./tutorials/restauration.md#une-base). Der Export verlängert das Wiederherstellungsfenster in der Konsole nicht.
+Sicherungen erfolgen automatisch und werden sieben Tage lang aufbewahrt. Wenn Sie eine Kopie einer Datenbank länger aufbewahren oder vor einer Änderung erstellen möchten, [exportieren Sie die Datenbank mit `pg_dump`](./tutorials/restauration.md#une-base). Der Export verlängert das Wiederherstellungsfenster in der Console nicht.
 
 ## Warum ist trotz erfolgreicher Sicherung keine Wiederherstellung möglich?
 

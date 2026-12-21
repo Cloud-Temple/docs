@@ -57,12 +57,16 @@ Si vous récupérez [une seule base](#une-base), passez directement à la sectio
 
 Supposons que l’instance héberge `commandes` et `facturation`. Seule la base `commandes` doit revenir à un état antérieur.
 
+:::warning
+Avant l’import, vérifiez dans **Métriques** l’espace disponible sur le volume de destination. Prévoyez de la place pour les données, les index et les fichiers temporaires. La taille de l’archive compressée ne suffit pas pour estimer ce besoin. Si l’espace est insuffisant, utilisez une autre instance pour éviter de saturer le volume partagé avec `facturation`.
+:::
+
 1. Restaurez l’instance à l’instant voulu et vérifiez le contenu de `commandes` sur la copie.
 2. Exportez uniquement cette base avec [pg_dump](https://www.postgresql.org/docs/current/app-pgdump.html) au format personnalisé.
 3. Sur l’instance de destination, créez une base vide sous un autre nom, par exemple `commandes_recuperees`. Importez-y l’archive avec [pg_restore](https://www.postgresql.org/docs/current/app-pgrestore.html) en utilisant le compte principal. Si les rôles d’origine sont absents, utilisez les options `--no-owner` et `--no-acl`, puis attribuez les droits depuis la Console.
 4. Vérifiez les données et les droits. Décidez du traitement des écritures intervenues depuis l’instant restauré avant de rediriger l’application.
 
-La base `facturation` d’origine reste à jour. Lorsque vous n’avez plus besoin de la copie temporaire, supprimez-la.
+La base `facturation` d’origine reste à jour.
 
 ### Exemple avec pg_dump et pg_restore
 
@@ -85,5 +89,7 @@ L’import s’exécute dans une seule transaction. Les objets appartiennent à 
 Si une colonne utilise une séquence, vérifiez qu’une nouvelle insertion génère un identifiant unique. Après une restauration, la séquence peut avoir avancé au-delà du dernier identifiant présent dans la table. Un écart dans la numérotation ne suffit pas à conclure à une perte de lignes.
 
 ## Après la récupération
+
+Si vous avez besoin de revenir à un instant antérieur à la création de la copie, conservez la source et surveillez sa période de restauration. Supprimer la source supprime aussi son historique de restauration. Un export ne permet de retrouver que les données qu’il contient.
 
 Si la copie servait uniquement à extraire des données, [supprimez la copie temporaire](../tutorials.md#suppression) après validation de l’import. Si vos applications utilisent désormais la copie, conservez-la. Vérifiez le nom de l’instance et les connexions de chaque application avant toute suppression.

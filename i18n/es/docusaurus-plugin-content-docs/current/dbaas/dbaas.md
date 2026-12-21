@@ -7,7 +7,7 @@ import Link from '@docusaurus/Link';
 
 # DBaaS
 
-Con **DBaaS** (*Database as a Service*) puede crear y administrar instancias de bases de datos desde la consola de Cloud Temple. Cloud Temple gestiona los servidores, mantiene el motor y realiza las copias de seguridad. Usted gestiona sus bases de datos, sus datos y el acceso de sus aplicaciones.
+Con **DBaaS** (*Database as a Service*) puede crear y administrar instancias de bases de datos desde la Console de Cloud Temple. Cloud Temple gestiona los servidores, mantiene el motor y realiza las copias de seguridad. Usted gestiona sus bases de datos, sus datos y el acceso de sus aplicaciones.
 
 **PostgreSQL** es el único motor disponible actualmente. Puede contratar **Solo**. **Duo** está reservado a las organizaciones que participan en el programa piloto. [Comparar Solo y Duo](./concepts.md#offres).
 

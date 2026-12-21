@@ -57,16 +57,20 @@ Si solo recupera [una base de datos](#une-base), vaya a la sección siguiente. A
 
 Su instancia aloja `commandes` y `facturation`. Solo necesita recuperar `commandes`.
 
+:::warning
+Antes de importar, compruebe en **Métricas** el espacio disponible en el volumen de destino. Reserve espacio para datos, índices y archivos temporales. El tamaño del archivo comprimido no basta para calcular el espacio necesario. Si falta espacio, use otra instancia para evitar llenar el volumen compartido con `facturation`.
+:::
+
 1. Restaure la instancia al momento elegido y revise `commandes` en la copia.
 2. Exporte solo esta base con [pg_dump](https://www.postgresql.org/docs/current/app-pgdump.html) en formato personalizado.
-3. Cree una base vacía con otro nombre, como `commandes_recuperees`, en el destino. Importe con [pg_restore](https://www.postgresql.org/docs/current/app-pgrestore.html) y la cuenta principal. Si faltan los roles originales, use `--no-owner` y `--no-acl` y asigne permisos en la consola.
+3. Cree una base vacía con otro nombre, como `commandes_recuperees`, en el destino. Importe con [pg_restore](https://www.postgresql.org/docs/current/app-pgrestore.html) y la cuenta principal. Si faltan los roles originales, use `--no-owner` y `--no-acl` y asigne permisos en la Console.
 4. Verifique datos y permisos. Decida cómo tratar las escrituras posteriores antes de redirigir la aplicación.
 
-La base original `facturation` sigue al día. Elimine la copia temporal al terminar.
+La base original `facturation` sigue al día.
 
 ### Ejemplo con pg_dump y pg_restore
 
-En este ejemplo, exporte `commandes` desde **la copia restaurada**. Importe el archivo en `commandes_recuperees`, una base vacía creada en la consola en **la instancia original**. Las dos bases existentes se conservan.
+En este ejemplo, exporte `commandes` desde **la copia restaurada**. Importe el archivo en `commandes_recuperees`, una base vacía creada en la Console en **la instancia original**. Las dos bases existentes se conservan.
 
 Use herramientas cliente de la misma versión principal que el servidor. En un directorio privado, sustituya los valores entre signos de menor y mayor por los [parámetros de conexión](../quickstart.md#connexion) de cada instancia. Cuando se le solicite, introduzca la contraseña de la cuenta principal de esa instancia.
 
@@ -85,5 +89,7 @@ La importación se ejecuta en una sola transacción. Los objetos pertenecen a `a
 Si una columna utiliza una secuencia, compruebe que al insertar una fila se genera un identificador único. Tras la restauración, la secuencia puede haber avanzado más allá del último identificador de la tabla. Un salto en la numeración por sí solo no implica que falten filas.
 
 ## Después de la recuperación
+
+Si necesita volver a un instante anterior a la creación de la copia, conserve el origen y vigile su periodo de restauración. Al eliminar el origen se elimina también su historial de restauración. Una exportación solo permite recuperar los datos que contiene.
 
 Si solo utilizó la copia para extraer datos, [elimine la copia temporal](../tutorials.md#suppression) tras verificar la importación. Si sus aplicaciones ya utilizan la copia, consérvela. Compruebe el nombre de la instancia y las conexiones de cada aplicación antes de eliminar nada.

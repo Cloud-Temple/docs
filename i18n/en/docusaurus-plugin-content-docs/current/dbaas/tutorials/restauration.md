@@ -57,12 +57,16 @@ If you are recovering [one database](#une-base), skip to the next section. To re
 
 Your instance hosts `commandes` and `facturation`. Only `commandes` needs recovery.
 
+:::warning
+Before importing, check the free space on the destination volume in **Metrics**. Allow space for data, indexes and temporary files. The compressed archive size alone cannot tell you how much space you need. If space is insufficient, use another instance to avoid filling the volume shared with `facturation`.
+:::
+
 1. Restore the instance to the chosen time and check `commandes` on the copy.
 2. Export only this database with [pg_dump](https://www.postgresql.org/docs/current/app-pgdump.html) in custom format.
 3. Create an empty database with a new name such as `commandes_recuperees` on the destination. Import with [pg_restore](https://www.postgresql.org/docs/current/app-pgrestore.html) as the primary user. If original roles are missing, use `--no-owner` and `--no-acl` and grant privileges in the Console.
 4. Check data and privileges. Decide how to handle later writes before redirecting the application.
 
-The original `facturation` stays current. Delete the temporary copy when finished.
+The original `facturation` stays current.
 
 ### Example using pg_dump and pg_restore
 
@@ -85,5 +89,7 @@ The import runs in a single transaction. The objects belong to `app_owner` and t
 If a column uses a sequence, check that a new insert generates a unique identifier. After recovery, the sequence may have advanced beyond the last identifier in the table. A gap in numbering alone does not indicate missing rows.
 
 ## After recovery
+
+If you need to recover to a time before the copy was created, keep the source and monitor its recovery window. Deleting the source also deletes its recovery history. An export only recovers the data it contains.
 
 If you only used the copy to extract data, [delete the temporary copy](../tutorials.md#suppression) after verifying the import. If your applications now use the copy, keep it. Check the instance name and each application’s connections before deleting anything.

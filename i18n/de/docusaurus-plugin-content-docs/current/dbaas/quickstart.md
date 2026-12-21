@@ -71,7 +71,7 @@ Unter **Informationen → Verbindung** finden Sie die Einstellungen. Kopieren Si
 | SSL-Modus | `verify-full` prüft Zertifikatskette und Hostnamen |
 | TLS-Kanalbindung | `channel_binding=require` |
 
-Die Zertifizierungsstelle steht im Feld `trust` der Antwort auf `GET /v1/instances/{id}/connection` der <Link to="/console/api">Console-API</Link>. Dieser Abruf liefert kein Passwort.
+In der URI der Console weist `sslrootcert=system` auf eine öffentliche Zertifizierungsstelle hin. Fehlt der Parameter, ist das benötigte Zertifikat aus der URI allein nicht ersichtlich. Prüfen Sie das Feld `trust` in der Antwort auf `GET /v1/instances/{id}/connection` über die <Link to="/console/api">Console-API</Link> oder fragen Sie Ihre Administration. Lassen Sie die Zertifikatsprüfung aktiviert.
 
 - **Öffentliche CA** (`public-ca`). Ab libpq 16 nutzt `sslrootcert=system` den Zertifikatsspeicher des Systems.
 - **DBaaS-CA** (`dbaas-ca`). Laden Sie das [DBaaS-Stammzertifikat](https://pki.dbaas.cloud-temple.app/pki/ca/root.pem) herunter und setzen Sie `sslrootcert` auf dessen Pfad.

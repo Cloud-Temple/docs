@@ -35,7 +35,7 @@ Le **gabarit** détermine le nombre de processeurs virtuels et la mémoire du se
 
 **Solo** héberge vos bases sur un seul serveur. En cas de panne, elles peuvent rester indisponibles pendant la remise en service. Cette offre convient notamment au développement, à la recette et aux applications qui tolèrent une interruption.
 
-**Duo (pilote)** réunit deux serveurs dans une même instance. Le serveur principal reçoit les écritures et les réplique sur le second serveur. Pendant le pilote, la bascule est manuelle. Si le serveur principal devient indisponible, le second ne prend pas automatiquement le relais.
+**Duo (pilote)** réunit deux serveurs dans une même instance. Le serveur principal reçoit les écritures et les réplique sur le second serveur. Pendant le pilote, la bascule est manuelle. Si le serveur principal devient indisponible, contactez le support Cloud Temple pour évaluer la bascule avec l’équipe du pilote. Si le second serveur n’est pas à jour, les écritures non répliquées risquent d’être perdues.
 
 Une suppression accidentelle de données est également répliquée. Pour retrouver les données à un instant antérieur, utilisez la restauration à un instant précis lorsque la Console propose une période de restauration.
 
@@ -94,6 +94,8 @@ Les <Link to="/console/iam">permissions de la Console</Link> permettent d’admi
 La base initiale s’appelle `app`. Le compte principal `app_owner` permet de créer des schémas, des tables et des index dans les bases gérées de l’instance. Il ne dispose pas des privilèges de superutilisateur PostgreSQL.
 
 Pour l’exécution courante, créez un compte par application et accordez-lui les droits nécessaires sur chaque base. **Lecture** permet de consulter les données. **Lecture/écriture** permet aussi de les insérer, de les modifier et de les supprimer. Ces deux profils ne permettent pas de créer une table.
+
+Les droits s’appliquent aussi aux tables que `app_owner` crée ensuite dans la base concernée, aussi bien dans `public` que dans les schémas créés par `app_owner`. Le profil **Lecture/écriture** permet également d’utiliser les séquences créées par ce compte, par exemple pour générer un identifiant lors d’une insertion.
 
 ## Responsabilités
 

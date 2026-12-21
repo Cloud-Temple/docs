@@ -63,6 +63,10 @@ Pour suspendre les nouvelles connexions d’un compte, sélectionnez **Désactiv
 3. Confirmez et gardez la fenêtre ouverte. Copiez le mot de passe dans votre gestionnaire de secrets avant de fermer la fenêtre.
 4. Mettez à jour les applications concernées et testez une **nouvelle connexion**. Une session ouverte avant le renouvellement peut continuer à fonctionner avec son authentification initiale.
 
+:::warning
+En cas de suspicion de compromission, désactivez le compte concerné si cette action est disponible. La désactivation et le renouvellement du mot de passe ne ferment pas les sessions ouvertes. Fermez les connexions que vous contrôlez et contactez immédiatement le support pour les sessions suspectes. Avant de réactiver le compte, renouvelez son mot de passe et vérifiez les accès autorisés.
+:::
+
 ## Modifier les sources autorisées
 
 Pour déplacer une application vers une nouvelle passerelle sans interrompre ses reconnexions, procédez en deux temps.

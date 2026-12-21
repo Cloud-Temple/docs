@@ -12,7 +12,7 @@ import metriques from '@site/docs/dbaas/images/dbaas_metriques_001.png';
 
 # PostgreSQL Solo verwalten
 
-Öffnen Sie unter **Datenbanken → Instanzen** eine Instanz mit Status **In Betrieb**. Warten Sie vor jedem weiteren Vorgang auf dessen Vorgänger. Mit entsprechenden Rechten finden Sie die **Konsolenaktivitäten** unter **Informationen**.
+Öffnen Sie unter **Datenbanken → Instanzen** eine Instanz mit Status **In Betrieb**. Warten Sie vor jedem weiteren Vorgang auf dessen Vorgänger. Mit entsprechenden Rechten finden Sie die **Console-Aktivitäten** unter **Informationen**.
 
 - [Instanz bereitstellen und verbinden](./quickstart.md)
 - [Zugriff mit psql und Sequelize prüfen](./tutorials/connexion.md)
@@ -62,6 +62,10 @@ Wählen Sie unter **Konten** die Option **Rechte bearbeiten**. Fügen Sie Datenb
 2. Wählen Sie unter **Konten** für dieses Konto **Passwort erneuern**.
 3. Bestätigen Sie. Speichern Sie das Passwort vor dem Schließen im Passwortmanager.
 4. Aktualisieren Sie die Anwendungen und testen Sie eine **neue Verbindung**. Bestehende Sitzungen können weiterhin funktionieren.
+
+:::warning
+Deaktivieren Sie bei Verdacht auf Missbrauch das betroffene Konto, sofern diese Aktion verfügbar ist. Weder die Deaktivierung noch ein Passwortwechsel beendet laufende Sitzungen. Schließen Sie die von Ihnen kontrollierten Verbindungen und melden Sie verdächtige Sitzungen umgehend dem Support. Ändern Sie vor der Reaktivierung das Passwort und prüfen Sie die Zugriffsrechte.
+:::
 
 ## Zugelassene Quellen ändern
 

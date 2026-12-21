@@ -71,7 +71,7 @@ Consulta **Informazioni → Connessione**. Se supportato, copia l’**URI di con
 | Modalità SSL | `verify-full` verifica la catena dei certificati e il nome host |
 | Binding del canale TLS | `channel_binding=require` |
 
-Per identificare l’autorità di certificazione leggi `trust` nella risposta a `GET /v1/instances/{id}/connection` dell’<Link to="/console/api">API della Console</Link>. La lettura non restituisce password.
+Nell’URI mostrato dalla Console, `sslrootcert=system` indica un’autorità pubblica. Se il parametro è assente, l’URI da solo non indica il certificato da usare. Controlla il campo `trust` della risposta a `GET /v1/instances/{id}/connection` nell’<Link to="/console/api">API della Console</Link> o chiedi all’amministratore. Mantieni attiva la verifica del certificato.
 
 - **Autorità pubblica** (`public-ca`). Da libpq 16, `sslrootcert=system` usa l’archivio di fiducia del sistema.
 - **Autorità DBaaS** (`dbaas-ca`). Scarica il [certificato radice DBaaS](https://pki.dbaas.cloud-temple.app/pki/ca/root.pem) e impostane il percorso in `sslrootcert`.

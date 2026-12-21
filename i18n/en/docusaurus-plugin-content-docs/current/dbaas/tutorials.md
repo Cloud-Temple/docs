@@ -63,6 +63,10 @@ In **Accounts**, choose **Edit privileges** for the account. Add a database, cha
 3. Confirm. Save the password in your secrets manager before closing the window.
 4. Update applications and test a **new connection**. Existing sessions may still work with the previous authentication.
 
+:::warning
+If you suspect an account has been compromised, disable it if that action is available. Disabling an account or changing its password does not close existing sessions. Close the connections you control and contact support immediately about suspicious sessions. Before reactivating the account, change its password and review access permissions.
+:::
+
 ## Change allowed sources
 
 Move an application to another gateway without interrupting reconnections.

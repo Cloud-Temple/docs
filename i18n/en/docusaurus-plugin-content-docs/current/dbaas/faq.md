@@ -59,6 +59,8 @@ Passwords appear once. If you closed the window without saving yours, rotate it 
 
 If the Solo server is lost, Cloud Temple restores service from backups. All databases on the instance remain unavailable during recovery. Engine maintenance can also interrupt connections. Configure your applications to reconnect.
 
+If the server is lost, writes after the last recoverable point in time may be lost. Before resuming writes, check the connection settings in the Console and verify your application’s latest transactions.
+
 ## Can I run a backup on demand or extend the retention period?
 
 Backups run automatically and are retained for seven days. To keep a copy of a database for longer or before making a change, [export it with `pg_dump`](./tutorials/restauration.md#une-base). This export does not extend the recovery window in the Console.

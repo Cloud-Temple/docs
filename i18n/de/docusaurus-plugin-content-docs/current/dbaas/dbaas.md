@@ -7,7 +7,7 @@ import Link from '@docusaurus/Link';
 
 # DBaaS
 
-Mit **DBaaS** (*Database as a Service*) erstellen und verwalten Sie Datenbankinstanzen in der Cloud Temple-Konsole. Cloud Temple betreibt die Server, wartet die Datenbanksoftware und führt Sicherungen durch. Sie verwalten Ihre Datenbanken, Ihre Daten und die Zugriffe Ihrer Anwendungen.
+Mit **DBaaS** (*Database as a Service*) erstellen und verwalten Sie Datenbankinstanzen in der Cloud Temple-Console. Cloud Temple betreibt die Server, wartet die Datenbanksoftware und führt Sicherungen durch. Sie verwalten Ihre Datenbanken, Ihre Daten und die Zugriffe Ihrer Anwendungen.
 
 **PostgreSQL** ist derzeit das einzige angebotene Datenbanksystem. **Solo** ist bestellbar. **Duo** ist den am Pilotprojekt teilnehmenden Organisationen vorbehalten. [Solo und Duo vergleichen](./concepts.md#offres).
 

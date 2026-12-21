@@ -9,7 +9,7 @@ import Link from '@docusaurus/Link';
 
 ## Einführung
 
-Eine **Instanz** ist die Ressource, die Sie in der Konsole erstellen, konfigurieren und löschen. Das **Datenbanksystem** bestimmt, wie Ihre Anwendungen auf die Daten zugreifen. Das **Angebot** legt die Anzahl der Server und deren Verteilung auf die Verfügbarkeitszonen fest.
+Eine **Instanz** ist die Ressource, die Sie in der Console erstellen, konfigurieren und löschen. Das **Datenbanksystem** bestimmt, wie Ihre Anwendungen auf die Daten zugreifen. Das **Angebot** legt die Anzahl der Server und deren Verteilung auf die Verfügbarkeitszonen fest.
 
 ## Vorteile
 
@@ -35,9 +35,9 @@ Die **Instanzgröße** bestimmt die Anzahl der vCPUs und den Arbeitsspeicher. De
 
 **Solo** stellt Ihre Datenbanken auf einem Server bereit. Bei einem Ausfall können sie bis zur Wiederherstellung des Dienstes nicht verfügbar sein. Solo eignet sich für Entwicklung, Tests und Anwendungen, die Unterbrechungen verkraften.
 
-**Duo (Pilotbetrieb)** umfasst zwei Server in einer Instanz. Der Primärserver nimmt Schreibvorgänge entgegen und repliziert sie auf den zweiten Server. Im Pilotbetrieb erfolgt die Umschaltung manuell. Fällt der Primärserver aus, übernimmt der zweite Server nicht automatisch.
+**Duo (Pilotbetrieb)** umfasst zwei Server in einer Instanz. Der Primärserver nimmt Schreibvorgänge entgegen und repliziert sie auf den zweiten Server. Im Pilotbetrieb erfolgt die Umschaltung manuell. Fällt der Primärserver aus, wenden Sie sich an den Cloud Temple-Support, um die Umschaltung mit dem Pilotteam zu prüfen. Ist der zweite Server nicht auf dem aktuellen Stand, können noch nicht replizierte Schreibvorgänge verloren gehen.
 
-Auch versehentliche Löschungen werden repliziert. Um frühere Daten wiederherzustellen, verwenden Sie die zeitpunktbezogene Wiederherstellung, sofern die Konsole ein Wiederherstellungsfenster anzeigt.
+Auch versehentliche Löschungen werden repliziert. Um frühere Daten wiederherzustellen, verwenden Sie die zeitpunktbezogene Wiederherstellung, sofern die Console ein Wiederherstellungsfenster anzeigt.
 
 Die Größe einer Duo-Instanz gilt für jeden der beiden Server. Im Pilotbetrieb sind die Größen M bis 8XL vorgesehen. Die verfügbaren Konfigurationen finden Sie im Katalog Ihrer Organisation.
 
@@ -94,6 +94,8 @@ Mit den <Link to="/console/iam">Console-Berechtigungen</Link> verwalten Sie den 
 Die erste Datenbank heißt `app`. Mit dem Hauptkonto `app_owner` können Sie Schemas, Tabellen und Indizes in den verwalteten Datenbanken der Instanz erstellen. Es hat keine PostgreSQL-Superuser-Rechte.
 
 Erstellen Sie für jede Anwendung ein Konto und vergeben Sie nur die erforderlichen Rechte je Datenbank. **Lesen** erlaubt Abfragen. **Lesen/Schreiben** erlaubt zusätzlich das Einfügen, Ändern und Löschen von Daten. Mit keinem der Profile können Sie Tabellen erstellen.
+
+Die Rechte gelten auch für Tabellen, die `app_owner` später in dieser Datenbank sowohl im Schema `public` als auch in den von `app_owner` erstellten Schemas erstellt. Das Profil **Lesen/Schreiben** erlaubt auch die Nutzung der von diesem Konto erstellten Sequenzen, etwa um beim Einfügen einer Zeile eine ID zu erzeugen.
 
 ## Verantwortlichkeiten
 

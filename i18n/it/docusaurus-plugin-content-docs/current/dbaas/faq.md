@@ -59,6 +59,8 @@ La password appare una volta sola. Se hai chiuso la finestra senza salvarla, rin
 
 In caso di perdita del server Solo, Cloud Temple ripristina il servizio dai backup. Tutti i database dell’istanza restano indisponibili durante il ripristino. Anche la manutenzione del motore può interrompere le connessioni. Configura le applicazioni per la riconnessione.
 
+In caso di perdita del server, le scritture successive all’ultimo istante recuperabile potrebbero andare perse. Prima di riprendere le scritture, verifica i parametri di connessione nella Console e le ultime transazioni dell’applicazione.
+
 ## Posso avviare un backup su richiesta o estendere il periodo di conservazione?
 
 I backup sono automatici e vengono conservati per sette giorni. Per conservare una copia di un database più a lungo o prima di una modifica, [esportalo con `pg_dump`](./tutorials/restauration.md#une-base). L’esportazione non estende il periodo di ripristino nella Console.

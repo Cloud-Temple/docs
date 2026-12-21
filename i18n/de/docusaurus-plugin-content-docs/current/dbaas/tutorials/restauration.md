@@ -57,16 +57,20 @@ Wenn Sie [nur eine Datenbank](#une-base) wiederherstellen, fahren Sie mit dem n�
 
 Ihre Instanz enthält `commandes` und `facturation`. Nur `commandes` soll wiederhergestellt werden.
 
+:::warning
+Prüfen Sie vor dem Import unter **Metriken** den freien Platz auf dem Zielvolume. Planen Sie Platz für Daten, Indizes und temporäre Dateien ein. Die Größe des komprimierten Archivs allein reicht zur Schätzung nicht aus. Verwenden Sie bei Platzmangel eine andere Instanz, damit das mit `facturation` geteilte Volume nicht vollläuft.
+:::
+
 1. Stellen Sie die Instanz zum gewählten Zeitpunkt wieder her und prüfen Sie `commandes` auf der Kopie.
 2. Exportieren Sie nur diese Datenbank mit [pg_dump](https://www.postgresql.org/docs/current/app-pgdump.html) im Custom-Format.
 3. Erstellen Sie am Ziel eine leere Datenbank wie `commandes_recuperees`. Importieren Sie mit [pg_restore](https://www.postgresql.org/docs/current/app-pgrestore.html) als Hauptbenutzer. Fehlen ursprüngliche Rollen, verwenden Sie `--no-owner` und `--no-acl` und vergeben Sie Rechte in der Console.
 4. Prüfen Sie Daten und Rechte. Klären Sie vor der Umstellung den Umgang mit späteren Schreibvorgängen.
 
-Die ursprüngliche Datenbank `facturation` bleibt aktuell. Löschen Sie anschließend die temporäre Kopie.
+Die ursprüngliche Datenbank `facturation` bleibt aktuell.
 
 ### Beispiel mit pg_dump und pg_restore
 
-Exportieren Sie in diesem Beispiel `commandes` aus **der wiederhergestellten Kopie**. Importieren Sie das Archiv in `commandes_recuperees`, eine leere Datenbank, die Sie in der Konsole auf **der ursprünglichen Instanz** erstellt haben. Beide vorhandenen Datenbanken bleiben erhalten.
+Exportieren Sie in diesem Beispiel `commandes` aus **der wiederhergestellten Kopie**. Importieren Sie das Archiv in `commandes_recuperees`, eine leere Datenbank, die Sie in der Console auf **der ursprünglichen Instanz** erstellt haben. Beide vorhandenen Datenbanken bleiben erhalten.
 
 Verwenden Sie Clientprogramme mit derselben Hauptversion wie der Server. Arbeiten Sie in einem privaten Verzeichnis und ersetzen Sie die Platzhalter in spitzen Klammern durch die [Verbindungsparameter](../quickstart.md#connexion) der jeweiligen Instanz. Geben Sie auf Aufforderung das Passwort des jeweiligen Hauptkontos ein.
 
@@ -85,5 +89,7 @@ Der Import erfolgt in einer einzigen Transaktion. Die Objekte gehören `app_owne
 Verwendet eine Spalte eine Sequenz, prüfen Sie, ob beim Einfügen einer neuen Zeile eine eindeutige ID erzeugt wird. Nach der Wiederherstellung kann die Sequenz über die letzte ID in der Tabelle hinaus fortgeschritten sein. Eine Lücke in der Nummerierung allein ist kein Beleg für fehlende Zeilen.
 
 ## Nach der Wiederherstellung
+
+Wenn Sie einen Zeitpunkt vor der Erstellung der Kopie benötigen, behalten Sie die Quelle und überwachen Sie deren Wiederherstellungsfenster. Mit der Quelle löschen Sie auch ihren Wiederherstellungsverlauf. Ein Export enthält nur die zum Exportzeitpunkt gesicherten Daten.
 
 Wenn Sie die Kopie nur zum Datenexport verwendet haben, [löschen Sie die temporäre Kopie](../tutorials.md#suppression) nach Prüfung des Imports. Behalten Sie die Kopie, falls Ihre Anwendungen sie jetzt nutzen. Prüfen Sie vor dem Löschen den Instanznamen und die Verbindungen aller Anwendungen.

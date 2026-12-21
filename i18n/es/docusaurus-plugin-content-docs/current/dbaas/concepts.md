@@ -9,7 +9,7 @@ import Link from '@docusaurus/Link';
 
 ## Presentación
 
-Una **instancia** es el recurso que crea, configura y elimina en la consola. El **motor** determina cómo acceden sus aplicaciones a los datos. La **modalidad** determina el número de servidores y su distribución entre las zonas de disponibilidad.
+Una **instancia** es el recurso que crea, configura y elimina en la Console. El **motor** determina cómo acceden sus aplicaciones a los datos. La **modalidad** determina el número de servidores y su distribución entre las zonas de disponibilidad.
 
 ## Ventajas
 
@@ -35,9 +35,9 @@ El **tamaño de instancia** determina las CPU virtuales y la memoria. El **almac
 
 **Solo** aloja las bases de datos en un servidor. En caso de fallo, pueden quedar inaccesibles hasta que se restablezca el servicio. Solo es adecuado para desarrollo, pruebas y aplicaciones que toleran interrupciones.
 
-**Duo (piloto)** reúne dos servidores en una misma instancia. El servidor principal recibe las escrituras y las replica en el segundo servidor. Durante el piloto, la conmutación es manual. Si el principal deja de estar disponible, el segundo servidor no asume su función automáticamente.
+**Duo (piloto)** reúne dos servidores en una misma instancia. El servidor principal recibe las escrituras y las replica en el segundo servidor. Durante el piloto, la conmutación es manual. Si el servidor principal deja de estar disponible, contacte con el soporte de Cloud Temple para evaluar la conmutación con el equipo del piloto. Si el segundo servidor no está al día, pueden perderse las escrituras sin replicar.
 
-Las eliminaciones accidentales también se replican. Para recuperar datos anteriores, utilice la restauración a un momento concreto cuando la consola muestre un periodo de restauración.
+Las eliminaciones accidentales también se replican. Para recuperar datos anteriores, utilice la restauración a un momento concreto cuando la Console muestre un periodo de restauración.
 
 El tamaño de una instancia Duo se aplica a cada uno de sus dos servidores. El piloto contempla los tamaños M a 8XL. Consulte el catálogo de su organización para conocer las configuraciones disponibles.
 
@@ -94,6 +94,8 @@ Los <Link to="/console/iam">permisos de la Console</Link> permiten administrar e
 La base inicial se llama `app`. La cuenta principal `app_owner` permite crear esquemas, tablas e índices en las bases gestionadas de la instancia. Carece de privilegios de superusuario de PostgreSQL.
 
 Cree una cuenta por aplicación y otorgue solo los permisos necesarios en cada base. **Lectura** permite consultar datos. **Lectura/escritura** también permite insertar, modificar y eliminar datos. Ningún perfil permite crear tablas.
+
+Los permisos también se aplican a las tablas que `app_owner` cree posteriormente en esa base, tanto en `public` como en los esquemas creados por `app_owner`. El perfil **Lectura/escritura** también permite usar las secuencias creadas por esta cuenta, por ejemplo para generar un identificador al insertar una fila.
 
 ## Responsabilidades
 

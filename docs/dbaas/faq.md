@@ -59,6 +59,8 @@ Le profil **Lecture/écriture** porte sur les données. Utilisez `app_owner` pou
 
 En cas de perte du serveur Solo, Cloud Temple rétablit le service à partir des sauvegardes. Toutes les bases de l’instance restent indisponibles pendant cette intervention. Une maintenance du moteur peut également interrompre les connexions. Prévoyez la reconnexion de vos applications.
 
+En cas de perte du serveur, les écritures postérieures au dernier instant récupérable peuvent être perdues. Avant de reprendre les écritures, vérifiez les paramètres de connexion dans la Console et contrôlez les dernières transactions de l’application.
+
 ## Puis-je lancer une sauvegarde à la demande ou prolonger la rétention ?
 
 Les sauvegardes sont automatiques et leur durée de conservation est fixée à sept jours. Pour conserver une copie d’une base plus longtemps ou avant une modification, [exportez-la avec `pg_dump`](./tutorials/restauration.md#une-base). Cet export ne prolonge pas la période de restauration dans la Console.

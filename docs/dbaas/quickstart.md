@@ -71,7 +71,7 @@ Dans **Informations → Connexion**, relevez les paramètres de l’instance. Vo
 | Mode SSL | `verify-full` pour vérifier la chaîne de certification et le nom du serveur |
 | Liaison au canal TLS | `channel_binding=require` |
 
-Pour identifier l’autorité de certification, consultez le champ `trust` de la réponse à `GET /v1/instances/{id}/connection` dans l’<Link to="/console/api">API de la Console</Link>. Cette opération de lecture ne renvoie aucun mot de passe.
+Dans l’URI affichée par la Console, `sslrootcert=system` indique une autorité publique. Si ce paramètre est absent, l’URI seule ne précise pas le certificat à utiliser. Vérifiez le champ `trust` de la réponse à `GET /v1/instances/{id}/connection` dans l’<Link to="/console/api">API de la Console</Link> ou demandez cette information à votre administrateur. Ne désactivez pas la vérification du certificat.
 
 - **Autorité publique** (`public-ca`). Avec libpq 16 ou une version ultérieure, `sslrootcert=system` utilise le magasin de confiance du système.
 - **Autorité DBaaS** (`dbaas-ca`). Téléchargez le [certificat racine DBaaS](https://pki.dbaas.cloud-temple.app/pki/ca/root.pem). Indiquez le chemin de ce fichier dans le paramètre `sslrootcert` du client.
