@@ -5,6 +5,10 @@ description: Risolvi problemi di creazione, connessione, privilegi SQL e riprist
 
 # Domande frequenti su DBaaS PostgreSQL
 
+## Non riesco a creare un’istanza. Cosa devo controllare?
+
+Verifica il tenant selezionato nella Console. Se la voce di menu non compare o puoi solo visualizzare le istanze, chiedi all’amministratore di controllare l’attivazione di DBaaS e le tue [autorizzazioni](../console/iam/iam.md). Per visualizzare le istanze serve `dbaas_read`, per crearle serve `dbaas_write`. Se un’offerta è disattivata, verificane la disponibilità per la tua organizzazione. Il solo permesso di scrittura non dà accesso al progetto pilota.
+
 ## Cosa succede se scelgo «Automatica» per la zona di disponibilità?
 
 Il servizio sceglie una zona alla creazione. Puoi consultarla in **Informazioni**. Solo rimane in una zona. L’opzione **Automatica** non attiva la replica tra zone.
@@ -15,9 +19,21 @@ Le opzioni del modulo dipendono da organizzazione, versione PostgreSQL e zona. S
 
 Se l’esito è **in verifica**, controlla prima l’elenco delle istanze e l’attività. Una nuova richiesta potrebbe creare una seconda istanza.
 
+## L’attività è ancora in corso. Devo ripetere la richiesta? {/* #suivi */}
+
+Aggiorna l’elenco delle istanze e apri la scheda della risorsa. Dopo una creazione o un ripristino, cerca il nome richiesto. Se l’istanza è in funzione, [prova la connessione](./quickstart.md#connexion) e verifica i dati attesi. Per un database o un account, consulta il relativo elenco sull’istanza.
+
+Evita di ripetere la richiesta finché l’esito è incerto. Se la discrepanza persiste, comunica all’assistenza il tenant, il nome dell’istanza, l’azione, l’ora con il fuso orario e l’identificativo dell’attività, se disponibile. Non includere password o token.
+
 ## Perché non posso scegliere 32 GiB?
 
 Il catalogo può escludere valori come 32 GiB nell’intervallo da 5 a 1024 GiB. Se ti servono almeno 32 GiB, scegli 33 GiB se disponibile.
+
+## Posso aumentare lo spazio di archiviazione o cambiare configurazione dopo la creazione? {/* #capacite */}
+
+La Console non consente ancora queste modifiche su un’istanza esistente. Per PostgreSQL Solo, prevedi spazio per i dati, gli indici e la loro crescita. Aggiungere un database sulla stessa istanza non libera spazio sul volume.
+
+Per cambiare configurazione, [crea un’istanza](./quickstart.md) con le risorse necessarie. Pianifica il trasferimento di ogni database e la ripresa delle scritture. Il ripristino a un istante preciso mantiene la configurazione e il volume originali. Per cambiare dimensioni, usa [l’esportazione e l’importazione](./tutorials/restauration.md#une-base).
 
 ## Come si collega un’applicazione ospitata su una rete privata?
 

@@ -44,7 +44,14 @@ Verbinden Sie sich lesend mit den [TLS-Einstellungen der Kopie](../quickstart.md
 
 Vergleichen Sie ein betroffenes Produkt auf beiden Instanzen. Die Kopie sollte den alten Preis zeigen. Prüfen Sie auch eine Änderung vor dem gewählten Zeitpunkt.
 
-Exportieren Sie für eine reine Preiskorrektur Artikelnummern und Preise aus der Kopie. Prüfen Sie Änderungen seit dem Import vor der Korrektur der Quelle. [Löschen Sie die Kopie](../tutorials.md#suppression) nach der Kontrolle.
+Exportieren Sie für eine reine Preiskorrektur Artikelnummern und Preise aus der Kopie. Prüfen Sie Änderungen seit dem Import vor der Korrektur der Quelle.
+
+## Eine Anwendung mit der wiederhergestellten Kopie verbinden {/* #reconnexion */}
+
+Wenn Sie [nur eine Datenbank](#une-base) wiederherstellen, fahren Sie mit dem nächsten Abschnitt fort. Prüfen Sie vor dem Wechsel zur Kopie alle betroffenen Datenbanken. Spätere Schreibvorgänge auf der Quelle werden nicht automatisch übertragen.
+
+1. Prüfen Sie die zugelassenen Quellen und die Rechte des Anwendungskontos auf der Kopie. Stellen Sie aus dem Anwendungsnetz eine neue Verbindung mit Host, Port, TLS-Einstellungen und Passwort der Kopie her. Prüfen Sie die Daten mit diesem Konto.
+2. Halten Sie Schreibvorgänge auf der Quelle an und übernehmen Sie die Änderungen seit dem gewählten Zeitpunkt, die erhalten bleiben sollen. Aktualisieren Sie die Konfiguration jeder Anwendung und erneuern Sie die Verbindungen in den Pools. Stellen Sie vor der Wiederaufnahme sicher, dass keine Anwendung mehr auf die Quelle schreibt.
 
 ## Eine einzelne Datenbank wiederherstellen {/* #une-base */}
 
@@ -76,3 +83,7 @@ pg_restore --single-transaction --no-owner --no-acl \
 Der Import erfolgt in einer einzigen Transaktion. Die Objekte gehören `app_owner`. Die ursprünglichen Berechtigungen werden nicht übernommen. Prüfen Sie, ob `commandes_recuperees` die Werte vor dem Vorfall enthält und die neueren Änderungen in `facturation` erhalten sind. Vergeben Sie die erforderlichen Rechte, bevor Sie die Anwendung verbinden. Schützen Sie das Archiv, da es die Daten der Datenbank enthält.
 
 Verwendet eine Spalte eine Sequenz, prüfen Sie, ob beim Einfügen einer neuen Zeile eine eindeutige ID erzeugt wird. Nach der Wiederherstellung kann die Sequenz über die letzte ID in der Tabelle hinaus fortgeschritten sein. Eine Lücke in der Nummerierung allein ist kein Beleg für fehlende Zeilen.
+
+## Nach der Wiederherstellung
+
+Wenn Sie die Kopie nur zum Datenexport verwendet haben, [löschen Sie die temporäre Kopie](../tutorials.md#suppression) nach Prüfung des Imports. Behalten Sie die Kopie, falls Ihre Anwendungen sie jetzt nutzen. Prüfen Sie vor dem Löschen den Instanznamen und die Verbindungen aller Anwendungen.

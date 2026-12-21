@@ -5,6 +5,10 @@ description: Résolvez les problèmes courants de création, de connexion, de dr
 
 # Questions fréquentes sur DBaaS PostgreSQL
 
+## Je ne peux pas créer d’instance. Que vérifier ?
+
+Vérifiez le tenant sélectionné dans la Console. Si la rubrique est absente ou si vous pouvez uniquement consulter les instances, demandez à votre administrateur de vérifier l’activation de DBaaS et vos [permissions](../console/iam/iam.md). La consultation nécessite `dbaas_read` et la création nécessite `dbaas_write`. Si une offre apparaît en grisé, vérifiez sa disponibilité pour votre organisation. Un droit d’écriture ne donne pas accès à une offre en pilote.
+
 ## Que se passe-t-il si je choisis « Automatique » pour la zone de disponibilité ?
 
 Le service choisit une zone pour votre instance au moment de la création. Vous pouvez ensuite consulter la zone retenue dans l’onglet **Informations**. Une instance Solo reste hébergée dans une seule zone. Le choix **Automatique** ne met pas en place de réplication entre plusieurs zones.
@@ -15,9 +19,21 @@ La disponibilité dépend de votre organisation, de la version PostgreSQL et de 
 
 Si le résultat est **en cours de vérification**, consultez d’abord la liste des instances et l’activité. Une nouvelle demande pourrait créer une seconde instance.
 
+## L’activité reste en cours. Dois-je relancer la demande ? {/* #suivi */}
+
+Actualisez la liste des instances et ouvrez la fiche de la ressource concernée. Après une création ou une restauration, recherchez le nom demandé. Si l’instance est en fonctionnement, [testez la connexion](./quickstart.md#connexion) et vérifiez les données attendues. Pour une base ou un compte, consultez la liste correspondante sur l’instance.
+
+Tant que le résultat est incertain, évitez de répéter la demande. Si l’écart persiste, communiquez au support le tenant, le nom de l’instance, l’action, l’heure avec son fuseau et l’identifiant de l’activité si vous y avez accès. Ne joignez aucun mot de passe ni jeton.
+
 ## Pourquoi le formulaire refuse-t-il 32 Gio ?
 
 Le catalogue peut exclure certaines tailles à l’intérieur de la plage autorisée. Ainsi, un gabarit qui accepte de 5 à 1 024 Gio peut exclure 32 Gio. Si vous avez besoin d’au moins 32 Gio, choisissez 33 Gio si le formulaire le permet.
+
+## Puis-je augmenter le stockage ou changer de gabarit après la création ? {/* #capacite */}
+
+La Console ne propose pas encore ces changements sur une instance existante. Pour PostgreSQL Solo, prévoyez de la place pour les données, les index et leur croissance. Si le volume approche de sa limite, ajouter une base sur la même instance ne libère aucun espace.
+
+Pour changer de configuration, [créez une instance](./quickstart.md) avec les ressources nécessaires. Planifiez le transfert de chaque base et la reprise des écritures. La restauration à un instant précis reprend le gabarit et le volume de la source. Pour choisir une autre taille, utilisez plutôt un [export et un import](./tutorials/restauration.md#une-base).
 
 ## Comment connecter une application hébergée sur un réseau privé ?
 

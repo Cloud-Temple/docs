@@ -10,6 +10,7 @@ displayed_sidebar: docSidebar
 - Die [technischen Daten von PostgreSQL Solo](./dbaas/concepts.md) und die [FAQ](./dbaas/faq.md) erläutern, wie Sie den Netzwerkzugriff einrichten, sich auf Unterbrechungen vorbereiten und eine Kopie Ihrer Daten länger als sieben Tage aufbewahren.
 - Das [Beispiel für Export und Import](./dbaas/tutorials/restauration.md#une-base) zeigt, wie Sie eine einzelne Datenbank aus einer wiederhergestellten Kopie übernehmen.
 - Erfahren Sie, wie sich [PostgreSQL Solo und Duo](./dbaas/concepts.md#offres) unterscheiden und welche Rolle die Replikation bei einem Ausfall spielt.
+- Erfahren Sie, wie Sie [Kapazitätsänderungen planen](./dbaas/faq.md#capacite), [laufende Vorgänge prüfen](./dbaas/faq.md#suivi) und [eine Anwendung nach der Wiederherstellung verbinden](./dbaas/tutorials/restauration.md#reconnexion).
 
 ### 16. Dezember 2026 – DBaaS PostgreSQL
 

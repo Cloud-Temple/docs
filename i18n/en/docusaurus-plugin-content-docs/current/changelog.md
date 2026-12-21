@@ -10,6 +10,7 @@ displayed_sidebar: docSidebar
 - See the [PostgreSQL Solo specifications](./dbaas/concepts.md) and [FAQ](./dbaas/faq.md) to plan network access, prepare for service interruptions and keep a copy of your data for more than seven days.
 - Follow the [export and import example](./dbaas/tutorials/restauration.md#une-base) to recover a single database from a restored copy.
 - Learn how [PostgreSQL Solo and Duo](./dbaas/concepts.md#offres) differ and how replication helps during an outage.
+- Learn how to [plan for capacity changes](./dbaas/faq.md#capacite), [check a running operation](./dbaas/faq.md#suivi) and [reconnect an application after recovery](./dbaas/tutorials/restauration.md#reconnexion).
 
 ### December 16, 2026 – DBaaS PostgreSQL
 

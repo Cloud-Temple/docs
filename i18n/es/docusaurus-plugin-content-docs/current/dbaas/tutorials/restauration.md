@@ -44,7 +44,14 @@ Conéctese en lectura con los [parámetros TLS de la copia](../quickstart.md#con
 
 Compare un producto afectado en ambas instancias. La copia debe mostrar el precio anterior. Verifique también un cambio previo al instante elegido.
 
-Para corregir solo precios, exporte referencias y precios de la copia. Revise los cambios posteriores a la importación antes de corregir el origen. [Elimine la copia](../tutorials.md#suppression) tras verificarlo.
+Para corregir solo precios, exporte referencias y precios de la copia. Revise los cambios posteriores a la importación antes de corregir el origen.
+
+## Conectar una aplicación a la copia restaurada {/* #reconnexion */}
+
+Si solo recupera [una base de datos](#une-base), vaya a la sección siguiente. Antes de sustituir la instancia original por la copia, compruebe todas las bases afectadas. Las escrituras posteriores al instante elegido no se transfieren automáticamente.
+
+1. Compruebe los orígenes permitidos y los permisos de la cuenta de aplicación en la copia. Desde la red de la aplicación, abra una conexión nueva con el host, el puerto, los parámetros TLS y la contraseña de la copia. Verifique los datos con esa cuenta.
+2. Suspenda las escrituras en el origen e incorpore los cambios posteriores que necesite conservar. Actualice la configuración de cada aplicación y renueve las conexiones de cada aplicación. Antes de reanudar las escrituras, compruebe que ninguna aplicación siga escribiendo en el origen.
 
 ## Recuperar una sola base {/* #une-base */}
 
@@ -76,3 +83,7 @@ pg_restore --single-transaction --no-owner --no-acl \
 La importación se ejecuta en una sola transacción. Los objetos pertenecen a `app_owner` y los permisos originales no se copian. Compruebe que `commandes_recuperees` contiene los valores anteriores al incidente y que `facturation` conserva los cambios posteriores. Asigne los permisos necesarios antes de conectar la aplicación. Proteja el archivo, que contiene los datos de la base.
 
 Si una columna utiliza una secuencia, compruebe que al insertar una fila se genera un identificador único. Tras la restauración, la secuencia puede haber avanzado más allá del último identificador de la tabla. Un salto en la numeración por sí solo no implica que falten filas.
+
+## Después de la recuperación
+
+Si solo utilizó la copia para extraer datos, [elimine la copia temporal](../tutorials.md#suppression) tras verificar la importación. Si sus aplicaciones ya utilizan la copia, consérvela. Compruebe el nombre de la instancia y las conexiones de cada aplicación antes de eliminar nada.

@@ -5,6 +5,10 @@ description: Hilfe bei Problemen mit Erstellung, Verbindung, SQL-Rechten und Wie
 
 # Häufige Fragen zu DBaaS PostgreSQL
 
+## Ich kann keine Instanz erstellen. Was sollte ich prüfen?
+
+Prüfen Sie den ausgewählten Mandanten in der Konsole. Fehlt der Menüpunkt oder können Sie Instanzen nur anzeigen, lassen Sie die Freischaltung von DBaaS und Ihre [Berechtigungen](../console/iam/iam.md) von der Administration prüfen. Zum Anzeigen ist `dbaas_read` erforderlich, zum Erstellen `dbaas_write`. Ist ein Angebot ausgegraut, prüfen Sie, ob es für Ihre Organisation verfügbar ist. Schreibrechte allein ermöglichen keinen Zugang zum Pilotbetrieb.
+
 ## Was bedeutet „Automatisch“ bei der Verfügbarkeitszone?
 
 Der Dienst wählt bei der Erstellung eine Zone aus. Sie finden sie unter **Informationen**. Solo bleibt in einer Zone. **Automatisch** aktiviert keine zonenübergreifende Replikation.
@@ -15,9 +19,21 @@ Die Auswahl im Formular hängt von Organisation, PostgreSQL-Version und Zone ab.
 
 Bei **Überprüfung läuft** prüfen Sie zuerst Instanzliste und Aktivität. Eine neue Anfrage könnte eine zweite Instanz erzeugen.
 
+## Die Aktivität läuft noch. Soll ich die Anfrage erneut senden? {/* #suivi */}
+
+Aktualisieren Sie die Instanzliste und öffnen Sie die Detailansicht. Suchen Sie nach der Erstellung oder Wiederherstellung nach dem angegebenen Namen. Wenn die Instanz läuft, [testen Sie die Verbindung](./quickstart.md#connexion) und prüfen Sie die erwarteten Daten. Prüfen Sie bei Datenbanken oder Konten die entsprechende Liste der Instanz.
+
+Wiederholen Sie die Anfrage nicht, solange das Ergebnis unklar ist. Teilen Sie dem Support bei anhaltenden Abweichungen den Mandanten, den Instanznamen, die Aktion, die Uhrzeit mit Zeitzone und gegebenenfalls die Aktivitäts-ID mit. Übermitteln Sie keine Passwörter oder Token.
+
 ## Warum sind 32 GiB nicht zulässig?
 
 Der Katalog kann einzelne Werte ausschließen, etwa 32 GiB im Bereich 5–1.024 GiB. Wenn Sie mindestens 32 GiB brauchen, wählen Sie nach Möglichkeit 33 GiB.
+
+## Kann ich nach der Erstellung den Speicher erweitern oder die Instanzgröße ändern? {/* #capacite */}
+
+Die Konsole unterstützt diese Änderungen an bestehenden Instanzen derzeit nicht. Planen Sie bei PostgreSQL Solo Platz für Daten, Indizes und deren Wachstum ein. Eine weitere Datenbank auf derselben Instanz schafft keinen zusätzlichen Speicherplatz.
+
+[Erstellen Sie eine Instanz](./quickstart.md) mit den benötigten Ressourcen. Planen Sie die Übertragung jeder Datenbank und die Wiederaufnahme der Schreibvorgänge. Die zeitpunktbezogene Wiederherstellung übernimmt die ursprüngliche Instanz- und Volumegröße. Für eine andere Größe verwenden Sie [Export und Import](./tutorials/restauration.md#une-base).
 
 ## Wie verbinde ich eine Anwendung aus einem privaten Netzwerk?
 

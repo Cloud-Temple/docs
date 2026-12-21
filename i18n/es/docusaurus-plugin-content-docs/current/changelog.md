@@ -10,6 +10,7 @@ displayed_sidebar: docSidebar
 - Consulte las [características de PostgreSQL Solo](./dbaas/concepts.md) y las [preguntas frecuentes](./dbaas/faq.md) para configurar el acceso a la red, prever interrupciones del servicio y conservar una copia de sus datos más de siete días.
 - Siga el [ejemplo de exportación e importación](./dbaas/tutorials/restauration.md#une-base) para recuperar una sola base de datos desde una copia restaurada.
 - Conozca las diferencias entre [PostgreSQL Solo y Duo](./dbaas/concepts.md#offres) y la función de la replicación en caso de fallo.
+- Consulte cómo [planificar los cambios de capacidad](./dbaas/faq.md#capacite), [comprobar una operación en curso](./dbaas/faq.md#suivi) y [conectar una aplicación tras la restauración](./dbaas/tutorials/restauration.md#reconnexion).
 
 ### 16 de diciembre de 2026 – DBaaS PostgreSQL
 

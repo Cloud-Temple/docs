@@ -5,6 +5,10 @@ description: Troubleshoot PostgreSQL Solo creation, connectivity, SQL privileges
 
 # DBaaS PostgreSQL FAQ
 
+## I can’t create an instance. What should I check?
+
+Check the tenant selected in the Console. If the menu is missing or you can only view instances, ask your administrator to check that DBaaS is enabled and review your [permissions](../console/iam/iam.md). Viewing instances requires `dbaas_read` and creating them requires `dbaas_write`. If an offer is greyed out, check whether it is available to your organization. Write permission alone does not grant access to a pilot.
+
 ## What happens if I select Automatic for the availability zone?
 
 The service selects a zone at creation. Check **Information** to see which one. Solo stays in one zone. **Automatic** does not enable replication across zones.
@@ -15,9 +19,21 @@ Options depend on your organization, PostgreSQL version and zone. Check the form
 
 If the result is **being verified**, check the instance list and activity first. A new request could create a second instance.
 
+## The activity is still running. Should I submit the request again? {/* #suivi */}
+
+Refresh the instance list and open the resource details. After creation or recovery, look for the requested name. If the instance is running, [test the connection](./quickstart.md#connexion) and check the expected data. For a database or account, check the corresponding list on the instance.
+
+Avoid repeating the request while the outcome is uncertain. If the discrepancy persists, give support the tenant, instance name, action, time and time zone, and activity ID if available. Never include passwords or tokens.
+
 ## Why can’t I select 32 GiB?
 
 The catalog can exclude sizes within a range, such as 32 GiB within 5–1,024 GiB. If you need at least 32 GiB, select 33 GiB if available.
+
+## Can I add storage or change the instance size after creation? {/* #capacite */}
+
+The Console does not yet support these changes on an existing instance. For PostgreSQL Solo, allow room for data, indexes and growth. If the volume is nearly full, adding a database on the same instance will not free up space.
+
+To change the configuration, [create an instance](./quickstart.md) with the required resources. Plan how to transfer each database and resume writes. Point-in-time recovery keeps the original size and storage. To use a different size, [export and import the data](./tutorials/restauration.md#une-base).
 
 ## How do I connect an application hosted on a private network?
 

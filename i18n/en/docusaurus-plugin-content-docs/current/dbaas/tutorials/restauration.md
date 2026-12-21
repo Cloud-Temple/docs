@@ -44,7 +44,14 @@ Connect for reading with the [copy’s TLS settings](../quickstart.md#connexion)
 
 Compare an affected product on both instances. The copy should show its old price. Check that a change made before the selected time is present too.
 
-To correct prices only, export product IDs and prices from the copy. Review changes since the import before correcting the source. [Delete the copy](../tutorials.md#suppression) after verification.
+To correct prices only, export product IDs and prices from the copy. Review changes since the import before correcting the source.
+
+## Reconnect an application to the restored copy {/* #reconnexion */}
+
+If you are recovering [one database](#une-base), skip to the next section. To replace the original instance with the restored copy, first check all affected databases. Writes made to the source after the selected point in time are not transferred automatically.
+
+1. Check the allowed sources and the application account’s privileges on the copy. From the application network, open a new connection using the copy’s host, port, TLS settings and password. Check the data with that account.
+2. Pause writes to the source and reconcile any changes you need to keep since the selected point in time. Update each application’s configuration and renew its pooled connections. Before resuming writes, check that no application is still writing to the source.
 
 ## Recover a single database {/* #une-base */}
 
@@ -76,3 +83,7 @@ pg_restore --single-transaction --no-owner --no-acl \
 The import runs in a single transaction. The objects belong to `app_owner` and the original privileges are not copied. Check that `commandes_recuperees` contains the values from before the incident and that `facturation` retains its more recent writes. Grant the required privileges before connecting the application. Protect the archive, which contains the database contents.
 
 If a column uses a sequence, check that a new insert generates a unique identifier. After recovery, the sequence may have advanced beyond the last identifier in the table. A gap in numbering alone does not indicate missing rows.
+
+## After recovery
+
+If you only used the copy to extract data, [delete the temporary copy](../tutorials.md#suppression) after verifying the import. If your applications now use the copy, keep it. Check the instance name and each application’s connections before deleting anything.

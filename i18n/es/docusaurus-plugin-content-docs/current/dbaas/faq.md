@@ -5,6 +5,10 @@ description: Resuelva problemas de creación, conexión, permisos SQL y restaura
 
 # Preguntas frecuentes sobre DBaaS PostgreSQL
 
+## No puedo crear una instancia. ¿Qué debo comprobar?
+
+Compruebe el tenant seleccionado en la consola. Si no aparece el menú o solo puede consultar las instancias, pida al administrador que compruebe la activación de DBaaS y sus [permisos](../console/iam/iam.md). La consulta requiere `dbaas_read` y la creación requiere `dbaas_write`. Si una oferta aparece deshabilitada, compruebe su disponibilidad para su organización. El permiso de escritura por sí solo no da acceso a un piloto.
+
 ## ¿Qué ocurre si elijo «Automática» como zona de disponibilidad?
 
 El servicio elige una zona al crear la instancia. Puede consultarla en **Información**. Solo permanece en una zona. La opción **Automática** no activa la replicación entre zonas.
@@ -15,9 +19,21 @@ Las opciones del formulario dependen de la organización, la versión de Postgre
 
 Si el resultado está **en verificación**, revise primero la lista de instancias y la actividad. Otra solicitud podría crear una segunda instancia.
 
+## La actividad sigue en curso. ¿Debo repetir la solicitud? {/* #suivi */}
+
+Actualice la lista de instancias y abra la ficha del recurso. Tras una creación o restauración, busque el nombre solicitado. Si la instancia está en funcionamiento, [pruebe la conexión](./quickstart.md#connexion) y compruebe los datos esperados. Para una base o una cuenta, consulte la lista correspondiente en la instancia.
+
+Evite repetir la solicitud mientras el resultado sea incierto. Si persiste la discrepancia, indique al soporte el tenant, el nombre de la instancia, la acción, la hora con su zona horaria y el identificador de actividad si está disponible. No incluya contraseñas ni tokens.
+
 ## ¿Por qué se rechazan 32 GiB?
 
 El catálogo puede excluir valores como 32 GiB dentro del intervalo de 5 a 1024 GiB. Si necesita al menos 32 GiB, elija 33 GiB si está disponible.
+
+## ¿Puedo ampliar el almacenamiento o cambiar el tamaño de la instancia después de crearla? {/* #capacite */}
+
+La consola aún no permite estos cambios en una instancia existente. En PostgreSQL Solo, reserve espacio para los datos, los índices y su crecimiento. Añadir una base de datos a la misma instancia no libera espacio en el volumen.
+
+Para cambiar la configuración, [cree una instancia](./quickstart.md) con los recursos necesarios. Planifique la transferencia de cada base y la reanudación de las escrituras. La restauración a un momento concreto conserva el tamaño y el volumen originales. Para cambiar el tamaño, [exporte e importe los datos](./tutorials/restauration.md#une-base).
 
 ## ¿Cómo conecto una aplicación alojada en una red privada?
 

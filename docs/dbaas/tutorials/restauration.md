@@ -44,7 +44,14 @@ Ouvrez une connexion en lecture sur la copie avec les [paramètres TLS de cette 
 
 Dans notre exemple, comparez le prix d’un produit modifié par l’import sur la source et sur la copie. La copie doit afficher l’ancien prix. Vérifiez aussi qu’une modification antérieure à l’instant choisi est présente.
 
-Si vous voulez corriger uniquement les prix, exportez les références et les prix depuis la copie. Vérifiez les changements intervenus depuis l’import avant d’appliquer la correction sur la source. [Supprimez la copie](../tutorials.md#suppression) après validation.
+Si vous voulez corriger uniquement les prix, exportez les références et les prix depuis la copie. Vérifiez les changements intervenus depuis l’import avant d’appliquer la correction sur la source.
+
+## Reconnecter une application à la copie {/* #reconnexion */}
+
+Si vous récupérez [une seule base](#une-base), passez directement à la section suivante. Pour utiliser la copie à la place de l’instance d’origine, vérifiez d’abord toutes les bases concernées. Les écritures effectuées sur la source après l’instant choisi ne sont pas transférées automatiquement.
+
+1. Vérifiez les sources autorisées et les droits du compte applicatif sur la copie. Depuis le réseau de l’application, ouvrez une nouvelle connexion avec l’hôte, le port, les paramètres TLS et le mot de passe de la copie. Contrôlez les données avec ce compte.
+2. Suspendez les écritures sur la source et traitez les modifications à conserver depuis l’instant choisi. Mettez à jour la configuration de chaque application et renouvelez les connexions de ses pools. Avant de reprendre les écritures, vérifiez qu’aucune application n’écrit encore sur la source.
 
 ## Récupérer une seule base {/* #une-base */}
 
@@ -76,3 +83,7 @@ pg_restore --single-transaction --no-owner --no-acl \
 L’import s’exécute dans une seule transaction. Les objets appartiennent à `app_owner` et les droits d’origine ne sont pas repris. Vérifiez que `commandes_recuperees` contient les valeurs antérieures à l’incident et que `facturation` conserve ses écritures plus récentes. Réattribuez les droits nécessaires avant de connecter l’application. Protégez l’archive, qui contient les données de la base.
 
 Si une colonne utilise une séquence, vérifiez qu’une nouvelle insertion génère un identifiant unique. Après une restauration, la séquence peut avoir avancé au-delà du dernier identifiant présent dans la table. Un écart dans la numérotation ne suffit pas à conclure à une perte de lignes.
+
+## Après la récupération
+
+Si la copie servait uniquement à extraire des données, [supprimez la copie temporaire](../tutorials.md#suppression) après validation de l’import. Si vos applications utilisent désormais la copie, conservez-la. Vérifiez le nom de l’instance et les connexions de chaque application avant toute suppression.

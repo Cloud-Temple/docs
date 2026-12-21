@@ -44,7 +44,14 @@ Collegati in lettura con i [parametri TLS della copia](../quickstart.md#connexio
 
 Confronta un prodotto interessato sulle due istanze. La copia deve mostrare il vecchio prezzo. Verifica anche una modifica precedente all’istante scelto.
 
-Per correggere solo i prezzi, esporta codici e prezzi dalla copia. Controlla le modifiche successive all’importazione prima di correggere l’origine. [Elimina la copia](../tutorials.md#suppression) dopo la verifica.
+Per correggere solo i prezzi, esporta codici e prezzi dalla copia. Controlla le modifiche successive all’importazione prima di correggere l’origine.
+
+## Collegare un’applicazione alla copia ripristinata {/* #reconnexion */}
+
+Se recuperi [un solo database](#une-base), passa alla sezione successiva. Prima di sostituire l’istanza originale con la copia, verifica tutti i database interessati. Le scritture sulla sorgente successive all’istante scelto non vengono trasferite automaticamente.
+
+1. Verifica le origini autorizzate e i permessi dell’account applicativo sulla copia. Dalla rete dell’applicazione, apri una nuova connessione con host, porta, parametri TLS e password della copia. Controlla i dati con questo account.
+2. Sospendi le scritture sulla sorgente e integra le modifiche successive da conservare. Aggiorna la configurazione di ogni applicazione e rinnova le connessioni dei pool. Prima di riprendere le scritture, verifica che nessuna applicazione scriva ancora sulla sorgente.
 
 ## Recuperare un solo database {/* #une-base */}
 
@@ -76,3 +83,7 @@ pg_restore --single-transaction --no-owner --no-acl \
 L’importazione avviene in un’unica transazione. Gli oggetti appartengono ad `app_owner` e i permessi originali non vengono copiati. Verifica che `commandes_recuperees` contenga i valori precedenti all’incidente e che `facturation` conservi le modifiche successive. Assegna i permessi necessari prima di collegare l’applicazione. Proteggi l’archivio perché contiene i dati del database.
 
 Se una colonna usa una sequenza, verifica che l’inserimento di una nuova riga generi un identificativo univoco. Dopo il ripristino, la sequenza può essere avanzata oltre l’ultimo identificativo della tabella. Un salto nella numerazione da solo non indica la perdita di righe.
+
+## Dopo il ripristino
+
+Se hai usato la copia solo per estrarre dati, [elimina la copia temporanea](../tutorials.md#suppression) dopo aver verificato l’importazione. Se le applicazioni ora usano la copia, conservala. Verifica il nome dell’istanza e le connessioni di ogni applicazione prima di procedere con qualsiasi eliminazione.
