@@ -147,7 +147,7 @@ La Console étant hébergée sur une infrastructure qualifiée SecNumCloud, son 
 
 L'**ajout** se fait depuis la Console, dans **Administration > Accès**. La page liste les adresses publiques autorisées ; le bouton **« Ajouter une IP »** en déclare une nouvelle, en notation CIDR, avec une description.
 
-Il vous faut le droit `console_public_access_read` pour consulter la liste, et `console_public_access_write` pour l'enrichir.
+Il vous faut le droit `console_public_access_read` pour consulter la liste, et `console_public_access_write` pour ajouter, modifier ou supprimer une adresse. Les propriétaires de l'organisation disposent de ces actions sans droit supplémentaire.
 
 Comptez une **dizaine de minutes** avant que la nouvelle adresse soit effective.
 
@@ -155,7 +155,9 @@ Comptez une **dizaine de minutes** avant que la nouvelle adresse soit effective.
 Il n'y a qu'une liste pour toute l'organisation. La page est atteignable depuis un tenant, mais **une adresse ajoutée là autorise l'accès à la Console pour toute l'organisation**, pas seulement pour ce tenant.
 :::
 
-La **suppression** d'une adresse, elle, passe par une **demande au support** depuis [Mon Assistant](./console_quickstart.md#mon-assistant). C'est délibéré : retirer un accès est une opération irréversible pour ceux qui se connectent derrière.
+La **suppression** d'une adresse se fait aussi depuis **Administration > Accès** : dans le menu d'actions de l'adresse, choisissez **Supprimer**, puis confirmez en saisissant l'adresse. Le même menu permet de modifier sa description.
+
+Supprimer une adresse coupe l'accès à la Console pour toutes les personnes qui se connectent depuis celle-ci, dans toute l'organisation.
 
 <img src={orgAccess} />
 

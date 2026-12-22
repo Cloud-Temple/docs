@@ -311,7 +311,7 @@ Le propriétaire de tenant est un rôle distinct du [propriétaire de l'organisa
 
 L'accès à la console de gestion cloud est strictement limité aux adresses IP préalablement autorisées, en conformité avec les exigences de la qualification SecNumCloud. Cette restriction garantit un niveau de sécurité renforcé en ne permettant l'accès qu'aux utilisateurs provenant de plages d'IP spécifiées, minimisant ainsi les risques d'accès non autorisés et protégeant l'infrastructure cloud selon les standards de sécurité les plus élevés.
 
-Note : *La suppression d'un IP autorisée se fait par une demande de support dans la console Cloud Temple.*
+Note : *Les adresses IP autorisées s'ajoutent, se modifient et se suppriment depuis __'Administration > Accès'__ : voir [Ajouter une adresse IP](../onboarding.md#ajouter-une-adresse-ip).*
 
 ### Consommation de ressource au sein d'un tenant
 
