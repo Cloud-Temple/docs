@@ -413,6 +413,7 @@ Dernière mise à jour le: 01/12/2026
 | public_cloud_vm_instances_management          | Offre VM Instances - Gestion des machines virtuelles, y compris leurs snapshots                                                        |
 | public_cloud_vm_instances_read                | Offre VM Instances - Consultation des machines virtuelles                                                                              |
 | public_cloud_vm_instances_snapshot            | Offre VM Instances - Création, suppression et restauration des snapshots d'une machine virtuelle                                       |
+| support_assistant_management                  | Mon Assistant - Consultation des conversations de tous les utilisateurs du tenant, en complément de support_assistant_read             |
 | support_assistant_read                        | Mon Assistant - Consultation de Mon Assistant et de ses propres conversations                                                          |
 | support_assistant_write                       | Mon Assistant - Envoi de messages à l'assistant et au support, ajout de pièces jointes, organisation de ses conversations              |
 | support_management                            | Consultation de l'ensemble des tickets de support du tenant                                                                            |

@@ -275,7 +275,7 @@ La page **Mon Assistant** classe vos conversations en trois sections : **Épingl
 - **Épingler** : garde en tête de liste les conversations que vous suivez.
 - **Dossiers** : créez des dossiers pour classer vos conversations. Une conversation appartient au plus à un dossier. Supprimer un dossier ne supprime pas ses conversations : elles restent dans les récentes.
 
-Vos conversations et vos dossiers vous sont propres : les autres utilisateurs du tenant ne les voient pas.
+Vos dossiers vous sont propres. Vos conversations ne sont visibles que par vous et par les utilisateurs du tenant qui disposent de la permission `support_assistant_management`.
 
 #### Permissions
 
@@ -285,6 +285,7 @@ Mon Assistant utilise les permissions suivantes :
 |---|---|
 | `support_assistant_read` | Consulter Mon Assistant et vos conversations |
 | `support_assistant_write` | Écrire à l'assistant et au support, joindre des fichiers, organiser vos conversations |
+| `support_assistant_management` | Consulter les conversations de tous les utilisateurs du tenant, en complément de `support_assistant_read` |
 
 Sans la permission `support_assistant_write`, Mon Assistant s'affiche en lecture seule. Les permissions s'attribuent par tenant : voir [Permissions disponibles](iam/concepts.md#permissions-disponibles-pour-les-utilisateurs-de-votre-organisation).
 

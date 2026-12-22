@@ -42,4 +42,4 @@ La permission `support_assistant_read` est nécessaire pour ouvrir Mon Assistant
 
 ## Les autres utilisateurs du tenant voient-ils mes conversations avec Mon Assistant ?
 
-Non. Vos conversations et vos dossiers vous sont propres. Lorsqu'une conversation donne lieu à un ticket, vos messages sont adressés à l'équipe de support Cloud Temple.
+Seuls les utilisateurs du tenant qui disposent de la permission `support_assistant_management` peuvent consulter les conversations de tous les utilisateurs. Vos dossiers vous restent propres. Lorsqu'une conversation donne lieu à un ticket, vos messages sont adressés à l'équipe de support Cloud Temple.
