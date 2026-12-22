@@ -2,15 +2,10 @@
 title: Visite de la Console
 ---
 import shivaProfil_006 from '@site/docs/console/images/shiva_profil_006.png'
-import shivaSupport from '@site/docs/console/images/shiva_support.png'
-import shivaSupport_01 from '@site/docs/console/images/shiva_support_01.png'
-import shivaSupport_02 from '@site/docs/console/images/shiva_support_02.png'
-import shivaSupport_03 from '@site/docs/console/images/shiva_support_03.png'
 import shivaOnboard_007 from '@site/docs/console/images/shiva_onboard_007.png'
 import shivaLogs from '@site/docs/console/images/shiva_logs.png'
 import shivaLogsDetail from '@site/docs/console/images/shiva_logs_detail.png'
 import shivaOnboard_009 from '@site/docs/console/images/shiva_onboard_009.png'
-import shivaSupportCriticities from '@site/docs/console/images/shiva_incident_criticities.png'
 import imgSelector from '@site/docs/console/images/shiva_org_selector.png'
 import imgDashboard from '@site/docs/console/images/shiva_org_dashboard.png'
 import imgTenants from '@site/docs/console/images/shiva_org_tenants.png'
@@ -163,7 +158,7 @@ Le montant du mois en cours est **prévisionnel** : il est estimé à partir des
 ### Journalisation et support
 
 - **Logs** — la page **Activités** retrace les opérations de lecture et d'écriture de l'organisation (onglets **Récents** / **Archivés**, filtres, export CSV) à des fins de traçabilité. Voir la section [Journalisation — Suivi des Activités](#journalisation---suivi-des-activités) ci-dessous.
-- **Support** — la page **Support** centralise les **tickets de l'organisation** (indicateurs, création de ticket, filtres, export). La création et le suivi des demandes sont décrits dans la section [Accès au support technique](#accès-au-support-technique) ci-dessous.
+- **Support** — la page **Support** liste les **tickets de l'organisation** (indicateurs, filtres, export). Pour ouvrir une demande et échanger avec l'équipe de support, passez par **Mon Assistant** depuis un tenant : voir [Accès au support technique](#accès-au-support-technique) ci-dessous.
 
 ## Accès aux fonctionnalités utilisateur via l'interface web
 
@@ -209,26 +204,94 @@ La configuration est faite pour chaque tenant [tenant](iam/concepts.md#tenant).
 
 ## Accès au support technique
 
-À tout moment, vous pouvez contacter __l'équipe de support Cloud Temple__ via __l'icône 'bouée'__ situé en haut à droite de l'écran.
+À tout moment, vous pouvez contacter __l'équipe de support Cloud Temple__ depuis **Mon Assistant**, accessible par __l'icône 'bouée'__ située en haut à droite de l'écran.
 
-<img src={shivaSupport} />
+### Mon Assistant (bêta) {/* #mon-assistant */}
 
-Vous serez guidé pendant tout le processus de demande de support.
+:::info[Fonctionnalité en bêta]
+Mon Assistant est en bêta.
+:::
 
-La première étape est l'identification du type de demande de support :
+Mon Assistant réunit dans une même interface un assistant IA et vos échanges avec l'équipe de support Cloud Temple :
 
-- Demander un conseil sur l'utilisation d'un produit (hors incident),
-- Demander une assistance en lien avec votre compte client,
-- Déclarer un incident ou demander un support technique.
-- Demander l'assistance d'un service professionnel (mise à disposition d'un ingénieur Cloud Temple sur une problématique).
+- l'assistant IA répond en direct à vos questions sur la Console et sur vos ressources. Il fonctionne en **lecture seule** : il ne modifie pas vos ressources ;
+- si l'assistant ne peut pas régler votre demande, il ouvre un ticket au support. La conversation devient alors le fil de ce ticket : les réponses de l'équipe y arrivent et vous y répondez directement.
 
-<img src={shivaSupport_01} />
+Toutes vos demandes de support passent par Mon Assistant. Une visite guidée est disponible dans la page **Tutoriels** : **Visite guidée de Mon Assistant**.
 
-Vous avez ensuite la possibilité de donner des précisions et d'inclure des fichiers (image ou journaux par exemple).
+#### Ouvrir Mon Assistant
 
-Le commanditaire peut également préciser un niveau de criticité (P1 à P5) dans la description du ticket, dans le cas d'un incident de sécurité, tel que:
+- **Icône bouée**, en haut à droite : entrées **Nouvelle conversation** et **Mes conversations**. Un badge indique le nombre de conversations qui attendent une action de votre part ou qui ont reçu une réponse non lue.
+- **Menu latéral** : entrée **Mon Assistant** du groupe **Administration**, pour les utilisateurs qui ont accès à ce groupe.
+- **Boutons « Contacter le support »** des messages d'erreur de la Console : ils ouvrent une conversation sans quitter la page en cours.
 
-<img src={shivaSupportCriticities} />
+Une conversation reste ouverte quand vous changez de page : vous la retrouvez dans les onglets en bas à droite de l'écran, d'où vous pouvez aussi l'ouvrir en pleine page.
+
+#### Démarrer une conversation
+
+L'écran d'accueil, **Comment pouvons-nous vous aider ?**, vous propose de saisir directement votre question ou de partir d'un modèle :
+
+- **J'ai un incident**
+- **Je n'arrive pas à accéder à…**
+- **Performances dégradées**
+- **Comment faire… dans la console ?**
+- **J'ai un feedback** : votre avis sur la Console.
+
+Un modèle vous pose quelques questions (produit, ressource, depuis quand, impact sur la production…). Vos réponses composent le premier message de la conversation.
+
+Dans une conversation :
+
+- un message compte au plus 10 000 caractères ;
+- vous pouvez dicter votre message : relisez la transcription avant de l'envoyer ;
+- vous pouvez joindre **un fichier par message**, accompagné d'un texte. Taille maximale : 10 Mo. Formats acceptés : `txt`, `md`, `markdown`, `csv`, `json`, `pdf`, `png`, `jpg`, `jpeg`, `webp`, `gif`.
+
+Pour un incident de sécurité, précisez dans votre message son niveau de criticité, de P1 à P5 : voir les [niveaux de criticité](#niveaux-de-criticité).
+
+#### Suivre un ticket depuis la conversation
+
+Un ticket est ouvert dans deux cas :
+
+- **par l'assistant**, s'il ne peut pas régler votre demande : la conversation affiche **Ticket #… créé.** ;
+- **à votre initiative**, si l'assistant ne peut pas répondre. Il vous propose alors d'ouvrir une demande auprès du support : choisissez **Créer une demande de support** ou **Déclarer un incident**, puis décrivez votre demande. Votre message devient la description du ticket.
+
+Une fois le ticket ouvert :
+
+- vous échangez directement avec l'équipe de support Cloud Temple : l'assistant IA se met en pause, et le bandeau de saisie indique **Vous écrivez au support Cloud Temple** ;
+- les réponses de l'équipe arrivent dans la conversation, signées **Support Cloud Temple** ;
+- la carte **Contexte du ticket** affiche l'objet, le statut du ticket et la partie dont une action est attendue ;
+- le bouton **Fermer le ticket** reste disponible à tout moment ; une note de satisfaction de 1 à 4 vous est alors demandée ;
+- le lien des courriels de suivi du ticket ouvre directement la conversation.
+
+Lorsque l'équipe de support vous demande de valider la résolution, la conversation affiche **Le problème est-il résolu ?**. Si vous confirmez, une note de satisfaction de 1 à 4 est demandée, accompagnée d'un motif si la note est inférieure à 3.
+
+Une conversation fermée reste consultable, avec l'historique de son ticket.
+
+#### Retrouver et organiser vos conversations
+
+La page **Mon Assistant** classe vos conversations en trois sections : **Épinglées**, **Dossiers** et **Récentes**. Le titre de chaque conversation est généré automatiquement.
+
+- **Rechercher** : recherche d'une conversation par son titre.
+- **Filtres** : canal (**Assistant IA** ou **Support**), statut du ticket, nature (**Incident** ou **Demande**), produit et priorité. L'interrupteur **Conversations fermées** affiche ou masque les conversations fermées.
+- **Épingler** : garde en tête de liste les conversations que vous suivez.
+- **Dossiers** : créez des dossiers pour classer vos conversations. Une conversation appartient au plus à un dossier. Supprimer un dossier ne supprime pas ses conversations : elles restent dans les récentes.
+
+Vos dossiers vous sont propres. Vos conversations ne sont visibles que par vous et par les utilisateurs du tenant qui disposent de la permission `support_assistant_management`.
+
+#### Permissions
+
+Mon Assistant utilise les permissions suivantes :
+
+| Permission | Accès |
+|---|---|
+| `support_assistant_read` | Consulter Mon Assistant et vos conversations |
+| `support_assistant_write` | Écrire à l'assistant et au support, joindre des fichiers, organiser vos conversations |
+| `support_assistant_management` | Consulter les conversations de tous les utilisateurs du tenant, en complément de `support_assistant_read` |
+
+Sans la permission `support_assistant_write`, Mon Assistant s'affiche en lecture seule. Les permissions s'attribuent par tenant : voir [Permissions disponibles](iam/concepts.md#permissions-disponibles-pour-les-utilisateurs-de-votre-organisation).
+
+#### Niveaux de criticité {/* #niveaux-de-criticité */}
+
+Pour un incident de sécurité, précisez dans votre message l'un des niveaux de criticité suivants.
 
 __CRITIQUE (P1)__:
 
@@ -264,12 +327,6 @@ __BASSE (P4)__:
 __SERVICE OPÉRATIONNEL (P5)__:
 
 - Service opérationnel sans risque immédiat
-
-<img src={shivaSupport_02} />
-
-Une fois votre demande effectuée, il est possible de retrouver vos demandes via __l'icône 'bouée'__ situé en haut à droite de l'écran :
-
-<img src={shivaSupport_03} />
 
 ## Journalisation - Suivi des Activités
 

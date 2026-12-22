@@ -31,7 +31,7 @@ Le modèle sur lequel repose la Console (organisation, tenants, utilisateurs et 
 | Provider Terraform | Provider `Cloud-Temple/cloudtemple`, publié sur le Terraform Registry : voir le [provider Terraform](../terraform/terraform.md). |
 | Serveur MCP | Connexion d'un client d'IA compatible MCP (*Model Context Protocol*) à votre tenant, pour interroger votre environnement. |
 | Suivi des opérations | [Opérations planifiées et incidents](./status.md), [journal des activités](#activités). |
-| Support | Création et suivi des demandes de support depuis la Console. |
+| Support | [Mon Assistant](./console_quickstart.md#mon-assistant) (bêta) : un assistant IA répond à vos questions et ouvre un ticket au support si besoin, puis vous suivez vos échanges avec l'équipe de support depuis la Console. |
 
 ## Architecture
 

@@ -10,7 +10,6 @@ import tenantNew from '@site/docs/console/images/shiva_org_tenant_new.png'
 import orgAccess from '@site/docs/console/images/shiva_org_access.png'
 import shivaOnboard_004 from '@site/docs/console/iam/images/shiva_onboard_004.png'
 import shivaOnboard_005 from '@site/docs/console/iam/images/shiva_onboard_005.png'
-import supportSelectProduct from '@site/docs/console/images/console_support_new_ticket_select_product.png'
 import tenantProductsEdit from '@site/docs/console/images/shiva_org_tenant_products_edit.png'
 import shivaOnboard_008 from '@site/docs/console/images/shiva_onboard_008.png'
 
@@ -148,7 +147,7 @@ La Console étant hébergée sur une infrastructure qualifiée SecNumCloud, son 
 
 L'**ajout** se fait depuis la Console, dans **Administration > Accès**. La page liste les adresses publiques autorisées ; le bouton **« Ajouter une IP »** en déclare une nouvelle, en notation CIDR, avec une description.
 
-Il vous faut le droit `console_public_access_read` pour consulter la liste, et `console_public_access_write` pour l'enrichir.
+Il vous faut le droit `console_public_access_read` pour consulter la liste, et `console_public_access_write` pour ajouter, modifier ou supprimer une adresse. Les propriétaires de l'organisation disposent de ces actions sans droit supplémentaire.
 
 Comptez une **dizaine de minutes** avant que la nouvelle adresse soit effective.
 
@@ -156,7 +155,9 @@ Comptez une **dizaine de minutes** avant que la nouvelle adresse soit effective.
 Il n'y a qu'une liste pour toute l'organisation. La page est atteignable depuis un tenant, mais **une adresse ajoutée là autorise l'accès à la Console pour toute l'organisation**, pas seulement pour ce tenant.
 :::
 
-La **suppression** d'une adresse, elle, passe par une **demande de support** depuis la Console. C'est délibéré : retirer un accès est une opération irréversible pour ceux qui se connectent derrière.
+La **suppression** d'une adresse se fait aussi depuis **Administration > Accès** : dans le menu d'actions de l'adresse, choisissez **Supprimer**, puis confirmez en saisissant l'adresse. Le même menu permet de modifier sa description.
+
+Supprimer une adresse coupe l'accès à la Console pour toutes les personnes qui se connectent depuis celle-ci, dans toute l'organisation.
 
 <img src={orgAccess} />
 
@@ -288,19 +289,17 @@ Le produit que vous voulez n'apparaît pas dans votre Console ? Deux cas :
 - **Service managé hors Console** (Kubernetes managé, bases de données managées, AIOps) : il n'apparaîtra pas dans la Console. Demandez-le à votre interlocuteur commercial ; les équipes Cloud Temple le mettent en service.
 - **Autre produit** : il n'est pas encore à votre catalogue. Suivez ces étapes :
 
-1. Depuis la Console, créez une **demande de support**
-2. Indiquez le **produit** concerné, et le volume envisagé si vous le connaissez
+1. Depuis un tenant, ouvrez [Mon Assistant](./console_quickstart.md#mon-assistant) et décrivez votre besoin : le **produit** concerné, et le volume envisagé si vous le connaissez
+2. Votre demande est transmise au support par un ticket, que vous suivez dans la conversation
 3. Nous revenons vers vous sur les conditions
 4. Une fois validé, le produit apparaît dans votre Console
 5. Vous pouvez l'activer sur un ou plusieurs tenants
-
-<img src={supportSelectProduct} />
 
 #### Changer de niveau de support
 
 Trois niveaux existent, présentés sur [notre site](https://www.cloud-temple.com/produits/niveaux-de-support).
 
-Vous pouvez monter ou descendre de niveau : faites-en la demande par le support depuis la Console, ou auprès de votre interlocuteur commercial.
+Vous pouvez monter ou descendre de niveau : faites-en la demande depuis [Mon Assistant](./console_quickstart.md#mon-assistant), ou auprès de votre interlocuteur commercial.
 
 ---
 

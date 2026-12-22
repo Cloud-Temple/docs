@@ -311,7 +311,7 @@ Le propriétaire de tenant est un rôle distinct du [propriétaire de l'organisa
 
 L'accès à la console de gestion cloud est strictement limité aux adresses IP préalablement autorisées, en conformité avec les exigences de la qualification SecNumCloud. Cette restriction garantit un niveau de sécurité renforcé en ne permettant l'accès qu'aux utilisateurs provenant de plages d'IP spécifiées, minimisant ainsi les risques d'accès non autorisés et protégeant l'infrastructure cloud selon les standards de sécurité les plus élevés.
 
-Note : *La suppression d'un IP autorisée se fait par une demande de support dans la console Cloud Temple.*
+Note : *Les adresses IP autorisées s'ajoutent et se suppriment depuis __'Administration > Accès'__, où leur description se modifie également : voir [Ajouter une adresse IP](../onboarding.md#ajouter-une-adresse-ip).*
 
 ### Consommation de ressource au sein d'un tenant
 
@@ -352,7 +352,7 @@ Une permission de type `snapshot` ne donne aucun droit sur la machine virtuelle 
 Restaurer un snapshot ramène la machine virtuelle à l'état du snapshot : les données écrites depuis sont perdues. Une permission de type `snapshot` reste donc un droit sensible.
 :::
 
-Dernière mise à jour le: 01/12/2026
+Dernière mise à jour le: 22/12/2026
 
 | Nom de la permission                          | Description de la permission                                                                                                           |
 | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
@@ -413,6 +413,9 @@ Dernière mise à jour le: 01/12/2026
 | public_cloud_vm_instances_management          | Offre VM Instances - Gestion des machines virtuelles, y compris leurs snapshots                                                        |
 | public_cloud_vm_instances_read                | Offre VM Instances - Consultation des machines virtuelles                                                                              |
 | public_cloud_vm_instances_snapshot            | Offre VM Instances - Création, suppression et restauration des snapshots d'une machine virtuelle                                       |
+| support_assistant_management                  | Mon Assistant - Consultation des conversations de tous les utilisateurs du tenant, en complément de support_assistant_read             |
+| support_assistant_read                        | Mon Assistant - Consultation de Mon Assistant et de ses propres conversations                                                          |
+| support_assistant_write                       | Mon Assistant - Envoi de messages à l'assistant et au support, ajout de pièces jointes, organisation de ses conversations              |
 | support_management                            | Consultation de l'ensemble des tickets de support du tenant                                                                            |
 | support_read                                  | Consultation de ses propres tickets de support sur le tenant                                                                           |
 | support_write                                 | Création d'un ticket de support sur le tenant                                                                                          |
