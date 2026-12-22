@@ -94,7 +94,7 @@ La génération d'une clé API, aussi appelée __Personal Access Token (PAT)__, 
 
 ## Comment autoriser une nouvelle adresse IP à accéder à la Console ?
 
-La Console étant hébergée sur une infrastructure qualifiée SecNumCloud, son accès est limité aux adresses IP publiques autorisées. La liste est celle de l'__organisation__ : elle se consulte, s'enrichit et se modifie depuis __'Administration > Accès'__, avec les droits `console_public_access_read` et `console_public_access_write`. La suppression d'une adresse se fait aussi depuis cette page, avec confirmation.
+La Console étant hébergée sur une infrastructure qualifiée SecNumCloud, son accès est limité aux adresses IP publiques autorisées. La liste est celle de l'__organisation__ : elle se consulte et s'enrichit depuis __'Administration > Accès'__, où la description d'une adresse se modifie également, avec les droits `console_public_access_read` et `console_public_access_write`. La suppression d'une adresse se fait aussi depuis cette page, avec confirmation.
 
 Voir [Ajouter une adresse IP](../onboarding.md#ajouter-une-adresse-ip).
 

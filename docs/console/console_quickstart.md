@@ -221,7 +221,7 @@ Toutes vos demandes de support passent par Mon Assistant. Une visite guidée est
 
 #### Ouvrir Mon Assistant
 
-- **Icône bouée**, en haut à droite : entrées **Nouvelle conversation** et **Mes conversations**. Un badge indique le nombre de conversations qui attendent une action de votre part.
+- **Icône bouée**, en haut à droite : entrées **Nouvelle conversation** et **Mes conversations**. Un badge indique le nombre de conversations qui attendent une action de votre part ou qui ont reçu une réponse non lue.
 - **Menu latéral** : entrée **Mon Assistant** du groupe **Administration**, pour les utilisateurs qui ont accès à ce groupe.
 - **Boutons « Contacter le support »** des messages d'erreur de la Console : ils ouvrent une conversation sans quitter la page en cours.
 
@@ -243,7 +243,7 @@ Dans une conversation :
 
 - un message compte au plus 10 000 caractères ;
 - vous pouvez dicter votre message : relisez la transcription avant de l'envoyer ;
-- vous pouvez joindre **un fichier par message**, accompagné d'un texte. Taille maximale : 10 Mo. Formats acceptés : `txt`, `md`, `csv`, `json`, `pdf`, `png`, `jpg`, `jpeg`, `webp`, `gif`.
+- vous pouvez joindre **un fichier par message**, accompagné d'un texte. Taille maximale : 10 Mo. Formats acceptés : `txt`, `md`, `markdown`, `csv`, `json`, `pdf`, `png`, `jpg`, `jpeg`, `webp`, `gif`.
 
 Pour un incident de sécurité, précisez dans votre message son niveau de criticité, de P1 à P5 : voir les [niveaux de criticité](#niveaux-de-criticité).
 
@@ -259,7 +259,7 @@ Une fois le ticket ouvert :
 - vous échangez directement avec l'équipe de support Cloud Temple : l'assistant IA se met en pause, et le bandeau de saisie indique **Vous écrivez au support Cloud Temple** ;
 - les réponses de l'équipe arrivent dans la conversation, signées **Support Cloud Temple** ;
 - la carte **Contexte du ticket** affiche l'objet, le statut du ticket et la partie dont une action est attendue ;
-- le bouton **Fermer le ticket** reste disponible à tout moment ;
+- le bouton **Fermer le ticket** reste disponible à tout moment ; une note de satisfaction de 1 à 4 vous est alors demandée ;
 - le lien des courriels de suivi du ticket ouvre directement la conversation.
 
 Lorsque l'équipe de support vous demande de valider la résolution, la conversation affiche **Le problème est-il résolu ?**. Si vous confirmez, une note de satisfaction de 1 à 4 est demandée, accompagnée d'un motif si la note est inférieure à 3.
@@ -268,10 +268,10 @@ Une conversation fermée reste consultable, avec l'historique de son ticket.
 
 #### Retrouver et organiser vos conversations
 
-La page **Mon Assistant** classe vos conversations en trois sections : **Épinglées**, **Dossiers** et **Récentes**. Leur titre est généré automatiquement.
+La page **Mon Assistant** classe vos conversations en trois sections : **Épinglées**, **Dossiers** et **Récentes**. Le titre de chaque conversation est généré automatiquement.
 
 - **Rechercher** : recherche d'une conversation par son titre.
-- **Filtres** : type (**Assistant IA** ou **Support**), statut du ticket, nature (**Incident** ou **Demande**), produit et priorité. L'interrupteur **Conversations fermées** affiche ou masque les conversations fermées.
+- **Filtres** : canal (**Assistant IA** ou **Support**), statut du ticket, nature (**Incident** ou **Demande**), produit et priorité. L'interrupteur **Conversations fermées** affiche ou masque les conversations fermées.
 - **Épingler** : garde en tête de liste les conversations que vous suivez.
 - **Dossiers** : créez des dossiers pour classer vos conversations. Une conversation appartient au plus à un dossier. Supprimer un dossier ne supprime pas ses conversations : elles restent dans les récentes.
 

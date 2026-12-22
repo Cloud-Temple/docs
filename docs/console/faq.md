@@ -38,7 +38,7 @@ Non. Elles tracent les opérations réalisées sur la Console et son API, pas le
 
 ## Pourquoi Mon Assistant n'apparaît-il pas dans ma Console ?
 
-La permission `support_assistant_read` est nécessaire pour ouvrir Mon Assistant, et `support_assistant_write` pour y écrire. Les permissions s'attribuent par tenant : demandez-les à l'administrateur de votre tenant. Voir [Mon Assistant](./console_quickstart.md#mon-assistant).
+Mon Assistant est disponible depuis un tenant, pas depuis la vue organisation. La permission `support_assistant_read` est nécessaire pour l'ouvrir, et `support_assistant_write` pour y écrire. Les permissions s'attribuent par tenant : demandez-les à l'administrateur de votre tenant. Voir [Mon Assistant](./console_quickstart.md#mon-assistant).
 
 ## Les autres utilisateurs du tenant voient-ils mes conversations avec Mon Assistant ?
 
