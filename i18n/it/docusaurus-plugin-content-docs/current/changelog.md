@@ -8,7 +8,7 @@ displayed_sidebar: docSidebar
 ### 23 dicembre 2026 – DBaaS
 
 - Confronta le [offerte Solo e Duo](./dbaas/concepts.md#offres), scegli una [modalità di failover](./dbaas/concepts.md#bascule) e prepara la [ripresa delle scritture dopo un failover](./dbaas/faq.md#duo).
-- Trova nei [concetti DBaaS](./dbaas/concepts.md) i [limiti del servizio](./dbaas/concepts.md#limites), le versioni PostgreSQL disponibili, l’impegno di disponibilità, la reversibilità e l’hosting del servizio.
+- Trova nei [concetti DBaaS](./dbaas/concepts.md) i [limiti del servizio](./dbaas/concepts.md#limiti), le versioni PostgreSQL disponibili, l’impegno di disponibilità, la reversibilità e l’hosting del servizio.
 - Prima di trasferire le applicazioni su una copia ripristinata, leggi [cosa non consente questa copia](./dbaas/tutorials/postgresql/restauration.md#reconnexion): non può essere a sua volta ripristinata a un istante preciso.
 
 ### 21 dicembre 2026 – DBaaS
