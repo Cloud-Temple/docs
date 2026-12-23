@@ -1,6 +1,6 @@
 ---
 title: Vue d’ensemble de DBaaS
-description: Créez et administrez des instances PostgreSQL Solo et Duo depuis la Console Cloud Temple.
+description: Créez et administrez des instances PostgreSQL depuis la Console Cloud Temple.
 ---
 
 import Link from '@docusaurus/Link';
@@ -9,7 +9,7 @@ import Link from '@docusaurus/Link';
 
 **DBaaS** (*Database as a Service*) permet de créer et d’administrer des instances de bases de données depuis la Console Cloud Temple. Cloud Temple exploite les serveurs, maintient le moteur et assure les sauvegardes. Vous gérez vos bases, vos données et les accès de vos applications.
 
-Le moteur proposé est **PostgreSQL**. L’offre **Solo**, qui repose sur un serveur, est disponible à la commande dans **Bases de données → Instances**. L’offre **Duo** est réservée aux organisations participant au pilote. [Comparer Solo et Duo](./concepts.md#offres). Pour préparer une bascule ou une restauration Duo, consultez la [FAQ](./faq.md#duo).
+Le moteur proposé est **PostgreSQL**. L’offre **Solo**, qui repose sur un serveur, est disponible à la commande dans **Bases de données → Instances**.
 
 Si vous exploitez PostgreSQL sur Kubernetes, consultez la documentation de <Link to="/managed_postgresql">PostgreSQL Managé</Link>.
 

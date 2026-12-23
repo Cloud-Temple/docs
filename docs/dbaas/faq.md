@@ -1,17 +1,17 @@
 ---
 title: Questions fréquentes
-description: Résolvez les problèmes courants de création, de connexion, de droits SQL et de restauration de PostgreSQL Solo et Duo.
+description: Résolvez les problèmes courants de création, de connexion, de droits SQL et de restauration de DBaaS PostgreSQL.
 ---
 
 # Questions fréquentes sur DBaaS PostgreSQL
 
 ## Je ne peux pas créer d’instance. Que vérifier ?
 
-Vérifiez le tenant sélectionné dans la Console. Si la rubrique est absente ou si vous pouvez uniquement consulter les instances, demandez à votre administrateur de vérifier l’activation de DBaaS et vos [permissions](../console/iam/concepts.md). La consultation nécessite `dbaas_read` et la création nécessite `dbaas_write`. Si une offre apparaît en grisé, vérifiez sa disponibilité pour votre organisation. Un droit d’écriture ne donne pas accès à une offre en pilote.
+Vérifiez le tenant sélectionné dans la Console. Si la rubrique est absente ou si vous pouvez uniquement consulter les instances, demandez à votre administrateur de vérifier l’activation de DBaaS et vos [permissions](../console/iam/concepts.md). La consultation nécessite `dbaas_read` et la création nécessite `dbaas_write`. Une offre grisée dans le formulaire n’est pas disponible à la commande.
 
 ## Que se passe-t-il si je choisis « Automatique » pour la zone de disponibilité ?
 
-**Automatique** sélectionne une zone pour Solo et deux zones distinctes pour Duo. La bascule entre les serveurs Duo est un réglage indépendant. Elle reste manuelle pendant le pilote.
+Le service sélectionne une zone parmi celles proposées. Cette zone ne change pas après la création de l’instance.
 
 ## Pourquoi un gabarit est-il indisponible ?
 
@@ -45,9 +45,7 @@ L’état de l’instance ne garantit pas que votre réseau permet la connexion.
 
 ## Pourquoi mon client refuse-t-il le certificat ?
 
-**Solo** — Conservez le nom DNS indiqué dans **Connexion**. Une adresse IP ou un alias peut ne pas correspondre au nom du certificat. Vérifiez ensuite que le client utilise la [bonne autorité de certification](./tutorials/postgresql/quickstart.md#connexion). Si le client interprète `system` comme un nom de fichier, contrôlez sa version et configurez le magasin de confiance pris en charge par votre pilote. Gardez `verify-full` activé.
-
-Sur une Duo du pilote, utilisez les paramètres de connexion fournis pour cette instance. Le mode `verify-ca` vérifie la chaîne de certification sans contrôler le nom d’hôte. Si votre application exige `verify-full`, vérifiez la compatibilité avec le support avant le déploiement.
+Conservez le nom DNS indiqué dans **Connexion**. Une adresse IP ou un alias peut ne pas correspondre au nom du certificat. Vérifiez ensuite que le client utilise la [bonne autorité de certification](./tutorials/postgresql/quickstart.md#connexion). Si le client interprète `system` comme un nom de fichier, contrôlez sa version et configurez le magasin de confiance pris en charge par votre pilote. Gardez `verify-full` activé.
 
 ## Puis-je réafficher un mot de passe ?
 
@@ -59,19 +57,9 @@ Le profil **Lecture/écriture** porte sur les données. Utilisez `app_owner` pou
 
 ## Que se passe-t-il en cas de panne ou de maintenance ?
 
-En cas de perte du serveur Solo, Cloud Temple rétablit le service à partir des sauvegardes. Toutes les bases de l’instance restent indisponibles pendant cette intervention. Une maintenance du moteur peut également interrompre les connexions. Prévoyez la reconnexion de vos applications.
+En cas de perte du serveur, Cloud Temple rétablit le service à partir des sauvegardes. Toutes les bases de l’instance restent indisponibles pendant cette intervention. Une maintenance du moteur peut également interrompre les connexions. Prévoyez la reconnexion de vos applications.
 
 En cas de perte du serveur, les écritures postérieures au dernier instant récupérable peuvent être perdues. Avant de reprendre les écritures, vérifiez les paramètres de connexion dans la Console et contrôlez les dernières transactions de l’application.
-
-**Duo** — Si le serveur principal est indisponible, contactez le support pendant le pilote. Avant la bascule manuelle, vérifiez avec lui si le second serveur est à jour. Une bascule vers une copie en retard peut entraîner la perte des dernières écritures.
-
-## Comment reprendre les écritures après une bascule Duo ? {/* #duo */}
-
-Une bascule change le serveur principal et peut interrompre les sessions SQL. Après confirmation de la bascule, vérifiez les paramètres de connexion de l’instance, ouvrez de nouvelles sessions et contrôlez les dernières transactions validées avant de rejouer une écriture dont le résultat est incertain.
-
-## Que crée la restauration d’une instance Duo ?
-
-Si la restauration est disponible pour votre Duo, elle crée une nouvelle Duo avec le même gabarit et le même volume. Le service choisit automatiquement deux zones distinctes. La source reste intacte. Pour continuer sur la copie, utilisez ses propres paramètres de connexion.
 
 ## Puis-je lancer une sauvegarde à la demande ou prolonger la rétention ?
 

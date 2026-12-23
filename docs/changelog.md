@@ -14,9 +14,8 @@ displayed_sidebar: docSidebar
 
 - Consultez les [caractéristiques de PostgreSQL Solo](./dbaas/concepts.md) et la [FAQ](./dbaas/faq.md) pour préparer les accès réseau, anticiper les interruptions de service et conserver une copie de vos données au-delà de sept jours.
 - Suivez l’[exemple d’export et d’import](./dbaas/tutorials/postgresql/restauration.md#une-base) pour récupérer une seule base depuis une copie restaurée.
-- Comparez [PostgreSQL Solo et Duo](./dbaas/concepts.md#offres) et découvrez les limites de la bascule manuelle pendant le pilote.
 - Découvrez comment [anticiper un besoin de capacité supplémentaire](./dbaas/faq.md#capacite), [contrôler une opération en cours](./dbaas/faq.md#suivi) et [reconnecter une application après restauration](./dbaas/tutorials/postgresql/restauration.md#reconnexion).
-- Comparez les [gabarits Solo et Duo](./dbaas/concepts.md#gabarits) et vérifiez les [permissions DBaaS](./console/iam/concepts.md) à attribuer dans votre tenant.
+- Comparez les [gabarits PostgreSQL](./dbaas/concepts.md#gabarits) et vérifiez les [permissions DBaaS](./console/iam/concepts.md) à attribuer dans votre tenant.
 
 ### 16 Décembre 2026 : DBaaS PostgreSQL
 

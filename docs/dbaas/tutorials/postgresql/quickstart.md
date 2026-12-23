@@ -36,9 +36,9 @@ import suivi from '@site/docs/dbaas/images/dbaas_suivi_001.png';
 
 <img src={placement} alt="Placement automatique et zones de disponibilité proposées" loading="lazy" />
 
-**Étape 4.** Dans **Configuration**, sélectionnez **Solo** si plusieurs offres sont proposées. Choisissez un gabarit et indiquez le stockage souhaité. Le formulaire précise les limites applicables au gabarit. [Comparer les gabarits](../../concepts.md#gabarits).
+**Étape 4.** Dans **Configuration**, indiquez le stockage souhaité, sélectionnez le type **Solo** et choisissez un gabarit. Le formulaire précise les limites applicables au gabarit. [Comparer les gabarits](../../concepts.md#gabarits).
 
-<img src={configuration} alt="Configuration de PostgreSQL Solo avec un gabarit S et 5 Gio de stockage" loading="lazy" />
+<img src={configuration} alt="Choix du gabarit Solo S parmi les gabarits proposés" loading="lazy" />
 
 **Étape 5.** Dans **Accès**, ajoutez au moins une source autorisée au format CIDR. Pour une seule adresse, utilisez le suffixe `/32`. L’exemple fictif `203.0.113.42/32` doit être remplacé par votre adresse de sortie.
 
