@@ -76,7 +76,7 @@ npm install sequelize@6 pg@8 pg-hstore@2 @inquirer/prompts@7
 
 Créez `mesures.mjs`. Le modèle reprend la table existante. Ici, `psql` exige la liaison au canal TLS. Le pilote Node.js l’utilise si le serveur la propose, mais ne l’impose pas. Avec `system`, Node.js utilise ses autorités de confiance par défaut. Le mot de passe est demandé au lancement.
 
-Le script reprend le mode SSL de votre terminal. Avec `verify-ca`, il vérifie que le certificat vient de l’autorité DBaaS, sans contrôler le nom du serveur. Avec tout autre mode, il contrôle les deux.
+Le script reprend le mode SSL de votre terminal. Avec `verify-ca` et le certificat racine DBaaS, il vérifie l’autorité de certification sans contrôler le nom du serveur. Dans tous les autres cas, il contrôle les deux.
 
 ```js
 import { readFileSync } from 'node:fs';

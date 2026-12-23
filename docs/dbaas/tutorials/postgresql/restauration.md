@@ -40,7 +40,7 @@ Lorsque la nouvelle instance affiche **En fonctionnement**, ouvrez sa fiche. Uti
 
 Sur **la nouvelle instance**, renouvelez le mot de passe de chaque compte SQL secondaire avant de le réutiliser. Vérifiez les données attendues avant de modifier la configuration de vos applications.
 
-Si le service ne peut pas restaurer l’instant choisi, il supprime automatiquement la nouvelle instance. Son nom reste réservé.
+Si le service confirme que l’instant choisi ne peut pas être restauré, il supprime automatiquement la nouvelle instance. Son nom reste réservé. Si le résultat est encore en cours de vérification, consultez l’activité et la liste des instances avant de relancer une demande. Si la situation persiste, contactez le support.
 
 ## Vérifier la copie
 

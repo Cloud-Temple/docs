@@ -97,6 +97,8 @@ Ouvrez **Métriques** et consultez la date de la mesure. Sur une instance récen
 
 Le [mode de bascule](../../concepts.md#bascule) se modifie sur une instance existante. Vérifiez d’abord l’état de l’instance. Si elle attend votre ordre après la perte du serveur principal, le passage en mode automatique déclenche aussitôt la bascule lorsqu’elle est possible sans perte. Les connexions en cours sont alors coupées.
 
+Après une bascule, vérifiez aussi que le mode actif est bien celui que vous avez choisi.
+
 Si des écritures risquent d’être perdues, le changement de mode ne déclenche rien. Lisez [Comment reprendre les écritures après une bascule Duo ?](../../faq.md#duo) avant de donner votre accord.
 
 ## Supprimer une instance {/* #suppression */}

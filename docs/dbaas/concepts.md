@@ -57,7 +57,7 @@ Vos applications se connectent par Internet, en TLS, avec l’hôte et le port p
 | --- | --- | --- |
 | Serveurs | Un serveur, dans une zone | Deux serveurs, dans deux zones |
 | Copies des données | Une copie | Deux copies, avec réplication synchrone |
-| Perte d’un serveur | Remise en service à partir des sauvegardes | Bascule vers le second serveur |
+| Perte du serveur principal | Remise en service à partir des sauvegardes | Bascule vers le second serveur, selon son état et le mode choisi |
 | Gabarits | S à 8XL | M à 8XL |
 | Sauvegardes automatiques et restauration à un instant précis | Oui | Oui |
 
@@ -170,10 +170,12 @@ Lors d’une **bascule**, le second serveur devient le serveur principal. Vous c
 | Le serveur principal est perdu, le second est à jour | Le second prend le relais, automatiquement ou sur votre ordre selon le mode choisi. Les écritures confirmées sont conservées. Si l’ancien serveur principal ne revient pas, Cloud Temple le recrée |
 | Le serveur principal est perdu, le second est en retard ou son état ne peut pas être confirmé | Aucune bascule automatique, quel que soit le mode. Vous choisissez : attendre le retour du serveur principal, ou basculer en acceptant de perdre des écritures déjà confirmées. Vos bases restent indisponibles jusqu’à votre décision ou au retour du serveur |
 | Le second serveur est perdu | Les écritures sont suspendues un court moment, puis reprennent sur le serveur principal seul. Cloud Temple recrée le second serveur |
-| La zone qui porte l’accès réseau aux bases est perdue | Cloud Temple rétablit l’accès par une intervention manuelle. Vos bases restent inaccessibles jusque-là, mais leurs données sont conservées dans l’autre zone |
+| La zone qui porte l’accès réseau aux bases est perdue | Cloud Temple rétablit l’accès par une intervention manuelle. Vos bases restent inaccessibles jusque-là. Les données déjà répliquées sont conservées dans l’autre zone. Si le serveur principal est perdu lui aussi, les règles de bascule ci-dessus s’appliquent |
 | Les deux serveurs sont perdus | Le service est rétabli à partir des sauvegardes, comme pour une instance Solo |
 
 Après la perte d’un serveur, l’instance fonctionne avec une seule copie des données jusqu’au retour du second. Une nouvelle panne pendant cette période ne permet pas de bascule.
+
+Après une bascule ou une intervention, le mode actif peut différer temporairement du mode que vous avez choisi. Si vous utilisez le mode manuel, vérifiez qu’il est de nouveau actif : d’ici là, une nouvelle panne peut déclencher une bascule automatique sans perte.
 
 Une bascule coupe les connexions en cours. Vos applications se reconnectent avec les mêmes paramètres : prévoyez une reconnexion automatique et contrôlez les transactions dont le résultat est resté inconnu.
 
