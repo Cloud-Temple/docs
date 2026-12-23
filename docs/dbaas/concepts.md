@@ -118,7 +118,7 @@ Les droits s’appliquent aussi aux tables que `app_owner` crée ensuite dans la
 
 ### Sauvegardes et période de restauration
 
-Une sauvegarde automatique démarre chaque jour entre **03 h 00 et 03 h 30 UTC**. Une sauvegarde complète est prévue chaque semaine, puis des sauvegardes différentielles les autres jours. La rétention est configurée à **sept jours**.
+Une sauvegarde automatique est programmée chaque jour entre **03 h 00 et 03 h 30 UTC**. Si une échéance est manquée, la sauvegarde peut être exécutée plus tard, en dehors de cette plage. Une sauvegarde complète est prévue chaque semaine, puis des sauvegardes différentielles les autres jours. La rétention est configurée à **sept jours**.
 
 Entre deux sauvegardes, PostgreSQL enregistre les modifications dans son journal de transactions (WAL). Lors d’une restauration à un instant précis (*Point-in-Time Recovery*, ou PITR), le service repart d’une sauvegarde puis rejoue ce journal jusqu’à l’instant demandé.
 
@@ -138,7 +138,7 @@ En cas de perte du serveur, le service est rétabli à partir des sauvegardes. T
 
 ## Versions et cycle de vie
 
-Vous choisissez la version majeure de PostgreSQL à la création : **18** ou **17**. La restauration conserve la version majeure de la source. Pour changer de version majeure, créez une instance dans la version voulue et transférez-y vos données par [export et import](./tutorials/postgresql/restauration.md#une-base).
+Vous choisissez la version majeure de PostgreSQL à la création : **18** ou **17**. La restauration conserve la version majeure de la source. Pour changer de version majeure, créez une instance dans la version voulue, puis [transférez-y vos bases](./tutorials/postgresql/restauration.md#transfert).
 
 ## Disponibilité du service
 
@@ -152,7 +152,7 @@ Vous gérez les sources autorisées, les comptes SQL et leurs droits, les schém
 
 ## Réversibilité
 
-Vous exportez vos bases à tout moment, de manière autonome, avec les outils standards de PostgreSQL et sans format propriétaire. Le tutoriel [Récupérer une seule base](./tutorials/postgresql/restauration.md#une-base) donne un exemple avec `pg_dump` et `pg_restore`. Les comptes SQL et leurs mots de passe ne font pas partie de l’export d’une base : recréez-les sur l’instance de destination.
+Vous exportez vos bases à tout moment, de manière autonome, avec les outils standards de PostgreSQL et sans format propriétaire. Le tutoriel [Transférer les bases vers une autre instance](./tutorials/postgresql/restauration.md#transfert) décrit la procédure avec `pg_dump` et `pg_restore`. Les comptes SQL et leurs mots de passe ne font pas partie de l’export d’une base : recréez-les sur l’instance de destination.
 
 La suppression d’une instance détruit aussi ses sauvegardes. Exportez vos données et vérifiez vos exports avant de la demander.
 

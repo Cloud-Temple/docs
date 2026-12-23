@@ -57,7 +57,7 @@ Si vous récupérez [une seule base](#une-base), passez directement à la sectio
 :::warning[La copie ne propose pas de retour à un instant choisi]
 La copie est sauvegardée automatiquement, mais vous ne pouvez pas la restaurer à un instant antérieur. Une erreur commise après la bascule ne peut donc pas être annulée par une restauration.
 
-Pour conserver cette possibilité, importez les données récupérées dans l’instance d’origine ou dans une nouvelle instance créée depuis le formulaire. Suivez [Récupérer une seule base](#une-base) pour chaque base. Sur une nouvelle instance, recréez les comptes SQL et leurs droits, puis attendez que la période de restauration s’affiche.
+Pour conserver cette possibilité, importez les données récupérées dans l’instance d’origine ou dans une nouvelle instance créée depuis le formulaire. Pour l’instance d’origine, suivez [Récupérer une seule base](#une-base) pour chaque base. Pour une nouvelle instance, suivez [Transférer les bases vers une autre instance](#transfert) en exportant depuis la copie, puis attendez que la période de restauration s’affiche avant de reprendre les écritures.
 
 Si vous utilisez la copie, exportez régulièrement ses bases avec `pg_dump`. Un export contient uniquement les données présentes au moment où il est réalisé.
 :::
@@ -80,7 +80,7 @@ Avant l’import, vérifiez dans **Métriques** l’espace disponible sur le vol
 
 La base `facturation` d’origine reste à jour.
 
-### Exemple avec pg_dump et pg_restore
+### Exemple avec pg_dump et pg_restore {/* #pg-dump */}
 
 Dans cet exemple, vous exportez `commandes` depuis **la copie restaurée**. Vous importez ensuite l’archive dans `commandes_recuperees`, une base vide créée dans la Console sur **l’instance d’origine**. Les deux bases existantes restent en place.
 
@@ -99,6 +99,18 @@ pg_restore --single-transaction --no-owner --no-acl \
 L’import s’exécute dans une seule transaction. Les objets appartiennent à `app_owner` et les droits d’origine ne sont pas repris. Vérifiez que `commandes_recuperees` contient les valeurs antérieures à l’incident et que `facturation` conserve ses écritures plus récentes. Réattribuez les droits nécessaires avant de connecter l’application. Protégez l’archive, qui contient les données de la base.
 
 Si une colonne utilise une séquence, vérifiez qu’une nouvelle insertion génère un identifiant unique. Après une restauration, la séquence peut avoir avancé au-delà du dernier identifiant présent dans la table. Un écart dans la numérotation ne suffit pas à conclure à une perte de lignes.
+
+## Transférer les bases vers une autre instance {/* #transfert */}
+
+Suivez cette procédure pour changer de gabarit, de volume ou de version majeure. L’export part de **l’instance active**, sans restauration préalable : une copie restaurée ne contient pas les écritures effectuées après l’instant choisi.
+
+1. Créez l’instance de destination avec la configuration voulue. La base `app` y est déjà présente. Créez les autres bases, puis les comptes SQL et leurs droits.
+2. Faites un premier essai d’export et d’import sans interrompre vos applications. Importez dans des bases temporaires, sous d’autres noms, pour laisser vides les bases définitives. Mesurez la durée, vérifiez les données, puis supprimez ces bases temporaires.
+3. Suspendez les écritures de toutes les applications sur l’instance active. Vérifiez qu’aucune session n’écrit encore.
+4. Exportez chaque base depuis l’instance active et importez-la dans la base vide correspondante, avec les commandes de l’[exemple précédent](#pg-dump). Pour passer à une version majeure plus récente, utilisez les outils clients de la version de destination.
+5. Contrôlez les données et testez une connexion avec chaque compte applicatif. Mettez à jour la configuration des applications, puis reprenez les écritures sur la destination.
+
+Conservez l’ancienne instance jusqu’à la fin de vos vérifications. Elle reste facturée jusqu’à sa suppression.
 
 ## Après la récupération
 

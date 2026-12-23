@@ -33,7 +33,7 @@ Le catalogue ne propose pas la taille de 32 Gio, quel que soit le gabarit. Si vo
 
 Le gabarit et le stockage d’une instance existante ne sont pas modifiables. Dès la création, prévoyez de la place pour les données, les index et leur croissance. Si le volume approche de sa limite, ajouter une base sur la même instance ne libère aucun espace.
 
-Pour changer de configuration, [créez une instance](./tutorials/postgresql/quickstart.md) avec les ressources nécessaires. Planifiez le transfert de chaque base, la création des comptes SQL et la reprise des écritures. La restauration à un instant précis reprend le gabarit et le volume de la source. Pour choisir une autre taille, utilisez plutôt un [export et un import](./tutorials/postgresql/restauration.md#une-base).
+Pour changer de configuration, [créez une instance](./tutorials/postgresql/quickstart.md) avec les ressources nécessaires. Planifiez le transfert de chaque base, la création des comptes SQL et la reprise des écritures. La restauration à un instant précis reprend le gabarit et le volume de la source. Pour choisir une autre taille, [transférez vos bases depuis l’instance active](./tutorials/postgresql/restauration.md#transfert).
 
 ## Comment connecter une application hébergée sur un réseau privé ?
 
