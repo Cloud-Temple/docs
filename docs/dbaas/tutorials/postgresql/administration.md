@@ -1,6 +1,6 @@
 ---
 slug: /dbaas/tutorials
-title: Administrer une instance PostgreSQL Solo
+title: Administrer une instance PostgreSQL
 sidebar_label: Administration
 description: Gérer les accès
 ---
@@ -12,7 +12,7 @@ import comptes from '@site/docs/dbaas/images/dbaas_comptes_001.png';
 import rotation from '@site/docs/dbaas/images/dbaas_rotation_001.png';
 import metriques from '@site/docs/dbaas/images/dbaas_metriques_001.png';
 
-# Administrer une instance PostgreSQL Solo
+# Administrer une instance PostgreSQL
 
 Dans **Bases de données → Instances**, ouvrez une instance dont le statut est **En fonctionnement**. Sur une même instance, attendez la fin de chaque opération avant de lancer la suivante. L’onglet **Informations** permet de consulter les **Activités de la console** si vous disposez des droits correspondants.
 
@@ -50,7 +50,7 @@ Dans le menu **Actions**, sélectionnez **Renouveler le mot de passe** sur la li
 
 Dans la configuration de l’application, reprenez l’hôte, le port et les [paramètres TLS](./quickstart.md#connexion) de l’instance. Remplacez la base `app` par `commandes` et le compte `app_owner` par `service_commandes`. Le [tutoriel psql et Sequelize](./connexion.md) montre comment vérifier cet accès.
 
-Pour les noms de bases et de comptes, commencez par une lettre minuscule. Utilisez ensuite des lettres minuscules, des chiffres ou le caractère `_`, dans la limite de 63 caractères.
+Pour les noms de bases et de comptes, commencez par une lettre minuscule. Utilisez ensuite des lettres minuscules, des chiffres ou le caractère `_`, dans la limite de 63 caractères. Les préfixes `pg_` et `dbaas_` sont refusés.
 
 ### Modifier ou retirer un accès
 
@@ -88,15 +88,23 @@ Ouvrez **Métriques** et consultez la date de la mesure. Sur une instance récen
 
 | Observation | Vérification à effectuer |
 | --- | --- |
-| Le volume PostgreSQL approche de sa capacité | Identifiez les bases, tables et index qui occupent le plus d’espace. Toutes les bases partagent le même volume. |
+| Le volume PostgreSQL approche de sa capacité | Identifiez les bases, tables et index qui occupent le plus d’espace. Toutes les bases partagent le même volume. S’il est saturé, les écritures échouent. |
 | Le nombre de connexions approche de la limite | Comparez le nombre de sessions actives avec la taille des pools de connexions de vos applications. |
 | Des sessions attendent un verrou | Recherchez les transactions longues et les opérations concurrentes dans l’application. |
 | L’archivage WAL est en échec | Contrôlez la période de restauration dans **Informations**. Si l’alerte persiste, contactez le support. |
 
+## Changer le mode de bascule d’une instance Duo {/* #mode-bascule */}
+
+Le [mode de bascule](../../concepts.md#bascule) se modifie sur une instance existante. Vérifiez d’abord l’état de l’instance. Si elle attend votre ordre après la perte du serveur principal, le passage en mode automatique déclenche aussitôt la bascule lorsqu’elle est possible sans perte. Les connexions en cours sont alors coupées.
+
+Après une bascule, vérifiez aussi que le mode actif est bien celui que vous avez choisi.
+
+Si des écritures risquent d’être perdues, le changement de mode ne déclenche rien. Lisez [Comment reprendre les écritures après une bascule Duo ?](../../faq.md#duo) avant de donner votre accord.
+
 ## Supprimer une instance {/* #suppression */}
 
 :::danger[Suppression définitive]
-Après suppression, vous ne pourrez plus restaurer l’instance depuis la Console. Exportez les données à conserver et vérifiez que vous pouvez relire vos exports.
+La suppression détruit l’instance, toutes ses bases et ses sauvegardes. Ces données ne peuvent plus être restaurées. Exportez les données à conserver et vérifiez que vous pouvez relire vos exports.
 :::
 
-Vérifiez le nom de l’instance, en particulier si une copie restaurée existe. Arrêtez les applications qui l’utilisent et attendez la fin des opérations en cours. Sélectionnez **Supprimer l’instance**, confirmez, puis vérifiez que l’activité est terminée et que l’instance a disparu de la liste.
+Vérifiez le nom de l’instance, en particulier si une copie restaurée existe. Arrêtez les applications qui l’utilisent et attendez la fin des opérations en cours, y compris les restaurations lancées à partir de cette instance. Sélectionnez **Supprimer l’instance**, confirmez, puis vérifiez que l’activité est terminée et que l’instance a disparu de la liste.

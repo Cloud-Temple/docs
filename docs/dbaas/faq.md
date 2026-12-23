@@ -1,21 +1,29 @@
 ---
 title: Questions fréquentes
-description: Résolvez les problèmes courants de création, de connexion, de droits SQL et de restauration de PostgreSQL Solo et Duo.
+description: Résolvez les problèmes courants de création, de connexion, de droits SQL et de restauration de DBaaS PostgreSQL.
 ---
 
 # Questions fréquentes sur DBaaS PostgreSQL
 
 ## Je ne peux pas créer d’instance. Que vérifier ?
 
-Vérifiez le tenant sélectionné dans la Console. Si la rubrique est absente ou si vous pouvez uniquement consulter les instances, demandez à votre administrateur de vérifier l’activation de DBaaS et vos [permissions](../console/iam/concepts.md). La consultation nécessite `dbaas_read` et la création nécessite `dbaas_write`. Si une offre apparaît en grisé, vérifiez sa disponibilité pour votre organisation. Un droit d’écriture ne donne pas accès à une offre en pilote.
+Vérifiez le tenant sélectionné dans la Console. Si la rubrique est absente ou si vous pouvez uniquement consulter les instances, demandez à votre administrateur de vérifier l’activation de DBaaS et vos [permissions](../console/iam/concepts.md). La consultation nécessite `dbaas_read` et la création nécessite `dbaas_write`. Une offre grisée dans le formulaire n’est pas disponible à la commande.
+
+## Comment choisir entre Solo et Duo ?
+
+Choisissez **Solo** si votre application peut rester arrêtée le temps d’une restauration, par exemple en développement ou en recette. Choisissez **Duo** si elle doit reprendre sans attendre cette restauration. L’offre ne se modifie pas après la création. [Comparer les offres](./concepts.md#offres).
+
+Dans les deux cas, exportez les données que vous devez conserver plus de sept jours. Le second serveur d’une Duo ne remplace pas une sauvegarde : il reproduit aussi les suppressions.
 
 ## Que se passe-t-il si je choisis « Automatique » pour la zone de disponibilité ?
 
-**Automatique** sélectionne une zone pour Solo et deux zones distinctes pour Duo. La bascule entre les serveurs Duo est un réglage indépendant. Elle reste manuelle pendant le pilote.
+Le service sélectionne une zone pour Solo, ou deux zones distinctes pour Duo. Ces zones ne changent pas après la création de l’instance.
+
+Pour une Duo, ce choix est indépendant du [mode de bascule](./concepts.md#bascule), qui peut être automatique ou manuel.
 
 ## Pourquoi un gabarit est-il indisponible ?
 
-La disponibilité dépend de votre organisation, de la version PostgreSQL et de la zone sélectionnée. Consultez les choix proposés dans le formulaire. Si la création est refusée faute de capacité, aucune instance n’est créée. Vous pouvez choisir une autre zone ou un autre gabarit.
+La disponibilité dépend de votre organisation et de la capacité disponible. Consultez les choix proposés dans le formulaire. Si la création est refusée faute de capacité, aucune instance n’est créée. Essayez un gabarit ou un volume plus petit. Si le refus persiste, contactez le [support](../console/console_quickstart.md#accès-au-support-technique).
 
 Si le résultat est **en cours de vérification**, consultez d’abord la liste des instances et l’activité. Une nouvelle demande pourrait créer une seconde instance.
 
@@ -27,13 +35,13 @@ Tant que le résultat est incertain, évitez de répéter la demande. Si l’éc
 
 ## Pourquoi le formulaire refuse-t-il 32 Gio ?
 
-Le catalogue peut exclure certaines tailles à l’intérieur de la plage autorisée. Ainsi, un gabarit qui accepte de 5 à 1 024 Gio peut exclure 32 Gio. Si vous avez besoin d’au moins 32 Gio, choisissez 33 Gio si le formulaire le permet.
+Le catalogue ne propose pas la taille de 32 Gio, quel que soit le gabarit. Si vous avez besoin d’au moins 32 Gio, choisissez 33 Gio.
 
-## Puis-je augmenter le stockage ou changer de gabarit après la création ? {/* #capacite */}
+## Puis-je changer d’offre, de gabarit ou de stockage après la création ? {/* #capacite */}
 
-La Console ne propose pas encore ces changements sur une instance existante. Pour PostgreSQL Solo, prévoyez de la place pour les données, les index et leur croissance. Si le volume approche de sa limite, ajouter une base sur la même instance ne libère aucun espace.
+L’offre, le gabarit et le stockage d’une instance existante ne sont pas modifiables. Vous ne pouvez donc pas transformer une Solo en Duo. Dès la création, prévoyez de la place pour les données, les index et leur croissance. Si le volume approche de sa limite, ajouter une base sur la même instance ne libère aucun espace.
 
-Pour changer de configuration, [créez une instance](./tutorials/postgresql/quickstart.md) avec les ressources nécessaires. Planifiez le transfert de chaque base et la reprise des écritures. La restauration à un instant précis reprend le gabarit et le volume de la source. Pour choisir une autre taille, utilisez plutôt un [export et un import](./tutorials/postgresql/restauration.md#une-base).
+Pour changer de configuration, [créez une instance](./tutorials/postgresql/quickstart.md) avec les ressources nécessaires. Planifiez le transfert de chaque base, la création des comptes SQL et la reprise des écritures. La restauration à un instant précis reprend l’offre, le gabarit et le volume de la source. Pour choisir une autre configuration, [transférez vos bases depuis l’instance active](./tutorials/postgresql/restauration.md#transfert).
 
 ## Comment connecter une application hébergée sur un réseau privé ?
 
@@ -45,9 +53,7 @@ L’état de l’instance ne garantit pas que votre réseau permet la connexion.
 
 ## Pourquoi mon client refuse-t-il le certificat ?
 
-**Solo** — Conservez le nom DNS indiqué dans **Connexion**. Une adresse IP ou un alias peut ne pas correspondre au nom du certificat. Vérifiez ensuite que le client utilise la [bonne autorité de certification](./tutorials/postgresql/quickstart.md#connexion). Si le client interprète `system` comme un nom de fichier, contrôlez sa version et configurez le magasin de confiance pris en charge par votre pilote. Gardez `verify-full` activé.
-
-Sur une Duo du pilote, utilisez les paramètres de connexion fournis pour cette instance. Le mode `verify-ca` vérifie la chaîne de certification sans contrôler le nom d’hôte. Si votre application exige `verify-full`, vérifiez la compatibilité avec le support avant le déploiement.
+Conservez l’hôte exactement tel qu’il est indiqué dans **Connexion**. Un alias ou une autre adresse peut ne pas correspondre au certificat. Vérifiez ensuite que le client utilise la [bonne autorité de certification](./tutorials/postgresql/quickstart.md#connexion). Si le client interprète `system` comme un nom de fichier, contrôlez sa version et configurez le magasin de confiance pris en charge par votre pilote. Conservez le mode de vérification indiqué par la Console pour votre instance.
 
 ## Puis-je réafficher un mot de passe ?
 
@@ -59,33 +65,51 @@ Le profil **Lecture/écriture** porte sur les données. Utilisez `app_owner` pou
 
 ## Que se passe-t-il en cas de panne ou de maintenance ?
 
-En cas de perte du serveur Solo, Cloud Temple rétablit le service à partir des sauvegardes. Toutes les bases de l’instance restent indisponibles pendant cette intervention. Une maintenance du moteur peut également interrompre les connexions. Prévoyez la reconnexion de vos applications.
+**Solo** — En cas de perte du serveur, Cloud Temple rétablit le service à partir des sauvegardes. Toutes les bases de l’instance restent indisponibles pendant cette intervention. Une maintenance du moteur peut également interrompre les connexions. Prévoyez la reconnexion de vos applications.
 
-En cas de perte du serveur, les écritures postérieures au dernier instant récupérable peuvent être perdues. Avant de reprendre les écritures, vérifiez les paramètres de connexion dans la Console et contrôlez les dernières transactions de l’application.
+Les écritures postérieures au dernier instant récupérable peuvent être perdues. Avant de reprendre les écritures, vérifiez les paramètres de connexion dans la Console et contrôlez les dernières transactions de l’application.
 
-**Duo** — Si le serveur principal est indisponible, contactez le support pendant le pilote. Avant la bascule manuelle, vérifiez avec lui si le second serveur est à jour. Une bascule vers une copie en retard peut entraîner la perte des dernières écritures.
+**Duo** — Si le serveur principal est perdu et que le second est à jour, le second prend le relais, automatiquement ou sur votre ordre selon le mode choisi. Les connexions sont coupées pendant la bascule. Si le second est en retard, ou si son état ne peut pas être confirmé, la décision vous revient. Consultez le [détail des situations](./concepts.md#bascule).
 
 ## Comment reprendre les écritures après une bascule Duo ? {/* #duo */}
 
-Une bascule change le serveur principal et peut interrompre les sessions SQL. Après confirmation de la bascule, vérifiez les paramètres de connexion de l’instance, ouvrez de nouvelles sessions et contrôlez les dernières transactions validées avant de rejouer une écriture dont le résultat est incertain.
+:::danger[Si vous avez accepté une perte de données]
+Ne reprenez pas les écritures tout de suite. Des transactions déjà confirmées à votre application peuvent manquer sur le nouveau serveur principal, par exemple une commande ou un paiement. Le retour de l’ancien serveur ne les réintègre pas.
+
+1. Suspendez les traitements qui écrivent dans vos bases.
+2. Comparez les données présentes avec les journaux de votre application et avec vos autres systèmes. Partez du dernier retard connu s’il est affiché : c’est une indication datée, pas une limite garantie.
+3. Corrigez les écarts, puis reprenez les traitements.
+:::
+
+Vos paramètres de connexion ne changent pas. Ouvrez de nouvelles sessions et renouvelez les connexions des pools si votre application ne le fait pas elle-même.
+
+Si une connexion s’est coupée pendant une validation, l’écriture peut avoir été enregistrée ou non. Vérifiez sa présence avant de la rejouer, pour éviter un doublon.
+
+## Mes écritures attendent sur une instance Duo. Est-ce une panne ?
+
+Si le second serveur devient indisponible, les écritures restent en attente un court moment, sans erreur, avant de reprendre sur le serveur principal seul. Réglez les délais d’attente de votre application pour qu’elle tolère cette pause. Si elle interrompt une écriture en attente, vérifiez le résultat avant de la rejouer.
+
+Si l’attente se prolonge, recherchez un verrou ou une transaction longue, puis contactez le [support](../console/console_quickstart.md#accès-au-support-technique).
 
 ## Que crée la restauration d’une instance Duo ?
 
-Si la restauration est disponible pour votre Duo, elle crée une nouvelle Duo avec le même gabarit et le même volume. Le service choisit automatiquement deux zones distinctes. La source reste intacte. Pour continuer sur la copie, utilisez ses propres paramètres de connexion.
+Elle crée une nouvelle instance Duo avec le même gabarit et le même volume. Le service choisit deux zones distinctes. La source reste intacte. Comme pour une Solo, la nouvelle instance a ses propres paramètres de connexion et ne peut pas être restaurée à son tour. Vérifiez son mode de bascule avant d’y connecter vos applications.
 
 ## Puis-je lancer une sauvegarde à la demande ou prolonger la rétention ?
 
-Les sauvegardes sont automatiques et leur durée de conservation est fixée à sept jours. Pour conserver une copie d’une base plus longtemps ou avant une modification, [exportez-la avec `pg_dump`](./tutorials/postgresql/restauration.md#une-base). Cet export ne prolonge pas la période de restauration dans la Console.
+Non. Les sauvegardes sont automatiques et leur rétention est configurée à sept jours. Pour conserver une copie d’une base plus longtemps ou avant une modification, exportez-la directement depuis l’instance active avec `pg_dump`, en adaptant l’[exemple de commande](./tutorials/postgresql/restauration.md#pg-dump). Vérifiez que vous pouvez importer cette archive dans une base de test vide. Cet export ne prolonge pas la période de restauration dans la Console.
 
 ## Une sauvegarde a réussi. Pourquoi la restauration est-elle indisponible ?
 
 Après la création d’une instance, la sauvegarde initiale peut déjà être vérifiée alors que l’inventaire des sauvegardes n’est pas encore disponible. Attendez que la période de restauration apparaisse avant de choisir un instant.
 
-La dernière sauvegarde indique qu’une copie a été réalisée. Pour proposer un instant de restauration, le service doit aussi disposer du journal de transactions nécessaire. Vérifiez la **Période de restauration** et les alertes d’archivage WAL. Si la période reste indisponible, contactez le support.
+La dernière sauvegarde indique qu’une copie a été réalisée. Pour proposer un instant de restauration, le service doit aussi disposer du journal de transactions nécessaire. Vérifiez la **Période de restauration** et les alertes d’archivage WAL. Si la période reste indisponible, contactez le [support](../console/console_quickstart.md#accès-au-support-technique).
+
+Une instance créée par restauration ne propose pas de période de restauration, même si ses sauvegardes réussissent. Pour revenir à un instant antérieur à sa création, utilisez l’instance d’origine si elle existe toujours et si sa période couvre cet instant. Consultez [Reconnecter une application à la copie](./tutorials/postgresql/restauration.md#reconnexion).
 
 ## Puis-je revenir exactement une semaine en arrière ?
 
-Seulement si l’instant recherché figure dans la période affichée. La rétention de sept jours ne garantit pas que sept journées complètes sont disponibles. La date de création de l’instance et les sauvegardes conservées déterminent notamment la borne de début.
+Seulement si l’instant recherché figure dans la période affichée. Une instance créée depuis moins de sept jours propose un historique plus court. La période peut aussi être absente si l’archivage du journal de transactions est en échec ou si l’instance a été créée par restauration.
 
 ## Comment restaurer une base sans toucher aux autres ?
 

@@ -5,13 +5,18 @@ displayed_sidebar: docSidebar
 
 # Historique de la documentation
 
+### 23 Décembre 2026 : DBaaS
+
+- Comparez les [offres Solo et Duo](./dbaas/concepts.md#offres), choisissez un [mode de bascule](./dbaas/concepts.md#bascule) et préparez la [reprise des écritures après une bascule](./dbaas/faq.md#duo).
+- Retrouvez dans les [concepts DBaaS](./dbaas/concepts.md) les [limites du service](./dbaas/concepts.md#limites), les versions PostgreSQL proposées, l’engagement de disponibilité, la réversibilité et l’hébergement du service.
+- Avant de basculer vos applications sur une copie restaurée, lisez [ce que cette copie ne permet pas](./dbaas/tutorials/postgresql/restauration.md#reconnexion) : elle ne peut pas être restaurée à son tour à un instant précis.
+
 ### 21 Décembre 2026 : DBaaS
 
 - Consultez les [caractéristiques de PostgreSQL Solo](./dbaas/concepts.md) et la [FAQ](./dbaas/faq.md) pour préparer les accès réseau, anticiper les interruptions de service et conserver une copie de vos données au-delà de sept jours.
 - Suivez l’[exemple d’export et d’import](./dbaas/tutorials/postgresql/restauration.md#une-base) pour récupérer une seule base depuis une copie restaurée.
-- Comparez [PostgreSQL Solo et Duo](./dbaas/concepts.md#offres) et découvrez les limites de la bascule manuelle pendant le pilote.
 - Découvrez comment [anticiper un besoin de capacité supplémentaire](./dbaas/faq.md#capacite), [contrôler une opération en cours](./dbaas/faq.md#suivi) et [reconnecter une application après restauration](./dbaas/tutorials/postgresql/restauration.md#reconnexion).
-- Comparez les [gabarits Solo et Duo](./dbaas/concepts.md#gabarits) et vérifiez les [permissions DBaaS](./console/iam/concepts.md) à attribuer dans votre tenant.
+- Comparez les [gabarits PostgreSQL](./dbaas/concepts.md#gabarits) et vérifiez les [permissions DBaaS](./console/iam/concepts.md) à attribuer dans votre tenant.
 
 ### 16 Décembre 2026 : DBaaS PostgreSQL
 

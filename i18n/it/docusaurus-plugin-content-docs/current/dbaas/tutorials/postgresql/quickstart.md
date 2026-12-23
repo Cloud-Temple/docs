@@ -2,7 +2,7 @@
 slug: /dbaas/quickstart
 title: Creare un’istanza PostgreSQL
 sidebar_label: Distribuzione
-description: Creare un’istanza Solo
+description: Creare un’istanza Solo o Duo
 ---
 
 import Link from '@docusaurus/Link';
@@ -16,80 +16,82 @@ import suivi from '@site/docs/dbaas/images/dbaas_suivi_001.png';
 
 # Creare un’istanza e connettersi a PostgreSQL
 
-Ti collegherai al database iniziale `app` da un computer autorizzato.
+Al termine di questa guida avrai aperto una sessione sul database iniziale `app` da un computer autorizzato.
 
 ## Prima di iniziare
 
-- Seleziona il tenant con il servizio attivo. Verifica i permessi `dbaas_read` e `dbaas_write`.
-- Individua l’IPv4 pubblico in uscita del computer del client SQL. Il browser potrebbe usarne un altro.
-- Usa un client PostgreSQL compatibile con le impostazioni TLS, come `psql` con libpq 16 o successiva.
+- Seleziona il tenant in cui il servizio è attivo. Verifica di disporre dei permessi `dbaas_read` e `dbaas_write`.
+- Individua l’indirizzo IPv4 pubblico in uscita del computer che eseguirà il client SQL. Il browser potrebbe usare un altro indirizzo.
+- Prepara un client PostgreSQL compatibile con i parametri TLS dell’istanza, ad esempio `psql` con libpq 16 o una versione successiva.
 
 ## 1. Creare l’istanza
 
 **Passaggio 1.** Nella Console apri **Database → Istanze**, poi **Nuova istanza**.
 
-**Passaggio 2.** Scegli un nome come `commandes-exemple`. Seleziona **PostgreSQL** e una versione disponibile. I nomi delle istanze eliminate restano riservati.
+**Passaggio 2.** Assegna un nome all’istanza, ad esempio `commandes-exemple`. Seleziona **PostgreSQL** e una versione disponibile. Il nome di un’istanza eliminata resta riservato.
 
-<img src={creation} alt="Nome dell’istanza e scelta di PostgreSQL" loading="lazy" />
+<img src={creation} alt="Nome della nuova istanza e scelta di PostgreSQL nella Console" loading="lazy" />
 
-**Passaggio 3.** Lascia **Automatica** se l’applicazione non richiede una zona specifica. Alla creazione il servizio sceglie una delle zone di disponibilità proposte. Se applicazione e database devono trovarsi nella stessa zona, selezionala dall’elenco.
+**Passaggio 3.** Se l’applicazione non dipende da una zona precisa, lascia **Automatica**. Il servizio sceglie una zona di disponibilità per un’istanza Solo, o due zone distinte per un’istanza Duo. Per scegliere tu, seleziona una zona per Solo o due zone diverse per Duo.
 
-<img src={placement} alt="Posizionamento automatico e zone disponibili" loading="lazy" />
+<img src={placement} alt="Posizionamento automatico e zone di disponibilità proposte" loading="lazy" />
 
-**Passaggio 4.** In **Configurazione**, scegli **Solo** se ci sono più offerte. Seleziona la configurazione e indica lo spazio entro i limiti mostrati. [Confronta le configurazioni](../../concepts.md#gabarits).
+**Passaggio 4.** In **Configurazione**, indica lo spazio di archiviazione desiderato, seleziona il tipo **Solo** o **Duo**, poi scegli una configurazione. Duo è disponibile a partire dalla configurazione M. Il modulo precisa i limiti applicabili alla configurazione. [Confronta le offerte](../../concepts.md#offres) e [le configurazioni](../../concepts.md#gabarits).
 
-<img src={configuration} alt="PostgreSQL Solo S con 5 GiB di spazio" loading="lazy" />
+Per un’istanza Duo, scegli anche la [modalità di failover](../../concepts.md#bascule). Lascia **Automatica**, a meno che tu non voglia decidere personalmente il failover in caso di perdita del server primario.
 
-**Passaggio 5.** In **Accesso**, aggiungi almeno un’origine in formato CIDR. Usa `/32` per un indirizzo. Sostituisci `203.0.113.42/32` con l’IP in uscita e il prefisso.
+<img src={configuration} alt="Scelta della configurazione Solo S tra quelle proposte" loading="lazy" />
 
-<img src={acces} alt="IPv4 di esempio con /32" loading="lazy" />
+**Passaggio 5.** In **Accesso**, aggiungi almeno un’origine consentita in formato CIDR. Per un solo indirizzo, usa il suffisso `/32`. L’esempio fittizio `203.0.113.42/32` deve essere sostituito con il tuo indirizzo in uscita.
 
-**Passaggio 6.** In **Riepilogo**, controlla configurazione, spazio, origini e costo stimato. Fai clic su **Crea**.
+<img src={acces} alt="Aggiunta di un solo indirizzo IPv4 fittizio con il suffisso /32" loading="lazy" />
 
-<img src={recap} alt="Riepilogo prima della conferma" loading="lazy" />
+**Passaggio 6.** In **Riepilogo**, verifica l’offerta, la configurazione, lo spazio di archiviazione, le origini e il costo stimato. Fai poi clic su **Crea**.
 
-Trova l’istanza nell’elenco. Segui l’attività fino allo stato **In funzione**. Se è in verifica, controlla l’esito prima di inviare un’altra richiesta.
+<img src={recap} alt="Riepilogo dell’ordine prima della conferma" loading="lazy" />
 
-<img src={suivi} alt="Elenco durante la creazione" loading="lazy" />
+Nell’elenco, individua il nome che hai scelto. Segui l’attività di creazione e attendi che lo stato passi a **In funzione**. Se la richiesta è in verifica, controllane lo stato prima di creare un’altra istanza.
 
-## 2. Ottenere la password principale
+<img src={suivi} alt="Elenco delle istanze durante la creazione di un’istanza di prova" loading="lazy" />
 
-Apri **Account** nell’istanza. Scegli **Rinnova password** per `app_owner` e conferma. Attendi che appaia e salvala in un gestore di segreti prima di chiudere la finestra.
+## 2. Ottenere la password dell’account principale
+
+Apri l’istanza, poi la scheda **Account**. Nella riga di `app_owner`, seleziona **Rinnova password** e conferma. Tieni aperta la finestra finché la password non viene mostrata e salvala in un gestore di segreti prima di chiudere la finestra.
 
 :::warning[Visualizzazione unica]
-La password viene sostituita. Le applicazioni che usano questo account devono ricevere la nuova password per riconnettersi.
+Questa azione sostituisce la password dell’account. In un’istanza già in uso, le applicazioni che usano questo account dovranno ricevere la nuova password per riconnettersi.
 :::
 
 ## 3. Configurare il client SQL {/* #connexion */}
 
-Consulta **Informazioni → Connessione**. Se supportato, copia l’**URI di connessione**. Non contiene la password.
+In **Informazioni → Connessione**, annota i parametri dell’istanza. Puoi copiare l’**URI di connessione** se il client lo supporta. Non contiene la password.
 
-| Parametro | Valore |
+| Parametro | Valore da usare |
 | --- | --- |
-| Host | Nome DNS esatto della Console per verificare il certificato |
-| Porta | Porta dell’istanza |
+| Host | Host mostrato nella Console, mantenuto invariato per la verifica del certificato |
+| Porta | Porta indicata per questa istanza |
 | Database | `app` |
-| Account | `app_owner` per la prima connessione |
-| Modalità SSL | `verify-full` verifica la catena dei certificati e il nome host |
+| Account | `app_owner` per questa prima connessione |
+| Modalità SSL | Modalità mostrata nella Console per questa istanza. `verify-full` verifica l’autorità di certificazione e il nome del server. `verify-ca` verifica solo l’autorità |
 | Binding del canale TLS | `channel_binding=require` |
 
-Nell’URI mostrato dalla Console, `sslrootcert=system` indica un’autorità pubblica. Se il parametro è assente, l’URI da solo non indica il certificato da usare. Controlla il campo `trust` della risposta a `GET /v1/instances/{id}/connection` nell’<Link to="/console/api">API della Console</Link> o chiedi all’amministratore. Mantieni attiva la verifica del certificato.
+Nell’URI mostrato dalla Console, `sslrootcert=system` indica un’autorità pubblica. Se questo parametro è assente, l’URI da solo non precisa il certificato da usare. Controlla il campo `trust` della risposta a `GET /v1/instances/{id}/connection` nell’<Link to="/console/api">API della Console</Link> o chiedi questa informazione all’amministratore. Non disattivare la verifica del certificato.
 
-- **Autorità pubblica** (`public-ca`). Da libpq 16, `sslrootcert=system` usa l’archivio di fiducia del sistema.
-- **Autorità DBaaS** (`dbaas-ca`). Scarica il [certificato radice DBaaS](https://pki.dbaas.cloud-temple.app/pki/ca/root.pem) e impostane il percorso in `sslrootcert`.
+- **Autorità pubblica** (`public-ca`). Con libpq 16 o una versione successiva, `sslrootcert=system` usa l’archivio dei certificati attendibili del sistema.
+- **Autorità DBaaS** (`dbaas-ca`). Scarica il [certificato radice DBaaS](https://pki.dbaas.cloud-temple.app/pki/ca/root.pem). Indica il percorso di questo file nel parametro `sslrootcert` del client.
 
-Mantieni attiva la verifica del nome host. Consulta la [documentazione TLS di PostgreSQL](https://www.postgresql.org/docs/current/libpq-ssl.html) per le impostazioni specifiche.
+Mantieni la modalità di verifica indicata dalla Console. Non usare `verify-ca` con un’autorità pubblica: verrebbe accettato qualsiasi certificato emesso da tale autorità. Consulta la [documentazione TLS di PostgreSQL](https://www.postgresql.org/docs/current/libpq-ssl.html) se il client richiede una configurazione particolare.
 
 ## 4. Verificare la connessione
 
-Apri un terminale sul computer autorizzato. Sostituisci i segnaposto tra parentesi angolari con i valori dell’istanza. Per la CA DBaaS usa il percorso del file scaricato.
+Dal computer autorizzato, apri un terminale. Sostituisci i valori tra parentesi angolari con i parametri dell’istanza, compresa la modalità SSL mostrata nella Console. Per un’istanza che usa l’autorità DBaaS, usa il percorso del file scaricato nel passaggio precedente.
 
 ```bash
-psql "host=<host> port=<port> dbname=app user=app_owner sslmode=verify-full sslrootcert=<root-ca-path> channel_binding=require" -W
+psql "host=<host> port=<port> dbname=app user=app_owner sslmode=<ssl-mode> sslrootcert=<root-ca-path> channel_binding=require" -W
 ```
 
-Per una CA pubblica con libpq 16 o successiva sostituisci `sslrootcert=<root-ca-path>` con `sslrootcert=system`. Inserisci la password al prompt. Evita di includerla nei comandi o negli URI.
+Per un’autorità pubblica con libpq 16 o successiva, sostituisci `sslrootcert=<root-ca-path>` con `sslrootcert=system`. Inserisci la password quando il client la richiede. Evita di includerla nel comando o nell’URI.
 
-In `psql` esegui `\conninfo`. Verifica TLS, database `app` e account `app_owner`. Per cambiare esci con `\q` e ripeti il comando adattando `dbname` e `user`.
+In `psql`, inserisci `\conninfo`. Verifica che la connessione usi TLS, che il database sia `app` e che l’account sia `app_owner`. Per cambiare database o account, esci con `\q` e ripeti il comando adattando `dbname` e `user`.
 
-Ora puoi [verificare l’accesso con psql e Sequelize](./connexion.md). Se l’istanza serve solo per il test, [eliminala](./administration.md#suppression) al termine.
+Ora puoi [verificare l’accesso con psql e Sequelize](./connexion.md). Se hai creato l’istanza solo per questa prova, ricordati di [eliminarla](./administration.md#suppression) dopo le verifiche.

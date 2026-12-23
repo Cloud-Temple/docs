@@ -1,96 +1,120 @@
 ---
 title: Preguntas frecuentes
-description: Resuelva problemas de creación, conexión, permisos SQL y restauración en PostgreSQL Solo y Duo.
+description: Resuelva los problemas habituales de creación, conexión, permisos SQL y restauración de DBaaS PostgreSQL.
 ---
 
 # Preguntas frecuentes sobre DBaaS PostgreSQL
 
 ## No puedo crear una instancia. ¿Qué debo comprobar?
 
-Compruebe el tenant seleccionado en la Console. Si no aparece el menú o solo puede consultar las instancias, pida al administrador que compruebe la activación de DBaaS y sus [permisos](../console/iam/concepts.md). La consulta requiere `dbaas_read` y la creación requiere `dbaas_write`. Si una oferta aparece deshabilitada, compruebe su disponibilidad para su organización. El permiso de escritura por sí solo no da acceso a un piloto.
+Compruebe el tenant seleccionado en la Console. Si no aparece la sección o solo puede consultar las instancias, pida a su administrador que compruebe la activación de DBaaS y sus [permisos](../console/iam/concepts.md). La consulta requiere `dbaas_read` y la creación requiere `dbaas_write`. Una modalidad deshabilitada en el formulario no está disponible para su contratación.
+
+## ¿Cómo elegir entre Solo y Duo?
+
+Elija **Solo** si su aplicación puede permanecer parada mientras dura una restauración, por ejemplo en desarrollo o en pruebas de aceptación. Elija **Duo** si debe reanudarse sin esperar a esa restauración. La modalidad no se puede modificar después de la creación. [Comparar las modalidades](./concepts.md#offres).
+
+En ambos casos, exporte los datos que deba conservar más de siete días. El segundo servidor de una Duo no sustituye a una copia de seguridad: también reproduce las eliminaciones.
 
 ## ¿Qué ocurre si elijo «Automática» como zona de disponibilidad?
 
-**Automática** selecciona una zona para Solo y dos distintas para Duo. La conmutación es independiente y sigue siendo manual durante el piloto.
+El servicio selecciona una zona para Solo, o dos zonas distintas para Duo. Estas zonas no cambian después de crear la instancia.
+
+En una Duo, esta elección es independiente del [modo de conmutación](./concepts.md#bascule), que puede ser automático o manual.
 
 ## ¿Por qué no está disponible un tamaño?
 
-Las opciones del formulario dependen de la organización, la versión de PostgreSQL y la zona. Si se rechaza por falta de capacidad, no se crea la instancia. Pruebe otra zona o tamaño.
+La disponibilidad depende de su organización y de la capacidad disponible. Consulte las opciones que ofrece el formulario. Si la creación se rechaza por falta de capacidad, no se crea ninguna instancia. Pruebe con un tamaño o un volumen menor. Si persiste el rechazo, contacte con el [soporte](../console/console_quickstart.md#acceso-al-soporte-técnico).
 
-Si el resultado está **en verificación**, revise primero la lista de instancias y la actividad. Otra solicitud podría crear una segunda instancia.
+Si el resultado está **en verificación**, consulte primero la lista de instancias y la actividad. Una nueva solicitud podría crear una segunda instancia.
 
 ## La actividad sigue en curso. ¿Debo repetir la solicitud? {/* #suivi */}
 
-Actualice la lista de instancias y abra la ficha del recurso. Tras una creación o restauración, busque el nombre solicitado. Si la instancia está en funcionamiento, [pruebe la conexión](./tutorials/postgresql/quickstart.md#connexion) y compruebe los datos esperados. Para una base o una cuenta, consulte la lista correspondiente en la instancia.
+Actualice la lista de instancias y abra la ficha del recurso correspondiente. Después de una creación o una restauración, busque el nombre solicitado. Si la instancia está en funcionamiento, [pruebe la conexión](./tutorials/postgresql/quickstart.md#connexion) y compruebe los datos esperados. Para una base o una cuenta, consulte la lista correspondiente en la instancia.
 
-Evite repetir la solicitud mientras el resultado sea incierto. Si persiste la discrepancia, indique al soporte el tenant, el nombre de la instancia, la acción, la hora con su zona horaria y el identificador de actividad si está disponible. No incluya contraseñas ni tokens.
+Mientras el resultado sea incierto, evite repetir la solicitud. Si persiste la discrepancia, indique al soporte el tenant, el nombre de la instancia, la acción, la hora con su zona horaria y el identificador de la actividad si tiene acceso a él. No incluya contraseñas ni tokens.
 
-## ¿Por qué se rechazan 32 GiB?
+## ¿Por qué el formulario rechaza 32 GiB?
 
-El catálogo puede excluir valores como 32 GiB dentro del intervalo de 5 a 1024 GiB. Si necesita al menos 32 GiB, elija 33 GiB si está disponible.
+El catálogo no ofrece el volumen de 32 GiB, sea cual sea el tamaño de la instancia. Si necesita al menos 32 GiB, elija 33 GiB.
 
-## ¿Puedo ampliar el almacenamiento o cambiar el tamaño de la instancia después de crearla? {/* #capacite */}
+## ¿Puedo cambiar de modalidad, de tamaño o de almacenamiento después de la creación? {/* #capacite */}
 
-La Console aún no permite estos cambios en una instancia existente. En PostgreSQL Solo, reserve espacio para los datos, los índices y su crecimiento. Añadir una base de datos a la misma instancia no libera espacio en el volumen.
+La modalidad, el tamaño y el almacenamiento de una instancia existente no se pueden modificar. Por tanto, no puede transformar una Solo en una Duo. Desde la creación, prevea espacio para los datos, los índices y su crecimiento. Si el volumen se acerca a su límite, añadir una base a la misma instancia no libera espacio.
 
-Para cambiar la configuración, [cree una instancia](./tutorials/postgresql/quickstart.md) con los recursos necesarios. Planifique la transferencia de cada base y la reanudación de las escrituras. La restauración a un momento concreto conserva el tamaño y el volumen originales. Para cambiar el tamaño, [exporte e importe los datos](./tutorials/postgresql/restauration.md#une-base).
+Para cambiar de configuración, [cree una instancia](./tutorials/postgresql/quickstart.md) con los recursos necesarios. Planifique la transferencia de cada base, la creación de las cuentas SQL y la reanudación de las escrituras. La restauración a un instante concreto conserva la modalidad, el tamaño y el volumen del origen. Para elegir otra configuración, [transfiera sus bases desde la instancia activa](./tutorials/postgresql/restauration.md#transfert).
 
 ## ¿Cómo conecto una aplicación alojada en una red privada?
 
-La conexión a PostgreSQL se realiza por Internet mediante TLS. La instancia no dispone de un punto de conexión privado. Si su aplicación utiliza una puerta de enlace NAT, añada la dirección IPv4 pública de salida de la puerta de enlace a los orígenes permitidos.
+La conexión a PostgreSQL se realiza por Internet mediante TLS. La instancia no dispone de un punto de acceso privado. Si su aplicación utiliza una puerta de enlace NAT, añada la dirección IPv4 pública de salida de esa puerta de enlace a los **Orígenes permitidos**.
 
 ## ¿Por qué se agota el tiempo de conexión si la instancia está lista?
 
-Revise la IP pública de salida del cliente SQL, los **Orígenes permitidos** y las reglas de salida del cortafuegos. Use el puerto de la ficha, que puede diferir del habitual de PostgreSQL.
+El estado de la instancia no garantiza que su red permita la conexión. Compruebe la dirección pública de salida desde el equipo que abre la sesión SQL, los **Orígenes permitidos** y las reglas de salida de su cortafuegos. Utilice el puerto que aparece en la ficha de la instancia, que puede diferir del puerto habitual de PostgreSQL.
 
-## ¿Por qué se rechaza el certificado?
+## ¿Por qué mi cliente rechaza el certificado?
 
-**Solo** — Use el nombre DNS de **Conexión**. Una IP o un alias puede no coincidir con el certificado. Revise la [autoridad de certificación](./tutorials/postgresql/quickstart.md#connexion). Si el cliente interpreta `system` como archivo, compruebe su versión y configure un almacén de confianza compatible con el controlador. Mantenga `verify-full` activo.
-
-Para una instancia Duo del piloto, use sus parámetros de conexión. El modo `verify-ca` valida la cadena de certificados sin comprobar el nombre del host. Si su aplicación requiere `verify-full`, consulte la compatibilidad con el soporte antes del despliegue.
+Conserve el host exactamente como se indica en **Conexión**. Un alias u otra dirección puede no coincidir con el certificado. Compruebe después que el cliente utiliza la [autoridad de certificación correcta](./tutorials/postgresql/quickstart.md#connexion). Si el cliente interpreta `system` como un nombre de archivo, compruebe su versión y configure el almacén de confianza que admite su controlador. Conserve el modo de verificación que indica la Console para su instancia.
 
 ## ¿Puedo volver a ver una contraseña?
 
-La contraseña se muestra una sola vez. Si cerró la ventana sin guardarla, renuévela y actualice las aplicaciones que la usan.
+La contraseña se muestra una sola vez. Si cerró la ventana sin guardarla, renueve la de la cuenta correspondiente y, después, actualice las aplicaciones que la utilizan.
 
-## ¿Por qué una cuenta de lectura y escritura no puede crear tablas?
+## ¿Por qué mi cuenta de lectura/escritura no puede crear una tabla?
 
-**Lectura/escritura** se aplica a los datos. Compruebe la base seleccionada en el cliente SQL y use `app_owner` para crear tablas y esquemas.
+El perfil **Lectura/escritura** se aplica a los datos. Utilice `app_owner` para crear las tablas y los esquemas en la base deseada. Compruebe también que ha seleccionado la base correcta en su cliente SQL.
 
-## ¿Qué ocurre en caso de fallo o durante el mantenimiento?
+## ¿Qué ocurre en caso de fallo o de mantenimiento?
 
-Si se pierde el servidor Solo, Cloud Temple restablece el servicio a partir de las copias de seguridad. Todas las bases de datos de la instancia permanecen inaccesibles durante la recuperación. El mantenimiento del motor también puede interrumpir las conexiones. Configure sus aplicaciones para que vuelvan a conectarse.
+**Solo** — Si se pierde el servidor, Cloud Temple restablece el servicio a partir de las copias de seguridad. Ninguna base de la instancia está disponible durante esta intervención. El mantenimiento del motor también puede interrumpir las conexiones. Prevea la reconexión de sus aplicaciones.
 
-Si se pierde el servidor, pueden perderse las escrituras posteriores al último instante recuperable. Antes de reanudar las escrituras, compruebe los parámetros de conexión en la Console y las últimas transacciones de la aplicación.
+Pueden perderse las escrituras posteriores al último instante recuperable. Antes de reanudar las escrituras, compruebe los parámetros de conexión en la Console y las últimas transacciones de la aplicación.
 
-**Duo** — Si el servidor principal no está disponible durante el piloto, contacte con el soporte. Antes de la conmutación manual, compruebe con el equipo si la réplica está al día. De lo contrario, se pueden perder las últimas escrituras.
+**Duo** — Si se pierde el servidor principal y el segundo está al día, el segundo toma el relevo, automáticamente o por orden suya según el modo elegido. Las conexiones se cortan durante la conmutación. Si el segundo está retrasado, o si su estado no puede confirmarse, la decisión le corresponde a usted. Consulte el [detalle de las situaciones](./concepts.md#bascule).
 
-## ¿Cómo reanudo las escrituras tras una conmutación de Duo? {/* #duo */}
+## ¿Cómo reanudo las escrituras después de una conmutación de Duo? {/* #duo */}
 
-La conmutación cambia el servidor principal y puede interrumpir las sesiones SQL. Una vez confirmada, verifique los parámetros de conexión de la instancia, abra nuevas sesiones y compruebe las últimas transacciones confirmadas antes de repetir una escritura de resultado incierto.
+:::danger[Si ha aceptado una pérdida de datos]
+No reanude las escrituras de inmediato. En el nuevo servidor principal pueden faltar transacciones ya confirmadas a su aplicación, por ejemplo un pedido o un pago. El retorno del antiguo servidor no las reincorpora.
 
-## ¿Qué ocurre al restaurar una instancia Duo?
+1. Suspenda los procesos que escriben en sus bases.
+2. Compare los datos presentes con los registros de su aplicación y con sus otros sistemas. Parta del último retraso conocido, si se muestra: es una indicación con fecha, no un límite garantizado.
+3. Corrija las diferencias y, después, reanude los procesos.
+:::
 
-Si la restauración está disponible para su instancia Duo, se crea otra Duo con el mismo tamaño y volumen. El servicio elige automáticamente dos zonas distintas. El origen permanece intacto. Use los parámetros de conexión de la copia para trabajar con ella.
+Sus parámetros de conexión no cambian. Abra sesiones nuevas y renueve las conexiones de los grupos de conexiones si su aplicación no lo hace por sí misma.
 
-## ¿Puedo iniciar una copia de seguridad bajo demanda o ampliar el periodo de retención?
+Si una conexión se cortó durante una confirmación, la escritura puede haberse registrado o no. Compruebe si está presente antes de repetirla, para evitar un duplicado.
 
-Las copias de seguridad son automáticas y se conservan durante siete días. Para guardar una copia de una base de datos durante más tiempo o antes de un cambio, [expórtela con `pg_dump`](./tutorials/postgresql/restauration.md#une-base). La exportación no amplía el periodo de restauración en la Console.
+## Mis escrituras están en espera en una instancia Duo. ¿Es un fallo?
 
-## ¿Por qué no puedo restaurar si la copia se completó?
+Si el segundo servidor deja de estar disponible, las escrituras quedan en espera durante un breve momento, sin error, antes de reanudarse únicamente en el servidor principal. Ajuste los tiempos de espera de su aplicación para que tolere esta pausa. Si interrumpe una escritura en espera, compruebe el resultado antes de repetirla.
 
-Al crear una instancia, la primera copia de seguridad puede estar verificada antes de que esté disponible el inventario de copias. Espere a que aparezca el periodo de restauración antes de elegir un instante.
+Si la espera se prolonga, busque un bloqueo o una transacción larga y, después, contacte con el [soporte](../console/console_quickstart.md#acceso-al-soporte-técnico).
 
-La copia confirma que se guardaron los datos. También hace falta el registro de transacciones. Revise el **Periodo de restauración** y las alertas de archivado WAL. Si sigue sin aparecer el periodo, contacte con soporte.
+## ¿Qué crea la restauración de una instancia Duo?
+
+Crea una nueva instancia Duo con el mismo tamaño y el mismo volumen. El servicio elige dos zonas distintas. El origen permanece intacto. Al igual que con una Solo, la nueva instancia tiene sus propios parámetros de conexión y no puede restaurarse a su vez. Compruebe su modo de conmutación antes de conectar a ella sus aplicaciones.
+
+## ¿Puedo iniciar una copia de seguridad bajo demanda o ampliar la retención?
+
+No. Las copias de seguridad son automáticas y su retención está configurada en siete días. Para conservar una copia de una base durante más tiempo o antes de un cambio, expórtela directamente desde la instancia activa con `pg_dump`, adaptando el [ejemplo de comando](./tutorials/postgresql/restauration.md#pg-dump). Compruebe que puede importar ese archivo en una base de prueba vacía. Esta exportación no amplía el periodo de restauración en la Console.
+
+## Una copia de seguridad se ha completado correctamente. ¿Por qué no está disponible la restauración?
+
+Después de crear una instancia, la copia de seguridad inicial puede estar ya verificada cuando el inventario de copias aún no está disponible. Espere a que aparezca el periodo de restauración antes de elegir un instante.
+
+La última copia de seguridad indica que se ha realizado una copia. Para ofrecer un instante de restauración, el servicio también debe disponer del registro de transacciones necesario. Compruebe el **Periodo de restauración** y las alertas de archivado WAL. Si el periodo sigue sin estar disponible, contacte con el [soporte](../console/console_quickstart.md#acceso-al-soporte-técnico).
+
+Una instancia creada por restauración no ofrece periodo de restauración, aunque sus copias de seguridad se completen correctamente. Para volver a un instante anterior a su creación, utilice la instancia original si todavía existe y si su periodo incluye ese instante. Consulte [Reconectar una aplicación a la copia](./tutorials/postgresql/restauration.md#reconnexion).
 
 ## ¿Puedo volver exactamente una semana atrás?
 
-Solo si el instante está dentro del periodo. Siete días de retención no garantizan siete días completos. El inicio depende de la creación de la instancia y de las copias conservadas.
+Solo si el instante buscado figura en el periodo mostrado. Una instancia creada hace menos de siete días ofrece un historial más corto. El periodo también puede no aparecer si falla el archivado del registro de transacciones o si la instancia se creó por restauración.
 
-## ¿Cómo restauro una sola base?
+## ¿Cómo restauro una base sin afectar a las demás?
 
-Restaure una copia de toda la instancia, [exporte la base que necesita](./tutorials/postgresql/restauration.md#une-base) e impórtela por separado. Las aplicaciones siguen conectadas al origen hasta que las reconfigure.
+La restauración crea una copia de toda la instancia. Después puede [extraer solo la base necesaria](./tutorials/postgresql/restauration.md#une-base) e importarla por separado. Las aplicaciones siguen conectadas al origen mientras no modifique su configuración.
 
-## ¿Por qué no puedo eliminar una base o cuenta?
+## ¿Por qué se rechaza la eliminación de una base o de una cuenta?
 
-Cierre las sesiones y espere a que terminen las operaciones. Para una base, retire los permisos de las cuentas secundarias. Para una cuenta, revise sus objetos y dependencias. La base inicial y la cuenta principal no se pueden eliminar por separado.
+Cierre las sesiones correspondientes y compruebe que la operación anterior ha terminado. Para una base, retire los permisos concedidos a las cuentas secundarias. Para una cuenta, compruebe los objetos que le pertenecen y sus dependencias. La Console protege la base inicial y la cuenta principal frente a la eliminación individual.

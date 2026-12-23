@@ -239,7 +239,7 @@ Die Seite [Regionen und Verfügbarkeitszonen](./additional_content/concepts_regi
     <div class="book-card-spine"></div>
     <div class="book-card-body">
       <div class="book-card-title">PostgreSQL</div>
-      <div class="book-card-desc">Verbindungen, SQL-Konten und Wiederherstellung von Solo.</div>
+      <div class="book-card-desc">Verbindung, SQL-Konten und Wiederherstellung einer PostgreSQL-Instanz.</div>
       <div class="book-card-cta">FAQ lesen →</div>
     </div>
   </a>
