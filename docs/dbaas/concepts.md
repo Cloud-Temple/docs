@@ -138,7 +138,7 @@ En cas de perte du serveur, le service est rétabli à partir des sauvegardes. T
 
 ## Versions et cycle de vie
 
-Vous choisissez la version majeure de PostgreSQL à la création : **18** ou **17**. La restauration conserve la version majeure de la source. Pour changer de version majeure, créez une instance dans la version voulue, puis [transférez-y vos bases](./tutorials/postgresql/restauration.md#transfert).
+Vous choisissez la version majeure de PostgreSQL à la création : **18** ou **17**. La restauration conserve la version majeure de la source. Pour passer de PostgreSQL 17 à PostgreSQL 18, créez une instance en version 18, puis [transférez-y vos bases](./tutorials/postgresql/restauration.md#transfert).
 
 ## Disponibilité du service
 

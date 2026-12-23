@@ -57,7 +57,7 @@ Si vous récupérez [une seule base](#une-base), passez directement à la sectio
 :::warning[La copie ne propose pas de retour à un instant choisi]
 La copie est sauvegardée automatiquement, mais vous ne pouvez pas la restaurer à un instant antérieur. Une erreur commise après la bascule ne peut donc pas être annulée par une restauration.
 
-Pour conserver cette possibilité, importez les données récupérées dans l’instance d’origine ou dans une nouvelle instance créée depuis le formulaire. Pour l’instance d’origine, suivez [Récupérer une seule base](#une-base) pour chaque base. Pour une nouvelle instance, suivez [Transférer les bases vers une autre instance](#transfert) en exportant depuis la copie, puis attendez que la période de restauration s’affiche avant de reprendre les écritures.
+Pour conserver cette possibilité, importez les données récupérées dans l’instance d’origine ou dans une nouvelle instance créée depuis le formulaire. Pour l’instance d’origine, suivez [Récupérer une seule base](#une-base) pour chaque base. Pour une nouvelle instance, suivez [Transférer des données récupérées](#transfert-copie).
 
 Si vous utilisez la copie, exportez régulièrement ses bases avec `pg_dump`. Un export contient uniquement les données présentes au moment où il est réalisé.
 :::
@@ -102,15 +102,23 @@ Si une colonne utilise une séquence, vérifiez qu’une nouvelle insertion gén
 
 ## Transférer les bases vers une autre instance {/* #transfert */}
 
-Suivez cette procédure pour changer de gabarit, de volume ou de version majeure. L’export part de **l’instance active**, sans restauration préalable : une copie restaurée ne contient pas les écritures effectuées après l’instant choisi.
+Suivez cette procédure pour changer de gabarit ou de volume, ou pour passer de PostgreSQL 17 à PostgreSQL 18. L’export part de **l’instance active**, sans restauration préalable : une copie restaurée ne contient pas les écritures effectuées après l’instant choisi.
 
 1. Créez l’instance de destination avec la configuration voulue. La base `app` y est déjà présente. Créez les autres bases, puis les comptes SQL et leurs droits.
 2. Faites un premier essai d’export et d’import sans interrompre vos applications. Importez dans des bases temporaires, sous d’autres noms, pour laisser vides les bases définitives. Mesurez la durée, vérifiez les données, puis supprimez ces bases temporaires.
 3. Suspendez les écritures de toutes les applications sur l’instance active. Vérifiez qu’aucune session n’écrit encore.
-4. Exportez chaque base depuis l’instance active et importez-la dans la base vide correspondante, avec les commandes de l’[exemple précédent](#pg-dump). Pour passer à une version majeure plus récente, utilisez les outils clients de la version de destination.
+4. Exportez chaque base depuis l’instance active et importez-la dans la base vide correspondante, avec les commandes de l’[exemple précédent](#pg-dump). Pour passer de PostgreSQL 17 à 18, utilisez `pg_dump` et `pg_restore` en version 18. La compatibilité d’un export de PostgreSQL 18 avec PostgreSQL 17 n’est pas garantie.
 5. Contrôlez les données et testez une connexion avec chaque compte applicatif. Mettez à jour la configuration des applications, puis reprenez les écritures sur la destination.
 
 Conservez l’ancienne instance jusqu’à la fin de vos vérifications. Elle reste facturée jusqu’à sa suppression.
+
+### Transférer des données récupérées {/* #transfert-copie */}
+
+Si vous repartez d’une copie restaurée, la procédure change sur trois points :
+
+- **Source de l’export.** Exportez les bases depuis la copie. Suspendez les écritures sur l’instance que vos applications utilisent réellement, qu’il s’agisse de l’instance d’origine ou de la copie.
+- **Écritures récentes.** La copie ne contient pas les écritures effectuées sur l’instance d’origine après l’instant choisi. Identifiez celles à conserver et reportez-les sur la destination.
+- **Reprise.** Attendez que la période de restauration s’affiche sur la destination avant d’y reprendre les écritures.
 
 ## Après la récupération
 

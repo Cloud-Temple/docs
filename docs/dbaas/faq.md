@@ -63,7 +63,7 @@ En cas de perte du serveur, les écritures postérieures au dernier instant réc
 
 ## Puis-je lancer une sauvegarde à la demande ou prolonger la rétention ?
 
-Non. Les sauvegardes sont automatiques et leur rétention est configurée à sept jours. Pour conserver une copie d’une base plus longtemps ou avant une modification, [exportez-la avec `pg_dump`](./tutorials/postgresql/restauration.md#une-base). Cet export ne prolonge pas la période de restauration dans la Console.
+Non. Les sauvegardes sont automatiques et leur rétention est configurée à sept jours. Pour conserver une copie d’une base plus longtemps ou avant une modification, exportez-la directement depuis l’instance active avec `pg_dump`, en adaptant l’[exemple de commande](./tutorials/postgresql/restauration.md#pg-dump). Vérifiez que vous pouvez importer cette archive dans une base de test vide. Cet export ne prolonge pas la période de restauration dans la Console.
 
 ## Une sauvegarde a réussi. Pourquoi la restauration est-elle indisponible ?
 
