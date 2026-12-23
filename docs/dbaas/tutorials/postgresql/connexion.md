@@ -13,13 +13,13 @@ Avant de raccorder une application, vérifiez que son compte peut lire et écrir
 
 Sur une [instance de test](./quickstart.md), [créez une base et un compte dédié](./administration.md#compte). Les exemples reprennent les noms des captures, `commandes` et `service_commandes`. Accordez **Lecture/écriture** sur cette seule base.
 
-Dans un terminal macOS ou Linux avec `psql`, reprenez l’hôte et le port affichés sous **Informations → Connexion**. Pour `PGSSLROOTCERT`, indiquez le chemin du [certificat racine DBaaS](./quickstart.md#connexion) ou `system` pour une autorité publique avec libpq 16 ou plus récent. Conservez ce terminal pour la suite.
+Dans un terminal macOS ou Linux avec `psql`, reprenez l’hôte, le port et le mode SSL affichés sous **Informations → Connexion**. Pour `PGSSLROOTCERT`, indiquez le chemin du [certificat racine DBaaS](./quickstart.md#connexion) ou `system` pour une autorité publique avec libpq 16 ou plus récent. Conservez ce terminal pour la suite.
 
 ```bash
 export PGHOST="<host>"
 export PGPORT="<port>"
 export PGDATABASE="commandes"
-export PGSSLMODE="verify-full"
+export PGSSLMODE="<mode-ssl>"
 export PGCHANNELBINDING="require"
 export PGSSLROOTCERT="/path/to/root.pem"
 psql -X -U app_owner -W
@@ -76,16 +76,21 @@ npm install sequelize@6 pg@8 pg-hstore@2 @inquirer/prompts@7
 
 Créez `mesures.mjs`. Le modèle reprend la table existante. Ici, `psql` exige la liaison au canal TLS. Le pilote Node.js l’utilise si le serveur la propose, mais ne l’impose pas. Avec `system`, Node.js utilise ses autorités de confiance par défaut. Le mot de passe est demandé au lancement.
 
+Le script reprend le mode SSL de votre terminal. Avec `verify-ca`, il vérifie que le certificat vient de l’autorité DBaaS, sans contrôler le nom du serveur. Avec tout autre mode, il contrôle les deux.
+
 ```js
 import { readFileSync } from 'node:fs';
 import { password } from '@inquirer/prompts';
 import pg from 'pg';
 import { DataTypes, Sequelize } from 'sequelize';
 
-const { PGHOST, PGPORT, PGDATABASE, PGUSER, PGSSLROOTCERT } = process.env;
+const { PGHOST, PGPORT, PGDATABASE, PGUSER, PGSSLMODE, PGSSLROOTCERT } = process.env;
 const ssl = { rejectUnauthorized: true };
 if (PGSSLROOTCERT !== 'system') {
   ssl.ca = readFileSync(PGSSLROOTCERT, 'utf8');
+  if (PGSSLMODE === 'verify-ca') {
+    ssl.checkServerIdentity = () => undefined;
+  }
 }
 
 class Client extends pg.Client {

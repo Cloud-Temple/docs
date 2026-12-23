@@ -88,10 +88,16 @@ Ouvrez **Métriques** et consultez la date de la mesure. Sur une instance récen
 
 | Observation | Vérification à effectuer |
 | --- | --- |
-| Le volume PostgreSQL approche de sa capacité | Identifiez les bases, tables et index qui occupent le plus d’espace. Toutes les bases partagent le même volume. |
+| Le volume PostgreSQL approche de sa capacité | Identifiez les bases, tables et index qui occupent le plus d’espace. Toutes les bases partagent le même volume. S’il est saturé, les écritures échouent. |
 | Le nombre de connexions approche de la limite | Comparez le nombre de sessions actives avec la taille des pools de connexions de vos applications. |
 | Des sessions attendent un verrou | Recherchez les transactions longues et les opérations concurrentes dans l’application. |
 | L’archivage WAL est en échec | Contrôlez la période de restauration dans **Informations**. Si l’alerte persiste, contactez le support. |
+
+## Changer le mode de bascule d’une instance Duo {/* #mode-bascule */}
+
+Le [mode de bascule](../../concepts.md#bascule) se modifie sur une instance existante. Vérifiez d’abord l’état de l’instance. Si elle attend votre ordre après la perte du serveur principal, le passage en mode automatique déclenche aussitôt la bascule lorsqu’elle est possible sans perte. Les connexions en cours sont alors coupées.
+
+Si des écritures risquent d’être perdues, le changement de mode ne déclenche rien. Lisez [Comment reprendre les écritures après une bascule Duo ?](../../faq.md#duo) avant de donner votre accord.
 
 ## Supprimer une instance {/* #suppression */}
 

@@ -49,7 +49,7 @@ Chaque réglage s’applique à l’instance entière ou à une base :
 
 Une instance Solo repose sur un serveur, placé dans une zone de disponibilité. Une instance Duo repose sur deux serveurs, placés dans deux zones distinctes. Le **gabarit** détermine le nombre de processeurs virtuels et la mémoire de chaque serveur. Le **stockage** détermine l’espace disponible pour l’ensemble des bases. Ajouter une base sur une instance existante ne lui réserve ni mémoire ni volume séparé.
 
-Vos applications se connectent par Internet, en TLS, avec le nom DNS et le port propres à l’instance. Seules les adresses que vous autorisez peuvent ouvrir une connexion.
+Vos applications se connectent par Internet, en TLS, avec l’hôte et le port propres à l’instance. Seules les adresses que vous autorisez peuvent ouvrir une connexion.
 
 ### Offres Solo et Duo {/* #offres */}
 
@@ -59,9 +59,9 @@ Vos applications se connectent par Internet, en TLS, avec le nom DNS et le port 
 | Copies des données | Une copie | Deux copies, avec réplication synchrone |
 | Perte d’un serveur | Remise en service à partir des sauvegardes | Bascule vers le second serveur |
 | Gabarits | S à 8XL | M à 8XL |
-| Sauvegardes et restauration à un instant précis | Incluses | Incluses |
+| Sauvegardes automatiques et restauration à un instant précis | Oui | Oui |
 
-Sur une instance Duo, vos applications utilisent un seul point de connexion, qui mène au **serveur principal**. Le **second serveur** conserve une copie des données et n’est pas accessible en lecture. Chaque écriture attend la confirmation du second serveur : elle est donc un peu plus lente que sur une instance Solo.
+Sur une instance Duo, vos applications utilisent un seul point de connexion, qui mène au **serveur principal**. Le **second serveur** conserve une copie des données et n’est pas accessible en lecture. Lorsque les deux serveurs sont synchronisés, chaque écriture attend la confirmation du second : elle est donc un peu plus lente que sur une instance Solo.
 
 Duo protège vos bases contre la perte d’un serveur. Les suppressions et les erreurs de saisie sont répliquées elles aussi : pour revenir en arrière, utilisez la [restauration à un instant précis](#sauvegardes).
 
@@ -69,7 +69,7 @@ Duo protège vos bases contre la perte d’un serveur. Les suppressions et les e
 
 DBaaS PostgreSQL est disponible dans la région **FR1**. Les données sont hébergées en France.
 
-À la création, vous choisissez une zone de disponibilité parmi celles proposées ou vous laissez **Automatique** : le service sélectionne alors une zone pour Solo, ou deux zones distinctes pour Duo. Les zones d’une instance ne changent pas après sa création.
+À la création, vous choisissez une zone de disponibilité pour Solo ou deux zones distinctes pour Duo. Vous pouvez aussi laisser **Automatique** : le service fait alors ce choix pour vous. Les zones d’une instance ne changent pas après sa création.
 
 Consultez les [concepts des régions et des zones de disponibilité](../additional_content/concepts_regional.md).
 
@@ -163,16 +163,23 @@ En cas de perte du serveur, le service est rétabli à partir des sauvegardes. T
 Lors d’une **bascule**, le second serveur devient le serveur principal. Vous choisissez le mode de bascule :
 
 - **Automatique** (par défaut). Si le serveur principal est perdu et que le second est à jour, le second prend le relais sans intervention.
-- **Manuelle**. En cas de perte du serveur principal, la bascule attend votre ordre. Vos bases restent indisponibles jusque-là.
+- **Manuelle**. En cas de perte du serveur principal, la bascule attend votre ordre. Vos bases restent indisponibles jusque-là. Cloud Temple peut toutefois basculer l’instance sans perte lors d’une maintenance annoncée, ou pour la protéger si son volume approche de la saturation.
 
 | Situation | Conséquence |
 | --- | --- |
-| Le serveur principal est perdu, le second est à jour | Le second prend le relais, automatiquement ou sur votre ordre selon le mode choisi. Les écritures confirmées sont conservées |
-| Le serveur principal est perdu, le second est en retard | Aucune bascule automatique, quel que soit le mode. Vous choisissez : attendre le retour du serveur principal, ou basculer en acceptant de perdre les dernières écritures. Vos bases restent indisponibles jusqu’à votre décision ou au retour du serveur |
-| Le second serveur est perdu | Les écritures sont suspendues un court moment, puis reprennent sur le serveur principal seul. Cloud Temple recrée le second serveur. Vos données n’ont plus qu’une copie active jusque-là |
-| La zone qui porte l’accès réseau aux bases est perdue | Cloud Temple rétablit l’accès par une intervention manuelle. Les données répliquées restent disponibles dans l’autre zone |
+| Le serveur principal est perdu, le second est à jour | Le second prend le relais, automatiquement ou sur votre ordre selon le mode choisi. Les écritures confirmées sont conservées. Si l’ancien serveur principal ne revient pas, Cloud Temple le recrée |
+| Le serveur principal est perdu, le second est en retard ou son état ne peut pas être confirmé | Aucune bascule automatique, quel que soit le mode. Vous choisissez : attendre le retour du serveur principal, ou basculer en acceptant de perdre des écritures déjà confirmées. Vos bases restent indisponibles jusqu’à votre décision ou au retour du serveur |
+| Le second serveur est perdu | Les écritures sont suspendues un court moment, puis reprennent sur le serveur principal seul. Cloud Temple recrée le second serveur |
+| La zone qui porte l’accès réseau aux bases est perdue | Cloud Temple rétablit l’accès par une intervention manuelle. Vos bases restent inaccessibles jusque-là, mais leurs données sont conservées dans l’autre zone |
+| Les deux serveurs sont perdus | Le service est rétabli à partir des sauvegardes, comme pour une instance Solo |
 
-Une bascule coupe les connexions en cours. Vos applications se reconnectent avec les mêmes paramètres : prévoyez une reconnexion automatique et contrôlez les transactions dont le résultat est resté inconnu. Cloud Temple peut aussi basculer une instance lors d’une maintenance annoncée, y compris en mode manuel.
+Après la perte d’un serveur, l’instance fonctionne avec une seule copie des données jusqu’au retour du second. Une nouvelle panne pendant cette période ne permet pas de bascule.
+
+Une bascule coupe les connexions en cours. Vos applications se reconnectent avec les mêmes paramètres : prévoyez une reconnexion automatique et contrôlez les transactions dont le résultat est resté inconnu.
+
+:::warning[Changer de mode pendant une panne]
+Si votre instance attend votre ordre et que la bascule est possible sans perte, le passage en mode automatique la déclenche immédiatement. Si des écritures risquent d’être perdues, changer de mode ne suffit pas : votre accord explicite reste nécessaire.
+:::
 
 :::warning[Conserver la garantie sur les écritures]
 Une session qui règle `synchronous_commit` sur `local` ou `off` n’attend plus la confirmation du second serveur. Ses dernières écritures peuvent être perdues lors d’une bascule, même si PostgreSQL les a confirmées. Conservez le réglage par défaut pour les données importantes.
@@ -186,7 +193,7 @@ Vous choisissez la version majeure de PostgreSQL à la création : **18** ou **1
 
 ## Disponibilité du service
 
-L’objectif de disponibilité est de 99,5 % pour les offres Solo et Duo, mesuré sur un mois civil.
+Cloud Temple s’engage sur une disponibilité de 99,5 % par mois civil, pour les offres Solo et Duo. Les modalités de mesure et les exclusions sont précisées dans vos conditions contractuelles.
 
 ## Responsabilités
 
@@ -202,5 +209,5 @@ La suppression d’une instance détruit aussi ses sauvegardes. Exportez vos don
 
 ## Tarification
 
-Le service est facturé à l’heure ; toute heure entamée est due. Le stockage d’une instance Duo est compté une seule fois, ses deux copies comprises. Les tarifs sont publiés sur la page produit du site Cloud Temple :
+Le service est facturé à l’heure ; toute heure entamée est due. Le stockage d’une instance Duo est compté une seule fois, ses deux copies comprises. Pour les deux offres, les sauvegardes sont incluses jusqu’à deux fois le stockage alloué, après compression. Le volume supplémentaire est facturé séparément. Les tarifs sont publiés sur la page produit du site Cloud Temple :
 [DBaaS PostgreSQL — tarifs](https://www.cloud-temple.com/produits/database-as-a-service-postgresql/).

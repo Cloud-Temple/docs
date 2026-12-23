@@ -38,7 +38,7 @@ import suivi from '@site/docs/dbaas/images/dbaas_suivi_001.png';
 
 **Étape 4.** Dans **Configuration**, indiquez le stockage souhaité, sélectionnez le type **Solo** ou **Duo**, puis choisissez un gabarit. Duo est proposé à partir du gabarit M. Le formulaire précise les limites applicables au gabarit. [Comparer les offres](../../concepts.md#offres) et [les gabarits](../../concepts.md#gabarits).
 
-Pour une instance Duo, choisissez aussi le [mode de bascule](../../concepts.md#bascule). Laissez **Automatique**, sauf si vous voulez décider vous-même de chaque bascule en cas de panne.
+Pour une instance Duo, choisissez aussi le [mode de bascule](../../concepts.md#bascule). Laissez **Automatique**, sauf si vous voulez décider vous-même de la bascule en cas de perte du serveur principal.
 
 <img src={configuration} alt="Choix du gabarit Solo S parmi les gabarits proposés" loading="lazy" />
 
@@ -68,11 +68,11 @@ Dans **Informations → Connexion**, relevez les paramètres de l’instance. Vo
 
 | Paramètre | Valeur à utiliser |
 | --- | --- |
-| Hôte | Nom DNS affiché dans la Console, conservé tel quel pour la vérification du certificat |
+| Hôte | Hôte affiché dans la Console, conservé tel quel pour la vérification du certificat |
 | Port | Port indiqué pour cette instance |
 | Base | `app` |
 | Compte | `app_owner` pour cette première connexion |
-| Mode SSL | Mode affiché dans la Console pour cette instance. `verify-full` vérifie la chaîne de certification et le nom du serveur |
+| Mode SSL | Mode affiché dans la Console pour cette instance. `verify-full` vérifie l’autorité de certification et le nom du serveur. `verify-ca` vérifie l’autorité seulement |
 | Liaison au canal TLS | `channel_binding=require` |
 
 Dans l’URI affichée par la Console, `sslrootcert=system` indique une autorité publique. Si ce paramètre est absent, l’URI seule ne précise pas le certificat à utiliser. Vérifiez le champ `trust` de la réponse à `GET /v1/instances/{id}/connection` dans l’<Link to="/console/api">API de la Console</Link> ou demandez cette information à votre administrateur. Ne désactivez pas la vérification du certificat.
@@ -80,14 +80,14 @@ Dans l’URI affichée par la Console, `sslrootcert=system` indique une autorit�
 - **Autorité publique** (`public-ca`). Avec libpq 16 ou une version ultérieure, `sslrootcert=system` utilise le magasin de confiance du système.
 - **Autorité DBaaS** (`dbaas-ca`). Téléchargez le [certificat racine DBaaS](https://pki.dbaas.cloud-temple.app/pki/ca/root.pem). Indiquez le chemin de ce fichier dans le paramètre `sslrootcert` du client.
 
-Conservez le mode de vérification indiqué par la Console. Consultez la [documentation TLS de PostgreSQL](https://www.postgresql.org/docs/current/libpq-ssl.html) si votre client demande une configuration particulière.
+Conservez le mode de vérification indiqué par la Console. N’utilisez pas `verify-ca` avec une autorité publique : tout certificat émis par cette autorité serait accepté. Consultez la [documentation TLS de PostgreSQL](https://www.postgresql.org/docs/current/libpq-ssl.html) si votre client demande une configuration particulière.
 
 ## 4. Vérifier la connexion
 
-Depuis la machine autorisée, ouvrez un terminal. Remplacez les valeurs entre chevrons par les paramètres de l’instance et reprenez le mode SSL affiché dans la Console s’il diffère de `verify-full`. Pour une instance utilisant l’autorité DBaaS, utilisez le chemin du fichier téléchargé à l’étape précédente.
+Depuis la machine autorisée, ouvrez un terminal. Remplacez les valeurs entre chevrons par les paramètres de l’instance, y compris le mode SSL affiché dans la Console. Pour une instance utilisant l’autorité DBaaS, utilisez le chemin du fichier téléchargé à l’étape précédente.
 
 ```bash
-psql "host=<hôte> port=<port> dbname=app user=app_owner sslmode=verify-full sslrootcert=<chemin-du-certificat> channel_binding=require" -W
+psql "host=<hôte> port=<port> dbname=app user=app_owner sslmode=<mode-ssl> sslrootcert=<chemin-du-certificat> channel_binding=require" -W
 ```
 
 Pour une autorité publique avec libpq 16 ou plus récent, remplacez `sslrootcert=<chemin-du-certificat>` par `sslrootcert=system`. Saisissez le mot de passe à l’invite du client. Évitez de le placer dans la commande ou dans l’URI.

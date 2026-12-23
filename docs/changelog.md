@@ -8,7 +8,7 @@ displayed_sidebar: docSidebar
 ### 23 Décembre 2026 : DBaaS
 
 - Comparez les [offres Solo et Duo](./dbaas/concepts.md#offres), choisissez un [mode de bascule](./dbaas/concepts.md#bascule) et préparez la [reprise des écritures après une bascule](./dbaas/faq.md#duo).
-- Retrouvez dans les [concepts DBaaS](./dbaas/concepts.md) les [limites du service](./dbaas/concepts.md#limites), les versions PostgreSQL proposées, l’objectif de disponibilité, la réversibilité et l’hébergement du service.
+- Retrouvez dans les [concepts DBaaS](./dbaas/concepts.md) les [limites du service](./dbaas/concepts.md#limites), les versions PostgreSQL proposées, l’engagement de disponibilité, la réversibilité et l’hébergement du service.
 - Avant de basculer vos applications sur une copie restaurée, lisez [ce que cette copie ne permet pas](./dbaas/tutorials/postgresql/restauration.md#reconnexion) : elle ne peut pas être restaurée à son tour à un instant précis.
 
 ### 21 Décembre 2026 : DBaaS

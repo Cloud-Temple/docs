@@ -53,7 +53,7 @@ L’état de l’instance ne garantit pas que votre réseau permet la connexion.
 
 ## Pourquoi mon client refuse-t-il le certificat ?
 
-Conservez le nom DNS indiqué dans **Connexion**. Une adresse IP ou un alias peut ne pas correspondre au nom du certificat. Vérifiez ensuite que le client utilise la [bonne autorité de certification](./tutorials/postgresql/quickstart.md#connexion). Si le client interprète `system` comme un nom de fichier, contrôlez sa version et configurez le magasin de confiance pris en charge par votre pilote. Conservez le mode de vérification indiqué par la Console pour votre instance.
+Conservez l’hôte exactement tel qu’il est indiqué dans **Connexion**. Un alias ou une autre adresse peut ne pas correspondre au certificat. Vérifiez ensuite que le client utilise la [bonne autorité de certification](./tutorials/postgresql/quickstart.md#connexion). Si le client interprète `system` comme un nom de fichier, contrôlez sa version et configurez le magasin de confiance pris en charge par votre pilote. Conservez le mode de vérification indiqué par la Console pour votre instance.
 
 ## Puis-je réafficher un mot de passe ?
 
@@ -69,9 +69,17 @@ Le profil **Lecture/écriture** porte sur les données. Utilisez `app_owner` pou
 
 Les écritures postérieures au dernier instant récupérable peuvent être perdues. Avant de reprendre les écritures, vérifiez les paramètres de connexion dans la Console et contrôlez les dernières transactions de l’application.
 
-**Duo** — Si le serveur principal est perdu et que le second est à jour, le second prend le relais, automatiquement ou sur votre ordre selon le mode choisi. Les connexions sont coupées pendant la bascule. Si le second est en retard, la décision vous revient. Consultez le [détail des situations](./concepts.md#bascule).
+**Duo** — Si le serveur principal est perdu et que le second est à jour, le second prend le relais, automatiquement ou sur votre ordre selon le mode choisi. Les connexions sont coupées pendant la bascule. Si le second est en retard, ou si son état ne peut pas être confirmé, la décision vous revient. Consultez le [détail des situations](./concepts.md#bascule).
 
 ## Comment reprendre les écritures après une bascule Duo ? {/* #duo */}
+
+:::danger[Si vous avez accepté une perte de données]
+Ne reprenez pas les écritures tout de suite. Des transactions déjà confirmées à votre application peuvent manquer sur le nouveau serveur principal, par exemple une commande ou un paiement. Le retour de l’ancien serveur ne les réintègre pas.
+
+1. Suspendez les traitements qui écrivent dans vos bases.
+2. Comparez les données présentes avec les journaux de votre application et avec vos autres systèmes. Partez du dernier retard connu s’il est affiché : c’est une indication datée, pas une limite garantie.
+3. Corrigez les écarts, puis reprenez les traitements.
+:::
 
 Vos paramètres de connexion ne changent pas. Ouvrez de nouvelles sessions et renouvelez les connexions des pools si votre application ne le fait pas elle-même.
 
