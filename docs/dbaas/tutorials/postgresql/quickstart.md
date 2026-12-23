@@ -2,7 +2,7 @@
 slug: /dbaas/quickstart
 title: Déployer une instance PostgreSQL
 sidebar_label: Déploiement
-description: Créer une instance Solo
+description: Créer une instance Solo ou Duo
 ---
 
 import Link from '@docusaurus/Link';
@@ -32,11 +32,13 @@ import suivi from '@site/docs/dbaas/images/dbaas_suivi_001.png';
 
 <img src={creation} alt="Nom de la nouvelle instance et choix de PostgreSQL dans la Console" loading="lazy" />
 
-**Étape 3.** Si votre application ne dépend pas d’une zone précise, laissez **Automatique**. Le service choisit pour vous une zone de disponibilité parmi celles proposées lors de la création. Si votre application doit se trouver dans la même zone que la base, sélectionnez cette zone dans la liste.
+**Étape 3.** Si votre application ne dépend pas d’une zone précise, laissez **Automatique**. Le service choisit une zone de disponibilité pour une instance Solo, ou deux zones distinctes pour une instance Duo. Pour choisir vous-même, sélectionnez une zone pour Solo ou deux zones différentes pour Duo.
 
 <img src={placement} alt="Placement automatique et zones de disponibilité proposées" loading="lazy" />
 
-**Étape 4.** Dans **Configuration**, indiquez le stockage souhaité, sélectionnez le type **Solo** et choisissez un gabarit. Le formulaire précise les limites applicables au gabarit. [Comparer les gabarits](../../concepts.md#gabarits).
+**Étape 4.** Dans **Configuration**, indiquez le stockage souhaité, sélectionnez le type **Solo** ou **Duo**, puis choisissez un gabarit. Duo est proposé à partir du gabarit M. Le formulaire précise les limites applicables au gabarit. [Comparer les offres](../../concepts.md#offres) et [les gabarits](../../concepts.md#gabarits).
+
+Pour une instance Duo, choisissez aussi le [mode de bascule](../../concepts.md#bascule). Laissez **Automatique**, sauf si vous voulez décider vous-même de chaque bascule en cas de panne.
 
 <img src={configuration} alt="Choix du gabarit Solo S parmi les gabarits proposés" loading="lazy" />
 
@@ -44,7 +46,7 @@ import suivi from '@site/docs/dbaas/images/dbaas_suivi_001.png';
 
 <img src={acces} alt="Ajout d’une seule adresse IPv4 fictive avec le suffixe /32" loading="lazy" />
 
-**Étape 6.** Dans **Sommaire**, vérifiez le gabarit, le stockage, les sources et le coût estimé. Cliquez ensuite sur **Créer**.
+**Étape 6.** Dans **Sommaire**, vérifiez l’offre, le gabarit, le stockage, les sources et le coût estimé. Cliquez ensuite sur **Créer**.
 
 <img src={recap} alt="Sommaire de la commande avant validation" loading="lazy" />
 
@@ -70,7 +72,7 @@ Dans **Informations → Connexion**, relevez les paramètres de l’instance. Vo
 | Port | Port indiqué pour cette instance |
 | Base | `app` |
 | Compte | `app_owner` pour cette première connexion |
-| Mode SSL | `verify-full` pour vérifier la chaîne de certification et le nom du serveur |
+| Mode SSL | Mode affiché dans la Console pour cette instance. `verify-full` vérifie la chaîne de certification et le nom du serveur |
 | Liaison au canal TLS | `channel_binding=require` |
 
 Dans l’URI affichée par la Console, `sslrootcert=system` indique une autorité publique. Si ce paramètre est absent, l’URI seule ne précise pas le certificat à utiliser. Vérifiez le champ `trust` de la réponse à `GET /v1/instances/{id}/connection` dans l’<Link to="/console/api">API de la Console</Link> ou demandez cette information à votre administrateur. Ne désactivez pas la vérification du certificat.
@@ -78,11 +80,11 @@ Dans l’URI affichée par la Console, `sslrootcert=system` indique une autorit�
 - **Autorité publique** (`public-ca`). Avec libpq 16 ou une version ultérieure, `sslrootcert=system` utilise le magasin de confiance du système.
 - **Autorité DBaaS** (`dbaas-ca`). Téléchargez le [certificat racine DBaaS](https://pki.dbaas.cloud-temple.app/pki/ca/root.pem). Indiquez le chemin de ce fichier dans le paramètre `sslrootcert` du client.
 
-Conservez la vérification du nom du serveur. Consultez la [documentation TLS de PostgreSQL](https://www.postgresql.org/docs/current/libpq-ssl.html) si votre client demande une configuration particulière.
+Conservez le mode de vérification indiqué par la Console. Consultez la [documentation TLS de PostgreSQL](https://www.postgresql.org/docs/current/libpq-ssl.html) si votre client demande une configuration particulière.
 
 ## 4. Vérifier la connexion
 
-Depuis la machine autorisée, ouvrez un terminal. Remplacez les valeurs entre chevrons par les paramètres de l’instance. Pour une instance utilisant l’autorité DBaaS, utilisez le chemin du fichier téléchargé à l’étape précédente.
+Depuis la machine autorisée, ouvrez un terminal. Remplacez les valeurs entre chevrons par les paramètres de l’instance et reprenez le mode SSL affiché dans la Console s’il diffère de `verify-full`. Pour une instance utilisant l’autorité DBaaS, utilisez le chemin du fichier téléchargé à l’étape précédente.
 
 ```bash
 psql "host=<hôte> port=<port> dbname=app user=app_owner sslmode=verify-full sslrootcert=<chemin-du-certificat> channel_binding=require" -W

@@ -1,6 +1,6 @@
 ---
 title: Concepts
-description: Architecture, gabarits, limites, sauvegardes et sécurité des instances DBaaS PostgreSQL.
+description: Architecture, gabarits, limites, sauvegardes et sécurité de DBaaS PostgreSQL, offres Solo et Duo.
 ---
 
 import Link from '@docusaurus/Link';
@@ -9,9 +9,9 @@ import Link from '@docusaurus/Link';
 
 **DBaaS** (*Database as a Service*) fournit des instances PostgreSQL que vous créez et administrez depuis la Console Cloud Temple. Le serveur, le moteur et les sauvegardes sont exploités par Cloud Temple. Vous gérez vos bases, vos données et les accès de vos applications.
 
-Le service s’adresse aux équipes qui utilisent PostgreSQL sans vouloir en assurer l’exploitation. L’offre **Solo** convient notamment au développement, à la recette et aux applications qui tolèrent une interruption.
+Le service s’adresse aux équipes qui utilisent PostgreSQL sans vouloir en assurer l’exploitation. L’offre **Solo** convient notamment au développement, à la recette et aux applications qui tolèrent une interruption. L’offre **Duo** s’adresse aux applications qui ne peuvent pas attendre une restauration en cas de perte d’un serveur.
 
-Une **instance** est la ressource que vous créez, configurez et supprimez dans la Console. Elle peut héberger plusieurs bases.
+Une **instance** est la ressource que vous créez, configurez et supprimez dans la Console. Elle peut héberger plusieurs bases. L’**offre** détermine le nombre de serveurs de l’instance et leur répartition entre les zones de disponibilité.
 
 ## Avantages
 
@@ -19,6 +19,7 @@ Une **instance** est la ressource que vous créez, configurez et supprimez dans 
 | --- | --- |
 | Exploitation prise en charge | La maintenance du serveur et du moteur PostgreSQL est assurée par le service |
 | Dimensionnement en deux choix | À la création, vous choisissez le gabarit et le volume de stockage indépendamment l’un de l’autre |
+| Continuité au choix | Vous choisissez Solo ou Duo pour chaque instance, selon la criticité de l’application |
 | Retour à un instant précis | Vous retrouvez les données telles qu’elles étaient à un instant choisi, y compris entre deux sauvegardes quotidiennes |
 | Accès maîtrisés | Vous choisissez les adresses autorisées à se connecter et les droits de chaque compte sur chaque base |
 | Outils standards | Vos clients, pilotes et outils PostgreSQL habituels se connectent sans composant propriétaire |
@@ -31,13 +32,14 @@ Le moteur proposé est **PostgreSQL**. Depuis la Console, vous pouvez :
 - accorder un profil **Lecture** ou **Lecture/écriture** à un compte, base par base ;
 - modifier les adresses autorisées à se connecter ;
 - restaurer une instance à un instant précis, dans une nouvelle instance ;
+- choisir le mode de bascule d’une instance Duo ;
 - consulter les métriques et les activités de l’instance.
 
 Chaque réglage s’applique à l’instance entière ou à une base :
 
 | Réglage | Portée | Exemple |
 | --- | --- | --- |
-| Zone de disponibilité | Instance | Placer l’instance dans une zone précise ou laisser le service choisir |
+| Zone de disponibilité | Instance | Choisir une zone pour Solo, deux zones distinctes pour Duo, ou laisser le service choisir |
 | Gabarit et stockage | Toutes les bases | Deux bases se partagent le volume choisi à la création |
 | Sources autorisées | Toutes les connexions à l’instance | Autoriser la sortie Internet de votre application |
 | Droits SQL | Compte et base | Accorder la lecture sur une base et la lecture/écriture sur une autre |
@@ -45,15 +47,29 @@ Chaque réglage s’applique à l’instance entière ou à une base :
 
 ## Architecture
 
-Une instance repose sur un seul serveur, placé dans une zone de disponibilité. Le **gabarit** détermine le nombre de processeurs virtuels et la mémoire de ce serveur. Le **stockage** détermine l’espace disponible pour l’ensemble des bases. Ajouter une base sur une instance existante ne lui réserve ni mémoire ni volume séparé.
+Une instance Solo repose sur un serveur, placé dans une zone de disponibilité. Une instance Duo repose sur deux serveurs, placés dans deux zones distinctes. Le **gabarit** détermine le nombre de processeurs virtuels et la mémoire de chaque serveur. Le **stockage** détermine l’espace disponible pour l’ensemble des bases. Ajouter une base sur une instance existante ne lui réserve ni mémoire ni volume séparé.
 
 Vos applications se connectent par Internet, en TLS, avec le nom DNS et le port propres à l’instance. Seules les adresses que vous autorisez peuvent ouvrir une connexion.
+
+### Offres Solo et Duo {/* #offres */}
+
+| | Solo | Duo |
+| --- | --- | --- |
+| Serveurs | Un serveur, dans une zone | Deux serveurs, dans deux zones |
+| Copies des données | Une copie | Deux copies, avec réplication synchrone |
+| Perte d’un serveur | Remise en service à partir des sauvegardes | Bascule vers le second serveur |
+| Gabarits | S à 8XL | M à 8XL |
+| Sauvegardes et restauration à un instant précis | Incluses | Incluses |
+
+Sur une instance Duo, vos applications utilisent un seul point de connexion, qui mène au **serveur principal**. Le **second serveur** conserve une copie des données et n’est pas accessible en lecture. Chaque écriture attend la confirmation du second serveur : elle est donc un peu plus lente que sur une instance Solo.
+
+Duo protège vos bases contre la perte d’un serveur. Les suppressions et les erreurs de saisie sont répliquées elles aussi : pour revenir en arrière, utilisez la [restauration à un instant précis](#sauvegardes).
 
 ## Régions et zones de disponibilité
 
 DBaaS PostgreSQL est disponible dans la région **FR1**. Les données sont hébergées en France.
 
-À la création, vous choisissez une zone de disponibilité parmi celles proposées ou vous laissez **Automatique** : le service sélectionne alors la zone. La zone d’une instance ne change pas après sa création.
+À la création, vous choisissez une zone de disponibilité parmi celles proposées ou vous laissez **Automatique** : le service sélectionne alors une zone pour Solo, ou deux zones distinctes pour Duo. Les zones d’une instance ne changent pas après sa création.
 
 Consultez les [concepts des régions et des zones de disponibilité](../additional_content/concepts_regional.md).
 
@@ -61,15 +77,17 @@ Consultez les [concepts des régions et des zones de disponibilité](../addition
 
 ### Gabarits {/* #gabarits */}
 
-| Gabarit | vCPU | Mémoire |
-| --- | --- | --- |
-| Solo S | 1 | 2 Gio |
-| Solo M | 2 | 4 Gio |
-| Solo L | 2 | 8 Gio |
-| Solo XL | 4 | 16 Gio |
-| Solo 2XL | 8 | 32 Gio |
-| Solo 4XL | 16 | 64 Gio |
-| Solo 8XL | 32 | 128 Gio |
+| Solo | Duo | vCPU par serveur | Mémoire par serveur |
+| --- | --- | --- | --- |
+| Solo S | — | 1 | 2 Gio |
+| Solo M | Duo M | 2 | 4 Gio |
+| Solo L | Duo L | 2 | 8 Gio |
+| Solo XL | Duo XL | 4 | 16 Gio |
+| Solo 2XL | Duo 2XL | 8 | 32 Gio |
+| Solo 4XL | Duo 4XL | 16 | 64 Gio |
+| Solo 8XL | Duo 8XL | 32 | 128 Gio |
+
+Les requêtes de vos applications s’exécutent sur le serveur principal : une instance Duo M offre donc à vos bases la même puissance de calcul qu’une instance Solo M.
 
 Si votre application a besoin de plus de mémoire, le gabarit L offre deux fois plus de mémoire que le M avec le même nombre de vCPU. Le gabarit XL est le premier à proposer plus de deux vCPU.
 
@@ -77,11 +95,13 @@ Si votre application a besoin de plus de mémoire, le gabarit L offre deux fois 
 
 Vous choisissez le volume indépendamment du gabarit. Le catalogue propose de 5 à 1 024 Gio, par pas de 1 Gio, à l’exception de 32 Gio. La création est refusée si la capacité disponible est insuffisante au moment de la demande.
 
+Sur une instance Duo, chaque serveur conserve une copie complète des données. Si vous choisissez 100 Gio, vous disposez de 100 Gio pour vos bases.
+
 ### Limites
 
 | Élément | Limite |
 | --- | --- |
-| Gabarit, stockage, zone et version majeure | Non modifiables après la création de l’instance |
+| Offre, gabarit, stockage, zones et version majeure | Non modifiables après la création de l’instance |
 | Sources autorisées | De 1 à 16 plages IPv4 au format CIDR par instance. IPv6 et `0.0.0.0/0` ne sont pas acceptés |
 | Accès réseau | Par Internet uniquement, sans point d’accès privé |
 | Connexions simultanées | Nombre limité par instance : dimensionnez les pools de connexions de vos applications au plus juste |
@@ -90,9 +110,11 @@ Vous choisissez le volume indépendamment du gabarit. Le catalogue propose de 5 
 | Droits d’un compte secondaire | 16 bases au plus |
 | Sauvegardes | Automatiques uniquement, avec une rétention configurée à sept jours |
 | Instance créée par restauration | Ne peut pas être restaurée à son tour à un instant précis |
+| Second serveur d’une instance Duo | Pas d’accès en lecture |
+| Tables `UNLOGGED` sur une instance Duo | Contenu non répliqué, perdu lors d’une bascule |
 | Privilèges PostgreSQL | Pas de compte superutilisateur |
 
-Pour changer de gabarit ou de volume, consultez la [FAQ](./faq.md#capacite).
+Pour changer d’offre, de gabarit ou de volume, consultez la [FAQ](./faq.md#capacite).
 
 ## Sécurité et conformité
 
@@ -116,7 +138,7 @@ Les droits s’appliquent aussi aux tables que `app_owner` crée ensuite dans la
 
 ## Sauvegarde et continuité
 
-### Sauvegardes et période de restauration
+### Sauvegardes et période de restauration {/* #sauvegardes */}
 
 Une sauvegarde automatique est programmée chaque jour entre **03 h 00 et 03 h 30 UTC**. Si une échéance est manquée, la sauvegarde peut être exécutée plus tard, en dehors de cette plage. Une sauvegarde complète est prévue chaque semaine, puis des sauvegardes différentielles les autres jours. La rétention est configurée à **sept jours**.
 
@@ -124,7 +146,7 @@ Entre deux sauvegardes, PostgreSQL enregistre les modifications dans son journal
 
 La **période de restauration** affichée dans la Console indique les instants que vous pouvez sélectionner. Son début dépend des sauvegardes conservées et sa fin de l’archivage du journal. Une instance récente propose donc moins de sept jours d’historique.
 
-La restauration crée une nouvelle instance avec le gabarit, le volume et la version majeure de la source. Cette nouvelle instance est sauvegardée automatiquement, mais elle ne propose pas de période de restauration.
+La restauration crée une nouvelle instance avec l’offre, le gabarit, le volume et la version majeure de la source. Cette nouvelle instance est sauvegardée automatiquement, mais elle ne propose pas de période de restauration.
 
 :::tip[Exemple]
 Une suppression accidentelle a été validée à 14 h 12. Si la période proposée couvre 14 h 11, vous pouvez restaurer l’instance à 14 h 11, même si la sauvegarde quotidienne a été effectuée plusieurs heures auparavant. La copie conserve les données supprimées et exclut toutes les modifications intervenues après 14 h 11.
@@ -132,23 +154,45 @@ Une suppression accidentelle a été validée à 14 h 12. Si la période propos�
 
 Consultez le [tutoriel de restauration](./tutorials/postgresql/restauration.md).
 
-### Perte du serveur ou maintenance
+### Perte du serveur ou maintenance d’une instance Solo {/* #panne-solo */}
 
 En cas de perte du serveur, le service est rétabli à partir des sauvegardes. Toutes les bases de l’instance restent indisponibles pendant cette intervention, et les écritures postérieures au dernier instant récupérable peuvent être perdues. Une maintenance du moteur peut également interrompre les connexions : prévoyez la reconnexion automatique de vos applications.
 
+### Bascule d’une instance Duo {/* #bascule */}
+
+Lors d’une **bascule**, le second serveur devient le serveur principal. Vous choisissez le mode de bascule :
+
+- **Automatique** (par défaut). Si le serveur principal est perdu et que le second est à jour, le second prend le relais sans intervention.
+- **Manuelle**. En cas de perte du serveur principal, la bascule attend votre ordre. Vos bases restent indisponibles jusque-là.
+
+| Situation | Conséquence |
+| --- | --- |
+| Le serveur principal est perdu, le second est à jour | Le second prend le relais, automatiquement ou sur votre ordre selon le mode choisi. Les écritures confirmées sont conservées |
+| Le serveur principal est perdu, le second est en retard | Aucune bascule automatique, quel que soit le mode. Vous choisissez : attendre le retour du serveur principal, ou basculer en acceptant de perdre les dernières écritures. Vos bases restent indisponibles jusqu’à votre décision ou au retour du serveur |
+| Le second serveur est perdu | Les écritures sont suspendues un court moment, puis reprennent sur le serveur principal seul. Cloud Temple recrée le second serveur. Vos données n’ont plus qu’une copie active jusque-là |
+| La zone qui porte l’accès réseau aux bases est perdue | Cloud Temple rétablit l’accès par une intervention manuelle. Les données répliquées restent disponibles dans l’autre zone |
+
+Une bascule coupe les connexions en cours. Vos applications se reconnectent avec les mêmes paramètres : prévoyez une reconnexion automatique et contrôlez les transactions dont le résultat est resté inconnu. Cloud Temple peut aussi basculer une instance lors d’une maintenance annoncée, y compris en mode manuel.
+
+:::warning[Conserver la garantie sur les écritures]
+Une session qui règle `synchronous_commit` sur `local` ou `off` n’attend plus la confirmation du second serveur. Ses dernières écritures peuvent être perdues lors d’une bascule, même si PostgreSQL les a confirmées. Conservez le réglage par défaut pour les données importantes.
+:::
+
+Consultez la [FAQ](./faq.md#duo) pour savoir comment reprendre les écritures après une bascule.
+
 ## Versions et cycle de vie
 
-Vous choisissez la version majeure de PostgreSQL à la création : **18** ou **17**. La restauration conserve la version majeure de la source. Pour passer de PostgreSQL 17 à PostgreSQL 18, créez une instance en version 18, puis [transférez-y vos bases](./tutorials/postgresql/restauration.md#transfert).
+Vous choisissez la version majeure de PostgreSQL à la création : **18** ou **17**. Le formulaire affiche les versions proposées pour l’offre choisie. La restauration conserve la version majeure de la source. Pour passer de PostgreSQL 17 à PostgreSQL 18, créez une instance en version 18, puis [transférez-y vos bases](./tutorials/postgresql/restauration.md#transfert).
 
 ## Disponibilité du service
 
-L’objectif de disponibilité de l’offre Solo est de 99,5 %, mesuré sur un mois civil.
+L’objectif de disponibilité est de 99,5 % pour les offres Solo et Duo, mesuré sur un mois civil.
 
 ## Responsabilités
 
-Cloud Temple assure la maintenance du serveur et du moteur PostgreSQL, les sauvegardes automatiques et la remise en service en cas de perte du serveur.
+Cloud Temple assure la maintenance du serveur et du moteur PostgreSQL, les sauvegardes automatiques et la remise en service en cas de perte d’un serveur. Sur une instance Duo, Cloud Temple recrée aussi le serveur perdu.
 
-Vous gérez les sources autorisées, les comptes SQL et leurs droits, les schémas, les tables et les données. Surveillez l’espace disponible sur le volume partagé par vos bases.
+Vous choisissez le mode de bascule d’une instance Duo et décidez d’une bascule qui entraînerait une perte d’écritures. Vous gérez les sources autorisées, les comptes SQL et leurs droits, les schémas, les tables et les données. Surveillez l’espace disponible sur le volume partagé par vos bases.
 
 ## Réversibilité
 
@@ -158,5 +202,5 @@ La suppression d’une instance détruit aussi ses sauvegardes. Exportez vos don
 
 ## Tarification
 
-Le service est facturé à l’heure ; toute heure entamée est due. Les tarifs sont publiés sur la page produit du site Cloud Temple :
+Le service est facturé à l’heure ; toute heure entamée est due. Le stockage d’une instance Duo est compté une seule fois, ses deux copies comprises. Les tarifs sont publiés sur la page produit du site Cloud Temple :
 [DBaaS PostgreSQL — tarifs](https://www.cloud-temple.com/produits/database-as-a-service-postgresql/).

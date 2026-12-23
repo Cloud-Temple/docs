@@ -1,6 +1,6 @@
 ---
 slug: /dbaas/tutorials
-title: Administrer une instance PostgreSQL Solo
+title: Administrer une instance PostgreSQL
 sidebar_label: Administration
 description: Gérer les accès
 ---
@@ -12,7 +12,7 @@ import comptes from '@site/docs/dbaas/images/dbaas_comptes_001.png';
 import rotation from '@site/docs/dbaas/images/dbaas_rotation_001.png';
 import metriques from '@site/docs/dbaas/images/dbaas_metriques_001.png';
 
-# Administrer une instance PostgreSQL Solo
+# Administrer une instance PostgreSQL
 
 Dans **Bases de données → Instances**, ouvrez une instance dont le statut est **En fonctionnement**. Sur une même instance, attendez la fin de chaque opération avant de lancer la suivante. L’onglet **Informations** permet de consulter les **Activités de la console** si vous disposez des droits correspondants.
 

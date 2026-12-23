@@ -17,7 +17,7 @@ Les identifiants, les adresses et les paramètres de connexion visibles dans les
 Un import a écrasé votre catalogue de produits à 16 h 59 UTC. Vous voulez retrouver les prix précédents sans interrompre les ventes. Il vous suffit d’une instance existante avec une période de restauration qui couvre l’instant voulu. Choisissez un instant après la dernière modification à conserver et avant l’import.
 
 :::warning[Avant de valider]
-La nouvelle instance reprend le gabarit et le volume de la source. Elle est facturée séparément jusqu’à sa suppression. Si vous souhaitez uniquement récupérer une base, prévoyez un export depuis cette nouvelle instance.
+La nouvelle instance reprend l’offre, le gabarit et le volume de la source : restaurer une Duo crée une autre Duo. Elle est facturée séparément jusqu’à sa suppression. Si vous souhaitez uniquement récupérer une base, prévoyez un export depuis cette nouvelle instance.
 
 Une instance créée par restauration ne propose pas de période de restauration : vous ne pouvez pas la restaurer à son tour. Si vous comptez y basculer vos applications, lisez d’abord [Reconnecter une application à la copie](#reconnexion).
 :::
@@ -103,7 +103,7 @@ Si une colonne utilise une séquence, vérifiez qu’une nouvelle insertion gén
 
 ## Transférer les bases vers une autre instance {/* #transfert */}
 
-Suivez cette procédure pour changer de gabarit ou de volume, ou pour passer de PostgreSQL 17 à PostgreSQL 18. L’export part de **l’instance active**, sans restauration préalable : une copie restaurée ne contient pas les écritures effectuées après l’instant choisi.
+Suivez cette procédure pour changer d’offre, de gabarit ou de volume, ou pour passer de PostgreSQL 17 à PostgreSQL 18. L’export part de **l’instance active**, sans restauration préalable : une copie restaurée ne contient pas les écritures effectuées après l’instant choisi.
 
 1. Créez l’instance de destination avec la configuration voulue. La base `app` y est déjà présente. Créez les autres bases, puis les comptes SQL et leurs droits.
 2. Faites un premier essai d’export et d’import sans interrompre vos applications. Importez dans des bases temporaires, sous d’autres noms, pour laisser vides les bases définitives. Mesurez la durée, vérifiez les données, puis supprimez ces bases temporaires.
