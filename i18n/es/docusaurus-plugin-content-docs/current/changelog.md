@@ -5,13 +5,18 @@ displayed_sidebar: docSidebar
 
 # Historial de la documentación
 
+### 23 de diciembre de 2026 – DBaaS
+
+- Compare las [modalidades Solo y Duo](./dbaas/concepts.md#offres), elija un [modo de conmutación](./dbaas/concepts.md#bascule) y prepare la [reanudación de las escrituras después de una conmutación](./dbaas/faq.md#duo).
+- Encuentre en los [conceptos de DBaaS](./dbaas/concepts.md) los [límites del servicio](./dbaas/concepts.md#límites), las versiones de PostgreSQL disponibles, el compromiso de disponibilidad, la reversibilidad y el alojamiento del servicio.
+- Antes de trasladar sus aplicaciones a una copia restaurada, lea [lo que esta copia no permite](./dbaas/tutorials/postgresql/restauration.md#reconnexion): no puede restaurarse a su vez a un instante concreto.
+
 ### 21 de diciembre de 2026 – DBaaS
 
-- Consulte las [características de PostgreSQL Solo](./dbaas/concepts.md) y las [preguntas frecuentes](./dbaas/faq.md) para configurar el acceso a la red, prever interrupciones del servicio y conservar una copia de sus datos más de siete días.
-- Siga el [ejemplo de exportación e importación](./dbaas/tutorials/postgresql/restauration.md#une-base) para recuperar una sola base de datos desde una copia restaurada.
-- Compare [PostgreSQL Solo y Duo](./dbaas/concepts.md#offres) y consulte los límites de la conmutación manual durante el piloto.
-- Consulte cómo [planificar los cambios de capacidad](./dbaas/faq.md#capacite), [comprobar una operación en curso](./dbaas/faq.md#suivi) y [conectar una aplicación tras la restauración](./dbaas/tutorials/postgresql/restauration.md#reconnexion).
-- Compare los [tamaños Solo y Duo](./dbaas/concepts.md#gabarits) y compruebe los [permisos DBaaS](./console/iam/concepts.md) que debe asignar en su tenant.
+- Consulte las [características de PostgreSQL Solo](./dbaas/concepts.md) y las [preguntas frecuentes](./dbaas/faq.md) para preparar los accesos de red, prever las interrupciones del servicio y conservar una copia de sus datos más de siete días.
+- Siga el [ejemplo de exportación e importación](./dbaas/tutorials/postgresql/restauration.md#une-base) para recuperar una sola base desde una copia restaurada.
+- Descubra cómo [prever una necesidad de capacidad adicional](./dbaas/faq.md#capacite), [comprobar una operación en curso](./dbaas/faq.md#suivi) y [reconectar una aplicación tras la restauración](./dbaas/tutorials/postgresql/restauration.md#reconnexion).
+- Compare los [tamaños de PostgreSQL](./dbaas/concepts.md#gabarits) y compruebe los [permisos de DBaaS](./console/iam/concepts.md) que debe asignar en su tenant.
 
 ### 16 de diciembre de 2026 – DBaaS PostgreSQL
 

@@ -1,8 +1,8 @@
 ---
 slug: /dbaas/quickstart
 title: PostgreSQL-Instanz bereitstellen
-sidebar_label: Einrichtung
-description: Solo-Instanz erstellen
+sidebar_label: Bereitstellung
+description: Solo- oder Duo-Instanz erstellen
 ---
 
 import Link from '@docusaurus/Link';
@@ -16,80 +16,82 @@ import suivi from '@site/docs/dbaas/images/dbaas_suivi_001.png';
 
 # Instanz erstellen und mit PostgreSQL verbinden
 
-Sie verbinden sich von einem zugelassenen Rechner mit der initialen Datenbank `app`.
+Am Ende dieser Anleitung haben Sie von einem zugelassenen Rechner aus eine Sitzung in der ersten Datenbank `app` geöffnet.
 
 ## Voraussetzungen
 
-- Wählen Sie den Mandanten mit aktiviertem Dienst. Prüfen Sie Ihre Rechte `dbaas_read` und `dbaas_write`.
-- Ermitteln Sie die öffentliche IPv4-Ausgangsadresse des SQL-Clients. Ihr Browser kann eine andere verwenden.
-- Verwenden Sie einen TLS-kompatiblen PostgreSQL-Client wie `psql` mit libpq ab Version 16.
+- Wählen Sie den Mandanten, für den der Dienst aktiviert ist. Prüfen Sie, ob Sie über die Berechtigungen `dbaas_read` und `dbaas_write` verfügen.
+- Ermitteln Sie die öffentliche Ausgangs-IPv4-Adresse des Rechners, auf dem der SQL-Client laufen wird. Ihr Browser kann eine andere Adresse verwenden.
+- Halten Sie einen PostgreSQL-Client bereit, der mit den TLS-Parametern der Instanz kompatibel ist, zum Beispiel `psql` mit libpq ab Version 16.
 
 ## 1. Instanz erstellen
 
 **Schritt 1.** Öffnen Sie in der Console **Datenbanken → Instanzen** und dann **Neue Instanz**.
 
-**Schritt 2.** Geben Sie einen Namen wie `commandes-exemple` ein. Wählen Sie **PostgreSQL** und eine verfügbare Version. Namen gelöschter Instanzen bleiben reserviert.
+**Schritt 2.** Geben Sie der Instanz einen Namen, zum Beispiel `commandes-exemple`. Wählen Sie **PostgreSQL** und eine angebotene Version. Der Name einer gelöschten Instanz bleibt reserviert.
 
-<img src={creation} alt="Instanzname und PostgreSQL-Auswahl" loading="lazy" />
+<img src={creation} alt="Name der neuen Instanz und Auswahl von PostgreSQL in der Console" loading="lazy" />
 
-**Schritt 3.** Belassen Sie **Automatisch**, wenn Ihre Anwendung keine bestimmte Zone erfordert. Der Dienst wählt bei der Erstellung eine der angebotenen Verfügbarkeitszonen. Müssen Anwendung und Datenbank in derselben Zone liegen, wählen Sie diese aus der Liste.
+**Schritt 3.** Wenn Ihre Anwendung nicht von einer bestimmten Zone abhängt, behalten Sie **Automatisch** bei. Der Dienst wählt eine Verfügbarkeitszone für eine Solo-Instanz oder zwei verschiedene Zonen für eine Duo-Instanz. Um selbst zu wählen, geben Sie eine Zone für Solo oder zwei unterschiedliche Zonen für Duo an.
 
-<img src={placement} alt="Automatische Platzierung und verfügbare Zonen" loading="lazy" />
+<img src={placement} alt="Automatische Platzierung und angebotene Verfügbarkeitszonen" loading="lazy" />
 
-**Schritt 4.** Wählen Sie unter **Konfiguration** bei mehreren Angeboten **Solo**. Wählen Sie die Größe und geben Sie den Speicher innerhalb der angezeigten Grenzen an. [Größen vergleichen](../../concepts.md#gabarits).
+**Schritt 4.** Geben Sie unter **Konfiguration** den gewünschten Speicher an, wählen Sie den Typ **Solo** oder **Duo** und anschließend eine Größe. Duo wird ab der Größe M angeboten. Das Formular nennt die für die Größe geltenden Grenzen. [Angebote](../../concepts.md#offres) und [Größen](../../concepts.md#gabarits) vergleichen.
 
-<img src={configuration} alt="PostgreSQL Solo S mit 5 GiB Speicher" loading="lazy" />
+Wählen Sie bei einer Duo-Instanz auch den [Umschaltmodus](../../concepts.md#bascule). Behalten Sie **Automatisch** bei, es sei denn, Sie möchten bei Verlust des Primärservers selbst über die Umschaltung entscheiden.
 
-**Schritt 5.** Fügen Sie unter **Zugriff** mindestens eine Quelle im CIDR-Format hinzu. Für eine Adresse gilt `/32`. Ersetzen Sie `203.0.113.42/32` durch Ihre Ausgangs-IP mit Präfix.
+<img src={configuration} alt="Auswahl der Größe Solo S unter den angebotenen Größen" loading="lazy" />
 
-<img src={acces} alt="Beispieladresse mit /32" loading="lazy" />
+**Schritt 5.** Fügen Sie unter **Zugriff** mindestens eine zugelassene Quelle im CIDR-Format hinzu. Verwenden Sie für eine einzelne Adresse das Suffix `/32`. Ersetzen Sie das fiktive Beispiel `203.0.113.42/32` durch Ihre Ausgangsadresse.
 
-**Schritt 6.** Prüfen Sie unter **Zusammenfassung** Größe, Speicher, Quellen und geschätzte Kosten. Klicken Sie auf **Erstellen**.
+<img src={acces} alt="Hinzufügen einer einzelnen fiktiven IPv4-Adresse mit dem Suffix /32" loading="lazy" />
 
-<img src={recap} alt="Bestellübersicht vor Bestätigung" loading="lazy" />
+**Schritt 6.** Prüfen Sie unter **Zusammenfassung** das Angebot, die Größe, den Speicher, die Quellen und die geschätzten Kosten. Klicken Sie anschließend auf **Erstellen**.
 
-Suchen Sie die Instanz in der Liste. Verfolgen Sie die Aktivität bis zum Status **In Betrieb**. Warten Sie bei laufender Prüfung das Ergebnis ab, bevor Sie erneut bestellen.
+<img src={recap} alt="Zusammenfassung der Bestellung vor der Bestätigung" loading="lazy" />
 
-<img src={suivi} alt="Instanzliste während der Erstellung" loading="lazy" />
+Suchen Sie in der Liste den von Ihnen gewählten Namen. Verfolgen Sie die Erstellungsaktivität und warten Sie, bis der Status zu **In Betrieb** wechselt. Wird die Anfrage noch überprüft, sehen Sie sich ihren Status an, bevor Sie eine weitere Instanz erstellen.
+
+<img src={suivi} alt="Instanzliste während der Erstellung einer Testinstanz" loading="lazy" />
 
 ## 2. Passwort des Hauptkontos abrufen
 
-Öffnen Sie **Konten** in der Instanz. Wählen Sie **Passwort erneuern** für `app_owner` und bestätigen Sie. Warten Sie auf das Passwort und speichern Sie es vor dem Schließen im Passwortmanager.
+Öffnen Sie die Instanz und dann die Registerkarte **Konten**. Wählen Sie in der Zeile von `app_owner` **Passwort erneuern** und bestätigen Sie. Lassen Sie das Fenster geöffnet, bis das Passwort ausgegeben wird, und speichern Sie es in einem Passwortmanager, bevor Sie das Fenster schließen.
 
 :::warning[Einmalige Anzeige]
-Das bisherige Passwort wird ersetzt. Anwendungen mit diesem Konto benötigen zur erneuten Verbindung das neue Passwort.
+Diese Aktion ersetzt das Passwort des Kontos. Bei einer bereits genutzten Instanz benötigen die Anwendungen, die dieses Konto verwenden, das neue Passwort, um sich erneut zu verbinden.
 :::
 
 ## 3. SQL-Client konfigurieren {/* #connexion */}
 
-Unter **Informationen → Verbindung** finden Sie die Einstellungen. Kopieren Sie bei Bedarf die **Verbindungs-URI**. Sie enthält kein Passwort.
+Unter **Informationen → Verbindung** finden Sie die Parameter der Instanz. Sie können die **Verbindungs-URI** kopieren, wenn Ihr Client sie unterstützt. Sie enthält das Passwort nicht.
 
-| Parameter | Wert |
+| Parameter | Zu verwendender Wert |
 | --- | --- |
-| Host | Exakter DNS-Name aus der Console zur Zertifikatsprüfung |
-| Port | Port der Instanz |
+| Host | In der Console angezeigter Host, für die Zertifikatsprüfung unverändert übernommen |
+| Port | Für diese Instanz angegebener Port |
 | Datenbank | `app` |
-| Konto | `app_owner` für die erste Verbindung |
-| SSL-Modus | `verify-full` prüft Zertifikatskette und Hostnamen |
+| Konto | `app_owner` für diese erste Verbindung |
+| SSL-Modus | In der Console für diese Instanz angezeigter Modus. `verify-full` prüft die Zertifizierungsstelle und den Servernamen. `verify-ca` prüft nur die Zertifizierungsstelle |
 | TLS-Kanalbindung | `channel_binding=require` |
 
-In der URI der Console weist `sslrootcert=system` auf eine öffentliche Zertifizierungsstelle hin. Fehlt der Parameter, ist das benötigte Zertifikat aus der URI allein nicht ersichtlich. Prüfen Sie das Feld `trust` in der Antwort auf `GET /v1/instances/{id}/connection` über die <Link to="/console/api">Console-API</Link> oder fragen Sie Ihre Administration. Lassen Sie die Zertifikatsprüfung aktiviert.
+In der von der Console angezeigten URI weist `sslrootcert=system` auf eine öffentliche Zertifizierungsstelle hin. Fehlt dieser Parameter, geht aus der URI allein nicht hervor, welches Zertifikat zu verwenden ist. Prüfen Sie das Feld `trust` in der Antwort auf `GET /v1/instances/{id}/connection` in der <Link to="/console/api">Console-API</Link> oder fragen Sie Ihre Administration danach. Deaktivieren Sie die Zertifikatsprüfung nicht.
 
-- **Öffentliche CA** (`public-ca`). Ab libpq 16 nutzt `sslrootcert=system` den Zertifikatsspeicher des Systems.
-- **DBaaS-CA** (`dbaas-ca`). Laden Sie das [DBaaS-Stammzertifikat](https://pki.dbaas.cloud-temple.app/pki/ca/root.pem) herunter und setzen Sie `sslrootcert` auf dessen Pfad.
+- **Öffentliche Zertifizierungsstelle** (`public-ca`). Ab libpq 16 nutzt `sslrootcert=system` den Zertifikatsspeicher des Systems.
+- **DBaaS-Zertifizierungsstelle** (`dbaas-ca`). Laden Sie das [DBaaS-Stammzertifikat](https://pki.dbaas.cloud-temple.app/pki/ca/root.pem) herunter. Geben Sie den Pfad dieser Datei im Parameter `sslrootcert` des Clients an.
 
-Lassen Sie die Hostnamenprüfung aktiviert. Siehe [PostgreSQL-TLS-Dokumentation](https://www.postgresql.org/docs/current/libpq-ssl.html) für weitere Einstellungen.
+Behalten Sie den von der Console angegebenen Prüfmodus bei. Verwenden Sie `verify-ca` nicht mit einer öffentlichen Zertifizierungsstelle: Jedes von dieser Stelle ausgestellte Zertifikat würde akzeptiert. Lesen Sie die [TLS-Dokumentation von PostgreSQL](https://www.postgresql.org/docs/current/libpq-ssl.html), wenn Ihr Client eine besondere Konfiguration erfordert.
 
 ## 4. Verbindung prüfen
 
-Öffnen Sie ein Terminal auf dem zugelassenen Rechner. Ersetzen Sie die Platzhalter in spitzen Klammern durch die Instanzwerte. Verwenden Sie für die DBaaS-CA den Pfad zur heruntergeladenen Datei.
+Öffnen Sie auf dem zugelassenen Rechner ein Terminal. Ersetzen Sie die Werte in spitzen Klammern durch die Parameter der Instanz, einschließlich des in der Console angezeigten SSL-Modus. Verwenden Sie bei einer Instanz mit der DBaaS-Zertifizierungsstelle den Pfad der im vorherigen Schritt heruntergeladenen Datei.
 
 ```bash
-psql "host=<host> port=<port> dbname=app user=app_owner sslmode=verify-full sslrootcert=<root-ca-path> channel_binding=require" -W
+psql "host=<host> port=<port> dbname=app user=app_owner sslmode=<ssl-mode> sslrootcert=<root-ca-path> channel_binding=require" -W
 ```
 
-Bei öffentlicher CA und libpq ab 16 ersetzen Sie `sslrootcert=<root-ca-path>` durch `sslrootcert=system`. Geben Sie das Passwort nur auf Nachfrage ein. Vermeiden Sie es in Befehlen und URIs.
+Ersetzen Sie bei einer öffentlichen Zertifizierungsstelle mit libpq ab Version 16 `sslrootcert=<root-ca-path>` durch `sslrootcert=system`. Geben Sie das Passwort nach Aufforderung durch den Client ein. Vermeiden Sie es, das Passwort in den Befehl oder in die URI zu schreiben.
 
-Führen Sie in `psql` den Befehl `\conninfo` aus. Prüfen Sie TLS, Datenbank `app` und Konto `app_owner`. Zum Wechsel mit `\q` beenden und `dbname` und `user` anpassen.
+Geben Sie in `psql` den Befehl `\conninfo` ein. Prüfen Sie, ob die Verbindung TLS verwendet, die Datenbank `app` ist und das Konto `app_owner` lautet. Um die Datenbank oder das Konto zu wechseln, beenden Sie die Sitzung mit `\q` und führen Sie den Befehl mit angepassten Werten für `dbname` und `user` erneut aus.
 
-Jetzt können Sie [den Zugriff mit psql und Sequelize prüfen](./connexion.md). [Löschen Sie die Testinstanz](./administration.md#suppression) nach der Prüfung, wenn sie nur für diesen Test bestimmt war.
+Jetzt können Sie [die Zugriffe mit psql und Sequelize testen](./connexion.md). Wenn Sie die Instanz nur für diesen Test erstellt haben, denken Sie daran, [sie nach Ihren Prüfungen zu löschen](./administration.md#suppression).

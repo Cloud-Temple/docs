@@ -239,7 +239,7 @@ La pagina [Regioni e zone di disponibilità](./additional_content/concepts_regio
     <div class="book-card-spine"></div>
     <div class="book-card-body">
       <div class="book-card-title">PostgreSQL</div>
-      <div class="book-card-desc">Connessioni, account SQL e ripristino di Solo.</div>
+      <div class="book-card-desc">Connessione, account SQL e ripristino di un’istanza PostgreSQL.</div>
       <div class="book-card-cta">Leggi le FAQ →</div>
     </div>
   </a>

@@ -1,6 +1,6 @@
 ---
 title: Panoramica di DBaaS
-description: Scopri DBaaS, le offerte PostgreSQL Solo e Duo e le risorse condivise dai database di un’istanza.
+description: Crea e amministra istanze PostgreSQL Solo e Duo dalla Console Cloud Temple.
 ---
 
 import Link from '@docusaurus/Link';
@@ -9,26 +9,46 @@ import Link from '@docusaurus/Link';
 
 Con **DBaaS** (*Database as a Service*) puoi creare e amministrare istanze di database dalla Console Cloud Temple. Cloud Temple gestisce i server, cura la manutenzione del motore ed esegue i backup. Tu gestisci i database, i dati e l’accesso delle applicazioni.
 
-**PostgreSQL** è attualmente l’unico motore disponibile. Puoi ordinare **Solo**. **Duo** è riservato alle organizzazioni che partecipano al progetto pilota. [Confronta Solo e Duo](./concepts.md#offres).
+Il motore disponibile è **PostgreSQL**. Puoi creare le istanze in **Database → Istanze**, con una delle due offerte:
 
-I tutorial riguardano **PostgreSQL Solo** in **Database → Istanze**. Per PostgreSQL su Kubernetes consulta <Link to="/managed_postgresql">PostgreSQL gestito</Link>.
+- **Solo**: un server, rimesso in servizio a partire dai backup in caso di guasto;
+- **Duo**: due server in due zone di disponibilità, con failover sul secondo in caso di perdita del primo.
 
-## Quali database raggruppare in un’istanza?
+[Confronta Solo e Duo](./concepts.md#offres).
 
-Un’istanza PostgreSQL può ospitare più database. Condividono le risorse di calcolo, lo spazio di archiviazione e le origini di rete autorizzate. Puoi assegnare privilegi SQL diversi a ciascun database.
+Se gestisci PostgreSQL su Kubernetes, consulta la documentazione di <Link to="/managed_postgresql">PostgreSQL gestito</Link>.
 
-**Il ripristino include tutti i database dell’istanza.** Usa istanze separate per applicazioni con esigenze diverse di ripristino o accesso di rete.
+## Scegliere il perimetro di un’istanza
 
-## Da dove iniziare
+Un’istanza PostgreSQL può ospitare più database. Condividono le risorse di calcolo, lo spazio di archiviazione e le origini di rete consentite. Puoi assegnare privilegi SQL diversi su ciascun database.
 
-| Obiettivo | Guida |
-| --- | --- |
-| Confrontare le configurazioni Solo e Duo | [Concetti](./concepts.md#gabarits) |
-| Creare una Solo e stabilire una connessione cifrata | [Guida rapida](./tutorials/postgresql/quickstart.md) |
-| Aggiungere un database, gestire privilegi e accessi o ripristinare dati | [Tutorial](./tutorials/postgresql/administration.md) |
-| Risolvere problemi di connessione o recuperare un singolo database | [Domande frequenti](./faq.md) |
-| Preparare un failover o un ripristino Duo | [FAQ](./faq.md#duo) |
+**Il ripristino riguarda tutti i database dell’istanza.** Se due applicazioni hanno esigenze diverse di ripristino o di accesso di rete, prevedi istanze separate.
 
 ## Monitorare i consumi
 
-Il modulo stima il costo della configurazione. Il ripristino crea una seconda istanza fatturata separatamente. Consulta il [listino pubblico](https://www.cloud-temple.com/nos-tarifs-publics/).
+Il modulo di creazione presenta una stima in base alla configurazione scelta. Un ripristino crea una seconda istanza fatturata separatamente. I prezzi sono pubblicati nella [pagina prodotto DBaaS PostgreSQL](https://www.cloud-temple.com/produits/database-as-a-service-postgresql/).
+
+---
+
+<div class="card-grid">
+  <div class="card">
+    <h3>Concetti</h3>
+    <p>Scoprite le basi e i principi essenziali per comprendere e padroneggiare la nostra infrastruttura.</p>
+    <a href="./dbaas/concepts" class="card-link">Esplorate i concetti &rarr;</a>
+  </div>
+  <div class="card">
+    <h3>Guida introduttiva</h3>
+    <p>Iniziate rapidamente con le nostre risorse seguendo istruzioni chiare e semplici.</p>
+    <a href="./dbaas/quickstart" class="card-link">Aprite la guida introduttiva &rarr;</a>
+  </div>
+  <div class="card">
+    <h3>Tutorial</h3>
+    <p>Imparate passo dopo passo a configurare e utilizzare i nostri servizi con guide dettagliate.</p>
+    <a href="./dbaas/tutorials" class="card-link">Scoprite i tutorial &rarr;</a>
+  </div>
+  <div class="card">
+    <h3>Domande frequenti</h3>
+    <p>Trovate le risposte alle domande più frequenti su questo prodotto.</p>
+    <a href="./dbaas/faq" class="card-link">Consultate le domande frequenti &rarr;</a>
+  </div>
+</div>

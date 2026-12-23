@@ -5,13 +5,18 @@ displayed_sidebar: docSidebar
 
 # Dokumentationshistorie
 
+### 23. Dezember 2026 – DBaaS
+
+- Vergleichen Sie die [Angebote Solo und Duo](./dbaas/concepts.md#offres), wählen Sie einen [Umschaltmodus](./dbaas/concepts.md#bascule) und bereiten Sie die [Wiederaufnahme der Schreibvorgänge nach einer Umschaltung](./dbaas/faq.md#duo) vor.
+- In den [DBaaS-Konzepten](./dbaas/concepts.md) finden Sie die [Grenzwerte des Dienstes](./dbaas/concepts.md#grenzwerte), die angebotenen PostgreSQL-Versionen, die Verfügbarkeitszusage, die Reversibilität und das Hosting des Dienstes.
+- Bevor Sie Ihre Anwendungen auf eine wiederhergestellte Kopie umstellen, lesen Sie, [was diese Kopie nicht ermöglicht](./dbaas/tutorials/postgresql/restauration.md#reconnexion): Sie kann ihrerseits nicht zu einem bestimmten Zeitpunkt wiederhergestellt werden.
+
 ### 21. Dezember 2026 – DBaaS
 
-- Die [technischen Daten von PostgreSQL Solo](./dbaas/concepts.md) und die [FAQ](./dbaas/faq.md) erläutern, wie Sie den Netzwerkzugriff einrichten, sich auf Unterbrechungen vorbereiten und eine Kopie Ihrer Daten länger als sieben Tage aufbewahren.
+- Die [technischen Daten von PostgreSQL Solo](./dbaas/concepts.md) und die [FAQ](./dbaas/faq.md) helfen Ihnen, den Netzwerkzugriff vorzubereiten, Dienstunterbrechungen einzuplanen und eine Kopie Ihrer Daten länger als sieben Tage aufzubewahren.
 - Das [Beispiel für Export und Import](./dbaas/tutorials/postgresql/restauration.md#une-base) zeigt, wie Sie eine einzelne Datenbank aus einer wiederhergestellten Kopie übernehmen.
-- Vergleichen Sie [PostgreSQL Solo und Duo](./dbaas/concepts.md#offres) und erfahren Sie, welche Einschränkungen bei der manuellen Umschaltung im Pilotbetrieb gelten.
-- Erfahren Sie, wie Sie [Kapazitätsänderungen planen](./dbaas/faq.md#capacite), [laufende Vorgänge prüfen](./dbaas/faq.md#suivi) und [eine Anwendung nach der Wiederherstellung verbinden](./dbaas/tutorials/postgresql/restauration.md#reconnexion).
-- Vergleichen Sie die [Größen von Solo und Duo](./dbaas/concepts.md#gabarits) und prüfen Sie die erforderlichen [DBaaS-Berechtigungen](./console/iam/concepts.md) in Ihrem Tenant.
+- Erfahren Sie, wie Sie [zusätzlichen Kapazitätsbedarf vorausplanen](./dbaas/faq.md#capacite), [einen laufenden Vorgang prüfen](./dbaas/faq.md#suivi) und [eine Anwendung nach der Wiederherstellung verbinden](./dbaas/tutorials/postgresql/restauration.md#reconnexion).
+- Vergleichen Sie die [PostgreSQL-Größen](./dbaas/concepts.md#gabarits) und prüfen Sie die [DBaaS-Berechtigungen](./console/iam/concepts.md), die in Ihrem Tenant zuzuweisen sind.
 
 ### 16. Dezember 2026 – DBaaS PostgreSQL
 

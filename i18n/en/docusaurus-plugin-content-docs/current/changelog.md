@@ -5,13 +5,18 @@ displayed_sidebar: docSidebar
 
 # Documentation Changelog
 
+### December 23, 2026 – DBaaS
+
+- Compare the [Solo and Duo offers](./dbaas/concepts.md#offres), choose a [failover mode](./dbaas/concepts.md#bascule) and prepare to [resume writes after a failover](./dbaas/faq.md#duo).
+- See the [DBaaS concepts](./dbaas/concepts.md) for the [service limits](./dbaas/concepts.md#limits), the PostgreSQL versions offered, the availability commitment, reversibility and where the service is hosted.
+- Before switching your applications over to a restored copy, read [what this copy does not allow](./dbaas/tutorials/postgresql/restauration.md#reconnexion): it cannot itself be restored to a specific point in time.
+
 ### December 21, 2026 – DBaaS
 
-- See the [PostgreSQL Solo specifications](./dbaas/concepts.md) and [FAQ](./dbaas/faq.md) to plan network access, prepare for service interruptions and keep a copy of your data for more than seven days.
+- See the [PostgreSQL Solo specifications](./dbaas/concepts.md) and the [FAQ](./dbaas/faq.md) to plan network access, prepare for service interruptions and keep a copy of your data for more than seven days.
 - Follow the [export and import example](./dbaas/tutorials/postgresql/restauration.md#une-base) to recover a single database from a restored copy.
-- Compare [PostgreSQL Solo and Duo](./dbaas/concepts.md#offres) and learn about the limits of manual failover during the pilot.
-- Learn how to [plan for capacity changes](./dbaas/faq.md#capacite), [check a running operation](./dbaas/faq.md#suivi) and [reconnect an application after recovery](./dbaas/tutorials/postgresql/restauration.md#reconnexion).
-- Compare [Solo and Duo sizes](./dbaas/concepts.md#gabarits) and check which [DBaaS permissions](./console/iam/concepts.md) to assign in your tenant.
+- Learn how to [plan for additional capacity needs](./dbaas/faq.md#capacite), [check a running operation](./dbaas/faq.md#suivi) and [reconnect an application after a restore](./dbaas/tutorials/postgresql/restauration.md#reconnexion).
+- Compare the [PostgreSQL sizes](./dbaas/concepts.md#gabarits) and check which [DBaaS permissions](./console/iam/concepts.md) to assign in your tenant.
 
 ### December 16, 2026 – DBaaS PostgreSQL
 

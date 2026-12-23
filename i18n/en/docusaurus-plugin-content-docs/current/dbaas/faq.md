@@ -1,96 +1,120 @@
 ---
 title: Frequently asked questions
-description: Troubleshoot PostgreSQL Solo and Duo creation, connectivity, SQL privileges and recovery.
+description: Troubleshoot common DBaaS PostgreSQL issues with creation, connections, SQL privileges and restores.
 ---
 
 # DBaaS PostgreSQL FAQ
 
 ## I can’t create an instance. What should I check?
 
-Check the tenant selected in the Console. If the menu is missing or you can only view instances, ask your administrator to check that DBaaS is enabled and review your [permissions](../console/iam/concepts.md). Viewing instances requires `dbaas_read` and creating them requires `dbaas_write`. If an offer is greyed out, check whether it is available to your organization. Write permission alone does not grant access to a pilot.
+Check the tenant selected in the Console. If the menu is missing or you can only view instances, ask your administrator to check that DBaaS is enabled and review your [permissions](../console/iam/concepts.md). Viewing instances requires `dbaas_read` and creating them requires `dbaas_write`. An offer that is greyed out in the form is not available to order.
 
-## What happens if I select Automatic for the availability zone?
+## How do I choose between Solo and Duo?
 
-**Automatic** selects one zone for Solo and two distinct zones for Duo. Failover is a separate setting and remains manual during the pilot.
+Choose **Solo** if your application can stay down for the duration of a restore, for example in development or acceptance testing. Choose **Duo** if it must resume without waiting for that restore. The offer cannot be changed after creation. [Compare the offers](./concepts.md#offres).
+
+In both cases, export any data you need to keep for more than seven days. The second server of a Duo does not replace a backup: it reproduces deletions too.
+
+## What happens if I select “Automatic” for the availability zone?
+
+The service selects one zone for Solo, or two distinct zones for Duo. These zones do not change after the instance is created.
+
+For a Duo, this choice is independent of the [failover mode](./concepts.md#bascule), which can be automatic or manual.
 
 ## Why is a size unavailable?
 
-Options depend on your organization, PostgreSQL version and zone. Check the form. If capacity is insufficient and the request is rejected, no instance is created. Try another zone or size.
+Availability depends on your organization and on the capacity available. Check the options offered in the form. If creation is refused due to lack of capacity, no instance is created. Try a smaller size or volume. If the request is still refused, contact [support](../console/console_quickstart.md#access-to-technical-support).
 
-If the result is **being verified**, check the instance list and activity first. A new request could create a second instance.
+If the result is **being verified**, check the instance list and the activity first. A new request could create a second instance.
 
 ## The activity is still running. Should I submit the request again? {/* #suivi */}
 
-Refresh the instance list and open the resource details. After creation or recovery, look for the requested name. If the instance is running, [test the connection](./tutorials/postgresql/quickstart.md#connexion) and check the expected data. For a database or account, check the corresponding list on the instance.
+Refresh the instance list and open the details of the resource concerned. After a creation or a restore, look for the requested name. If the instance is running, [test the connection](./tutorials/postgresql/quickstart.md#connexion) and check for the expected data. For a database or an account, check the corresponding list on the instance.
 
-Avoid repeating the request while the outcome is uncertain. If the discrepancy persists, give support the tenant, instance name, action, time and time zone, and activity ID if available. Never include passwords or tokens.
+As long as the outcome is uncertain, avoid repeating the request. If the discrepancy persists, give support the tenant, the instance name, the action, the time with its time zone, and the activity ID if you have access to it. Do not include any passwords or tokens.
 
-## Why can’t I select 32 GiB?
+## Why does the form reject 32 GiB?
 
-The catalog can exclude sizes within a range, such as 32 GiB within 5–1,024 GiB. If you need at least 32 GiB, select 33 GiB if available.
+The catalog does not offer 32 GiB, whatever the instance size. If you need at least 32 GiB, choose 33 GiB.
 
-## Can I add storage or change the instance size after creation? {/* #capacite */}
+## Can I change the offer, size or storage after creation? {/* #capacite */}
 
-The Console does not yet support these changes on an existing instance. For PostgreSQL Solo, allow room for data, indexes and growth. If the volume is nearly full, adding a database on the same instance will not free up space.
+The offer, size and storage of an existing instance cannot be changed. You therefore cannot turn a Solo into a Duo. From the outset, allow room for data, indexes and their growth. If the volume is close to its limit, adding a database on the same instance does not free up any space.
 
-To change the configuration, [create an instance](./tutorials/postgresql/quickstart.md) with the required resources. Plan how to transfer each database and resume writes. Point-in-time recovery keeps the original size and storage. To use a different size, [export and import the data](./tutorials/postgresql/restauration.md#une-base).
+To change the configuration, [create an instance](./tutorials/postgresql/quickstart.md) with the required resources. Plan the transfer of each database, the creation of the SQL accounts and the resumption of writes. A point-in-time restore keeps the source’s offer, size and volume. To choose a different configuration, [transfer your databases from the active instance](./tutorials/postgresql/restauration.md#transfert).
 
 ## How do I connect an application hosted on a private network?
 
-PostgreSQL connections use TLS over the Internet. The instance has no private endpoint. If your application uses a NAT gateway, add the gateway’s public outbound IPv4 address to **Allowed sources**.
+Connections to PostgreSQL go over the Internet using TLS. The instance has no private endpoint. If your application uses a NAT gateway, add that gateway’s public egress IPv4 address to **Allowed sources**.
 
-## Why does my connection time out on a ready instance?
+## Why does the connection time out when the instance is ready?
 
-Check the SQL client machine’s public egress IP, **Allowed sources** and outbound firewall rules. Use the port on the instance page. It may differ from the PostgreSQL default.
+The state of the instance does not guarantee that your network allows the connection. Check the public egress address from the machine that opens the SQL session, the **Allowed sources** and your firewall’s outbound rules. Use the port shown on the instance page, which may differ from the usual PostgreSQL port.
 
-## Why is the certificate rejected?
+## Why does my client reject the certificate?
 
-**Solo** — Use the DNS name under **Connection**. An IP or alias may not match the certificate. Check the [certificate authority](./tutorials/postgresql/quickstart.md#connexion). If the client treats `system` as a file, check its version and configure a trust store supported by the driver. Keep `verify-full` enabled.
-
-For a pilot Duo, use the connection settings provided for that instance. The `verify-ca` mode validates the certificate chain without checking the hostname. If your application requires `verify-full`, check compatibility with support before deployment.
+Keep the host exactly as shown under **Connection**. An alias or another address may not match the certificate. Then check that the client uses the [correct certificate authority](./tutorials/postgresql/quickstart.md#connexion). If the client interprets `system` as a file name, check its version and configure the trust store supported by your driver. Keep the verification mode specified by the Console for your instance.
 
 ## Can I view a password again?
 
-Passwords appear once. If you closed the window without saving yours, rotate it and update all applications that use it.
+The password is shown only once. If you closed the window without saving it, rotate the password of the account concerned, then update the applications that use it.
 
-## Why can’t a read/write account create tables?
+## Why can’t my read/write account create a table?
 
-**Read/write** applies to data. Check the selected database in your SQL client and use `app_owner` to create tables and schemas.
+The **Read/write** profile applies to data. Use `app_owner` to create tables and schemas in the database you want. Also check that you have selected the right database in your SQL client.
 
 ## What happens during an outage or maintenance?
 
-If the Solo server is lost, Cloud Temple restores service from backups. All databases on the instance remain unavailable during recovery. Engine maintenance can also interrupt connections. Configure your applications to reconnect.
+**Solo** — If the server is lost, Cloud Temple restores service from backups. All databases on the instance remain unavailable during this operation. Engine maintenance can also interrupt connections. Make sure your applications can reconnect.
 
-If the server is lost, writes after the last recoverable point in time may be lost. Before resuming writes, check the connection settings in the Console and verify your application’s latest transactions.
+Writes made after the last recoverable point in time may be lost. Before resuming writes, check the connection settings in the Console and verify the application’s latest transactions.
 
-**Duo** — If the primary is unavailable during the pilot, contact support. Before manual failover, check with support that the replica is up to date. Failing over to a lagging replica can lose recent writes.
+**Duo** — If the primary server is lost and the second server is up to date, the second server takes over, automatically or on your instruction depending on the chosen mode. Connections are dropped during the failover. If the second server is lagging, or if its state cannot be confirmed, the decision is yours. See the [details of each situation](./concepts.md#bascule).
 
 ## How do I resume writes after a Duo failover? {/* #duo */}
 
-Failover changes the primary server and may interrupt SQL sessions. Once failover is confirmed, check the instance connection settings, open new sessions and check the last committed transactions before retrying a write whose outcome is uncertain.
+:::danger[If you accepted data loss]
+Do not resume writes right away. Transactions already confirmed to your application, for example an order or a payment, may be missing from the new primary server. The return of the former server does not bring them back.
 
-## What happens when I restore a Duo instance?
+1. Suspend the processes that write to your databases.
+2. Compare the data present with your application’s logs and with your other systems. Start from the last known lag if it is displayed: it is an indication as of a given time, not a guaranteed limit.
+3. Correct the discrepancies, then resume the processes.
+:::
 
-If recovery is available for your Duo, it creates a new Duo with the same size and storage capacity. The service automatically selects two distinct zones. The source remains intact. To use the copy, connect with its own settings.
+Your connection settings do not change. Open new sessions and renew pooled connections if your application does not do so itself.
+
+If a connection was dropped during a commit, the write may or may not have been recorded. Check whether it is present before replaying it, to avoid a duplicate.
+
+## My writes are waiting on a Duo instance. Is this an outage?
+
+If the second server becomes unavailable, writes wait for a short time, without an error, before resuming on the primary server alone. Set your application’s timeouts so that it tolerates this pause. If it interrupts a waiting write, check the outcome before replaying it.
+
+If the wait continues, look for a lock or a long transaction, then contact [support](../console/console_quickstart.md#access-to-technical-support).
+
+## What does restoring a Duo instance create?
+
+It creates a new Duo instance with the same size and volume. The service chooses two distinct zones. The source remains intact. As with a Solo, the new instance has its own connection settings and cannot itself be restored. Check its failover mode before connecting your applications to it.
 
 ## Can I run a backup on demand or extend the retention period?
 
-Backups run automatically and are retained for seven days. To keep a copy of a database for longer or before making a change, [export it with `pg_dump`](./tutorials/postgresql/restauration.md#une-base). This export does not extend the recovery window in the Console.
+No. Backups are automatic and their retention is set to seven days. To keep a copy of a database for longer or before making a change, export it directly from the active instance with `pg_dump`, adapting the [example command](./tutorials/postgresql/restauration.md#pg-dump). Check that you can import this archive into an empty test database. This export does not extend the recovery window in the Console.
 
-## Why is recovery unavailable after a successful backup?
+## A backup succeeded. Why is restore unavailable?
 
-On a new instance, the initial backup may already be verified while the backup inventory is still unavailable. Wait for the recovery window to appear before selecting a point in time.
+After an instance is created, the initial backup may already be verified while the backup inventory is not yet available. Wait for the recovery window to appear before choosing a point in time.
 
-A backup confirms a copy exists. Recovery also needs the transaction log. Check the **Recovery window** and WAL archiving alerts. Contact support if the window remains unavailable.
+The last backup shows that a copy was made. To offer a restore point, the service must also have the necessary transaction log. Check the **Recovery window** and the WAL archiving alerts. If the window remains unavailable, contact [support](../console/console_quickstart.md#access-to-technical-support).
+
+An instance created by a restore does not offer a recovery window, even if its backups succeed. To return to a point in time before it was created, use the original instance if it still exists and if its window covers that point. See [Reconnect an application to the copy](./tutorials/postgresql/restauration.md#reconnexion).
 
 ## Can I go back exactly one week?
 
-Only if the time is within the window. Seven-day retention does not guarantee seven full days. The start depends on instance creation and retained backups.
+Only if the point in time you want is within the window displayed. An instance created less than seven days ago offers a shorter history. The window may also be missing if transaction log archiving is failing or if the instance was created by a restore.
 
-## How do I restore just one database?
+## How do I restore one database without affecting the others?
 
-Restore the entire instance to a copy, then [export the database you need](./tutorials/postgresql/restauration.md#une-base) and import it separately. Applications stay on the source until you reconfigure them.
+A restore creates a copy of the entire instance. You can then [extract only the database you need](./tutorials/postgresql/restauration.md#une-base) and import it separately. Applications stay connected to the source until you change their configuration.
 
-## Why can’t I delete a database or account?
+## Why is deletion of a database or account refused?
 
-Close related sessions and wait for pending operations. For databases, revoke secondary accounts’ privileges. For accounts, check owned objects and dependencies. You cannot delete the initial database or primary account individually.
+Close the sessions concerned and check that the previous operation has finished. For a database, revoke the privileges granted to secondary accounts. For an account, check the objects it owns and its dependencies. The Console protects the initial database and the primary account against individual deletion.
