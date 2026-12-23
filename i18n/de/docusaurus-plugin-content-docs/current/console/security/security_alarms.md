@@ -15,6 +15,8 @@ Diese Seite wird täglich aktualisiert, um neu identifizierte Schwachstellen zu 
 - **Titel** : Titel der Warnung, ggf. mit Herstellerreferenz.
 - **Beschreibung** : Zusammenfassende Beschreibung mit Link(s) zu detaillierten Informationen.
 - **Dienst(e)** : Potenziell betroffene Cloud Temple-Dienste.
+  - **VMI** (Virtual Machine Instance): virtuelle Maschine, die in einem Kubernetes-Cluster läuft (KubeVirt, OpenShift Virtualization).
+  - **VPC** (Virtual Private Cloud): virtuelles, isoliertes privates Netzwerk innerhalb der gemeinsam genutzten Cloud.
 - **Schweregrad** : Schweregrad im Kontext der Cloud Temple-Dienste (für die kritischste Schwachstelle bei mehreren Schwachstellen). Die Ausnutzbarkeitskriterien werden im technischen Kontext unserer Cloud-Infrastrukturen und -Dienste berücksichtigt.
   - 🔴 **Kritisch** : CVSS 7+-Schwachstelle mit hohem Ausnutzungsrisiko (starke Exposition, einfache Ausnutzbarkeit). Eine zeitnahe Behebung oder Minderung wird dringend empfohlen.
   - 🟠 **Wichtig** : CVSS 7+-Schwachstelle ohne hohes Ausnutzungsrisiko (begrenzte Exposition oder Ausnutzungsbeschränkungen)

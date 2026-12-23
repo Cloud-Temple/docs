@@ -15,6 +15,8 @@ This page is updated daily to reflect newly identified vulnerabilities.
 - **Title** : Alert title, with vendor reference if available.
 - **Description** : Concise description, with link(s) to detailed information.
 - **Service(s)** : Cloud Temple service(s) that may be affected.
+  - **VMI** (Virtual Machine Instance): a virtual machine running in a Kubernetes cluster (KubeVirt, OpenShift Virtualization).
+  - **VPC** (Virtual Private Cloud): a virtual, isolated private network within the shared cloud.
 - **Severity** : Severity level within the context of Cloud Temple services (for the most critical vulnerability in case of multiple vulnerabilities). Exploitation criteria are considered within the technical context of our cloud infrastructure and services.
   - 🔴 **Critical** : CVSS 7+ vulnerability presenting a significant exploitation risk (high exposure, ease of exploitation). A patch or mitigation as soon as possible is strongly recommended.
   - 🟠 **Important** : CVSS 7+ vulnerability not presenting a significant exploitation risk (limited exposure or exploitation constraints)

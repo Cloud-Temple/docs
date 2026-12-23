@@ -15,6 +15,8 @@ Questa pagina viene aggiornata quotidianamente per tenere conto delle vulnerabil
 - **Titolo** : Titolo dell'avviso, con riferimento all'editore se disponibile.
 - **Descrizione** : Descrizione sintetica, con link a informazioni dettagliate.
 - **Servizio(i)** : Servizio(i) Cloud Temple che potrebbero essere interessati.
+  - **VMI** (Virtual Machine Instance): macchina virtuale in esecuzione in un cluster Kubernetes (KubeVirt, OpenShift Virtualization).
+  - **VPC** (Virtual Private Cloud): rete privata virtuale e isolata all'interno del cloud condiviso.
 - **Severità** : Livello di severità nel contesto dei servizi Cloud Temple (per la vulnerabilità più critica in caso di vulnerabilità multiple). I criteri di sfruttamento sono presi in considerazione nel contesto tecnico delle nostre infrastrutture e servizi Cloud.
   - 🔴 **Critica** : Vulnerabilità CVSS 7+ che presenta un elevato rischio di sfruttamento (forte esposizione, facilità di sfruttamento). È fortemente raccomandata una correzione o mitigazione nel più breve tempo possibile.
   - 🟠 **Importante** : Vulnerabilità CVSS 7+ che non presenta un elevato rischio di sfruttamento (esposizione limitata o vincoli di sfruttamento)
