@@ -15,7 +15,7 @@ Vérifiez le tenant sélectionné dans la Console. Si la rubrique est absente ou
 
 ## Pourquoi un gabarit est-il indisponible ?
 
-La disponibilité dépend de votre organisation, de la version PostgreSQL et de la zone sélectionnée. Consultez les choix proposés dans le formulaire. Si la création est refusée faute de capacité, aucune instance n’est créée. Vous pouvez choisir une autre zone ou un autre gabarit.
+La disponibilité dépend de votre organisation et de la capacité disponible. Consultez les choix proposés dans le formulaire. Si la création est refusée faute de capacité, aucune instance n’est créée. Essayez un gabarit ou un volume plus petit. Si le refus persiste, contactez le [support](../console/console_quickstart.md#accès-au-support-technique).
 
 Si le résultat est **en cours de vérification**, consultez d’abord la liste des instances et l’activité. Une nouvelle demande pourrait créer une seconde instance.
 
@@ -27,13 +27,13 @@ Tant que le résultat est incertain, évitez de répéter la demande. Si l’éc
 
 ## Pourquoi le formulaire refuse-t-il 32 Gio ?
 
-Le catalogue peut exclure certaines tailles à l’intérieur de la plage autorisée. Ainsi, un gabarit qui accepte de 5 à 1 024 Gio peut exclure 32 Gio. Si vous avez besoin d’au moins 32 Gio, choisissez 33 Gio si le formulaire le permet.
+Le catalogue ne propose pas la taille de 32 Gio, quel que soit le gabarit. Si vous avez besoin d’au moins 32 Gio, choisissez 33 Gio.
 
 ## Puis-je augmenter le stockage ou changer de gabarit après la création ? {/* #capacite */}
 
-La Console ne propose pas encore ces changements sur une instance existante. Pour PostgreSQL Solo, prévoyez de la place pour les données, les index et leur croissance. Si le volume approche de sa limite, ajouter une base sur la même instance ne libère aucun espace.
+Le gabarit et le stockage d’une instance existante ne sont pas modifiables. Dès la création, prévoyez de la place pour les données, les index et leur croissance. Si le volume approche de sa limite, ajouter une base sur la même instance ne libère aucun espace.
 
-Pour changer de configuration, [créez une instance](./tutorials/postgresql/quickstart.md) avec les ressources nécessaires. Planifiez le transfert de chaque base et la reprise des écritures. La restauration à un instant précis reprend le gabarit et le volume de la source. Pour choisir une autre taille, utilisez plutôt un [export et un import](./tutorials/postgresql/restauration.md#une-base).
+Pour changer de configuration, [créez une instance](./tutorials/postgresql/quickstart.md) avec les ressources nécessaires. Planifiez le transfert de chaque base, la création des comptes SQL et la reprise des écritures. La restauration à un instant précis reprend le gabarit et le volume de la source. Pour choisir une autre taille, utilisez plutôt un [export et un import](./tutorials/postgresql/restauration.md#une-base).
 
 ## Comment connecter une application hébergée sur un réseau privé ?
 
@@ -75,17 +75,19 @@ Si la restauration est disponible pour votre Duo, elle crée une nouvelle Duo av
 
 ## Puis-je lancer une sauvegarde à la demande ou prolonger la rétention ?
 
-Les sauvegardes sont automatiques et leur durée de conservation est fixée à sept jours. Pour conserver une copie d’une base plus longtemps ou avant une modification, [exportez-la avec `pg_dump`](./tutorials/postgresql/restauration.md#une-base). Cet export ne prolonge pas la période de restauration dans la Console.
+Non. Les sauvegardes sont automatiques et leur rétention est configurée à sept jours. Pour conserver une copie d’une base plus longtemps ou avant une modification, [exportez-la avec `pg_dump`](./tutorials/postgresql/restauration.md#une-base). Cet export ne prolonge pas la période de restauration dans la Console.
 
 ## Une sauvegarde a réussi. Pourquoi la restauration est-elle indisponible ?
 
 Après la création d’une instance, la sauvegarde initiale peut déjà être vérifiée alors que l’inventaire des sauvegardes n’est pas encore disponible. Attendez que la période de restauration apparaisse avant de choisir un instant.
 
-La dernière sauvegarde indique qu’une copie a été réalisée. Pour proposer un instant de restauration, le service doit aussi disposer du journal de transactions nécessaire. Vérifiez la **Période de restauration** et les alertes d’archivage WAL. Si la période reste indisponible, contactez le support.
+La dernière sauvegarde indique qu’une copie a été réalisée. Pour proposer un instant de restauration, le service doit aussi disposer du journal de transactions nécessaire. Vérifiez la **Période de restauration** et les alertes d’archivage WAL. Si la période reste indisponible, contactez le [support](../console/console_quickstart.md#accès-au-support-technique).
+
+Une instance créée par restauration ne propose pas de période de restauration, même si ses sauvegardes réussissent. Pour revenir à un instant antérieur à sa création, utilisez l’instance d’origine si elle existe toujours et si sa période couvre cet instant. Consultez [Reconnecter une application à la copie](./tutorials/postgresql/restauration.md#reconnexion).
 
 ## Puis-je revenir exactement une semaine en arrière ?
 
-Seulement si l’instant recherché figure dans la période affichée. La rétention de sept jours ne garantit pas que sept journées complètes sont disponibles. La date de création de l’instance et les sauvegardes conservées déterminent notamment la borne de début.
+Seulement si l’instant recherché figure dans la période affichée. Une instance créée depuis moins de sept jours propose un historique plus court. La période peut aussi être absente si l’archivage du journal de transactions est en échec ou si l’instance a été créée par restauration.
 
 ## Comment restaurer une base sans toucher aux autres ?
 

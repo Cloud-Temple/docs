@@ -5,6 +5,11 @@ displayed_sidebar: docSidebar
 
 # Historique de la documentation
 
+### 23 Décembre 2026 : DBaaS
+
+- Retrouvez dans les [concepts DBaaS](./dbaas/concepts.md) les [limites du service](./dbaas/concepts.md#limites), les versions PostgreSQL proposées, l’objectif de disponibilité, la réversibilité et l’hébergement du service.
+- Avant de basculer vos applications sur une copie restaurée, lisez [ce que cette copie ne permet pas](./dbaas/tutorials/postgresql/restauration.md#reconnexion) : elle ne peut pas être restaurée à son tour à un instant précis.
+
 ### 21 Décembre 2026 : DBaaS
 
 - Consultez les [caractéristiques de PostgreSQL Solo](./dbaas/concepts.md) et la [FAQ](./dbaas/faq.md) pour préparer les accès réseau, anticiper les interruptions de service et conserver une copie de vos données au-delà de sept jours.

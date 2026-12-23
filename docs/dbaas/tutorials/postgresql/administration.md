@@ -50,7 +50,7 @@ Dans le menu **Actions**, sélectionnez **Renouveler le mot de passe** sur la li
 
 Dans la configuration de l’application, reprenez l’hôte, le port et les [paramètres TLS](./quickstart.md#connexion) de l’instance. Remplacez la base `app` par `commandes` et le compte `app_owner` par `service_commandes`. Le [tutoriel psql et Sequelize](./connexion.md) montre comment vérifier cet accès.
 
-Pour les noms de bases et de comptes, commencez par une lettre minuscule. Utilisez ensuite des lettres minuscules, des chiffres ou le caractère `_`, dans la limite de 63 caractères.
+Pour les noms de bases et de comptes, commencez par une lettre minuscule. Utilisez ensuite des lettres minuscules, des chiffres ou le caractère `_`, dans la limite de 63 caractères. Les préfixes `pg_` et `dbaas_` sont refusés.
 
 ### Modifier ou retirer un accès
 
@@ -96,7 +96,7 @@ Ouvrez **Métriques** et consultez la date de la mesure. Sur une instance récen
 ## Supprimer une instance {/* #suppression */}
 
 :::danger[Suppression définitive]
-Après suppression, vous ne pourrez plus restaurer l’instance depuis la Console. Exportez les données à conserver et vérifiez que vous pouvez relire vos exports.
+La suppression détruit l’instance, toutes ses bases et ses sauvegardes. Ces données ne peuvent plus être restaurées. Exportez les données à conserver et vérifiez que vous pouvez relire vos exports.
 :::
 
-Vérifiez le nom de l’instance, en particulier si une copie restaurée existe. Arrêtez les applications qui l’utilisent et attendez la fin des opérations en cours. Sélectionnez **Supprimer l’instance**, confirmez, puis vérifiez que l’activité est terminée et que l’instance a disparu de la liste.
+Vérifiez le nom de l’instance, en particulier si une copie restaurée existe. Arrêtez les applications qui l’utilisent et attendez la fin des opérations en cours, y compris les restaurations lancées à partir de cette instance. Sélectionnez **Supprimer l’instance**, confirmez, puis vérifiez que l’activité est terminée et que l’instance a disparu de la liste.

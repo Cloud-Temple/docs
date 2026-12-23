@@ -18,6 +18,8 @@ Un import a écrasé votre catalogue de produits à 16 h 59 UTC. Vous voulez ret
 
 :::warning[Avant de valider]
 La nouvelle instance reprend le gabarit et le volume de la source. Elle est facturée séparément jusqu’à sa suppression. Si vous souhaitez uniquement récupérer une base, prévoyez un export depuis cette nouvelle instance.
+
+Une instance créée par restauration ne propose pas de période de restauration : vous ne pouvez pas la restaurer à son tour. Si vous comptez y basculer vos applications, lisez d’abord [Reconnecter une application à la copie](#reconnexion).
 :::
 
 ## Choisir la date de récupération
@@ -51,6 +53,14 @@ Si vous voulez corriger uniquement les prix, exportez les références et les pr
 ## Reconnecter une application à la copie {/* #reconnexion */}
 
 Si vous récupérez [une seule base](#une-base), passez directement à la section suivante. Pour utiliser la copie à la place de l’instance d’origine, vérifiez d’abord toutes les bases concernées. Les écritures effectuées sur la source après l’instant choisi ne sont pas transférées automatiquement.
+
+:::warning[La copie ne propose pas de retour à un instant choisi]
+La copie est sauvegardée automatiquement, mais vous ne pouvez pas la restaurer à un instant antérieur. Une erreur commise après la bascule ne peut donc pas être annulée par une restauration.
+
+Pour conserver cette possibilité, importez les données récupérées dans l’instance d’origine ou dans une nouvelle instance créée depuis le formulaire. Suivez [Récupérer une seule base](#une-base) pour chaque base. Sur une nouvelle instance, recréez les comptes SQL et leurs droits, puis attendez que la période de restauration s’affiche.
+
+Si vous utilisez la copie, exportez régulièrement ses bases avec `pg_dump`. Un export contient uniquement les données présentes au moment où il est réalisé.
+:::
 
 1. Vérifiez les sources autorisées et les droits du compte applicatif sur la copie. Depuis le réseau de l’application, ouvrez une nouvelle connexion avec l’hôte, le port, les paramètres TLS et le mot de passe de la copie. Contrôlez les données avec ce compte.
 2. Suspendez les écritures sur la source et traitez les modifications à conserver depuis l’instant choisi. Mettez à jour la configuration de chaque application et renouvelez les connexions de ses pools. Avant de reprendre les écritures, vérifiez qu’aucune application n’écrit encore sur la source.
@@ -92,6 +102,6 @@ Si une colonne utilise une séquence, vérifiez qu’une nouvelle insertion gén
 
 ## Après la récupération
 
-Si vous avez besoin de revenir à un instant antérieur à la création de la copie, conservez la source et surveillez sa période de restauration. Supprimer la source supprime aussi son historique de restauration. Un export ne permet de retrouver que les données qu’il contient.
+Si vous avez besoin de revenir à un instant antérieur à la création de la copie, conservez la source et surveillez sa période de restauration. Les instants les plus anciens en sortent progressivement. La source ne contient pas les écritures effectuées sur la copie. Supprimer la source supprime aussi son historique de restauration. Un export ne permet de retrouver que les données qu’il contient.
 
-Si la copie servait uniquement à extraire des données, [supprimez la copie temporaire](./administration.md#suppression) après validation de l’import. Si vos applications utilisent désormais la copie, conservez-la. Vérifiez le nom de l’instance et les connexions de chaque application avant toute suppression.
+Si la copie servait uniquement à extraire des données, [supprimez la copie temporaire](./administration.md#suppression) après validation de l’import. Si vos applications utilisent désormais la copie, conservez-la et exportez régulièrement ses bases. Vérifiez le nom de l’instance et les connexions de chaque application avant toute suppression.
