@@ -76,7 +76,8 @@ Avant l’import, vérifiez dans **Métriques** l’espace disponible sur le vol
 1. Restaurez l’instance à l’instant voulu et vérifiez le contenu de `commandes` sur la copie.
 2. Exportez uniquement cette base avec [pg_dump](https://www.postgresql.org/docs/current/app-pgdump.html) au format personnalisé.
 3. Sur l’instance de destination, créez une base vide sous un autre nom, par exemple `commandes_recuperees`. Importez-y l’archive avec [pg_restore](https://www.postgresql.org/docs/current/app-pgrestore.html) en utilisant le compte principal. Si les rôles d’origine sont absents, utilisez les options `--no-owner` et `--no-acl`, puis attribuez les droits depuis la Console.
-4. Vérifiez les données et les droits. Décidez du traitement des écritures intervenues depuis l’instant restauré avant de rediriger l’application.
+4. Vérifiez les données et les droits. Avant la bascule, suspendez les écritures sur la base concernée et reportez les modifications à conserver depuis l’instant restauré.
+5. Mettez à jour la configuration des applications et renouvelez leurs connexions. Vérifiez qu’elles utilisent la nouvelle base avant de reprendre les écritures.
 
 La base `facturation` d’origine reste à jour.
 
@@ -108,17 +109,19 @@ Suivez cette procédure pour changer de gabarit ou de volume, ou pour passer de 
 2. Faites un premier essai d’export et d’import sans interrompre vos applications. Importez dans des bases temporaires, sous d’autres noms, pour laisser vides les bases définitives. Mesurez la durée, vérifiez les données, puis supprimez ces bases temporaires.
 3. Suspendez les écritures de toutes les applications sur l’instance active. Vérifiez qu’aucune session n’écrit encore.
 4. Exportez chaque base depuis l’instance active et importez-la dans la base vide correspondante, avec les commandes de l’[exemple précédent](#pg-dump). Pour passer de PostgreSQL 17 à 18, utilisez `pg_dump` et `pg_restore` en version 18. La compatibilité d’un export de PostgreSQL 18 avec PostgreSQL 17 n’est pas garantie.
-5. Contrôlez les données et testez une connexion avec chaque compte applicatif. Mettez à jour la configuration des applications, puis reprenez les écritures sur la destination.
+5. Contrôlez les données et testez une connexion avec chaque compte applicatif. Mettez à jour la configuration des applications, renouvelez leurs connexions, puis reprenez les écritures sur la destination.
 
 Conservez l’ancienne instance jusqu’à la fin de vos vérifications. Elle reste facturée jusqu’à sa suppression.
 
 ### Transférer des données récupérées {/* #transfert-copie */}
 
-Si vous repartez d’une copie restaurée, la procédure change sur trois points :
+Si vous repartez d’une copie restaurée, préparez la destination et faites l’essai comme aux étapes 1 et 2, en exportant depuis la copie. Procédez ensuite dans cet ordre :
 
-- **Source de l’export.** Exportez les bases depuis la copie. Suspendez les écritures sur l’instance que vos applications utilisent réellement, qu’il s’agisse de l’instance d’origine ou de la copie.
-- **Écritures récentes.** La copie ne contient pas les écritures effectuées sur l’instance d’origine après l’instant choisi. Identifiez celles à conserver et reportez-les sur la destination.
-- **Reprise.** Attendez que la période de restauration s’affiche sur la destination avant d’y reprendre les écritures.
+1. Suspendez les écritures sur l’instance que vos applications utilisent, qu’il s’agisse de l’instance d’origine ou de la copie. Vérifiez qu’aucune session n’écrit encore.
+2. Exportez les bases depuis la copie et importez-les dans les bases vides de la destination.
+3. Si vos applications utilisent encore l’instance d’origine, identifiez les écritures à conserver depuis l’instant choisi et reportez-les sur la destination. La copie ne les contient pas.
+4. Contrôlez les données et les droits. Attendez que la période de restauration s’affiche sur la destination.
+5. Mettez à jour la configuration des applications, renouvelez leurs connexions, puis reprenez les écritures sur la destination.
 
 ## Après la récupération
 
