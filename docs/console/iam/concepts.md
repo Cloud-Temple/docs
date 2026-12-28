@@ -386,6 +386,8 @@ Dernière mise à jour le: 01/12/2026
 | compute_iaas_vmware_virtual_machine_power     | Offre VMware - Gestion de l'alimentation d'une machine virtuelle                                                                       |
 | console_public_access_read                    | Consultation des adresses IP autorisées à accéder à la Console                                                                         |
 | console_public_access_write                   | Ajout d'adresses IP autorisées à accéder à la Console                                                                                  |
+| dbaas_read                                    | DBaaS - Consultation du catalogue, des instances, des bases, des comptes SQL et des métriques |
+| dbaas_write                                   | DBaaS - Gestion des instances, des bases, des accès réseau et des comptes SQL, y compris la remise des mots de passe |
 | documentation_read                            | Consultation de la documentation hébergée sur Confluence                                                                               |
 | housing_read                                  | Consultation des ressources de colocation                                                                                              |
 | iam_offline_access                            | Création et suppression des jetons d'accès personnels (PAT)                                                                            |

@@ -49,10 +49,10 @@
       "it": "b737063da4fc7f7cf539d14c21fdd7259e1cc1ec1c9fdee4545c623232f2a46b"
     },
     "changelog.md": {
-      "en": "60e88158aab514534a0b4157d9ca5abefe2a3121b777bb62b07e4b32b51d7cc7",
-      "de": "60e88158aab514534a0b4157d9ca5abefe2a3121b777bb62b07e4b32b51d7cc7",
-      "es": "60e88158aab514534a0b4157d9ca5abefe2a3121b777bb62b07e4b32b51d7cc7",
-      "it": "60e88158aab514534a0b4157d9ca5abefe2a3121b777bb62b07e4b32b51d7cc7"
+      "en": "5fb2ed08566ff0dc00234b26b7f246553963af0ba41a2c40c9f89e9968e194d1",
+      "de": "5fb2ed08566ff0dc00234b26b7f246553963af0ba41a2c40c9f89e9968e194d1",
+      "es": "5fb2ed08566ff0dc00234b26b7f246553963af0ba41a2c40c9f89e9968e194d1",
+      "it": "5fb2ed08566ff0dc00234b26b7f246553963af0ba41a2c40c9f89e9968e194d1"
     },
     "changelog_produits.md": {
       "en": "afdee0742418f5999c9553d1e2d83d53ba37fe55f320aecdc97d79893223a78d",
@@ -91,10 +91,10 @@
       "it": "32a95da8a93e1240eb5605c5e7e42e49463b4dcc7698dd54d229dd1543d4d6d4"
     },
     "console/iam/concepts.md": {
-      "en": "75a8c7fa430c0b584e0049f2293579d284ae90d8083c4c07bfa31dda0d3e7ae9",
-      "de": "75a8c7fa430c0b584e0049f2293579d284ae90d8083c4c07bfa31dda0d3e7ae9",
-      "es": "75a8c7fa430c0b584e0049f2293579d284ae90d8083c4c07bfa31dda0d3e7ae9",
-      "it": "75a8c7fa430c0b584e0049f2293579d284ae90d8083c4c07bfa31dda0d3e7ae9"
+      "en": "3f194deaa33e4ce360a1e890c4042bad6bdf559d79959034b01765e1e77e0510",
+      "de": "3f194deaa33e4ce360a1e890c4042bad6bdf559d79959034b01765e1e77e0510",
+      "es": "3f194deaa33e4ce360a1e890c4042bad6bdf559d79959034b01765e1e77e0510",
+      "it": "3f194deaa33e4ce360a1e890c4042bad6bdf559d79959034b01765e1e77e0510"
     },
     "console/iam/iam.md": {
       "en": "290ce27718ef5432c6186c710156d2125086d8cb6c7540a6b8bbf36901559e0e",
@@ -253,16 +253,16 @@
       "it": "19dbeb25814a9acfeb48df7928b428731d28b62af334c6540eda40967d580a5d"
     },
     "faq.md": {
-      "en": "e58157ab2f0f3b52f73a3cd96d17c716329bbd17596d2dc5a0b254ab90be158c",
-      "de": "e58157ab2f0f3b52f73a3cd96d17c716329bbd17596d2dc5a0b254ab90be158c",
-      "es": "e58157ab2f0f3b52f73a3cd96d17c716329bbd17596d2dc5a0b254ab90be158c",
-      "it": "e58157ab2f0f3b52f73a3cd96d17c716329bbd17596d2dc5a0b254ab90be158c"
+      "en": "abe654a4b0928ed0389e46469489a0b845f49cd3294053cf8ee29820f2241e1b",
+      "de": "abe654a4b0928ed0389e46469489a0b845f49cd3294053cf8ee29820f2241e1b",
+      "es": "abe654a4b0928ed0389e46469489a0b845f49cd3294053cf8ee29820f2241e1b",
+      "it": "abe654a4b0928ed0389e46469489a0b845f49cd3294053cf8ee29820f2241e1b"
     },
     "home.md": {
-      "en": "699b0006989db216f58ecd49c9ab3ad0047d73dd2f68feeafa75adddbcdc71f4",
-      "de": "699b0006989db216f58ecd49c9ab3ad0047d73dd2f68feeafa75adddbcdc71f4",
-      "es": "699b0006989db216f58ecd49c9ab3ad0047d73dd2f68feeafa75adddbcdc71f4",
-      "it": "699b0006989db216f58ecd49c9ab3ad0047d73dd2f68feeafa75adddbcdc71f4"
+      "en": "7c6e6c8d75d5fe2c8f0bb5e3385d05fd4abb8d21b62820488f37d0be8750099b",
+      "de": "7c6e6c8d75d5fe2c8f0bb5e3385d05fd4abb8d21b62820488f37d0be8750099b",
+      "es": "7c6e6c8d75d5fe2c8f0bb5e3385d05fd4abb8d21b62820488f37d0be8750099b",
+      "it": "7c6e6c8d75d5fe2c8f0bb5e3385d05fd4abb8d21b62820488f37d0be8750099b"
     },
     "housing/concepts.md": {
       "en": "58a314c702ff46ae9d84932a2bb26b8006dfd7df0172c1f83b8754c35f63a380",
@@ -1248,6 +1248,48 @@
       "it": "482cb935db2f625a83b9f861b924a0d4ac470db6076753ed8796f3f88107b33f",
       "es": "482cb935db2f625a83b9f861b924a0d4ac470db6076753ed8796f3f88107b33f"
     },
+    "dbaas/concepts.md": {
+      "en": "44fe3c76ec7532f7d10c9fff7b990e109334639a940eee78ca19f231f15d3c5c",
+      "de": "44fe3c76ec7532f7d10c9fff7b990e109334639a940eee78ca19f231f15d3c5c",
+      "es": "44fe3c76ec7532f7d10c9fff7b990e109334639a940eee78ca19f231f15d3c5c",
+      "it": "44fe3c76ec7532f7d10c9fff7b990e109334639a940eee78ca19f231f15d3c5c"
+    },
+    "dbaas/dbaas.md": {
+      "en": "c945a9777205f51228fed61459445a600468d225df3b5ef933f3da331e8cc08b",
+      "de": "c945a9777205f51228fed61459445a600468d225df3b5ef933f3da331e8cc08b",
+      "es": "c945a9777205f51228fed61459445a600468d225df3b5ef933f3da331e8cc08b",
+      "it": "c945a9777205f51228fed61459445a600468d225df3b5ef933f3da331e8cc08b"
+    },
+    "dbaas/faq.md": {
+      "en": "ff13ba0c8e809a24bcae43f5089b133e1a722f7821f14231306cd0084e6a7b61",
+      "de": "ff13ba0c8e809a24bcae43f5089b133e1a722f7821f14231306cd0084e6a7b61",
+      "es": "ff13ba0c8e809a24bcae43f5089b133e1a722f7821f14231306cd0084e6a7b61",
+      "it": "ff13ba0c8e809a24bcae43f5089b133e1a722f7821f14231306cd0084e6a7b61"
+    },
+    "dbaas/tutorials/postgresql/quickstart.md": {
+      "en": "4e434104145a7ff6e5abe7e6fc9622170c0a66eccdee3b6d3cfa61ecac1935b1",
+      "de": "4e434104145a7ff6e5abe7e6fc9622170c0a66eccdee3b6d3cfa61ecac1935b1",
+      "it": "4e434104145a7ff6e5abe7e6fc9622170c0a66eccdee3b6d3cfa61ecac1935b1",
+      "es": "4e434104145a7ff6e5abe7e6fc9622170c0a66eccdee3b6d3cfa61ecac1935b1"
+    },
+    "dbaas/tutorials/postgresql/administration.md": {
+      "en": "a32dbd88846132a16bbff996ad42630b6328b0e868f7bf3a0b12a144a419efdd",
+      "de": "a32dbd88846132a16bbff996ad42630b6328b0e868f7bf3a0b12a144a419efdd",
+      "it": "a32dbd88846132a16bbff996ad42630b6328b0e868f7bf3a0b12a144a419efdd",
+      "es": "a32dbd88846132a16bbff996ad42630b6328b0e868f7bf3a0b12a144a419efdd"
+    },
+    "dbaas/tutorials/postgresql/connexion.md": {
+      "en": "7b712b74368b83b03fcf95ed3ec7d37f96e1a4aecbdadf9010efe560930e1b43",
+      "de": "7b712b74368b83b03fcf95ed3ec7d37f96e1a4aecbdadf9010efe560930e1b43",
+      "it": "7b712b74368b83b03fcf95ed3ec7d37f96e1a4aecbdadf9010efe560930e1b43",
+      "es": "7b712b74368b83b03fcf95ed3ec7d37f96e1a4aecbdadf9010efe560930e1b43"
+    },
+    "dbaas/tutorials/postgresql/restauration.md": {
+      "en": "34ccf47bd966769fa855016283955ba0fcc45e94d0026fcdfabf4129beaad555",
+      "de": "34ccf47bd966769fa855016283955ba0fcc45e94d0026fcdfabf4129beaad555",
+      "it": "34ccf47bd966769fa855016283955ba0fcc45e94d0026fcdfabf4129beaad555",
+      "es": "34ccf47bd966769fa855016283955ba0fcc45e94d0026fcdfabf4129beaad555"
+    },
     "storage/oss/tutorials/cloud-temple-access.md": {
       "en": "3aa85235ffccd1923688ecf40af87d492d213ffd13b8d472d76d81d7a9a385cf",
       "de": "3aa85235ffccd1923688ecf40af87d492d213ffd13b8d472d76d81d7a9a385cf",
@@ -1255,6 +1297,6 @@
       "it": "3aa85235ffccd1923688ecf40af87d492d213ffd13b8d472d76d81d7a9a385cf"
     }
   },
-  "last_update": "2026-12-15T17:29:35.457100",
+  "last_update": "2026-12-23T15:34:33.274949",
   "version": "2.0"
 }

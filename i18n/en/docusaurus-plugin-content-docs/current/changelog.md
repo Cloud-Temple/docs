@@ -5,6 +5,24 @@ displayed_sidebar: docSidebar
 
 # Documentation Changelog
 
+### December 23, 2026 – DBaaS
+
+- Compare the [Solo and Duo offers](./dbaas/concepts.md#offres), choose a [failover mode](./dbaas/concepts.md#bascule) and prepare to [resume writes after a failover](./dbaas/faq.md#duo).
+- See the [DBaaS concepts](./dbaas/concepts.md) for the [service limits](./dbaas/concepts.md#limits), the PostgreSQL versions offered, the availability commitment, reversibility and where the service is hosted.
+- Before switching your applications over to a restored copy, read [what this copy does not allow](./dbaas/tutorials/postgresql/restauration.md#reconnexion): it cannot itself be restored to a specific point in time.
+
+### December 21, 2026 – DBaaS
+
+- See the [PostgreSQL Solo specifications](./dbaas/concepts.md) and the [FAQ](./dbaas/faq.md) to plan network access, prepare for service interruptions and keep a copy of your data for more than seven days.
+- Follow the [export and import example](./dbaas/tutorials/postgresql/restauration.md#une-base) to recover a single database from a restored copy.
+- Learn how to [plan for additional capacity needs](./dbaas/faq.md#capacite), [check a running operation](./dbaas/faq.md#suivi) and [reconnect an application after a restore](./dbaas/tutorials/postgresql/restauration.md#reconnexion).
+- Compare the [PostgreSQL sizes](./dbaas/concepts.md#gabarits) and check which [DBaaS permissions](./console/iam/concepts.md) to assign in your tenant.
+
+### December 16, 2026 – DBaaS PostgreSQL
+
+- Compare the seven [PostgreSQL Solo sizes](./dbaas/concepts.md#gabarits), from S to 8XL, then [deploy an instance](./dbaas/tutorials/postgresql/quickstart.md) and connect over TLS.
+- Learn how to [manage SQL privileges and allowed sources](./dbaas/tutorials/postgresql/administration.md), [test reads and writes with psql and Sequelize](./dbaas/tutorials/postgresql/connexion.md) and [restore an instance to a point in time](./dbaas/tutorials/postgresql/restauration.md).
+
 ### December 16, 2026: VPC node migration
 
 - **VPC**: New [Migrate a VPC node](./network/vpc/tutorials/node_migration.md) tutorial: when to migrate a node of a dedicated VPC, prerequisites, ordering from the VPC list or from IaaS OpenSource, order tracking and checks after the migration. The [FAQ](./network/vpc/faq.md) explains how to free up a pool that hosts a node.

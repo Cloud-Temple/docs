@@ -428,6 +428,39 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
+      label: 'Bases de données',
+      key: 'databases_products',
+      className: 'sidebar-cat-databases',
+      link: { type: 'doc', id: 'dbaas/dbaas' },
+      items: [
+        {
+          type: 'category',
+          label: 'DBaaS',
+          link: { type: 'doc', id: 'dbaas/dbaas' },
+          items: [
+            page('dbaas', 'overview', 'dbaas/dbaas'),
+            page('dbaas', 'concepts', 'dbaas/concepts'),
+            tutorials('dbaas', undefined, [
+              {
+                type: 'category',
+                label: 'PostgreSQL',
+                key: 'dbaas_postgresql',
+                link: { type: 'generated-index', slug: '/dbaas/tutorials/postgresql' },
+                items: [
+                  'dbaas/tutorials/postgresql/quickstart',
+                  'dbaas/tutorials/postgresql/administration',
+                  'dbaas/tutorials/postgresql/connexion',
+                  'dbaas/tutorials/postgresql/restauration',
+                ],
+              },
+            ]),
+            page('dbaas', 'faq', 'dbaas/faq'),
+          ],
+        },
+      ],
+    },
+    {
+      type: 'category',
       label: 'Supervision',
       className: 'sidebar-cat-monitoring',
       link: { type: 'doc', id: 'console/metrics/metrics' },

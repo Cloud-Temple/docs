@@ -388,6 +388,8 @@ Last updated on: 01/12/2026
 | compute_iaas_vmware_virtual_machine_power     | VMware Offering - Management of a virtual machine's power state                                                         |
 | console_public_access_read                    | Viewing of IP addresses authorized to access the Console                                                                |
 | console_public_access_write                   | Adding IP addresses authorized to access the Console                                                                    |
+| dbaas_read                                    | DBaaS - View the catalog, instances, databases, SQL accounts and metrics |
+| dbaas_write                                   | DBaaS - Manage instances, databases, network access and SQL accounts, including password retrieval |
 | documentation_read                            | Viewing of documentation hosted on Confluence                                                                           |
 | housing_read                                  | Viewing of colocation resources                                                                                         |
 | iam_offline_access                            | Creation and deletion of Personal Access Tokens (PAT)                                                                   |

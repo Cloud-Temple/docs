@@ -388,6 +388,8 @@ Restaurar un snapshot devuelve la máquina virtual al estado del snapshot: los d
 | compute_iaas_vmware_virtual_machine_power     | Oferta VMware - Gestión de la alimentación de una máquina virtual                                                                      |
 | console_public_access_read                    | Consulta de las direcciones IP autorizadas para acceder a la Consola                                                                   |
 | console_public_access_write                   | Adición de direcciones IP autorizadas para acceder a la Consola                                                                        |
+| dbaas_read                                    | DBaaS - Consulta del catálogo, las instancias, las bases de datos, las cuentas SQL y las métricas |
+| dbaas_write                                   | DBaaS - Gestión de instancias, bases de datos, accesos de red y cuentas SQL, incluida la recuperación de contraseñas |
 | documentation_read                            | Consulta de la documentación alojada en Confluence                                                                                     |
 | housing_read                                  | Consulta de los recursos de colocation                                                                                                 |
 | iam_offline_access                            | Creación y eliminación de los tokens de acceso personales (PAT)                                                                        |

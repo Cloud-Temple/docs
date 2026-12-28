@@ -5,6 +5,24 @@ displayed_sidebar: docSidebar
 
 # Historial de la documentación
 
+### 23 de diciembre de 2026 – DBaaS
+
+- Compare las [modalidades Solo y Duo](./dbaas/concepts.md#offres), elija un [modo de conmutación](./dbaas/concepts.md#bascule) y prepare la [reanudación de las escrituras después de una conmutación](./dbaas/faq.md#duo).
+- Encuentre en los [conceptos de DBaaS](./dbaas/concepts.md) los [límites del servicio](./dbaas/concepts.md#límites), las versiones de PostgreSQL disponibles, el compromiso de disponibilidad, la reversibilidad y el alojamiento del servicio.
+- Antes de trasladar sus aplicaciones a una copia restaurada, lea [lo que esta copia no permite](./dbaas/tutorials/postgresql/restauration.md#reconnexion): no puede restaurarse a su vez a un instante concreto.
+
+### 21 de diciembre de 2026 – DBaaS
+
+- Consulte las [características de PostgreSQL Solo](./dbaas/concepts.md) y las [preguntas frecuentes](./dbaas/faq.md) para preparar los accesos de red, prever las interrupciones del servicio y conservar una copia de sus datos más de siete días.
+- Siga el [ejemplo de exportación e importación](./dbaas/tutorials/postgresql/restauration.md#une-base) para recuperar una sola base desde una copia restaurada.
+- Descubra cómo [prever una necesidad de capacidad adicional](./dbaas/faq.md#capacite), [comprobar una operación en curso](./dbaas/faq.md#suivi) y [reconectar una aplicación tras la restauración](./dbaas/tutorials/postgresql/restauration.md#reconnexion).
+- Compare los [tamaños de PostgreSQL](./dbaas/concepts.md#gabarits) y compruebe los [permisos de DBaaS](./console/iam/concepts.md) que debe asignar en su tenant.
+
+### 16 de diciembre de 2026 – DBaaS PostgreSQL
+
+- Compare los siete [tamaños de PostgreSQL Solo](./dbaas/concepts.md#gabarits), de S a 8XL. Después, [despliegue una instancia](./dbaas/tutorials/postgresql/quickstart.md) y conéctese mediante TLS.
+- Aprenda a [gestionar los permisos SQL y los orígenes permitidos](./dbaas/tutorials/postgresql/administration.md), [probar lecturas y escrituras con psql y Sequelize](./dbaas/tutorials/postgresql/connexion.md) y [restaurar una instancia a un momento concreto](./dbaas/tutorials/postgresql/restauration.md).
+
 ### 16 de diciembre de 2026 : Migración de los nodos del VPC
 
 - **VPC** : Nuevo tutorial [Migrar un nodo del VPC](./network/vpc/tutorials/node_migration.md) : cuándo migrar un nodo de un VPC dedicado, requisitos previos, pedido desde la lista de VPC o desde IaaS OpenSource, seguimiento del pedido y comprobaciones tras la migración. Las [preguntas frecuentes](./network/vpc/faq.md) explican cómo liberar un pool que aloja un nodo.
