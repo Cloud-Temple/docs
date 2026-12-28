@@ -30,6 +30,10 @@ Die Konfigurationsoberfläche der Buckets bietet je nach gewünschter Art der IP
 - Beispiel: Wenn Sie das Präfix `80.75.153.200/29` zulassen möchten, müssen Sie zusätzlich die Adressen `80.75.153.200/32` (Netzwerkadresse) und `80.75.153.207/32` (Broadcast-Adresse) explizit hinzufügen, damit diese in die Zugriffsrichtlinie aufgenommen werden.
 - Folge: Bietet volle Freiheit, erfordert aber eine vollständige und sorgfältige Konfiguration.
 
+:::tip[Zugriff der Konsole und von VM Instances]
+Bei einem Private- oder Custom-Bucket greifen die Cloud-Temple-Konsole und VM Instances von ihren eigenen Adressen auf den Bucket zu. Sie müssen diese nicht eingeben: Lassen Sie den Dienst zu, und Cloud Temple verwaltet seine Adressen. Siehe [Der Konsole und VM Instances den Zugriff auf einen Bucket erlauben](./cloud-temple-access.md).
+:::
+
 :::info
 
 ### Art der von Cloud Temple bereitgestellten CIDR-Präfixe

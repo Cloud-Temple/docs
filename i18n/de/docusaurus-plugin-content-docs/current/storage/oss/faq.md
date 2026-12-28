@@ -73,6 +73,12 @@ Eine Anfrage mit `Origin`-Header (Browser oder ein Proxy, der ihn weiterleitet) 
 
 Beim Anlegen jedes Buckets wendet Cloud Temple eine Konfiguration an, die die Konsole und alle Origins akzeptiert. Wenn Sie sie geändert oder gelöscht haben, gilt Ihre Konfiguration. Siehe [CORS für einen S3-Bucket konfigurieren](./tutorials/cors.md).
 
+## Warum zeigt die Konsole die Dateien meines Buckets nicht an?
+
+Bei einem **Private**- oder **Custom**-Bucket greift die Cloud-Temple-Konsole von ihren eigenen Adressen auf den Bucket zu, die abgelehnt werden, solange Sie sie nicht zugelassen haben. Die Konsole bietet dann an, ihren Zugriff zuzulassen. Dasselbe gilt für VM Instances beim Import eines Datenträgers aus einem Bucket. Siehe [Der Konsole und VM Instances den Zugriff auf einen Bucket erlauben](./tutorials/cloud-temple-access.md).
+
+Bei einem Private- oder Custom-Bucket erfordern das Hoch- und Herunterladen von Dateien zusätzlich, dass die öffentliche IP-Adresse Ihres Arbeitsplatzes für den Bucket zugelassen ist.
+
 ## Empfohlene Anwendungsszenarien
 
 - **Interne Kundenarchivierung**: Private Buckets, die ausschließlich über die dedizierten öffentlichen IP-Adressen des Kunden zugänglich sind (Verwaltung über Whitelist).

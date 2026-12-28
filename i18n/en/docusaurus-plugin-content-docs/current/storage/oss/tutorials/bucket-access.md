@@ -30,6 +30,10 @@ The bucket configuration interface offers three access management modes accordin
 - Example: If you want to allow the prefix `80.75.153.200/29`, you must also explicitly add the addresses `80.75.153.200/32` (network address) and `80.75.153.207/32` (broadcast address) so that these are included in the access policy.
 - Consequence: Offers full flexibility, but requires complete and rigorous configuration.
 
+:::tip[Console and VM Instances access]
+On a Private or Custom bucket, the Cloud Temple Console and VM Instances access the bucket from their own addresses. You do not have to enter them: allow the service, and Cloud Temple manages its addresses. See [Allowing the Console and VM Instances to access a bucket](./cloud-temple-access.md).
+:::
+
 :::info
 
 ### Nature of CIDR prefixes provided by Cloud Temple

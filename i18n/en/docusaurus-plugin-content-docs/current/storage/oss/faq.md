@@ -73,6 +73,12 @@ A request carrying an `Origin` header (a browser, or a proxy that forwards it) m
 
 When a bucket is created, Cloud Temple applies a configuration that accepts the Console and all origins. If you changed or deleted it, your configuration prevails. See [Configuring CORS on an S3 bucket](./tutorials/cors.md).
 
+## Why does the Console not display the files of my bucket?
+
+On a **Private** or **Custom** bucket, the Cloud Temple Console accesses the bucket from its own addresses, which are denied until you allow it. The Console then offers to allow its access. The same applies to VM Instances when importing a disk from a bucket. See [Allowing the Console and VM Instances to access a bucket](./tutorials/cloud-temple-access.md).
+
+On a Private or Custom bucket, uploading and downloading files also require the public IP address of your workstation to be allowed on the bucket.
+
 ## Recommended Use Cases
 
 - **Internal client archiving**: Private buckets accessible only from the client's dedicated public IP addresses (managed via whitelist).

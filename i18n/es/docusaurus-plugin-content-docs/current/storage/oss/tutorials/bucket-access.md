@@ -30,6 +30,10 @@ La interfaz de configuración de buckets ofrece tres modos de gestión de acceso
 - Ejemplo: Si desea autorizar el prefijo `80.75.153.200/29`, también debe añadir explícitamente las direcciones `80.75.153.200/32` (dirección de red) y `80.75.153.207/32` (dirección de difusión) para que estas queden incluidas en la política de acceso.
 - Consecuencia: Ofrece una libertad total, pero exige una configuración completa y rigurosa.
 
+:::tip[Acceso de la Consola y de VM Instances]
+En un bucket Private o Custom, la Consola Cloud Temple y VM Instances acceden al bucket desde sus propias direcciones. No tiene que introducirlas: autorice el servicio, y Cloud Temple gestiona sus direcciones. Consulte [Autorizar el acceso de la Consola y de VM Instances a un bucket](./cloud-temple-access.md).
+:::
+
 :::info
 
 ### Naturaleza de los prefijos CIDR proporcionados por Cloud Temple

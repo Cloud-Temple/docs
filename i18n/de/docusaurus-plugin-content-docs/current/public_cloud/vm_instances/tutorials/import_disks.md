@@ -89,7 +89,7 @@ Wenn sowohl der Zugriff der **Konsole** als auch der von **VM-Instanzen** fehlt,
 
 {/* CAPTURE 04 — Demande des accès Console et VM Instances, bouton Accepter les deux. */}
 
-Die Berechtigung wird auf Bucket-Ebene erteilt. Sie kann über den Tab **Bucket-Parameter** widerrufen werden; warten Sie das Ende der Imports ab, die diesen Bucket verwenden, bevor Sie sie entfernen.
+Die Berechtigung wird auf Bucket-Ebene erteilt. Sie kann über den Tab **Bucket-Parameter** widerrufen werden; warten Sie das Ende der Imports ab, die diesen Bucket verwenden, bevor Sie sie entfernen. Zu den Regeln dieser Berechtigung siehe [Der Konsole und VM Instances den Zugriff auf einen Bucket erlauben](../../../storage/oss/tutorials/cloud-temple-access.md).
 
 Wenn Sie nicht über `object-storage_write` verfügen, bitten Sie einen berechtigten Benutzer, diesen Zugriff zu gewähren. Die Akzeptanz-Buttons werden dann nicht angeboten. Wenn der Zugriff bereits gewährt ist, erscheint diese Anfrage nicht.
 

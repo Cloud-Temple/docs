@@ -21,6 +21,7 @@ Esta sección reúne una serie de tutoriales para ayudarle a familiarizarse con 
 ### Gestión de accesos
 
 * [Gestionar el acceso a mi bucket](./tutorials/bucket-access.md)
+* [Autorizar el acceso de la Consola y de VM Instances a un bucket](./tutorials/cloud-temple-access.md)
 * [Configurar CORS en un bucket S3](./tutorials/cors.md)
 * [Cifrar sus objetos con su propia clave (SSE-C)](./tutorials/sse-c.md)
 
