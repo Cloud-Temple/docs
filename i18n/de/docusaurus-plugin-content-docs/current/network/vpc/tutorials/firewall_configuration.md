@@ -19,7 +19,7 @@ Die Funktionsweise der Firewall ist unter [Firewall](../firewall.md) beschrieben
 
 * Ein VPC. Sein Gateway ist für die Aktivierung der Firewall nicht erforderlich: Es dient nur den Datenflüssen mit dem Internet. Dieses Tutorial verwendet es, um die Webserver aus dem Internet erreichbar zu machen, jeweils mit einer öffentlichen IP: siehe [Netzwerkkonfiguration der VM](./vm_configuration.md).
 * Eine statische IP-Adresse, die für die Netzwerkschnittstelle jeder Maschine reserviert ist.
-* Jede Schicht in ihrem eigenen privaten Netzwerk: Maschinen im selben privaten Netzwerk kommunizieren immer miteinander.
+* Jede Schicht in ihrem eigenen privaten Netzwerk: Maschinen im selben privaten Netzwerk kommunizieren über ihre privaten Adressen immer miteinander.
 * Die Rechte `vpc_firewall_read` und `vpc_firewall_write`.
 
 ## Zuzulassende Datenflüsse
@@ -76,7 +76,7 @@ Erstellen Sie auf dieselbe Weise die Gruppen `web-frontend` und `app-backend`. D
 
 Die Policy erlaubt `app-backend`, Verbindungen zu `database` aufzubauen, nicht umgekehrt. Die Antworten der Datenbank passieren ohne weitere Policy.
 
-Eine Policy, deren Quelle und Ziel Maschinen im selben privaten Netzwerk haben, wird nicht angenommen: Diese Maschinen kommunizieren bereits miteinander, ohne die Firewall zu durchlaufen.
+Eine Policy, deren Quelle und Ziel Maschinen im selben privaten Netzwerk haben, wird nicht angenommen: Diese Maschinen kommunizieren bereits über ihre privaten Adressen miteinander, ohne die Firewall zu durchlaufen.
 
 Erstellen Sie anschließend die Policies der anderen Datenflüsse aus der Tabelle. Die Ansicht **Policies** listet sie mit ihren Diensten und ihrem Status auf: Solange die Firewall deaktiviert ist, hat eine aktivierte Policy den Status **Paused**.
 

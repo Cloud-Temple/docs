@@ -5,6 +5,10 @@ displayed_sidebar: docSidebar
 
 # Historique de la documentation
 
+### 31 Décembre 2026 : Pare-feu du VPC et IP publiques
+
+- **VPC** : Les pages [Pare-feu](./network/vpc/firewall.md) et [FAQ](./network/vpc/faq.md), le tutoriel [Filtrer les flux avec le pare-feu](./network/vpc/tutorials/firewall_configuration.md) et la [matrice de responsabilités](./contractual/network/raci_vpc.md) précisent que les machines d'un même réseau privé échangent sans filtrage par leurs adresses privées, mais qu'une connexion vers l'IP publique de l'une d'elles est filtrée.
+
 ### 23 Décembre 2026 : DBaaS
 
 - Comparez les [offres Solo et Duo](./dbaas/concepts.md#offres), choisissez un [mode de bascule](./dbaas/concepts.md#bascule) et préparez la [reprise des écritures après une bascule](./dbaas/faq.md#duo).

@@ -19,7 +19,7 @@ How the firewall works is described in [Firewall](../firewall.md).
 
 * A VPC. Its gateway is not required to enable the firewall: it is only used for flows with the Internet. This tutorial uses it to expose the web servers, each with a public IP: see [Network Configuration of the VM](./vm_configuration.md).
 * A static IP address reserved for the network interface of each machine.
-* Each tier on its own private network: machines on the same private network can always communicate with each other.
+* Each tier on its own private network: machines on the same private network can always communicate with each other over their private addresses.
 * The `vpc_firewall_read` and `vpc_firewall_write` permissions.
 
 ## Flows to allow
@@ -76,7 +76,7 @@ Create the `web-frontend` and `app-backend` groups the same way. The **Internet*
 
 The policy allows `app-backend` to open connections to `database`, not the reverse. The database's replies pass through without any other policy.
 
-A policy whose source and destination have machines on the same private network is not accepted: these machines already communicate without going through the firewall.
+A policy whose source and destination have machines on the same private network is not accepted: these machines already communicate over their private addresses, without going through the firewall.
 
 Then create the policies for the other flows in the table. The **Policies** view lists them with their services and their status: as long as the firewall is disabled, an enabled policy is **Paused**.
 

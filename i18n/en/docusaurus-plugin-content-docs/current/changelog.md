@@ -5,6 +5,10 @@ displayed_sidebar: docSidebar
 
 # Documentation Changelog
 
+### December 31, 2026 – VPC firewall and public IPs
+
+- **VPC**: The [Firewall](./network/vpc/firewall.md) and [FAQ](./network/vpc/faq.md) pages, the [Filter traffic with the firewall](./network/vpc/tutorials/firewall_configuration.md) tutorial and the [responsibility matrix](./contractual/network/raci_vpc.md) specify that machines on the same private network communicate unfiltered over their private addresses, but that a connection to the public IP of one of them is filtered.
+
 ### December 23, 2026 – DBaaS
 
 - Compare the [Solo and Duo offers](./dbaas/concepts.md#offres), choose a [failover mode](./dbaas/concepts.md#bascule) and prepare to [resume writes after a failover](./dbaas/faq.md#duo).

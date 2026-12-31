@@ -19,7 +19,7 @@ El funcionamiento del cortafuegos se describe en [Cortafuegos](../firewall.md).
 
 * Un VPC. Su pasarela no es necesaria para activar el cortafuegos: solo sirve para los flujos con Internet. Este tutorial la utiliza para exponer los servidores web, cada uno con una IP pública: consulte [Configuración de Red de la VM](./vm_configuration.md).
 * Una dirección IP estática reservada para la interfaz de red de cada máquina.
-* Cada nivel en su propia red privada: las máquinas de una misma red privada siempre se comunican entre sí.
+* Cada nivel en su propia red privada: las máquinas de una misma red privada siempre se comunican entre sí por sus direcciones privadas.
 * Los permisos `vpc_firewall_read` y `vpc_firewall_write`.
 
 ## Flujos que se deben autorizar
@@ -76,7 +76,7 @@ Cree de la misma manera los grupos `web-frontend` y `app-backend`. Los grupos **
 
 La política autoriza a `app-backend` a abrir conexiones hacia `database`, no a la inversa. Las respuestas de la base de datos pasan sin otra política.
 
-No se acepta una política cuyo origen y destino tengan máquinas en una misma red privada: esas máquinas ya se comunican sin pasar por el cortafuegos.
+No se acepta una política cuyo origen y destino tengan máquinas en una misma red privada: esas máquinas ya se comunican por sus direcciones privadas, sin pasar por el cortafuegos.
 
 Cree a continuación las políticas de los demás flujos de la tabla. La vista **Policies** las lista con sus servicios y su estado: mientras el cortafuegos está desactivado, una política activada aparece como **Paused**.
 

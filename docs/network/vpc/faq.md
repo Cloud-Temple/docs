@@ -64,7 +64,7 @@ Une fois activé, le pare-feu refuse aussi les flux sortants. Créez une politiq
 
 ## Le pare-feu filtre-t-il les flux à l'intérieur d'un réseau privé ?
 
-Non. Le pare-feu du VPC filtre les flux entre les réseaux privés et avec Internet, jamais les flux entre machines d'un même réseau privé. Une segmentation plus fine relève du client (pare-feu des machines ou équipement de sécurité dédié). Voir la [matrice de responsabilités (RACI) VPC](../../contractual/network/raci_vpc.md).
+Pas entre adresses privées : ces échanges ne passent pas par le pare-feu. En revanche, une connexion vers l'IP publique d'une machine du même réseau privé passe par la passerelle du VPC : une fois activé, le pare-feu la bloque par défaut. Au sein d'un réseau privé, utilisez donc l'adresse privée. Une segmentation plus fine relève du client (pare-feu des machines ou équipement de sécurité dédié). Voir la [matrice de responsabilités (RACI) VPC](../../contractual/network/raci_vpc.md).
 
 ## Le VPC propose-t-il le peering entre VPC, un VPN, l'IPv6 ou des routes statiques ?
 

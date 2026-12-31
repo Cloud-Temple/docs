@@ -19,7 +19,7 @@ Le fonctionnement du pare-feu est décrit dans [Pare-feu](../firewall.md).
 
 * Un VPC. Sa passerelle n'est pas nécessaire pour activer le pare-feu : elle ne sert qu'aux flux avec Internet. Ce tutoriel l'utilise pour exposer les serveurs web, chacun avec une IP publique : voir [Configuration réseau de la VM](./vm_configuration.md).
 * Une adresse IP statique réservée pour l'interface réseau de chaque machine.
-* Chaque tier sur son propre réseau privé : les machines d'un même réseau privé communiquent toujours entre elles.
+* Chaque tier sur son propre réseau privé : les machines d'un même réseau privé communiquent toujours entre elles par leurs adresses privées.
 * Les droits `vpc_firewall_read` et `vpc_firewall_write`.
 
 ## Flux à autoriser
@@ -76,7 +76,7 @@ Créez de la même façon les groupes `web-frontend` et `app-backend`. Les group
 
 La politique autorise `app-backend` à ouvrir des connexions vers `database`, pas l'inverse. Les réponses de la base de données passent sans autre politique.
 
-Une politique dont la source et la destination ont des machines sur un même réseau privé n'est pas acceptée : ces machines communiquent déjà sans passer par le pare-feu.
+Une politique dont la source et la destination ont des machines sur un même réseau privé n'est pas acceptée : ces machines communiquent déjà par leurs adresses privées, sans passer par le pare-feu.
 
 Créez ensuite les politiques des autres flux du tableau. La vue **Politiques** les liste avec leurs services et leur statut : tant que le pare-feu est désactivé, une politique activée est **En pause**.
 

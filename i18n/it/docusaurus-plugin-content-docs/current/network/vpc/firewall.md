@@ -14,7 +14,7 @@ Per una configurazione passo dopo passo, seguite il tutorial [Filtrare i flussi 
 ## Principio di funzionamento
 
 * **Tutto è bloccato, tranne ciò che autorizzate.** Un'autorizzazione, chiamata policy, permette a delle macchine di aprire connessioni verso altre macchine, per determinati servizi. Le risposte passano automaticamente.
-* **Le macchine di una stessa rete privata comunicano sempre tra loro.** Il firewall controlla gli scambi tra reti private e con Internet. Per separare due macchine, collocatele su reti private distinte.
+* **Le macchine di una stessa rete privata comunicano sempre tra loro tramite i loro indirizzi privati.** Il firewall controlla gli scambi tra reti private e con Internet. Filtra anche una connessione verso l'IP pubblico di una macchina della stessa rete privata: utilizzate invece il suo indirizzo privato. Per separare due macchine, collocatele su reti private distinte.
 * **I servizi del gateway restano disponibili**, qualunque sia lo stato del firewall: assegnazione degli indirizzi (DHCP), risoluzione dei nomi (DNS) tramite il gateway e ping del gateway. Una volta attivato il firewall, una macchina che utilizza un server DNS esterno ha bisogno di una policy verso **Internet** per quel servizio: DNS (TCP e UDP, porta 53).
 
 ## Servizi, gruppi e policy
@@ -60,7 +60,7 @@ Alcune esigenze comuni:
 Alcune combinazioni non sono possibili:
 
 * **Internet** e **Entire VPC** occupano da soli il loro lato della policy, e **Entire VPC** si associa solo a **Internet** o a sé stesso.
-* Una sorgente e una destinazione non possono avere macchine su una stessa rete privata: queste macchine comunicano già senza passare dal firewall.
+* Una sorgente e una destinazione non possono avere macchine su una stessa rete privata: queste macchine comunicano già tramite i loro indirizzi privati, senza passare dal firewall.
 
 Una policy può essere disattivata senza essere eliminata: non autorizza più nulla e si riattiva così com'è. Disattivare o eliminare una policy blocca le nuove connessioni; una connessione già aperta continua finché trasporta traffico.
 

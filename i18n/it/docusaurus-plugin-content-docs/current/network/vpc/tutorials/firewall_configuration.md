@@ -19,7 +19,7 @@ Il funzionamento del firewall è descritto in [Firewall](../firewall.md).
 
 * Un VPC. Il suo gateway non è necessario per attivare il firewall: serve solo per i flussi con Internet. Questo tutorial lo utilizza per esporre i server web, ciascuno con un IP pubblico: vedete [Configurazione della rete della VM](./vm_configuration.md).
 * Un indirizzo IP statico riservato per l'interfaccia di rete di ogni macchina.
-* Ogni livello sulla propria rete privata: le macchine di una stessa rete privata comunicano sempre tra loro.
+* Ogni livello sulla propria rete privata: le macchine di una stessa rete privata comunicano sempre tra loro tramite i loro indirizzi privati.
 * I diritti `vpc_firewall_read` e `vpc_firewall_write`.
 
 ## Flussi da autorizzare
@@ -76,7 +76,7 @@ Create allo stesso modo i gruppi `web-frontend` e `app-backend`. I gruppi **Inte
 
 La policy autorizza `app-backend` ad aprire connessioni verso `database`, non il contrario. Le risposte del database passano senza altre policy.
 
-Una policy la cui sorgente e la cui destinazione hanno macchine su una stessa rete privata non viene accettata: queste macchine comunicano già senza passare dal firewall.
+Una policy la cui sorgente e la cui destinazione hanno macchine su una stessa rete privata non viene accettata: queste macchine comunicano già tramite i loro indirizzi privati, senza passare dal firewall.
 
 Create poi le policy degli altri flussi della tabella. La vista **Policies** le elenca con i loro servizi e il loro stato: finché il firewall è disattivato, una policy attivata è **Paused**.
 

@@ -5,6 +5,10 @@ displayed_sidebar: docSidebar
 
 # Dokumentationshistorie
 
+### 31. Dezember 2026 – Firewall des VPC und öffentliche IPs
+
+- **VPC**: Die Seiten [Firewall](./network/vpc/firewall.md) und [FAQ](./network/vpc/faq.md), das [Tutorial zur Firewall](./network/vpc/tutorials/firewall_configuration.md) und die [Verantwortlichkeitsmatrix](./contractual/network/raci_vpc.md) stellen klar, dass Maschinen im selben privaten Netzwerk über ihre privaten Adressen ungefiltert kommunizieren, eine Verbindung zur öffentlichen IP einer dieser Maschinen jedoch gefiltert wird.
+
 ### 23. Dezember 2026 – DBaaS
 
 - Vergleichen Sie die [Angebote Solo und Duo](./dbaas/concepts.md#offres), wählen Sie einen [Umschaltmodus](./dbaas/concepts.md#bascule) und bereiten Sie die [Wiederaufnahme der Schreibvorgänge nach einer Umschaltung](./dbaas/faq.md#duo) vor.

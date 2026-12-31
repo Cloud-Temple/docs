@@ -14,7 +14,7 @@ For a step-by-step setup, follow the [Filter traffic with the firewall](./tutori
 ## How it works
 
 * **Everything is blocked, except what you allow.** An authorization, called a policy, lets machines open connections to other machines, for specific services. Replies pass through automatically.
-* **Machines on the same private network can always communicate with each other.** The firewall controls the traffic between private networks and with the Internet. To separate two machines, place them on different private networks.
+* **Machines on the same private network can always communicate with each other over their private addresses.** The firewall controls the traffic between private networks and with the Internet. It also filters a connection to the public IP of a machine on the same private network: use its private address instead. To separate two machines, place them on different private networks.
 * **The gateway's services remain available**, whatever the state of the firewall: address assignment (DHCP), name resolution (DNS) by the gateway, and ping to the gateway. Once the firewall is enabled, a machine that uses an external DNS server needs a policy to **Internet** for that service: DNS (TCP and UDP, port 53).
 
 ## Services, groups and policies
@@ -60,7 +60,7 @@ A few common needs:
 Some combinations are not possible:
 
 * **Internet** and **Entire VPC** must be alone on their side of the policy, and **Entire VPC** can only be combined with **Internet** or with itself.
-* A source and a destination cannot have machines on the same private network: these machines already communicate without going through the firewall.
+* A source and a destination cannot have machines on the same private network: these machines already communicate over their private addresses, without going through the firewall.
 
 A policy can be disabled without being deleted: it then allows nothing, and can be enabled again exactly as it was. Disabling or deleting a policy blocks new connections; a connection that is already open continues as long as it carries traffic.
 

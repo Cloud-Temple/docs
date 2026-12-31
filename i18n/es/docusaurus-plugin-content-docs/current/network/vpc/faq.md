@@ -64,7 +64,7 @@ Una vez activado, el cortafuegos también rechaza los flujos salientes. Cree una
 
 ## ¿Filtra el cortafuegos los flujos dentro de una red privada?
 
-No. El cortafuegos del VPC filtra los flujos entre las redes privadas y con Internet, nunca los flujos entre máquinas de una misma red privada. Una segmentación más fina es responsabilidad del cliente (cortafuegos de las máquinas o equipo de seguridad dedicado). Consulte la [matriz de responsabilidades (RACI) VPC](../../contractual/network/raci_vpc.md).
+No entre direcciones privadas: esos flujos no pasan por el cortafuegos. En cambio, una conexión hacia la IP pública de una máquina de la misma red privada pasa por la pasarela del VPC: una vez activado, el cortafuegos la bloquea por defecto. Dentro de una red privada, utilice por tanto la dirección privada. Una segmentación más fina es responsabilidad del cliente (cortafuegos de las máquinas o equipo de seguridad dedicado). Consulte la [matriz de responsabilidades (RACI) VPC](../../contractual/network/raci_vpc.md).
 
 ## ¿Ofrece el VPC peering entre VPC, VPN, IPv6 o rutas estáticas?
 
