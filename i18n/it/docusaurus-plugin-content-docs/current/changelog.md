@@ -5,6 +5,10 @@ displayed_sidebar: docSidebar
 
 # Cronologia della documentazione
 
+### 31 dicembre 2026 – Firewall del VPC e IP pubblici
+
+- **VPC**: Le pagine [Firewall](./network/vpc/firewall.md) e [domande frequenti](./network/vpc/faq.md), il [tutorial sul firewall](./network/vpc/tutorials/firewall_configuration.md) e la [matrice delle responsabilità](./contractual/network/raci_vpc.md) precisano che le macchine di una stessa rete privata comunicano senza filtraggio tramite i loro indirizzi privati, ma che una connessione verso l'IP pubblico di una di esse viene filtrata.
+
 ### 23 dicembre 2026 – DBaaS
 
 - Confronta le [offerte Solo e Duo](./dbaas/concepts.md#offres), scegli una [modalità di failover](./dbaas/concepts.md#bascule) e prepara la [ripresa delle scritture dopo un failover](./dbaas/faq.md#duo).

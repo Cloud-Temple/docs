@@ -14,7 +14,7 @@ Für eine schrittweise Einrichtung folgen Sie dem Tutorial [Datenflüsse mit der
 ## Funktionsprinzip
 
 * **Alles wird blockiert, außer dem, was Sie zulassen.** Eine Freigabe, Policy genannt, erlaubt Maschinen, für bestimmte Dienste Verbindungen zu anderen Maschinen aufzubauen. Die Antworten werden automatisch durchgelassen.
-* **Maschinen im selben privaten Netzwerk kommunizieren immer miteinander.** Die Firewall kontrolliert die Kommunikation zwischen privaten Netzwerken und mit dem Internet. Um zwei Maschinen voneinander zu trennen, platzieren Sie sie in unterschiedlichen privaten Netzwerken.
+* **Maschinen im selben privaten Netzwerk kommunizieren über ihre privaten Adressen immer miteinander.** Die Firewall kontrolliert die Kommunikation zwischen privaten Netzwerken und mit dem Internet. Sie filtert auch eine Verbindung zur öffentlichen IP einer Maschine im selben privaten Netzwerk: Verwenden Sie stattdessen deren private Adresse. Um zwei Maschinen voneinander zu trennen, platzieren Sie sie in unterschiedlichen privaten Netzwerken.
 * **Die Dienste des Gateways bleiben verfügbar**, unabhängig vom Zustand der Firewall: Adressvergabe (DHCP), Namensauflösung (DNS) über das Gateway und Ping des Gateways. Sobald die Firewall aktiviert ist, benötigt eine Maschine, die einen externen DNS-Server verwendet, für diesen Dienst eine Policy nach **Internet**: DNS (TCP und UDP, Port 53).
 
 ## Dienste, Gruppen und Policies
@@ -60,7 +60,7 @@ Einige häufige Anforderungen:
 Einige Kombinationen sind nicht möglich:
 
 * **Internet** und **Entire VPC** stehen allein auf ihrer Seite der Policy, und **Entire VPC** lässt sich nur mit **Internet** oder mit sich selbst kombinieren.
-* Eine Quelle und ein Ziel dürfen keine Maschinen im selben privaten Netzwerk haben: Diese Maschinen kommunizieren bereits miteinander, ohne die Firewall zu durchlaufen.
+* Eine Quelle und ein Ziel dürfen keine Maschinen im selben privaten Netzwerk haben: Diese Maschinen kommunizieren bereits über ihre privaten Adressen miteinander, ohne die Firewall zu durchlaufen.
 
 Eine Policy lässt sich deaktivieren, ohne sie zu löschen: Sie lässt dann nichts mehr zu und kann unverändert wieder aktiviert werden. Das Deaktivieren oder Löschen einer Policy blockiert neue Verbindungen; eine bereits aufgebaute Verbindung besteht fort, solange sie Verkehr überträgt.
 

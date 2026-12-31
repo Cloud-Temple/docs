@@ -14,7 +14,7 @@ Pour une mise en place pas à pas, suivez le tutoriel [Filtrer les flux avec le 
 ## Principe de fonctionnement
 
 * **Tout est bloqué, sauf ce que vous autorisez.** Une autorisation, appelée politique, permet à des machines d'ouvrir des connexions vers d'autres machines, pour des services donnés. Les réponses passent automatiquement.
-* **Les machines d'un même réseau privé communiquent toujours entre elles.** Le pare-feu contrôle les échanges entre réseaux privés et avec Internet. Pour séparer deux machines, placez-les sur des réseaux privés distincts.
+* **Les machines d'un même réseau privé communiquent toujours entre elles par leurs adresses privées.** Le pare-feu contrôle les échanges entre réseaux privés et avec Internet. Il filtre aussi une connexion vers l'IP publique d'une machine du même réseau privé : utilisez plutôt son adresse privée. Pour séparer deux machines, placez-les sur des réseaux privés distincts.
 * **Les services de la passerelle restent disponibles**, quel que soit l'état du pare-feu : attribution des adresses (DHCP), résolution de noms (DNS) par la passerelle et ping de la passerelle. Une fois le pare-feu activé, une machine qui utilise un serveur DNS externe a besoin d'une politique vers **Internet** pour ce service : DNS (TCP et UDP, port 53).
 
 ## Services, groupes et politiques
@@ -60,7 +60,7 @@ Quelques besoins courants :
 Certaines combinaisons ne sont pas possibles :
 
 * **Internet** et **Tout le VPC** s'utilisent seuls de leur côté de la politique, et **Tout le VPC** ne s'associe qu'à **Internet** ou à lui-même.
-* Une source et une destination ne peuvent pas avoir de machines sur un même réseau privé : ces machines communiquent déjà sans passer par le pare-feu.
+* Une source et une destination ne peuvent pas avoir de machines sur un même réseau privé : ces machines communiquent déjà par leurs adresses privées, sans passer par le pare-feu.
 
 Une politique se désactive sans être supprimée : elle n'autorise plus rien et se réactive telle quelle. Désactiver ou supprimer une politique bloque les nouvelles connexions ; une connexion déjà ouverte se poursuit tant qu'elle transporte du trafic.
 

@@ -64,7 +64,7 @@ Sobald die Firewall aktiviert ist, lehnt sie auch die ausgehenden Datenflüsse a
 
 ## Filtert die Firewall die Datenflüsse innerhalb eines privaten Netzwerks?
 
-Nein. Die Firewall des VPC filtert die Datenflüsse zwischen den privaten Netzwerken und mit dem Internet, niemals die Datenflüsse zwischen Maschinen desselben privaten Netzwerks. Eine feinere Segmentierung liegt in der Verantwortung des Kunden (Firewall der Maschinen oder dedizierte Sicherheitsausrüstung). Siehe die [Verantwortlichkeitsmatrix (RACI) VPC](../../contractual/network/raci_vpc.md).
+Nicht zwischen privaten Adressen: Diese Datenflüsse durchlaufen die Firewall nicht. Eine Verbindung zur öffentlichen IP einer Maschine im selben privaten Netzwerk läuft dagegen über das Gateway des VPC: Sobald die Firewall aktiviert ist, blockiert sie diese Verbindung standardmäßig. Verwenden Sie innerhalb eines privaten Netzwerks daher die private Adresse. Eine feinere Segmentierung liegt in der Verantwortung des Kunden (Firewall der Maschinen oder dedizierte Sicherheitsausrüstung). Siehe die [Verantwortlichkeitsmatrix (RACI) VPC](../../contractual/network/raci_vpc.md).
 
 ## Bietet der VPC Peering zwischen VPC, ein VPN, IPv6 oder statische Routen?
 

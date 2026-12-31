@@ -64,7 +64,7 @@ Once enabled, the firewall also denies outbound flows. Create a policy whose des
 
 ## Does the firewall filter traffic within a private network?
 
-No. The VPC firewall filters traffic between private networks and to and from the Internet, never traffic between machines in the same private network. Finer segmentation is the client's responsibility (machine firewalls or dedicated security equipment). See the [VPC responsibility matrix (RACI)](../../contractual/network/raci_vpc.md).
+Not between private addresses: this traffic does not go through the firewall. However, a connection to the public IP of a machine on the same private network goes through the VPC gateway: once enabled, the firewall blocks it by default. Within a private network, therefore use the private address. Finer segmentation is the client's responsibility (machine firewalls or dedicated security equipment). See the [VPC responsibility matrix (RACI)](../../contractual/network/raci_vpc.md).
 
 ## Does the VPC offer peering between VPCs, a VPN, IPv6 or static routes?
 

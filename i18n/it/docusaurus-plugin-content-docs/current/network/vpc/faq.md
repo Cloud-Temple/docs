@@ -64,7 +64,7 @@ Una volta attivato, il firewall rifiuta anche i flussi in uscita. Create una pol
 
 ## Il firewall filtra i flussi all'interno di una rete privata?
 
-No. Il firewall del VPC filtra i flussi tra le reti private e con Internet, mai i flussi tra macchine di una stessa rete privata. Una segmentazione più fine è di responsabilità del cliente (firewall delle macchine o apparecchiatura di sicurezza dedicata). Vedete la [matrice delle responsabilità (RACI) VPC](../../contractual/network/raci_vpc.md).
+Non tra indirizzi privati: questi flussi non passano dal firewall. Una connessione verso l'IP pubblico di una macchina della stessa rete privata passa invece dal gateway del VPC: una volta attivato, il firewall la blocca per impostazione predefinita. All'interno di una rete privata, utilizzate quindi l'indirizzo privato. Una segmentazione più fine è di responsabilità del cliente (firewall delle macchine o apparecchiatura di sicurezza dedicata). Vedete la [matrice delle responsabilità (RACI) VPC](../../contractual/network/raci_vpc.md).
 
 ## Il VPC offre il peering tra VPC, una VPN, l'IPv6 o rotte statiche?
 

@@ -5,6 +5,10 @@ displayed_sidebar: docSidebar
 
 # Historial de la documentación
 
+### 31 de diciembre de 2026 – Cortafuegos del VPC e IP públicas
+
+- **VPC**: Las páginas [Cortafuegos](./network/vpc/firewall.md) y [preguntas frecuentes](./network/vpc/faq.md), el [tutorial del cortafuegos](./network/vpc/tutorials/firewall_configuration.md) y la [matriz de responsabilidades](./contractual/network/raci_vpc.md) precisan que las máquinas de una misma red privada se comunican sin filtrado por sus direcciones privadas, pero que una conexión hacia la IP pública de una de ellas se filtra.
+
 ### 23 de diciembre de 2026 – DBaaS
 
 - Compare las [modalidades Solo y Duo](./dbaas/concepts.md#offres), elija un [modo de conmutación](./dbaas/concepts.md#bascule) y prepare la [reanudación de las escrituras después de una conmutación](./dbaas/faq.md#duo).

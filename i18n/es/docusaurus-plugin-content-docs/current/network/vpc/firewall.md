@@ -14,7 +14,7 @@ Para una puesta en marcha paso a paso, siga el tutorial [Filtrar los flujos con 
 ## Principio de funcionamiento
 
 * **Todo está bloqueado, salvo lo que usted autorice.** Una autorización, llamada política, permite que unas máquinas abran conexiones hacia otras máquinas, para servicios determinados. Las respuestas pasan automáticamente.
-* **Las máquinas de una misma red privada siempre se comunican entre sí.** El cortafuegos controla las comunicaciones entre redes privadas y con Internet. Para separar dos máquinas, colóquelas en redes privadas distintas.
+* **Las máquinas de una misma red privada siempre se comunican entre sí por sus direcciones privadas.** El cortafuegos controla las comunicaciones entre redes privadas y con Internet. También filtra una conexión hacia la IP pública de una máquina de la misma red privada: utilice en su lugar su dirección privada. Para separar dos máquinas, colóquelas en redes privadas distintas.
 * **Los servicios de la pasarela siguen disponibles**, sea cual sea el estado del cortafuegos: asignación de direcciones (DHCP), resolución de nombres (DNS) a través de la pasarela y ping de la pasarela. Una vez activado el cortafuegos, una máquina que utiliza un servidor DNS externo necesita una política hacia **Internet** para ese servicio: DNS (TCP y UDP, puerto 53).
 
 ## Servicios, grupos y políticas
@@ -60,7 +60,7 @@ Algunas necesidades habituales:
 Algunas combinaciones no son posibles:
 
 * **Internet** y **Entire VPC** se utilizan solos en su lado de la política, y **Entire VPC** solo se combina con **Internet** o consigo mismo.
-* Un origen y un destino no pueden tener máquinas en una misma red privada: esas máquinas ya se comunican sin pasar por el cortafuegos.
+* Un origen y un destino no pueden tener máquinas en una misma red privada: esas máquinas ya se comunican por sus direcciones privadas, sin pasar por el cortafuegos.
 
 Una política puede desactivarse sin eliminarse: ya no autoriza nada y se reactiva tal como estaba. Desactivar o eliminar una política bloquea las nuevas conexiones; una conexión ya abierta continúa mientras transporte tráfico.
 
